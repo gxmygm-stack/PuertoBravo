@@ -1,5 +1,5 @@
 {
-  "_info": "Cómo se nombran las teclas en este idioma, para decirlas con los botones del mando cuando se juega con mando (juego/mando.py, motor de idiomas). Los nombres de los botones salen del catálogo; aquí, cómo se dicen en una frase.",
+  "_info": "本语言中按键的称呼，用于在手柄游玩时用按键名称说明操作（juego/mando.py，语言引擎）。按钮名称来自文本目录；这里只定义它们在句子里怎么念。",
   "sin_articulos": true,
   "limite": "A-Za-z0-9",
   "sep": "\\s*",
