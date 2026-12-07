@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs
-from . import clientela      # las opciones de la 1.8.6
+from . import clientela, negocios_mas, tragaperras      # las opciones de la 1.8.6
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -784,6 +784,7 @@ def opciones(app, abrir=True, construir=False):
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
                        None, tr("Qué sucesos callejeros salen"), "sucesos"),
             *defensa.opciones(lista_p, D),      # de noche, armas pesadas (1.8.5, foro 976)
+            tragaperras.opcion(None, lista_p=lista_p),      # cada sitio con sus máquinas (1.8.6, issue 135)
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),
                   tr("Con sí, si un atracador, un pandillero o cualquiera te ataca sin que tú le hayas tocado antes, dispararle o tumbarle no cuenta como delito, ni tampoco parar a los de un suceso callejero. "
                   "Además, si hay agentes cerca o llega una patrulla, van también a por él y no solo a por ti. No vale para los enemigos de las misiones ni para quien has atacado tú primero, "
@@ -1103,6 +1104,7 @@ def opciones(app, abrir=True, construir=False):
             *banco_intereses.opciones(lista_p),      # los intereses del banco, con tope (1.8.5)
             *seguridad_privada.opciones(si_no),      # seguridad contratada y almacenes más grandes (1.8.5)
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)
+            negocios_mas.opcion(si_no),         # los negocios nuevos (1.8.6, issue 135)
             *clientela.opciones(lista_p, depende=D("clientela_negocios", cuando=lambda c: c["clientela_negocios"] != "no")),      # clientes, repartidores y llamadas (1.8.6, issue 134)
             *mercado_vivo.opciones(lista_p, si_no),      # el mercado nota lo que vendes y la bolsa (1.8.5)
             *mascotas_mas.opciones(si_no),      # más con tu perro y un gato en casa (1.8.5)

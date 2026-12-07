@@ -123,3 +123,9 @@ class EstadoClientela(Estado):
               ("llamadas_hoy", "cl_llamadas_hoy", 0),
               ("ultima", "cl_ultima", None),         # el último minuto del juego en que se contaron los clientes
               ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
+
+
+class EstadoNegociosMas(Estado):
+    """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
+    CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}
+              ("botes", "nm_botes", {}))             # {id de la máquina: euros del bote}

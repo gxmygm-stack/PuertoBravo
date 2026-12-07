@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 816 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 826 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 816 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 826 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 816 sounds, «Surround», with 816 sounds, «Realistic», with 816 sounds, «Retro», with 816 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 826 sounds, «Surround», with 826 sounds, «Realistic», with 826 sounds, «Retro», with 826 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Normal and extended packs</h3>
 <p>When you choose a pack in Options, the game says what kind of pack it is. A normal pack brings game sounds with the same names. An extended pack also brings sounds the game only uses if the pack has them:</p>
@@ -137,7 +137,7 @@ li { margin-bottom: .3em; }
 <p>The file name is the one at the start of each line, with the <code>.flac</code> extension for the ones the game brings. Yours can have any of the supported ones. After it comes the name the game says out loud and what hearing it means.</p>
 <p>The groups are the same, with the same names and in the same order, as in Learn the sounds and in Options, Sound and music, Adjust the volume of each sound. They follow what you do in the game. Inside each group, sounds are in alphabetical order of the name that is spoken. Each group is a heading: jump from one to the next with the H key, or search for a word with your browser's search.</p>
 
-<p>There are 33 groups:</p>
+<p>There are 34 groups:</p>
 <ol>
 <li>Orientation and GPS: 38 sounds.</li>
 <li>Sounds of places: 40 sounds.</li>
@@ -158,6 +158,7 @@ li { margin-bottom: .3em; }
 <li>Online play and roleplay: 13 sounds.</li>
 <li>Board games, karaoke and tournaments: 22 sounds.</li>
 <li>Fishing, casino and games: 39 sounds.</li>
+<li>Tragaperras y negocios nuevos: 10 sounds.</li>
 <li>Churches, mass, feast days and weddings: 22 sounds.</li>
 <li>Stadium, theater, concerts, university and library: 34 sounds.</li>
 <li>The mine, the fields and the ferry: 26 sounds.</li>
@@ -756,6 +757,20 @@ li { margin-bottom: .3em; }
 <li><code>tenis_golpe</code>: Tennis, racket hit. A hit on the ball: the rival&#x27;s, softer and from their side; yours, harder. It lasts 0.12 seconds.</li>
 <li><code>basura_contenedor</code>: The cooperative&#x27;s container. You throw your trash bag into the container at the port or the fish market: the lid, what falls in and the thud as it shuts. It lasts 1.30 seconds.</li>
 <li><code>basura_bolsa</code>: Trash into the bag. You&#x27;ve landed something with the rod that isn&#x27;t a fish, like an old boot: it goes into your trash bag, which rustles. It lasts 0.60 seconds.</li>
+</ul>
+<h3>Tragaperras y negocios nuevos</h3>
+<p>10 sounds. Las tragaperras de cada sitio (los rodillos, el premio, el gran bote y la rueda de la fortuna) y lo que suena en los negocios nuevos: el lavado de coches, el cine, la imprenta, la gestoría, el salón recreativo y tu emisora.</p>
+<ul>
+<li><code>proyector_cine</code>: El proyector del cine. El traqueteo de la película y el zumbido del motor: empieza la sesión. It lasts 3.00 seconds.</li>
+<li><code>recreativo_ambiente</code>: El salón recreativo. Pitidos y musiquillas de máquinas por todas partes: echas una partida en el salón recreativo. It lasts 3.00 seconds.</li>
+<li><code>sello_documentos</code>: El sello de la gestoría. Un toque en la almohadilla y el golpe del sello en el papel: unos papeles nuevos. It lasts 0.70 seconds.</li>
+<li><code>imprenta_billetes</code>: La imprenta de noche. El golpe de la prensa y el pliego que sale, una y otra vez: la imprenta se pone en marcha. It lasts 3.00 seconds.</li>
+<li><code>rueda_fortuna</code>: La rueda de la fortuna. La rueda gira con su carraca, va frenando y se para en una casilla. It lasts 3.40 seconds.</li>
+<li><code>emisora_sintonia</code>: La sintonía de tu emisora. Cinco notas con su acorde, como por la radio: empieza tu programa. It lasts 2.30 seconds.</li>
+<li><code>lavado_coches</code>: Lavado de coches. El chorro de agua a presión y los cepillos que giran: lavas tu vehículo. It lasts 3.00 seconds.</li>
+<li><code>tragaperras_bote</code>: Tragaperras, el gran bote o giros gratis. Campanas que no paran, una sirena y una lluvia de monedas: el Gran Bote, o tres estrellas con sus giros gratis. It lasts 3.20 seconds.</li>
+<li><code>tragaperras_giro</code>: Tragaperras, los rodillos. Echas una tirada: los rodillos traquetean deprisa y se paran uno tras otro con un golpe seco. It lasts 1.70 seconds.</li>
+<li><code>tragaperras_premio</code>: Tragaperras, premio. Una tirada que paga: unas campanitas que suben y las monedas que caen en la bandeja. It lasts 1.50 seconds.</li>
 </ul>
 <h3>Churches, mass, feast days and weddings</h3>
 <p>22 sounds. What you hear inside a church and at its ceremonies: the stone nave, the bells, the organ, the singing, the procession through the streets and the wedding. The nave and the procession band loop seamlessly: the end must join up with the beginning.</p>

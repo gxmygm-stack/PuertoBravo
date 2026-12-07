@@ -212,6 +212,8 @@ POR_DEFECTO = {
     "ninera": "suave",             # la niñera y la guardería: suave | normal | no (ninera.py, issue 114)
     "ropa_hijos": True,            # ropa para tus hijos en las tiendas de ropa (ropa_hijos.py, issue 114)
     "banda_heridos": "noqueados",  # los tuyos reciben en los tiroteos: noqueados | realista | no (banda_heridos.py, foro 1047)
+    "negocios_mas": True,          # los negocios nuevos con lo suyo: flota, programas, producción, servicios y juegos (negocios_mas.py, 1.8.6, issue 135)
+    "tragaperras": "variadas",     # las tragaperras: variadas (cada sitio las suyas) | clasica (la de siempre) (tragaperras.py, issue 135)
     "clientela_negocios": "viva",  # la clientela de tus negocios: viva | sencilla (sin sonidos) | no (clientela.py, 1.8.6, issue 134)
     "reparto_negocios": "repartidor",   # el género que encargas: repartidor | al_momento
     "llamadas_plantilla": "todas",      # llamadas de tu plantilla: todas | urgentes | no
@@ -640,6 +642,7 @@ OPCIONES = {
     "ritmo_experiencia": ["normal", "lento", "rapido"],
     "desgaste_armas": ["suave", "realista", "no"],
     "banda_heridos": ["noqueados", "realista", "no"],
+    "tragaperras": ["variadas", "clasica"],
     "clientela_negocios": ["viva", "sencilla", "no"],
     "reparto_negocios": ["repartidor", "al_momento"],
     "llamadas_plantilla": ["todas", "urgentes", "no"],

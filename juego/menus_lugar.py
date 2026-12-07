@@ -7,6 +7,7 @@ from . import mundo as M
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
 from .suenos import regalado_a
+from . import tragaperras
 
 
 # ========================================================================= lugares
@@ -1075,6 +1076,9 @@ def _negocio(p, l):
     j = p.j
     precio = int(l.get("precio", 0))
     ingresos = int(l.get("ingresos", 0))
+    if l.get("solo_sin_conexion") and p.en_servidor:          # los negocios nuevos de la 1.8.6 no existen en el mundo común
+        _menu_lugar(p, l, [Opcion(tr("Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común."), ayuda=l.desc)])
+        return
     if l.id in j.propiedades:
         mm = _menu_lugar(p, l, lambda: [
             Opcion(lambda: tr('Es tuyo. Da {ingreso_negocio} euros cada día, a medianoche').format(ingreso_negocio=(p.ingreso_negocio(l))),
@@ -1086,7 +1090,8 @@ def _negocio(p, l):
             + __import__("juego.menus_honrado", fromlist=["x"]).opciones_negocio(p, l, lambda: mm.refrescar(False))
             + __import__("juego.menus_imperio", fromlist=["x"]).opciones_discoteca(p, l, lambda: mm.refrescar(False))
             + __import__("juego.locales", fromlist=["x"]).opciones_negocio(p, l, lambda: mm.refrescar(False))
-            + __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l))
+            + __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l)
+            + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False)))      # lo propio de los negocios nuevos (1.8.6)
         return
 
     suyo = regalado_a(p, l)
@@ -1121,7 +1126,7 @@ def _negocio(p, l):
             app.cerrar(m)
             app.son("mision_ok")
             app.decir(tr('¡{nombre} es tuyo! Ganarás {ingresos} euros cada día.').format(nombre=(l.nombre), ingresos=(ingresos)), True)
-    m = _menu_lugar(p, l, [Opcion(tr('Comprar el negocio por {precio} euros. Da {ingresos} euros al día').format(precio=(precio), ingresos=(ingresos)), comprar, ayuda=l.desc)]
+    m = _menu_lugar(p, l, p.sis.negocios_mas.opciones_cliente(l) + [Opcion(tr('Comprar el negocio por {precio} euros. Da {ingresos} euros al día').format(precio=(precio), ingresos=(ingresos)), comprar, ayuda=l.desc)]
                     + p.truco_opciones_negocio(l, Opcion, lambda: app.cerrar(m))      # a plazos y sin entrada, con el truco (trucos_mundo.py)
                     + ([] if p.sv_sin_sitio_negocio(l, callar=True) else __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))))
 
@@ -1220,37 +1225,14 @@ def _bar(p, l):
 def _casino(p, l):
     app = p.app
     from . import menus_extra as mx
-    _menu_lugar(p, l, [Opcion(tr("Máquina tragaperras"), lambda: _tragaperras(p), ayuda=tr("Apuestas 5, 25 o 100 euros por tirada. Tres símbolos iguales multiplican la apuesta, más cuanto mejor es el símbolo, y dos iguales la doblan.")),
+    _menu_lugar(p, l, [Opcion(tr("Las tragaperras"), lambda: _tragaperras(p, l), ayuda=tr("Las máquinas del casino, cada una con su forma de jugar: tres rodillos, cinco rodillos por líneas, la rueda de la fortuna o el Gran Bote.")),
                        Opcion(tr("Mesa de blackjack"), lambda: _blackjack(p), ayuda=tr("Apuestas 20, 100 o 500 euros y juegas contra la banca a acercarte a 21 sin pasarte.")),
                        Opcion(tr("Ruleta"), lambda: mx.ruleta(p), ayuda=tr("Apuestas al rojo o al negro, a par o impar, a una docena o a un solo número. Con el cero pierdes."))])
 
 
-def _tragaperras(p):
-    app = p.app
-    simbolos = ["cereza", "limón", "campana", "herradura", "siete"]
-    premios = {"cereza": 5, "limón": 8, "campana": 15, "herradura": 30, "siete": 100}
-
-    def tirar(apuesta):
-        def f():
-            if not p.pagar(apuesta):
-                return
-            r = [random.choices(simbolos, weights=[30, 26, 20, 14, 10])[0] for _ in range(3)]
-            p.son("lugar_casino", cat="interfaz", vol=0.5)
-            txt = ", ".join(r) + ". "
-            if r[0] == r[1] == r[2]:
-                g = apuesta * premios[r[0]]
-                p.dar_dinero(g)
-                txt += tr('¡Premio! Ganas {g} euros.').format(g=(g))
-            elif r[0] == r[1] or r[1] == r[2] or r[0] == r[2]:
-                g = apuesta * 2
-                p.dar_dinero(g)
-                txt += tr('Pareja. Ganas {g} euros.').format(g=(g))
-            else:
-                txt += tr("Nada.")
-            app.decir(txt + tr(' Tienes {dinero} euros.').format(dinero=(p.j.dinero)), True)
-        return f
-    app.abrir(Menu(app, tr("Tragaperras. Elige la apuesta"), [Opcion(tr('Tirar por {a} euros').format(a=(a)), tirar(a),
-                                                                ayuda=tr("Pagas la tirada y salen tres símbolos. Tres iguales dan de 5 a 100 veces la apuesta, según el símbolo; el mejor es el siete. Dos iguales dan el doble. Si no, pierdes la apuesta.")) for a in (5, 25, 100)]))
+def _tragaperras(p, l=None):
+    """Las tragaperras del sitio, cada una con su forma de jugar (tragaperras.py, 1.8.6, issue 135)."""
+    return tragaperras.abrir(p, l)
 
 
 def _blackjack(p):

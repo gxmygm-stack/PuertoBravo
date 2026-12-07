@@ -1320,6 +1320,23 @@ r("tomar_setas", [sfx("paper", action="crumple", dur=0.3, seed=181), sfx("wood_c
                   sfx("tone", freq=440, dur=0.9, wave="sine", at=0.8, gain=0.4, fx=[vib(3.0, 0.8), fade(0.3, 0.3)])])
 r("tomar_tranquilizantes", [drum("shaker", decay=0.1), drum("shaker", decay=0.1, at=0.15), sfx("click", tone=1600, at=0.4), sfx("gulp", seed=11, at=0.7)])
 
+# ================================================================== las tragaperras y los negocios nuevos (1.8.6, issue 135)
+r("tragaperras_giro", [sfx("spinner", spins=20, rate=22, tone=0.5, seed=191, gain=0.7), sfx("hit", tone=0.3, at=0.95, gain=0.6, fx=[lp(1500)]),
+                       sfx("hit", tone=0.35, at=1.18, gain=0.6, fx=[lp(1500)]), sfx("hit", tone=0.4, at=1.42, gain=0.6, fx=[lp(1500)])])
+r("tragaperras_premio", [seq("glockenspiel", "C6:0.08 E6:0.08 G6:0.08 C7:0.3", vel=0.6), sfx("coins", count=7, surface="metal", seed=194, at=0.4, gain=0.6)])
+r("tragaperras_bote", [seq("bell", "E6:0.12 G6:0.12 E6:0.12 G6:0.12 E6:0.12 G6:0.12 C7:0.5", vel=0.6), sfx("alarm", freq=900, freq2=1300, rate=6.0, dur=1.8, wave="triangle", at=0.3, gain=0.25),
+                       sfx("coins", count=24, surface="metal", seed=195, at=0.6, gain=0.6)])
+r("rueda_fortuna", [sfx("spinner", spins=16, rate=9, tone=1.2, seed=196), sfx("knock", count=1, surface="wood", force=0.8, seed=196, at=3.0)], dur=3.4)
+r("lavado_coches", [sfx("spray", dur=2.6, shake=0.0, gain=0.7), sfx("stream", dur=2.8, flow=1.4, seed=197, gain=0.5), sfx("noise", dur=2.8, color="brown", gain=0.4, fx=[lp(500), trem(3.5, 0.7)])])
+r("proyector_cine", [sfx("noise", dur=3.0, color="pink", gain=0.4, fx=[bp(1800, 2.0), trem(24.0, 0.9, "square")]), sfx("tone", freq=120, dur=3.0, wave="saw", gain=0.25, fx=[lp(400)])])
+r("imprenta_billetes", [drum("cajon", stroke="bass"), sfx("paper", action="turn", seed=198, at=0.25), drum("cajon", stroke="bass", at=0.7), sfx("paper", action="turn", seed=199, at=0.95),
+                        drum("cajon", stroke="bass", at=1.4), sfx("paper", action="turn", seed=200, at=1.65), drum("cajon", stroke="bass", at=2.1), sfx("paper", action="turn", seed=201, at=2.35)])
+r("sello_documentos", [sfx("cloth", dur=0.15, weight=0.3, seed=202), sfx("stamp", seed=202, at=0.3)])
+r("recreativo_ambiente", [seq("chip", "C5:0.08 E5:0.08 G5:0.08 C6:0.16", vel=0.4), seq("chiptri", "G5:0.1 E5:0.1 C5:0.2", at=0.7, vel=0.4),
+                          sfx("sweep_up", start=300, end=1800, dur=0.4, wave="square", at=1.3, gain=0.25), seq("chip", "A5:0.06 A5:0.06 E6:0.2", at=1.9, vel=0.4),
+                          sfx("blip", freq=1600, dur=0.05, at=2.5, gain=0.3), sfx("crowd", dur=3.0, size=0.2, seed=203, gain=0.25)])
+r("emisora_sintonia", [seq("vibraphone", "C5:0.25 E5:0.25 G5:0.25 C6:0.45 A5:0.8", vel=0.6), nota("vibraphone", "C5 E5 G5", 0.8, at=1.2, vel=0.35)], fx=[TEL])
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

@@ -1421,5 +1421,883 @@
         "Nadie ha decidido a tiempo en {local}: {que}."
       ]
     }
+  ],
+  "negocios_mas": [
+    {
+      "id": "general",
+      "suceso_pct": 6,
+      "redada_multa_pct": 100,
+      "redada_sospecha": 12,
+      "venta_flota_pct": 50,
+      "frases_redada": [
+        "La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}."
+      ],
+      "frases_produccion": [
+        "{local} deja esta noche {euros} en negro."
+      ],
+      "frases_multa": [
+        "{local}: una multa de {euros} por {programa}."
+      ]
+    }
+  ],
+  "tragaperras": [
+    {
+      "id": "general",
+      "bote_inicial": 2000,
+      "bote_pct": 5,
+      "giros_gratis": 5,
+      "doblar_max": 5
+    }
+  ],
+  "tipos_negocio_mas": [
+    {
+      "id": "lavado",
+      "nombre": "Lavado de coches",
+      "blanqueo": 3,
+      "desc": "Túneles de lavado, mangueras a presión y aspiradoras. Da poco, pero lava muy bien el dinero sucio cuando hace de tapadera.",
+      "servicios": [
+        {
+          "id": "lavar",
+          "nombre": "Lavar tu vehículo",
+          "precio": 8,
+          "animo": 2,
+          "prestigio": 0.2,
+          "sonido": "lavado_coches",
+          "texto": "Agua a presión, los cepillos que giran, cera y secado: tu vehículo sale reluciente."
+        }
+      ],
+      "programas": [
+        {
+          "id": "normal",
+          "nombre": "lavado normal",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "mano",
+          "nombre": "a mano, con cera",
+          "ingreso_pct": 15,
+          "prestigio_dia": 0.1,
+          "desc": "Da más y gusta a la clientela fina."
+        },
+        {
+          "id": "noche",
+          "nombre": "abierto toda la noche",
+          "ingreso_pct": 25,
+          "riesgo_pct": 5,
+          "multa": 400,
+          "desc": "Da más, pero de noche hay jaleo y a veces multa."
+        }
+      ]
+    },
+    {
+      "id": "taxis",
+      "nombre": "Empresa de taxis",
+      "desc": "Tu flota, tus conductores y la emisora de la centralita.",
+      "servicios": [
+        {
+          "id": "conducir",
+          "nombre": "Coger un taxi de la empresa y hacer un turno",
+          "precio": 0,
+          "solo_dueno": true,
+          "crea": "taxi",
+          "texto": "Te dan las llaves de un taxi de la flota. Sube con F y pulsa J para empezar las carreras."
+        }
+      ],
+      "programas": [
+        {
+          "id": "normales",
+          "nombre": "tarifas normales",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "nocturna",
+          "nombre": "tarifa nocturna alta",
+          "ingreso_pct": 20,
+          "prestigio_dia": -0.1,
+          "desc": "Da más, pero la gente se queja de los precios."
+        },
+        {
+          "id": "baratas",
+          "nombre": "tarifas baratas",
+          "ingreso_pct": 10,
+          "prestigio_dia": 0.15,
+          "desc": "Más carreras y el barrio te lo agradece."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "La competencia te ha quitado clientes con una aplicación nueva.",
+          "ingreso": -200
+        },
+        {
+          "texto": "Un congreso en la ciudad: los taxis no dan abasto.",
+          "ingreso": 500
+        }
+      ],
+      "flota_unidad": "taxi",
+      "flota_unidades": "taxis",
+      "flota_precio": 9000,
+      "flota_rinde": 110,
+      "flota_max": 10,
+      "flota_sonido": "arranque"
+    },
+    {
+      "id": "gruas",
+      "nombre": "Grúas y depósito municipal",
+      "desc": "Las grúas retiran los coches mal aparcados y averiados por encargo del ayuntamiento, y los dueños pagan por recuperarlos.",
+      "servicios": [
+        {
+          "id": "grua",
+          "nombre": "Sacar una grúa y trabajar",
+          "precio": 0,
+          "solo_dueno": true,
+          "crea": "grua",
+          "texto": "Te dan una grúa de la empresa. Con la X engancha el coche de al lado."
+        }
+      ],
+      "programas": [
+        {
+          "id": "contrato",
+          "nombre": "contrato con el ayuntamiento",
+          "desc": "Lo de siempre: coches mal aparcados y averiados."
+        },
+        {
+          "id": "caza",
+          "nombre": "a la caza de multas",
+          "ingreso_pct": 30,
+          "prestigio_dia": -0.3,
+          "riesgo_pct": 4,
+          "multa": 800,
+          "desc": "Se llevan todo lo que pueden: da mucho más, el barrio te odia y alguna vez te denuncian."
+        }
+      ],
+      "flota_unidad": "grúa",
+      "flota_unidades": "grúas",
+      "flota_precio": 15000,
+      "flota_rinde": 160,
+      "flota_max": 6,
+      "flota_sonido": "grua_cabrestante"
+    },
+    {
+      "id": "cine",
+      "nombre": "Cine",
+      "desc": "Sus salas, su cartelera y el olor a palomitas.",
+      "servicios": [
+        {
+          "id": "pelicula",
+          "nombre": "Ver una película",
+          "precio": 8,
+          "horas": 2,
+          "animo": 10,
+          "sonido": "proyector_cine",
+          "texto": "Se apagan las luces, suena el proyector y durante dos horas no existe nada más."
+        }
+      ],
+      "programas": [
+        {
+          "id": "estrenos",
+          "nombre": "estrenos",
+          "ingreso_pct": 20,
+          "desc": "Lo que todo el mundo quiere ver: da más."
+        },
+        {
+          "id": "clasicos",
+          "nombre": "clásicos y cine de autor",
+          "ingreso_pct": -10,
+          "prestigio_dia": 0.2,
+          "desc": "Da menos, pero da prestigio."
+        },
+        {
+          "id": "golfa",
+          "nombre": "sesión golfa de madrugada",
+          "ingreso_pct": 25,
+          "riesgo_pct": 4,
+          "multa": 500,
+          "desc": "Da más, con algún jaleo y multa."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "Noche de estreno: cola hasta la esquina y fotógrafos en la puerta.",
+          "ingreso": 600,
+          "prestigio": 1
+        }
+      ]
+    },
+    {
+      "id": "golf",
+      "nombre": "Club de golf",
+      "desc": "Césped perfecto, cuotas altas y socios con mucho poder: aquí se hacen contactos y se oyen secretos.",
+      "servicios": [
+        {
+          "id": "ronda",
+          "nombre": "Jugar una ronda",
+          "precio": 60,
+          "horas": 3,
+          "animo": 8,
+          "prestigio": 1,
+          "sonido": "golf_golpe",
+          "soplo_pct": 25,
+          "texto": "Dieciocho hoyos al sol. Entre golpe y golpe, se habla de negocios."
+        }
+      ],
+      "programas": [
+        {
+          "id": "exclusivo",
+          "nombre": "cuotas altas, muy exclusivo",
+          "ingreso_pct": 20,
+          "prestigio_dia": 0.2,
+          "desc": "Pocos socios, que pagan mucho."
+        },
+        {
+          "id": "abierto",
+          "nombre": "abierto a todo el mundo",
+          "ingreso_pct": 5,
+          "prestigio_dia": 0.1,
+          "desc": "Más socios, menos cuota."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "Torneo benéfico en tu club: se habla de ti en las páginas de sociedad.",
+          "ingreso": 400,
+          "prestigio": 2
+        }
+      ]
+    },
+    {
+      "id": "restaurante",
+      "nombre": "Restaurante",
+      "desc": "Cocina, sala, reservas y la crítica de El Muelle, que lo lee toda la ciudad.",
+      "servicios": [
+        {
+          "id": "cenar",
+          "nombre": "Cenar",
+          "precio": 35,
+          "hambre": 70,
+          "animo": 8,
+          "horas": 1.5,
+          "sonido": "cocina_freir",
+          "texto": "Te sientan junto a la ventana. La comida está a la altura."
+        }
+      ],
+      "programas": [
+        {
+          "id": "casera",
+          "nombre": "cocina casera",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "autor",
+          "nombre": "cocina de autor",
+          "ingreso_pct": 25,
+          "prestigio_dia": 0.2,
+          "desc": "Da más y da prestigio, si la cocina está a la altura."
+        },
+        {
+          "id": "menu",
+          "nombre": "menú del día barato",
+          "ingreso_pct": 10,
+          "prestigio_dia": 0.1,
+          "desc": "Lleno a mediodía."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "La crítica de El Muelle pone tu restaurante por las nubes.",
+          "ingreso": 500,
+          "prestigio": 2
+        },
+        {
+          "texto": "La crítica de El Muelle no ha tenido un buen día en tu restaurante.",
+          "ingreso": -300,
+          "prestigio": -1
+        },
+        {
+          "texto": "El alcalde ha cenado en tu restaurante y lo ha contado en la radio.",
+          "ingreso": 300,
+          "prestigio": 2
+        }
+      ]
+    },
+    {
+      "id": "recreativo",
+      "nombre": "Salón recreativo",
+      "juegos": [
+        "tragaperras"
+      ],
+      "desc": "Máquinas que pitan, gente joven y una trastienda donde se hacen otros negocios.",
+      "servicios": [
+        {
+          "id": "partida",
+          "nombre": "Echar una partida a las máquinas",
+          "precio": 2,
+          "animo": 4,
+          "sonido": "recreativo_ambiente",
+          "texto": "Luces, pitidos y una partida que se alarga más de la cuenta."
+        }
+      ],
+      "produccion_nombre": "venta bajo mano en la trastienda",
+      "produccion_por_noche": 900,
+      "produccion_riesgo_pct": 6,
+      "produccion_multa": 3000
+    },
+    {
+      "id": "puerto_deportivo",
+      "nombre": "Puerto deportivo",
+      "desc": "Pantalanes, amarres alquilados, un taller de barcos y un rincón tranquilo para lo que llega por mar.",
+      "sucesos": [
+        {
+          "texto": "Regata en tu puerto: todos los amarres llenos.",
+          "ingreso": 500,
+          "prestigio": 1
+        }
+      ],
+      "flota_unidad": "amarre",
+      "flota_unidades": "amarres",
+      "flota_precio": 4000,
+      "flota_rinde": 60,
+      "flota_max": 20,
+      "flota_sonido": "lugar_embarcadero",
+      "produccion_nombre": "contrabando por mar",
+      "produccion_por_noche": 1600,
+      "produccion_riesgo_pct": 7,
+      "produccion_multa": 6000
+    },
+    {
+      "id": "hangar",
+      "nombre": "Hangar de vuelos",
+      "desc": "Vuelos turísticos por la costa, carga aérea y un hangar para tus aparatos.",
+      "servicios": [
+        {
+          "id": "vuelo",
+          "nombre": "Vuelo turístico por la costa",
+          "precio": 120,
+          "horas": 1,
+          "animo": 15,
+          "sonido": "motor_avioneta",
+          "texto": "Despegáis y la costa entera se ve desde arriba: los acantilados, el puerto, las islas."
+        }
+      ],
+      "flota_unidad": "avioneta",
+      "flota_unidades": "avionetas",
+      "flota_precio": 40000,
+      "flota_rinde": 420,
+      "flota_max": 4,
+      "flota_sonido": "motor_avioneta",
+      "produccion_nombre": "carga especial",
+      "produccion_por_noche": 3000,
+      "produccion_riesgo_pct": 9,
+      "produccion_multa": 12000
+    },
+    {
+      "id": "heladeria",
+      "nombre": "Heladería con furgonetas",
+      "verano": 100,
+      "blanqueo": 1.5,
+      "desc": "Helados artesanos y furgonetas con su musiquilla por las playas y las plazas. En verano no da abasto.",
+      "servicios": [
+        {
+          "id": "helado",
+          "nombre": "Tomar un helado",
+          "precio": 4,
+          "hambre": 10,
+          "animo": 4,
+          "sonido": "claxon_helados",
+          "texto": "Dos bolas, una de cada. Se derrite antes de que te des cuenta."
+        },
+        {
+          "id": "furgoneta",
+          "nombre": "Salir con una furgoneta de helados",
+          "precio": 0,
+          "solo_dueno": true,
+          "crea": "heladero",
+          "texto": "Te dan las llaves de una furgoneta. La musiquilla avisa a todo el barrio."
+        }
+      ],
+      "flota_unidad": "furgoneta de helados",
+      "flota_unidades": "furgonetas de helados",
+      "flota_precio": 6000,
+      "flota_rinde": 80,
+      "flota_max": 6,
+      "flota_sonido": "claxon_helados",
+      "produccion_nombre": "venta bajo mano desde las furgonetas",
+      "produccion_por_noche": 900,
+      "produccion_riesgo_pct": 6,
+      "produccion_multa": 3000
+    },
+    {
+      "id": "emisora",
+      "nombre": "Emisora de radio",
+      "desc": "Tu propia emisora: oyentes, anunciantes y el poder de hablar de quien quieras.",
+      "servicios": [
+        {
+          "id": "programa",
+          "nombre": "Hacer un programa tú",
+          "precio": 0,
+          "solo_dueno": true,
+          "horas": 2,
+          "animo": 6,
+          "prestigio": 1,
+          "sonido": "emisora_sintonia",
+          "texto": "Te pones los cascos, suena la sintonía y durante dos horas la ciudad te escucha."
+        }
+      ],
+      "programas": [
+        {
+          "id": "musica",
+          "nombre": "música",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "noticias",
+          "nombre": "noticias",
+          "prestigio_dia": 0.3,
+          "desc": "Da prestigio."
+        },
+        {
+          "id": "tertulia",
+          "nombre": "tertulia política",
+          "ingreso_pct": 10,
+          "prestigio_dia": 0.2,
+          "fama_dia": 0.3,
+          "desc": "Da que hablar: tu nombre suena en la calle y en el ayuntamiento."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "Un anunciante grande contrata una campaña en tu emisora.",
+          "ingreso": 700
+        }
+      ]
+    },
+    {
+      "id": "seguridad",
+      "nombre": "Empresa de seguridad",
+      "desc": "Vigilantes y escoltas para comercios, fiestas y gente importante. Y la excusa perfecta para tener gente armada.",
+      "programas": [
+        {
+          "id": "comercios",
+          "nombre": "contratos con comercios",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "vip",
+          "nombre": "escoltas de gente importante",
+          "ingreso_pct": 25,
+          "prestigio_dia": 0.1,
+          "desc": "Da más y abre puertas."
+        }
+      ],
+      "flota_unidad": "vigilante",
+      "flota_unidades": "vigilantes",
+      "flota_precio": 3000,
+      "flota_rinde": 65,
+      "flota_max": 15
+    },
+    {
+      "id": "casino",
+      "nombre": "Gran casino",
+      "juegos": [
+        "tragaperras",
+        "ruleta",
+        "blackjack",
+        "poquer"
+      ],
+      "desc": "Ruleta, cartas, filas de máquinas y una sala para los que apuestan fuerte.",
+      "programas": [
+        {
+          "id": "limpio",
+          "nombre": "mesas limpias",
+          "desc": "Lo de siempre."
+        },
+        {
+          "id": "trampas",
+          "nombre": "la casa hace trampas",
+          "ingreso_pct": 35,
+          "prestigio_dia": -0.2,
+          "riesgo_pct": 6,
+          "multa": 10000,
+          "desc": "Da mucho más, hasta que te pillan."
+        }
+      ],
+      "sucesos": [
+        {
+          "texto": "Pillan a un tramposo contando cartas en tu casino.",
+          "ingreso": 300
+        },
+        {
+          "texto": "Una mala noche: alguien ha hecho saltar la banca en la ruleta.",
+          "ingreso": -1500
+        }
+      ]
+    },
+    {
+      "id": "imprenta",
+      "nombre": "Imprenta",
+      "ilegal": true,
+      "desc": "De día imprime carteles y folletos. De noche, otra cosa.",
+      "produccion_nombre": "billetes falsos",
+      "produccion_por_noche": 2500,
+      "produccion_riesgo_pct": 7,
+      "produccion_multa": 8000,
+      "produccion_sonido": "imprenta_billetes"
+    },
+    {
+      "id": "falsificador",
+      "nombre": "Gestoría",
+      "ilegal": true,
+      "desc": "Una gestoría de barrio con una trastienda donde se hacen papeles que no son lo que parecen.",
+      "servicios": [
+        {
+          "id": "papeles",
+          "nombre": "Papeles nuevos: que dejen de buscarte",
+          "precio": 3000,
+          "quita_busqueda": true,
+          "sonido": "sello_documentos",
+          "texto": "Una foto, un sello y otro nombre. La policía pierde tu pista."
+        },
+        {
+          "id": "antecedentes",
+          "nombre": "Limpiar el antecedente más leve",
+          "precio": 6000,
+          "quita_antecedente": true,
+          "sonido": "sello_documentos",
+          "texto": "Un expediente que se pierde en un cajón. Uno menos."
+        }
+      ],
+      "produccion_nombre": "papeles para clientes",
+      "produccion_por_noche": 1200,
+      "produccion_riesgo_pct": 5,
+      "produccion_multa": 5000,
+      "produccion_sonido": "sello_documentos"
+    },
+    {
+      "id": "desguace_robados",
+      "nombre": "Desguace",
+      "ilegal": true,
+      "desc": "Coches que entran enteros y salen en piezas, sin preguntas.",
+      "servicios": [
+        {
+          "id": "despiece",
+          "nombre": "Llevar un coche al desguace",
+          "precio": 0,
+          "menu": "desguace",
+          "texto": ""
+        }
+      ],
+      "produccion_nombre": "piezas de coches robados por encargo",
+      "produccion_por_noche": 1100,
+      "produccion_riesgo_pct": 6,
+      "produccion_multa": 5000,
+      "produccion_sonido": "chapa_martillo"
+    }
+  ],
+  "maquinas_tragaperras": [
+    {
+      "id": "clasica",
+      "nombre": "La tragaperras de siempre",
+      "modo": "clasica",
+      "apuestas": [
+        5,
+        25,
+        100
+      ],
+      "dobles": 2,
+      "desc": "Tres rodillos. Tres símbolos iguales multiplican la apuesta, más cuanto mejor es el símbolo, y dos iguales la doblan.",
+      "simbolos": [
+        {
+          "id": "cereza",
+          "nombre": "cereza",
+          "peso": 30,
+          "paga": 5
+        },
+        {
+          "id": "limon",
+          "nombre": "limón",
+          "peso": 26,
+          "paga": 8
+        },
+        {
+          "id": "campana",
+          "nombre": "campana",
+          "peso": 20,
+          "paga": 15
+        },
+        {
+          "id": "herradura",
+          "nombre": "herradura",
+          "peso": 14,
+          "paga": 30
+        },
+        {
+          "id": "siete",
+          "nombre": "siete",
+          "peso": 10,
+          "paga": 100
+        }
+      ],
+      "sitios": [
+        "casino"
+      ]
+    },
+    {
+      "id": "frutas_bar",
+      "nombre": "La máquina de frutas",
+      "modo": "retener",
+      "apuestas": [
+        1,
+        2,
+        5
+      ],
+      "dobles": 2,
+      "sitios": [
+        "bar",
+        "taberna",
+        "comida"
+      ],
+      "desc": "La del rincón del bar. Tres rodillos de frutas; si la tirada no paga, retienes los rodillos que quieras y vuelves a tirar los demás, una vez y gratis.",
+      "simbolos": [
+        {
+          "id": "cereza",
+          "nombre": "cereza",
+          "peso": 32,
+          "paga": 4
+        },
+        {
+          "id": "pera",
+          "nombre": "pera",
+          "peso": 26,
+          "paga": 6
+        },
+        {
+          "id": "sandia",
+          "nombre": "sandía",
+          "peso": 20,
+          "paga": 10
+        },
+        {
+          "id": "uva",
+          "nombre": "uva",
+          "peso": 14,
+          "paga": 20
+        },
+        {
+          "id": "bar",
+          "nombre": "barra",
+          "peso": 8,
+          "paga": 50
+        }
+      ]
+    },
+    {
+      "id": "cinco_rodillos",
+      "nombre": "Tesoros del Puerto, de cinco rodillos",
+      "modo": "lineas",
+      "apuestas": [
+        1,
+        2,
+        5
+      ],
+      "lineas": [
+        1,
+        5,
+        10
+      ],
+      "sitios": [
+        "casino",
+        "recreativo"
+      ],
+      "desc": "Cinco rodillos y tres filas. Eliges cuántas líneas juegas y cuánto por línea. Tres o más iguales seguidos desde la izquierda pagan; tres estrellas en cualquier sitio dan giros gratis.",
+      "simbolos": [
+        {
+          "id": "ancla",
+          "nombre": "ancla",
+          "peso": 30,
+          "paga": 2
+        },
+        {
+          "id": "concha",
+          "nombre": "concha",
+          "peso": 26,
+          "paga": 3
+        },
+        {
+          "id": "brujula",
+          "nombre": "brújula",
+          "peso": 18,
+          "paga": 6
+        },
+        {
+          "id": "cofre",
+          "nombre": "cofre",
+          "peso": 12,
+          "paga": 15
+        },
+        {
+          "id": "faro",
+          "nombre": "faro",
+          "peso": 8,
+          "paga": 40
+        },
+        {
+          "id": "estrella",
+          "nombre": "estrella",
+          "peso": 6,
+          "paga": 0,
+          "dispersa": true
+        }
+      ]
+    },
+    {
+      "id": "rueda",
+      "nombre": "La rueda de la fortuna",
+      "modo": "rueda",
+      "apuestas": [
+        10,
+        50,
+        200
+      ],
+      "sitios": [
+        "casino",
+        "recreativo",
+        "feria"
+      ],
+      "desc": "Una rueda grande con sus casillas. Gira, va frenando y se para en una: nada, recuperar la apuesta o multiplicarla.",
+      "simbolos": [
+        {
+          "id": "nada",
+          "nombre": "nada",
+          "peso": 40,
+          "paga": 0
+        },
+        {
+          "id": "x1",
+          "nombre": "recuperas la apuesta",
+          "peso": 25,
+          "paga": 1
+        },
+        {
+          "id": "x2",
+          "nombre": "el doble",
+          "peso": 18,
+          "paga": 2
+        },
+        {
+          "id": "x5",
+          "nombre": "cinco veces",
+          "peso": 10,
+          "paga": 5
+        },
+        {
+          "id": "x20",
+          "nombre": "veinte veces",
+          "peso": 5,
+          "paga": 20
+        },
+        {
+          "id": "x50",
+          "nombre": "cincuenta veces",
+          "peso": 2,
+          "paga": 50
+        }
+      ]
+    },
+    {
+      "id": "escalera",
+      "nombre": "La escalera",
+      "modo": "escalera",
+      "apuestas": [
+        2,
+        10,
+        25
+      ],
+      "dobles": 2,
+      "sitios": [
+        "recreativo",
+        "bar"
+      ],
+      "desc": "Tres rodillos, y tras un premio puedes doblarlo: sale una carta y dices si la siguiente es más alta o más baja. Aciertas, se dobla; fallas, lo pierdes. O cobras cuando quieras.",
+      "simbolos": [
+        {
+          "id": "trebol",
+          "nombre": "trébol",
+          "peso": 30,
+          "paga": 4
+        },
+        {
+          "id": "dado",
+          "nombre": "dado",
+          "peso": 26,
+          "paga": 6
+        },
+        {
+          "id": "diamante",
+          "nombre": "diamante",
+          "peso": 20,
+          "paga": 12
+        },
+        {
+          "id": "corona",
+          "nombre": "corona",
+          "peso": 14,
+          "paga": 25
+        },
+        {
+          "id": "rayo",
+          "nombre": "rayo",
+          "peso": 10,
+          "paga": 60
+        }
+      ]
+    },
+    {
+      "id": "bote",
+      "nombre": "El Gran Bote",
+      "modo": "bote",
+      "apuestas": [
+        5,
+        20,
+        50
+      ],
+      "dobles": 2,
+      "sitios": [
+        "casino"
+      ],
+      "desc": "Tres rodillos con un bote que crece con cada apuesta de todos los que juegan. Tres coronas se llevan el bote entero.",
+      "simbolos": [
+        {
+          "id": "cereza",
+          "nombre": "cereza",
+          "peso": 34,
+          "paga": 4
+        },
+        {
+          "id": "campana",
+          "nombre": "campana",
+          "peso": 26,
+          "paga": 10
+        },
+        {
+          "id": "lingote",
+          "nombre": "lingote",
+          "peso": 20,
+          "paga": 25
+        },
+        {
+          "id": "diamante",
+          "nombre": "diamante",
+          "peso": 14,
+          "paga": 60
+        },
+        {
+          "id": "corona",
+          "nombre": "corona",
+          "peso": 6,
+          "paga": 0,
+          "bote": true
+        }
+      ]
+    }
   ]
 }

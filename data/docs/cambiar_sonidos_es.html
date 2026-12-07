@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 816 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 826 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 816 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 826 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 816 sonidos, «Envolvente», con 816 sonidos, «Realista», con 816 sonidos, «Retro», con 816 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 826 sonidos, «Envolvente», con 826 sonidos, «Realista», con 826 sonidos, «Retro», con 826 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Packs normales y extendidos</h3>
 <p>Al elegir un pack en Opciones, el juego dice qué clase de pack es. Un pack normal trae sonidos del juego con su mismo nombre. Un pack extendido trae además sonidos que el juego solo usa si el pack los tiene:</p>
@@ -137,7 +137,7 @@ li { margin-bottom: .3em; }
 <p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>
 <p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>
 
-<p>Son 33 grupos:</p>
+<p>Son 34 grupos:</p>
 <ol>
 <li>Orientación y GPS: 38 sonidos.</li>
 <li>Sonidos de los lugares: 40 sonidos.</li>
@@ -158,6 +158,7 @@ li { margin-bottom: .3em; }
 <li>Jugar en línea y rol: 13 sonidos.</li>
 <li>Juegos de mesa, karaoke y torneos: 22 sonidos.</li>
 <li>Pesca, casino y juegos: 39 sonidos.</li>
+<li>Tragaperras y negocios nuevos: 10 sonidos.</li>
 <li>Iglesias, misa, fiestas y bodas: 22 sonidos.</li>
 <li>Estadio, teatro, conciertos, universidad y biblioteca: 34 sonidos.</li>
 <li>La mina, el campo y el ferry: 26 sonidos.</li>
@@ -756,6 +757,20 @@ li { margin-bottom: .3em; }
 <li><code>silbato</code>: Silbato de salida. Empieza una carrera deportiva. Dura 0,60 segundos.</li>
 <li><code>tenis_bote</code>: Tenis, bote. La pelota bota en tu campo, por el lado por el que llega: golpea justo después. Dura 0,12 segundos.</li>
 <li><code>tenis_golpe</code>: Tenis, golpe de raqueta. Un golpe a la pelota: del rival, más flojo y de su lado; el tuyo, más fuerte. Dura 0,12 segundos.</li>
+</ul>
+<h3>Tragaperras y negocios nuevos</h3>
+<p>10 sonidos. Las tragaperras de cada sitio (los rodillos, el premio, el gran bote y la rueda de la fortuna) y lo que suena en los negocios nuevos: el lavado de coches, el cine, la imprenta, la gestoría, el salón recreativo y tu emisora.</p>
+<ul>
+<li><code>proyector_cine</code>: El proyector del cine. El traqueteo de la película y el zumbido del motor: empieza la sesión. Dura 3,00 segundos.</li>
+<li><code>recreativo_ambiente</code>: El salón recreativo. Pitidos y musiquillas de máquinas por todas partes: echas una partida en el salón recreativo. Dura 3,00 segundos.</li>
+<li><code>sello_documentos</code>: El sello de la gestoría. Un toque en la almohadilla y el golpe del sello en el papel: unos papeles nuevos. Dura 0,70 segundos.</li>
+<li><code>imprenta_billetes</code>: La imprenta de noche. El golpe de la prensa y el pliego que sale, una y otra vez: la imprenta se pone en marcha. Dura 3,00 segundos.</li>
+<li><code>rueda_fortuna</code>: La rueda de la fortuna. La rueda gira con su carraca, va frenando y se para en una casilla. Dura 3,40 segundos.</li>
+<li><code>emisora_sintonia</code>: La sintonía de tu emisora. Cinco notas con su acorde, como por la radio: empieza tu programa. Dura 2,30 segundos.</li>
+<li><code>lavado_coches</code>: Lavado de coches. El chorro de agua a presión y los cepillos que giran: lavas tu vehículo. Dura 3,00 segundos.</li>
+<li><code>tragaperras_bote</code>: Tragaperras, el gran bote o giros gratis. Campanas que no paran, una sirena y una lluvia de monedas: el Gran Bote, o tres estrellas con sus giros gratis. Dura 3,20 segundos.</li>
+<li><code>tragaperras_giro</code>: Tragaperras, los rodillos. Echas una tirada: los rodillos traquetean deprisa y se paran uno tras otro con un golpe seco. Dura 1,70 segundos.</li>
+<li><code>tragaperras_premio</code>: Tragaperras, premio. Una tirada que paga: unas campanitas que suben y las monedas que caen en la bandeja. Dura 1,50 segundos.</li>
 </ul>
 <h3>Iglesias, misa, fiestas y bodas</h3>
 <p>22 sonidos. Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio.</p>

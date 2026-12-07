@@ -21,7 +21,7 @@ from .sintesis_vida import _sonidos_vida_protagonista, _sonidos_mejoras_foro, _s
 from .sintesis_social import _sonidos_trucos, _sonidos_acustica, _sonidos_ocio_mesa, _sonidos_servidor_social, _sonidos_social_foro  # noqa: F401
 from .sintesis_ocio import _ocio  # noqa: F401
 
-VERSION_CACHE = 65
+VERSION_CACHE = 66
 
 
 def generar(semilla=7):

@@ -34,6 +34,7 @@ GRUPOS = [
     (tr("Juegos de mesa, karaoke y torneos"), tr("Las cartas, el dado, las fichas del parchís y las piezas del ajedrez, las notas y las bases del karaoke, los aplausos y la sintonía de los torneos. "
      "Las notas del karaoke deben distinguirse por su altura: grave, media y aguda. Las bases se repiten sin corte y duran ocho pulsos exactos: si cambias una, conserva su ritmo."), "mesa"),
     (tr("Pesca, casino y juegos"), tr("La pesca y los juegos del casino, de la feria y del gimnasio."), "juegos"),
+    (tr("Tragaperras y negocios nuevos"), tr("Las tragaperras de cada sitio (los rodillos, el premio, el gran bote y la rueda de la fortuna) y lo que suena en los negocios nuevos: el lavado de coches, el cine, la imprenta, la gestoría, el salón recreativo y tu emisora."), "negocios"),
     (tr("Iglesias, misa, fiestas y bodas"), tr("Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. "
      "La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio."), "iglesia"),
     (tr("Estadio, teatro, conciertos, universidad y biblioteca"), tr("El fútbol en el Estadio Municipal, el teatro y los conciertos, las clases y los exámenes de la universidad y la sala de la biblioteca. "
@@ -617,6 +618,19 @@ SONIDOS = {
         ("caza_reclamo", tr("Caza, reclamo"), tr("Usas el reclamo para atraer a los animales que acuden a él.")),
         ("caza_huye", tr("Caza, el animal huye"), tr("El animal sale corriendo: te ha oído o has fallado.")),
         ("silbato", tr("Silbato de salida"), tr("Empieza una carrera deportiva.")),
+    ],
+    "negocios": [
+        # las tragaperras de cada sitio y los negocios nuevos (1.8.6, issue 135)
+        ("tragaperras_giro", tr("Tragaperras, los rodillos"), tr("Echas una tirada: los rodillos traquetean deprisa y se paran uno tras otro con un golpe seco.")),
+        ("tragaperras_premio", tr("Tragaperras, premio"), tr("Una tirada que paga: unas campanitas que suben y las monedas que caen en la bandeja.")),
+        ("tragaperras_bote", tr("Tragaperras, el gran bote o giros gratis"), tr("Campanas que no paran, una sirena y una lluvia de monedas: el Gran Bote, o tres estrellas con sus giros gratis.")),
+        ("rueda_fortuna", tr("La rueda de la fortuna"), tr("La rueda gira con su carraca, va frenando y se para en una casilla.")),
+        ("lavado_coches", tr("Lavado de coches"), tr("El chorro de agua a presión y los cepillos que giran: lavas tu vehículo.")),
+        ("proyector_cine", tr("El proyector del cine"), tr("El traqueteo de la película y el zumbido del motor: empieza la sesión.")),
+        ("imprenta_billetes", tr("La imprenta de noche"), tr("El golpe de la prensa y el pliego que sale, una y otra vez: la imprenta se pone en marcha.")),
+        ("sello_documentos", tr("El sello de la gestoría"), tr("Un toque en la almohadilla y el golpe del sello en el papel: unos papeles nuevos.")),
+        ("recreativo_ambiente", tr("El salón recreativo"), tr("Pitidos y musiquillas de máquinas por todas partes: echas una partida en el salón recreativo.")),
+        ("emisora_sintonia", tr("La sintonía de tu emisora"), tr("Cinco notas con su acorde, como por la radio: empieza tu programa.")),
     ],
     "iglesia": [
         ("nave_iglesia", tr("Dentro de una iglesia"), tr("Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo.")),

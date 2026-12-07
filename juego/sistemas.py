@@ -1445,8 +1445,8 @@ def con_cartas(p, menu, Menu, Opcion):
                          ayuda=tr("Dominó de dos contra un parroquiano. Se apuestan veinte o cien euros.")),
                   Opcion(tr("Jugar a los chinos"), lambda: mesa.chinos(p, Menu, Opcion),
                          ayuda=tr("Cada uno esconde monedas en el puño y dice cuántas hay entre los dos. Se apuestan diez o cincuenta euros.")),
-                  Opcion(tr("Echar unas monedas a la tragaperras"), lambda: menus_juego._tragaperras(p),
-                         ayuda=tr("La máquina del rincón. La misma que hay en el casino."))]
+                  Opcion(tr("Echar unas monedas a la tragaperras"), lambda: menus_juego._tragaperras(p, getattr(p, "_local", None)),
+                         ayuda=tr("La máquina del rincón: la de frutas, que deja retener rodillos, o la que haya en este sitio."))]
         donde = len(lista) - 1 if lista and lista[-1].texto.startswith(SALIDAS) else len(lista)
         lista[donde:donde] = nuevas
         return lista

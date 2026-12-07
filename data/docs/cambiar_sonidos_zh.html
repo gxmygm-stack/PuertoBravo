@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. 各类文件的存放位置</h2>
 <ul>
 <li><code>data\sonidos</code>：全部音效文件，按子文件夹分类存放。</li>
-<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 816 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
+<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 826 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
 <li><code>data\radio</code>：各电台的音乐，每个电台对应一个文件。</li>
 <li><code>data\radio\mi_musica</code>：你的专属电台。将你想听的歌曲复制到这里即可。</li>
 <li><code>data\musica</code>：环境背景音乐，每种情境对应一个文件夹，内含多首曲目。</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>不同录音的原始音量各异。为避免破坏游戏平衡，加载你替换的音效时，游戏会自动将其调整到与原版一致的响度：测量你音频中最响的一段，与原版音效对比后自动升降音量，同时避免削波失真。这样脚步声就不会盖过枪声，信标音也不会小到听不见。你也可以在“选项→声音与音乐→均衡已更换音效的音量”中关闭此功能。</p>
 <p>如果某个具体音效听起来还是太响或太轻，请前往“选项→声音与音乐→调整每个音效的音量”。所有音效按文末相同的分组排列：按回车键试听，按左右方向键在30%至200%之间调节。“搜索音效”可通过名称中的关键字直接查找，无需知道它属于哪个分组。菜单会显示你已修改的音效总数及各分组数量，并支持将单个、整组或全部音效恢复为默认音量。该设置随选项保存并按文件名生效，更新游戏也不会丢失。</p>
 <h3>在游戏内试听任意音效</h3>
-<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 816 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
+<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 826 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
 
 <h2>3. 音效包</h2>
 <p>音效包是一个装有与游戏音效同名文件的文件夹。音效包放在 <code>data\sonidos</code> 下各自的子文件夹中，与 <code>por_defecto</code> 并列，可在游戏内“选项→声音与音乐→音效包”中用左右方向键切换。切换即时生效，且不会改动你在 <code>data\sonidos\por_defecto</code> 里的文件；想切回原版只需选择“默认（por defecto）”。</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>音效包内每个音效的音量同样会自动与原版均衡，规则同上。</li>
 <li>游戏自带的音效包包含与 <code>por_defecto</code> 完全一致的文件名列表，不多不少。其录音均采用公共领域许可（CC0），素材来源于 kenney.nl、opengameart.org、freesound.org 和 bigsoundbank.com。</li>
 <li>所有自带音效包中的角色扮演频道提示音（<code>chat_personaje</code>、<code>chat_fuera</code> 和 <code>chat_accion</code>）以及等待服务器提示音（<code>espera_servidor</code>）均刻意保留原版：它们属于固定音调编码，保持一致更便于辨识。</li>
-<li>游戏默认预装了 “另类”，包含816个音效, “环绕声”，包含816个音效, “写实”，包含816个音效, “复古”，包含816个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
+<li>游戏默认预装了 “另类”，包含826个音效, “环绕声”，包含826个音效, “写实”，包含826个音效, “复古”，包含826个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
 </ul>
 <h3>普通音效包与扩展音效包</h3>
 <p>在“选项”里选中音效包时，游戏会说明它属于哪一类。普通音效包带的是与游戏同名的音效。扩展音效包还额外带一批音效，只有包里有时游戏才会用到：</p>
@@ -137,7 +137,7 @@ li { margin-bottom: .3em; }
 <p>每行开头为音效文件名，游戏自带版本均为 <code>.flac</code> 扩展名，你自己的录音可使用任意受支持格式。其后为游戏内朗读的名称以及听到该音效的含义说明。</p>
 <p>分组名称与顺序和“学习音效”及“选项→声音与音乐→调整每个音效的音量”完全一致，均按游戏内行为分类；组内按朗读名称的字母顺序排列。每个分组都是一个标题：按 H 键即可在分组间跳转，或用浏览器查找功能搜索关键词。</p>
 
-<p>共有33个分组：</p>
+<p>共有34个分组：</p>
 <ol>
 <li>方位与 GPS：38个音效。</li>
 <li>地点音效：40个音效。</li>
@@ -158,6 +158,7 @@ li { margin-bottom: .3em; }
 <li>在线游玩与角色扮演：13个音效。</li>
 <li>桌游、卡拉OK和比赛：22个音效。</li>
 <li>钓鱼、赌场与小游戏：39个音效。</li>
+<li>Tragaperras y negocios nuevos：10个音效。</li>
 <li>教堂、弥撒、节庆与婚礼：22个音效。</li>
 <li>体育场、剧院、音乐会、大学和图书馆：34个音效。</li>
 <li>矿场、农田与渡轮：26个音效。</li>
@@ -756,6 +757,20 @@ li { margin-bottom: .3em; }
 <li><code>dados</code>: 骰子. 骰子滚动起来。 持续0.80秒。</li>
 <li><code>golf_golpe</code>: 高尔夫：挥杆击球. 球杆划破空气，击中了高尔夫球。 持续0.40秒。</li>
 <li><code>golf_hoyo</code>: 高尔夫：球进洞. 球进洞了！ 持续0.60秒。</li>
+</ul>
+<h3>Tragaperras y negocios nuevos</h3>
+<p>共10个音效。 Las tragaperras de cada sitio (los rodillos, el premio, el gran bote y la rueda de la fortuna) y lo que suena en los negocios nuevos: el lavado de coches, el cine, la imprenta, la gestoría, el salón recreativo y tu emisora.</p>
+<ul>
+<li><code>proyector_cine</code>: El proyector del cine. El traqueteo de la película y el zumbido del motor: empieza la sesión. 持续3.00秒。</li>
+<li><code>recreativo_ambiente</code>: El salón recreativo. Pitidos y musiquillas de máquinas por todas partes: echas una partida en el salón recreativo. 持续3.00秒。</li>
+<li><code>sello_documentos</code>: El sello de la gestoría. Un toque en la almohadilla y el golpe del sello en el papel: unos papeles nuevos. 持续0.70秒。</li>
+<li><code>imprenta_billetes</code>: La imprenta de noche. El golpe de la prensa y el pliego que sale, una y otra vez: la imprenta se pone en marcha. 持续3.00秒。</li>
+<li><code>rueda_fortuna</code>: La rueda de la fortuna. La rueda gira con su carraca, va frenando y se para en una casilla. 持续3.40秒。</li>
+<li><code>emisora_sintonia</code>: La sintonía de tu emisora. Cinco notas con su acorde, como por la radio: empieza tu programa. 持续2.30秒。</li>
+<li><code>lavado_coches</code>: Lavado de coches. El chorro de agua a presión y los cepillos que giran: lavas tu vehículo. 持续3.00秒。</li>
+<li><code>tragaperras_bote</code>: Tragaperras, el gran bote o giros gratis. Campanas que no paran, una sirena y una lluvia de monedas: el Gran Bote, o tres estrellas con sus giros gratis. 持续3.20秒。</li>
+<li><code>tragaperras_giro</code>: Tragaperras, los rodillos. Echas una tirada: los rodillos traquetean deprisa y se paran uno tras otro con un golpe seco. 持续1.70秒。</li>
+<li><code>tragaperras_premio</code>: Tragaperras, premio. Una tirada que paga: unas campanitas que suben y las monedas que caen en la bandeja. 持续1.50秒。</li>
 </ul>
 <h3>教堂、弥撒、节庆与婚礼</h3>
 <p>共22个音效。 教堂内部及宗教仪式上的各种声音：石砌中殿环境音、钟声、管风琴、唱诗、街头游行以及婚礼。中殿环境音和游行乐队音效必须无缝循环：结尾要与开头平滑衔接。</p>

@@ -1121,7 +1121,7 @@ class Honrado:
                     d += 0.5
                 e["rep"] = max(0.0, min(100.0, e["rep"] + d))
             if e["tapadera"] and h["negro"] > 0:
-                lava = min(h["negro"], AJ("tapadera_capacidad") * e["nivel"])
+                lava = min(h["negro"], AJ("tapadera_capacidad") * e["nivel"] * self.sis.negocios_mas.blanqueo(l))      # el lavado de coches lava más (1.8.6)
                 comision = min(j.dinero + j.banco, int(lava * AJ("tapadera_comision") / 100.0))
                 quita = min(j.dinero, comision)
                 j.dinero -= quita

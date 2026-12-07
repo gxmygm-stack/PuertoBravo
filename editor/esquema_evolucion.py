@@ -3,7 +3,7 @@ joyas que llevas puestas (juego/joyas_puestas.py), el armero de tu banda (arsena
 modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un ascenso (ascensos.py) y los intereses del
 banco (banco_intereses.py)."""
 from juego.i18n import tr
-from juego import (apagones, arsenal_banda, clientela, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
+from juego import (apagones, arsenal_banda, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
 
 
@@ -149,6 +149,14 @@ _NUMEROS["clientela"] = {
     "famoso_prestigio": (tr("Prestigio por un cliente famoso"), "", 0, 100), "ladron_prestigio": (tr("Prestigio por dejar ir al ladrón, o que pierdes por el susto"), "", 0, 100),
     "susto_fama": (tr("Fama en la calle por darle un susto"), "", 0, 100),
     "taller_piezas_mecanico": (tr("Piezas que gasta cada mecánico tuyo al día"), "", 0, 50)}
+_NUMEROS["negocios_mas"] = {
+    "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
+    "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
+    "redada_sospecha": (tr("Sospecha de Hacienda y la policía tras una redada"), "", 0, 100),
+    "venta_flota_pct": (tr("Lo que te dan al vender una unidad de la flota, por ciento de lo que costó"), _PCT, 0, 100)}
+_NUMEROS["tragaperras"] = {
+    "bote_inicial": (tr("Bote con el que empieza el Gran Bote"), "", 0, 10000000), "bote_pct": (tr("Parte de cada apuesta que va al bote"), _PCT, 0, 100),
+    "giros_gratis": (tr("Giros gratis por tres estrellas"), "", 0, 100), "doblar_max": (tr("Veces que se puede doblar en la escalera"), "", 0, 20)}
 _NUMEROS["ropa_hijos"] = {"carino_estrenar": (tr("Cariño al estrenar"), "", 0, 100), "animo_estrenar": (tr("Tu ánimo al estrenarle algo"), "", 0, 100),
                           "carino_conjunto": (tr("Cariño de más al ir conjuntado"), "", 0, 100),
                           "adolescente_no_gusta_pct": (tr("Probabilidad de que a un adolescente no le guste"), _PCT, 0, 100)}
@@ -182,7 +190,7 @@ _LISTAS = {
 }
 _MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
-            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela}
+            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras}
 _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
@@ -194,7 +202,8 @@ _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), 
             "novatos": tr("Ayudas para quien empieza: preguntar antes de robar y pregúntale al juego"),
             "banda_heridos": tr("Los tuyos reciben en los tiroteos: noqueados y bajas"),
             "ninera": tr("La niñera y la guardería"), "ropa_hijos": tr("La ropa de tus hijos: números y frases"),
-            "clientela": tr("La clientela de tus negocios, los repartidores y las llamadas de tu plantilla")}
+            "clientela": tr("La clientela de tus negocios, los repartidores y las llamadas de tu plantilla"),
+            "negocios_mas": tr("Los negocios nuevos: números y frases"), "tragaperras": tr("Las tragaperras: números")}
 
 
 def _campos(seccion):
@@ -248,6 +257,57 @@ ESQUEMAS["prenda_hijo"] = {"titulo": tr("Prenda para los hijos"), "resumen": lam
     c("tipo", tr("Qué es"), "opcion", ops=[("ropa", tr("ropa")), ("calzado", tr("calzado"))], req=True),
     c("estilo", tr("Estilo"), "texto", tr("Uno de los estilos de la ropa: calle, deporte, elegante, trabajo, fiesta, playa, abrigo o tactica. Ropa y calzado del mismo estilo van conjuntados.")),
     c("precio", tr("Precio"), "entero", minimo=0, maximo=100000, defecto=20)]}
+_SON = tr("Un sonido del juego, por su nombre. Vacío: ninguno.")
+ESQUEMAS["servicio_negocio_mas"] = {"titulo": tr("Servicio de un negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo se dice en el menú"), req=True), c("texto", tr("Lo que se dice al hacerlo")),
+    c("precio", tr("Precio para un cliente"), "entero", tr("Si el negocio es tuyo, gratis."), minimo=0, maximo=1000000, defecto=0),
+    c("solo_dueno", tr("Solo para el dueño"), "si_no", defecto=False), c("horas", tr("Horas que pasan"), "decimal", minimo=0, maximo=24, defecto=0),
+    c("animo", tr("Ánimo que da"), "decimal", minimo=-100, maximo=100, defecto=0), c("hambre", tr("Hambre que quita"), "decimal", minimo=0, maximo=100, defecto=0),
+    c("prestigio", tr("Prestigio que da"), "decimal", minimo=-100, maximo=100, defecto=0),
+    c("quita_busqueda", tr("Quita la búsqueda de la policía"), "si_no", defecto=False), c("quita_antecedente", tr("Quita el antecedente más leve"), "si_no", defecto=False),
+    c("soplo_pct", tr("Probabilidad de un soplo de bolsa"), "decimal", _PCT, minimo=0, maximo=100, defecto=0),
+    c("crea", tr("Te da un vehículo de trabajo"), "texto", tr("El modelo: taxi, grua, heladero... Vacío: ninguno.")),
+    c("menu", tr("Abre el menú de otro sitio"), "opcion", ops=[("", tr("ninguno")), ("desguace", tr("el desguace"))], defecto=""),
+    c("sonido", tr("Sonido"), "texto", _SON)]}
+ESQUEMAS["programa_negocio_mas"] = {"titulo": tr("Forma de llevar un negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Qué supone")),
+    c("ingreso_pct", tr("Lo que da de más o de menos"), "decimal", _PCT, minimo=-100, maximo=500, defecto=0),
+    c("prestigio_dia", tr("Prestigio de cada día"), "decimal", minimo=-10, maximo=10, defecto=0), c("fama_dia", tr("Fama en la calle de cada día"), "decimal", minimo=-10, maximo=10, defecto=0),
+    c("riesgo_pct", tr("Probabilidad de multa cada noche"), "decimal", _PCT, minimo=0, maximo=100, defecto=0), c("multa", tr("Multa"), "entero", minimo=0, maximo=10000000, defecto=0)]}
+ESQUEMAS["suceso_negocio_mas"] = {"titulo": tr("Suceso de un negocio nuevo"), "resumen": lambda d: d.get("texto", "?")[:60], "campos": [
+    c("texto", tr("Lo que pasa"), req=True), c("ingreso", tr("Euros de más o de menos"), "entero", minimo=-10000000, maximo=10000000, defecto=0),
+    c("prestigio", tr("Prestigio"), "decimal", minimo=-100, maximo=100, defecto=0)]}
+ESQUEMAS["tipo_negocio_mas"] = {"titulo": tr("Clase de negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True, ayuda=tr("Lo que pone en «especial» el lugar del mapa que es de esta clase.")), c("nombre", tr("Nombre de la clase"), req=True),
+    c("desc", tr("Qué es")), c("ilegal", tr("Del lado oscuro"), "si_no", defecto=False),
+    c("blanqueo", tr("Veces que lava más como tapadera"), "decimal", minimo=0, maximo=20, defecto=1),
+    c("verano", tr("Lo que da de más en verano"), "decimal", _PCT, minimo=0, maximo=500, defecto=0),
+    c("flota_unidad", tr("Flota: cómo se llama una unidad"), "texto", tr("Un taxi, una grúa... Vacío: sin flota."), grupo=tr("Flota")),
+    c("flota_unidades", tr("Flota: y varias"), "texto", grupo=tr("Flota")), c("flota_precio", tr("Flota: precio de cada una"), "entero", minimo=0, maximo=10000000, defecto=0, grupo=tr("Flota")),
+    c("flota_rinde", tr("Flota: lo que suma cada una al día"), "entero", minimo=0, maximo=1000000, defecto=0, grupo=tr("Flota")),
+    c("flota_max", tr("Flota: cuántas caben"), "entero", minimo=0, maximo=1000, defecto=0, grupo=tr("Flota")), c("flota_sonido", tr("Flota: sonido al comprar"), "texto", _SON, grupo=tr("Flota")),
+    c("produccion_nombre", tr("Producción: qué se hace de noche"), "texto", tr("Vacío: nada ilegal."), grupo=tr("Producción")),
+    c("produccion_por_noche", tr("Producción: euros en negro cada noche"), "entero", minimo=0, maximo=10000000, defecto=0, grupo=tr("Producción")),
+    c("produccion_riesgo_pct", tr("Producción: probabilidad de redada cada noche"), "decimal", _PCT, minimo=0, maximo=100, defecto=0, grupo=tr("Producción")),
+    c("produccion_multa", tr("Producción: multa de la redada"), "entero", minimo=0, maximo=10000000, defecto=0, grupo=tr("Producción")),
+    c("produccion_sonido", tr("Producción: sonido"), "texto", _SON, grupo=tr("Producción")),
+    c("juegos", tr("Juegos del sitio"), "textos", tr("Uno por línea: tragaperras, ruleta, blackjack o poquer.")),
+    c("servicios", tr("Servicios"), "lista", tr("Lo que se compra como cliente, o lo que hace el dueño."), sub="servicio_negocio_mas"),
+    c("programas", tr("Formas de llevarlo"), "lista", tr("La primera es la de serie."), sub="programa_negocio_mas"),
+    c("sucesos", tr("Sucesos"), "lista", tr("Uno de ellos, alguna noche."), sub="suceso_negocio_mas")]}
+ESQUEMAS["simbolo_tragaperras"] = {"titulo": tr("Símbolo o casilla de una tragaperras"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo se dice"), req=True),
+    c("peso", tr("Lo a menudo que sale"), "decimal", tr("En relación con los demás."), minimo=0, maximo=1000, defecto=10),
+    c("paga", tr("Veces la apuesta que paga"), "decimal", minimo=0, maximo=100000, defecto=0),
+    c("dispersa", tr("Estrella: da giros gratis en cualquier sitio"), "si_no", defecto=False), c("bote", tr("Corona: tres se llevan el bote"), "si_no", defecto=False)]}
+ESQUEMAS["maquina_tragaperras"] = {"titulo": tr("Tragaperras"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Cómo se juega"), req=True),
+    c("modo", tr("Forma de jugar"), "opcion", ops=[("clasica", tr("clásica")), ("retener", tr("retener rodillos")), ("lineas", tr("cinco rodillos por líneas")),
+                                                   ("rueda", tr("rueda de la fortuna")), ("escalera", tr("escalera: doblar a alto o bajo")), ("bote", tr("con bote"))], req=True),
+    c("apuestas", tr("Apuestas"), "textos", tr("Una por línea, en euros.")), c("lineas", tr("Líneas que se pueden jugar"), "textos", tr("Solo en la de cinco rodillos. Una por línea: 1, 5, 10.")),
+    c("dobles", tr("Veces la apuesta que paga una pareja"), "decimal", minimo=0, maximo=1000, defecto=2),
+    c("sitios", tr("Dónde está"), "textos", tr("Uno por línea: una clase de sitio (bar, taberna, casino, recreativo, feria) o el identificador de un lugar.")),
+    c("simbolos", tr("Símbolos o casillas"), "lista", sub="simbolo_tragaperras", req=True)]}
 ESQUEMAS["apertura"] = {"titulo": tr("Lo que abre una localidad"), "resumen": lambda d: d.get("mapa", "?"), "campos": [
     c("id", tr("Identificador"), req=True), c("mapa", tr("La localidad"), "ref", ref="mapa", req=True),
     c("requiere", tr("Lo que hace falta"), "opcion", ops=[("barco", tr("tener un barco")), ("misiones", tr("misiones completadas")), ("dinero", tr("dinero ahorrado"))], req=True),
@@ -273,7 +333,9 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("novatos", _TITULOS["novatos"], "ajuste_novatos"), ("banda_heridos", _TITULOS["banda_heridos"], "ajuste_banda_heridos"),
              ("ninera", _TITULOS["ninera"], "ajuste_ninera"), ("ropa_hijos", _TITULOS["ropa_hijos"], "ajuste_ropa_hijos"),
              ("prendas_hijos", tr("La ropa de tus hijos: las prendas"), "prenda_hijo"),
-             ("clientela", _TITULOS["clientela"], "ajuste_clientela")]
+             ("clientela", _TITULOS["clientela"], "ajuste_clientela"),
+             ("negocios_mas", _TITULOS["negocios_mas"], "ajuste_negocios_mas"), ("tipos_negocio_mas", tr("Los negocios nuevos: cada clase"), "tipo_negocio_mas"),
+             ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras")]
 
 
 def aplicar(esquemas, secciones):
