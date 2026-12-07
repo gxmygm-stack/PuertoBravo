@@ -9595,8 +9595,8 @@
   ]
  },
  "mod-marisma_negra": {
-  "version": 8,
-  "huella": "983115abe28180aff715c8632954010a26fbfae5b8e5e367b463eeb4a5529086",
+  "version": 9,
+  "huella": "0e7e431d41494d77d963f2a9fd89e93fa4ad0a87c0c15180df638500fc089a57",
   "archivos": [
    "data/mods/marisma_negra.pbm",
    "data/idiomas/en/mods/marisma_negra.json",
@@ -10007,6 +10007,20 @@
    "data/voces/marisma_negra_pl/mn05_6_2@sam_m.ogg"
   ],
   "novedades": [
+   {
+    "version": 9,
+    "juego": "1.8.5",
+    "texto": "Cambios en el mod, al día con la versión 1.8.5 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.5 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.5 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.5.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.5 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.5.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.5 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.5版本同步。"
+    }
+   },
    {
     "version": 8,
     "juego": "1.8.3",
@@ -16611,8 +16625,8 @@
   ]
  },
  "idioma-zh": {
-  "version": 3,
-  "huella": "7ff6c7058c9402bbb86d58c1e0050fcc63bcf03f7fcb32fdfff7dd9dee33aba2",
+  "version": 4,
+  "huella": "9f60932bb47aa61803d846c9d0b929a1c76a6a9d9274e4ef51ace6a622504d5c",
   "archivos": [
    "data/idiomas/zh/idioma.json",
    "data/idiomas/zh/mando_teclas.json",
@@ -16626,6 +16640,20 @@
    "data/docs/teclas_zh.html"
   ],
   "novedades": [
+   {
+    "version": 4,
+    "juego": "1.8.5",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.5 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.5 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.5 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.5, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.5 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.5 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.5 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.5版本，附带最新指南。"
+    }
+   },
    {
     "version": 3,
     "juego": "1.8.5",
