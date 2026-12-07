@@ -375,35 +375,35 @@ a { color: #9fd0ff; }
 <p>从 1.7.3 版本开始，无论服务器使用哪种语言，所有命令都同时支持英文和西班牙语。例如：<code>help</code>或<code>ayuda</code>，<code>players</code>或<code>jugadores</code>，<code>kick</code>或<code>expulsar</code>，<code>ban</code>或<code>vetar</code>，<code>shutdown</code>或<code>apagar</code>等，其他命令也同样如此。帮助列表会按照终端所用语言显示命令名称；如果终端使用英语，西班牙语命令会放在括号中。使用<code>rename 玩家名称: 新名称</code>可以修改账号的玩家名称，不会丢失任何数据。从 1.7.3 版本开始，玩家首次加入时必须设置玩家名称，因此不再需要“Player 3”之类的默认账号名称。</p>
 <!-- ORDENES:INICIO -->
 <ul>
-<li><code>help (ayuda)</code>: 列出所有指令.</li>
-<li><code>status (estado)</code>: 查看服务器运行状态：端口、加密状态、世界信息、运行时长以及在线人数.</li>
-<li><code>players (jugadores)</code>: 谁在线以及所在位置.</li>
-<li><code>accounts (cuentas)</code>: 服务器全部账号列表，含被封禁账号与管理员账号.</li>
-<li><code>announce (aviso) 文本</code>: 向所有在线玩家发送一条消息.</li>
-<li><code>tell (decir) 名称：文本</code>: 仅向一名玩家发送消息.</li>
-<li><code>kick (expulsar) 名称</code>: 踢出一名玩家；对方仍可重新加入。冒号后面可以附上踢人原因.</li>
-<li><code>ban (vetar) 名称</code>: 将一名玩家踢出并永久禁止其重新加入.</li>
-<li><code>unban (perdonar) 名称</code>: 解除封禁.</li>
-<li><code>op (admin) 名称</code>: 将一名玩家设为管理员.</li>
-<li><code>deop (quitaradmin) 名称</code>: 撤销其管理员权限.</li>
-<li><code>rename (renombrar) 名称：新名称</code>: 修改账号的玩家昵称，不丢失任何数据；如果该玩家当前在线，会以新昵称重新连入.</li>
-<li><code>deleteaccount (borrarcuenta) 名称</code>: 删除账号及其名下的角色、资产和帮派席位；此操作不可撤销.</li>
-<li><code>invite (invitar)</code>: 生成一个一次性邀请码；后面加上数字可一次生成多个.</li>
-<li><code>invites (invitaciones)</code>: 现有的未使用及已使用邀请.</li>
-<li><code>revoke (anular) 代码</code>: 作废一条尚未被使用的邀请.</li>
-<li><code>motd (mensaje) 文本</code>: 修改每日公告；不填内容则清除公告.</li>
+<li><code>help (ayuda)</code>: 列出所有指令。</li>
+<li><code>status (estado)</code>: 查看服务器运行状态：端口、加密状态、世界信息、运行时长以及在线人数。</li>
+<li><code>players (jugadores)</code>: 谁在线以及所在位置。</li>
+<li><code>accounts (cuentas)</code>: 服务器全部账号列表，含被封禁账号与管理员账号。</li>
+<li><code>announce (aviso) 文本</code>: 向所有在线玩家发送一条消息。</li>
+<li><code>tell (decir) 名称：文本</code>: 仅向一名玩家发送消息。</li>
+<li><code>kick (expulsar) 名称</code>: 踢出一名玩家；对方仍可重新加入。冒号后面可以附上踢人原因。</li>
+<li><code>ban (vetar) 名称</code>: 将一名玩家踢出并永久禁止其重新加入。</li>
+<li><code>unban (perdonar) 名称</code>: 解除封禁。</li>
+<li><code>op (admin) 名称</code>: 将一名玩家设为管理员。</li>
+<li><code>deop (quitaradmin) 名称</code>: 撤销其管理员权限。</li>
+<li><code>rename (renombrar) 名称：新名称</code>: 修改账号的玩家昵称，不丢失任何数据；如果该玩家当前在线，会以新昵称重新连入。</li>
+<li><code>deleteaccount (borrarcuenta) 名称</code>: 删除账号及其名下的角色、资产和帮派席位；此操作不可撤销。</li>
+<li><code>invite (invitar)</code>: 生成一个一次性邀请码；后面加上数字可一次生成多个。</li>
+<li><code>invites (invitaciones)</code>: 现有的未使用及已使用邀请。</li>
+<li><code>revoke (anular) 代码</code>: 作废一条尚未被使用的邀请。</li>
+<li><code>motd (mensaje) 文本</code>: 修改每日公告；不填内容则清除公告。</li>
 <li><code>time (hora) 数字</code>: 设置游戏时间（0 到 23）.</li>
 <li><code>gangs (bandas)</code>: 各帮派（含成员与资金）.</li>
-<li><code>save (guardar)</code>: 立即保存所有数据.</li>
-<li><code>backup (copia)</code>: 创建一次备份.</li>
-<li><code>backups (copias)</code>: 现有的备份.</li>
-<li><code>reload (recargar)</code>: 重新读取 servidor.conf 并应用无需重启即可生效的更改.</li>
-<li><code>update (actualizar)</code>: 通知所有玩家服务器即将重启更新，等待倒计时结束后保存全部数据并关闭；客户端会留在等待界面，等你重启服务器后自动重连。指令后可附带提前通知的秒数.</li>
-<li><code>restart (reiniciar)</code>: 同上，但会告知玩家是因为服务器维护。指令后可附带提前通知的秒数.</li>
-<li><code>shutdown (apagar)</code>: 向全体玩家发出通知、保存全部数据并停止服务器.</li>
-<li><code>notes (notas)</code>: 玩家留下的留言；notas borrar 和编号，加 todas 或某个玩家的名字，就删掉.</li>
-<li><code>market (mercado)</code>: 黑市价格；mercado boletin 立即读简报；mercado、商品和百分比设定价格.</li>
-<li><code>season (temporada)</code>: 进行中的季节事件和列表；temporada lanzar 加事件，temporada programar 加事件和时间，temporada parar，以及 temporada quitar，取消已排定的.</li>
+<li><code>save (guardar)</code>: 立即保存所有数据。</li>
+<li><code>backup (copia)</code>: 创建一次备份。</li>
+<li><code>backups (copias)</code>: 现有的备份。</li>
+<li><code>reload (recargar)</code>: 重新读取 servidor.conf 并应用无需重启即可生效的更改。</li>
+<li><code>update (actualizar)</code>: 通知所有玩家服务器即将重启更新，等待倒计时结束后保存全部数据并关闭；客户端会留在等待界面，等你重启服务器后自动重连。指令后可附带提前通知的秒数。</li>
+<li><code>restart (reiniciar)</code>: 同上，但会告知玩家是因为服务器维护。指令后可附带提前通知的秒数。</li>
+<li><code>shutdown (apagar)</code>: 向全体玩家发出通知、保存全部数据并停止服务器。</li>
+<li><code>notes (notas)</code>: 玩家留下的留言；notas borrar 和编号，加 todas 或某个玩家的名字，就删掉。</li>
+<li><code>market (mercado)</code>: 黑市价格；mercado boletin 立即读简报；mercado、商品和百分比设定价格。</li>
+<li><code>season (temporada)</code>: 进行中的季节事件和列表；temporada lanzar 加事件，temporada programar 加事件和时间，temporada parar，以及 temporada quitar，取消已排定的。</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>输入玩家名称时，必须保留名称本身及其中的空格。例如：<code>expulsar Ana la Rápida</code>或<code>decir Ana la Rápida: 把音乐调小声一点</code>。</p>
@@ -763,14 +763,14 @@ a { color: #9fd0ff; }
 <p>设置服务器管理端（控制台、日志、指令帮助及 servidor.conf 注释）的输出语言。不影响玩家端语言：服务器统一以西班牙语发送协议再由各玩家客户端按自身语言播报，因此不同语言的玩家可同服游玩。若服务器在控制面板内启动，则跟随游戏语言。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>auto</code>: 跟随系统语言：若系统为西班牙语则用西班牙语；否则优先使用对应系统语言的翻译，若无译本则使用英语.</li>
+<li><code>auto</code>: 跟随系统语言：若系统为西班牙语则用西班牙语；否则优先使用对应系统语言的翻译，若无译本则使用英语。</li>
 <li><code>es</code>: Español.</li>
 <li><code>en</code>: English.</li>
 <li><code>pl</code>: Polski.</li>
 <li><code>pt</code>: Português do Brasil.</li>
 <li><code>ru</code>: Русский.</li>
 <li><code>vi</code>: Tiếng Việt.</li>
-<li><code>zh</code>: 简体中文.</li>
+<li><code>zh</code>: 简体中文。</li>
 </ul></li>
 <li>默认：<code>auto</code>。</li>
 <li>需要重启服务器。</li>
@@ -795,9 +795,9 @@ a { color: #9fd0ff; }
 <p>设为 auto 时，服务器会在首次启动时自动生成自签名证书并启用加密；无需额外安装任何东西。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>auto</code>: 尽量加密，绝大多数情况下都会加密.</li>
-<li><code>si</code>: 强制要求：若无法启用加密则拒绝启动.</li>
-<li><code>no</code>: 从不加密.</li>
+<li><code>auto</code>: 尽量加密，绝大多数情况下都会加密。</li>
+<li><code>si</code>: 强制要求：若无法启用加密则拒绝启动。</li>
+<li><code>no</code>: 从不加密。</li>
 </ul></li>
 <li>默认：<code>auto</code>。</li>
 <li>需要重启服务器。</li>
@@ -836,9 +836,9 @@ a { color: #9fd0ff; }
 <p>仅对首次进入的新玩家有效：已经创建过角色的老玩家随时都能连入。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>abierta</code>: 任何知道地址的人.</li>
-<li><code>clave</code>: 需要知道进入密码.</li>
-<li><code>invitacion</code>: 需要一次性邀请码.</li>
+<li><code>abierta</code>: 任何知道地址的人。</li>
+<li><code>clave</code>: 需要知道进入密码。</li>
+<li><code>invitacion</code>: 需要一次性邀请码。</li>
 </ul></li>
 <li>默认：<code>abierta</code>。</li>
 <li>无需重启服务器即可生效。</li>
@@ -882,9 +882,9 @@ a { color: #9fd0ff; }
 <p>游戏的作弊功能，给在选项里允许的人用。设为“否”（默认）则一个都没有：手机“作弊”栏会显示这里没有。设为“是”只有不影响他人、不产生钱的：治疗、消除饥渴和困意、修车和加满油、无限燃油、瞬移到某地、不下车进入场所、船和飞机的 GPS 自动驾驶，以及选择 Q 锁定什么。设为“角色”还包括只影响自己角色的：无限弹药和补满弹药、不受伤害、背包无上限、车辆不坏，以及只为自己设定时间。凭空造钱造物、伤害其他玩家、改变所有人世界的永远不行。钱仍归服务器管。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>no</code>: 不作弊.</li>
-<li><code>si</code>: 只有不带加成的.</li>
-<li><code>personaje</code>: 也包括只影响你角色的那些.</li>
+<li><code>no</code>: 不作弊。</li>
+<li><code>si</code>: 只有不带加成的。</li>
+<li><code>personaje</code>: 也包括只影响你角色的那些。</li>
 </ul></li>
 <li>默认：<code>no</code>。</li>
 <li>无需重启服务器即可生效。</li>
@@ -909,8 +909,8 @@ a { color: #9fd0ff; }
 <p>指安装了会修改世界数据的模组，或使用服务器无法校验其数据的版本的玩家。若玩家使用与服务器不同的正式游戏版本，则无论此处如何设置，都始终允许加入。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>admitir</code>: 允许连入并在与服务器一致的规则下游玩；系统会提示哪些内容不匹配，凡是影响其他玩家的判定均以服务器世界为准.</li>
-<li><code>rechazar</code>: 无法加入：仅允许使用正式发布版本的数据游玩.</li>
+<li><code>admitir</code>: 允许连入并在与服务器一致的规则下游玩；系统会提示哪些内容不匹配，凡是影响其他玩家的判定均以服务器世界为准。</li>
+<li><code>rechazar</code>: 无法加入：仅允许使用正式发布版本的数据游玩。</li>
 </ul></li>
 <li>默认：<code>admitir</code>。</li>
 <li>无需重启服务器即可生效。</li>
@@ -919,8 +919,8 @@ a { color: #9fd0ff; }
 <p>服务器会采用已见过的最新版本世界数据，并向各客户端兼容转译：旧版本客户端缺失的武器或载具会以最相近的已有条目代替。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>compatibles</code>: 允许不同游戏版本的玩家一起在线，各自游玩自己版本所认识的内容.</li>
-<li><code>iguales</code>: 仅允许与服务器数据完全一致的玩家加入.</li>
+<li><code>compatibles</code>: 允许不同游戏版本的玩家一起在线，各自游玩自己版本所认识的内容。</li>
+<li><code>iguales</code>: 仅允许与服务器数据完全一致的玩家加入。</li>
 </ul></li>
 <li>默认：<code>compatibles</code>。</li>
 <li>无需重启服务器即可生效。</li>
@@ -936,9 +936,9 @@ a { color: #9fd0ff; }
 <p>游戏世界数据（地点、武器、任务）不绑定在服务器上，而是由加入的玩家客户端提供。空世界服务器会采用第一位进入玩家的世界；若该玩家世界未经官方签名，后续会被第一位带官方签名世界的玩家替换。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>firmado</code>: 只要带有游戏发布者的签名，任何来源的更新版本都会被认可.</li>
-<li><code>admin</code>: 此外，还支持管理员签发的无签名版本：适用于含模组的服务器.</li>
-<li><code>no</code>: 从不：服务器保留当前世界.</li>
+<li><code>firmado</code>: 只要带有游戏发布者的签名，任何来源的更新版本都会被认可。</li>
+<li><code>admin</code>: 此外，还支持管理员签发的无签名版本：适用于含模组的服务器。</li>
+<li><code>no</code>: 从不：服务器保留当前世界。</li>
 </ul></li>
 <li>默认：<code>firmado</code>。</li>
 <li>无需重启服务器即可生效。</li>
@@ -1148,7 +1148,7 @@ a { color: #9fd0ff; }
 <li>无需重启服务器即可生效。</li>
 </ul>
 <h4>每种可重复委托每小时最多计入的次数: <code>encargos_hora</code></h4>
-<p>真实完成的委托、拳馆比赛、抢劫以及偷车订单不会消耗每小时收益额度：服务器会认可这些收入，每种类型每小时最多认可此处设定的次数。设为 0 则全都不予认可，全部计入每小时收益上限。注意：服务器看不到这些委托的实际游玩过程，而类型约有十五种。如果没有其他上限，一个被篡改的游戏每小时可以按每种类型领取这个次数乘以其最高报酬，多达几十万欧元：所以还要同时计算可重复委托每小时的欧元上限。</p>
+<p>真实完成的委托、拳馆比赛、抢劫以及偷车订单不会消耗每小时收益额度：服务器会认可这些收入，每种类型每小时最多认可此处设定的次数。设为 0 则全都不予认可，全部计入每小时收益上限。注意：服务器看不到这些委托的实际游玩过程，而类型约有十五种。如果没有其他上限，一个被篡改的游戏每小时可以按每种类型领取这个次数乘以其最高报酬，多达几十万欧元：因此，可重复委托每小时的欧元上限也同样适用。</p>
 <ul>
 <li>一个介于 0 和 1000 之间的整数。</li>
 <li>默认：<code>6</code>。</li>
