@@ -186,14 +186,18 @@ class Dialogo:
 
     Seguida (1.8.4, foro; opción «Reproducir los diálogos seguidos hasta el final»): con las voces grabadas, cada frase
     empieza sola al acabar la anterior, sin el sonido de aviso de cada frase, como una película. Una frase sin grabar
-    también sigue sola si la dice la voz de Windows, porque se sabe cuándo acaba; si la lee el lector de pantalla, espera
-    a Intro, porque eso no se puede saber. Espacio para o sigue; las demás teclas hacen lo de siempre.
+    también sigue sola si la dice la voz de Windows, porque se sabe cuándo acaba. Si la lee el lector de pantalla, no se
+    puede saber cuándo acaba: se le da un rato según lo larga que es (LECTOR_BASE más LECTOR_LETRAS letras por segundo) y
+    sigue; antes esperaba a Intro y la escena no arrancaba sola aunque lo dijera (1.8.6, issue 136). Espacio para o
+    sigue; las demás teclas hacen lo de siempre.
 
     Mientras está abierta, la frase que suena es la que sale en la ventana (app.subtitulo), aunque lleguen otros mensajes
     al historial."""
     pausa_mundo = True
     PAUSA = 0.35                        # segundos de silencio entre una frase y la siguiente, seguida
     SAPI_ESPERA = 1.5                   # si la voz de Windows no ha empezado a hablar en este rato, la frase se da por dicha
+    LECTOR_BASE = 1.2                   # la frase que lee el lector, seguida: este rato más el de leerla
+    LECTOR_LETRAS = 13.0                # letras por segundo de un lector a velocidad normal, con holgura
 
     def __init__(self, app, lineas, al_terminar=None, voces=None, escena=False):
         self.app = app
@@ -209,6 +213,7 @@ class Dialogo:
         self._t = 0.0                   # tiempo desde que empezó a sonar
         self._hueco = 0.0               # silencio tras acabar, antes de la siguiente
         self._sapi_hablo = False
+        self._estimada = 0.0            # cuánto tarda el lector en leer la frase de ahora (calculado)
 
     def seguida(self):
         """¿Va sola, frase tras frase? Con la opción, y con voces grabadas o con la voz de Windows en una escena."""
@@ -269,6 +274,7 @@ class Dialogo:
                     self.app.voz.mostrar(frase)      # la voz es la grabación; el texto va al braille y al historial
                 return
         self._como = "sapi" if getattr(self.app.voz, "sapi", False) else "lector"
+        self._estimada = self.LECTOR_BASE + len(frase) / self.LECTOR_LETRAS
         self.app.decir(frase, True)
 
     def _sapi_hablando(self):
@@ -279,7 +285,7 @@ class Dialogo:
             return None
 
     def _acabada(self):
-        """¿Ha acabado de sonar la frase de ahora? None si no se puede saber (la lee el lector de pantalla)."""
+        """¿Ha acabado de sonar la frase de ahora? None si no se puede saber."""
         if self._como == "grabada":
             if self.canal is not None and self.canal.activo:
                 return False
@@ -294,7 +300,7 @@ class Dialogo:
                 self._sapi_hablo = True
                 return False
             return self._sapi_hablo or self._t >= self.SAPI_ESPERA
-        return None
+        return self._t >= self._estimada              # el lector: no se puede saber, se le da el rato de leerla
 
     def _pausar(self, decir=True):
         self.pausado = not self.pausado
@@ -372,7 +378,7 @@ class Dialogo:
             return
         self._t += dt
         acabada = self._acabada()
-        if not acabada:                          # sigue sonando, o la lee el lector y espera a Intro
+        if not acabada:                          # sigue sonando, o el lector aún está leyéndola
             return
         self._hueco += dt
         if self._hueco >= self.PAUSA:
