@@ -1474,6 +1474,13 @@ def opciones(app, abrir=True, construir=False):
                     tr("Las herramientas que compras para tu caja se gastan con el uso y acaban rompiéndose; las de gama mejor aguantan más y ahorran tiempo. Avisa cuando a "
                        "una le queda poco. Con normal, que es lo de serie, así; con rápido, duran la mitad; con lento, el doble; con no se gastan, duran siempre."),
                     depende=D("vida_talleres", cuando=lambda c: c["vida_talleres"] and c["taller_formas"] != "solo_turno")),
+            lista_p("taller_pista", tr("En el taller, decir la herramienta de cada paso"),
+                    {"aprendiz": tr("mientras aprendes"), "siempre": tr("siempre"), "nunca": tr("nunca")},
+                    tr("Al reparar un coche, el juego dice con qué herramienta se hace el trabajo: al empezar, en cada paso (también con Tab), al equivocarte de herramienta, "
+                       "y en la estantería marca la que necesitas ahora. Con mientras aprendes, que es lo de serie, te lo dice entero mientras tu mano con la mecánica es poca; "
+                       "con más práctica solo te da una pista, para qué sirve la herramienta; y de oficial ya no te dice nada, como a quien se sabe el oficio. Con siempre, "
+                       "te lo dice entero siempre; con nunca, como antes: lo averiguas tú."),
+                    depende=D("vida_talleres", cuando=lambda c: c["vida_talleres"])),
             si_no("mercado_negro", tr("Mercado negro: encargos de suministro, receptadores y reventa por barrio"),
                   tr("Con sí, que es lo de serie, en el móvil hay una sección Mercado negro. Cada día, unos contactos piden una cantidad de una mercancía con un plazo: tú decides si asaltas "
                      "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
