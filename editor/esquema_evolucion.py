@@ -3,7 +3,7 @@ joyas que llevas puestas (juego/joyas_puestas.py), el armero de tu banda (arsena
 modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un ascenso (ascensos.py) y los intereses del
 banco (banco_intereses.py)."""
 from juego.i18n import tr
-from juego import (apagones, arsenal_banda, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
+from juego import (apagones, arsenal_banda, clientela, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
 
 
@@ -122,6 +122,33 @@ _NUMEROS["ninera"] = {
     "racha3_cuidado": (tr("Cuidado que se pierde desde el tercer día"), "", 0, 100), "racha3_carino": (tr("Cariño que se pierde desde el tercer día"), "", 0, 100),
     "racha3_alarma": (tr("Alarma de los servicios sociales desde el tercer día, con normal"), "", 0, 100),
     "olvido_carino": (tr("Cariño que se pierde si nadie le recoge de la guardería"), "", 0, 100), "suave_pct": (tr("Lo que pesa con suave, por ciento"), _PCT, 0, 100)}
+_NUMEROS["clientela"] = {
+    "abre": (tr("Hora a la que abren tus negocios"), "", 0, 23), "cierra": (tr("Hora a la que cierran"), "", 1, 24),
+    "cierra_ampliado": (tr("Hora a la que cierran con horario ampliado"), "", 1, 24),
+    "clientes_dia": (tr("Clientes de un día normal en un negocio de barrio"), "", 0, 1000), "compra_pct": (tr("Clientes que se llevan algo del género"), _PCT, 0, 100),
+    "finde_pct": (tr("Clientes de más el fin de semana"), _PCT, 0, 300), "lluvia_pct": (tr("Clientes de más o de menos con lluvia"), _PCT, -100, 300),
+    "precios_bajos_pct": (tr("Clientes de más con precios bajos"), _PCT, 0, 300), "precios_altos_pct": (tr("Clientes de más o de menos con precios altos"), _PCT, -100, 300),
+    "ampliado_pct": (tr("Clientes de más con horario ampliado"), _PCT, 0, 300),
+    "suelo_pct": (tr("Lo que da un día sin nada que vender, por ciento de un día con todo"), _PCT, 0, 100),
+    "queja_pct": (tr("Clientes que se quejan si no queda lo suyo"), _PCT, 0, 100), "elogio_pct": (tr("Clientes que salen encantados"), _PCT, 0, 100),
+    "sonido_cada": (tr("Segundos entre un sonido de clientela y otro, si estás dentro"), "", 1, 600),
+    "reparto_min": (tr("Minutos que tarda el repartidor, como poco"), "", 1, 2880), "reparto_max": (tr("Y como mucho"), "", 1, 2880),
+    "urgente_min": (tr("Minutos que tarda el pedido urgente, como poco"), "", 1, 600), "urgente_max": (tr("Y como mucho"), "", 1, 600),
+    "urgente_pct": (tr("Lo que se encarece el pedido urgente"), _PCT, 0, 300),
+    "llamada_pct": (tr("Probabilidad de una llamada de tu plantilla cada hora, en cada negocio"), _PCT, 0, 100),
+    "llamadas_dia": (tr("Llamadas de tu plantilla al día, como mucho"), "", 0, 50), "plazo_horas": (tr("Horas que tienes para decidir"), "", 1, 72),
+    "llamada_desde": (tr("Hora desde la que llaman, salvo lo urgente"), "", 0, 23), "llamada_hasta": (tr("Hora hasta la que llaman"), "", 1, 24),
+    "banda_paga": (tr("Lo que piden los de la banda por irse"), "", 0, 1000000), "banda_exito_pct": (tr("Veces que tu banda los echa"), _PCT, 0, 100),
+    "policia_exito_pct": (tr("Veces que la policía los echa"), _PCT, 0, 100), "policia_sospecha": (tr("Sospecha si el local esconde algo y llamas a la policía"), "", 0, 100),
+    "inspector_multa": (tr("Multa del inspector"), "", 0, 1000000), "inspector_soborno": (tr("Lo que se le ofrece al inspector"), "", 0, 1000000),
+    "inspector_pillado_pct": (tr("Veces que el soborno sale mal"), _PCT, 0, 100), "averia_precio": (tr("Precio de arreglar una avería"), "", 0, 1000000),
+    "averia_resta": (tr("Lo que da de menos un negocio con avería"), _PCT, 0, 100), "incendio_resta": (tr("Lo que da de menos el día de un incendio"), _PCT, 0, 100),
+    "bomberos_precio": (tr("Daños de un incendio"), "", 0, 1000000), "rival_resta": (tr("Lo que te quita un rival que abre cerca"), _PCT, 0, 100),
+    "rival_dias": (tr("Días que dura"), "", 0, 365), "rival_publicidad": (tr("Precio de la publicidad para no perder clientes"), "", 0, 1000000),
+    "record_bono": (tr("Euros de más de un día récord"), "", 0, 1000000), "pedido_bono": (tr("Euros de más de un pedido grande"), "", 0, 1000000),
+    "famoso_prestigio": (tr("Prestigio por un cliente famoso"), "", 0, 100), "ladron_prestigio": (tr("Prestigio por dejar ir al ladrón, o que pierdes por el susto"), "", 0, 100),
+    "susto_fama": (tr("Fama en la calle por darle un susto"), "", 0, 100),
+    "taller_piezas_mecanico": (tr("Piezas que gasta cada mecánico tuyo al día"), "", 0, 50)}
 _NUMEROS["ropa_hijos"] = {"carino_estrenar": (tr("Cariño al estrenar"), "", 0, 100), "animo_estrenar": (tr("Tu ánimo al estrenarle algo"), "", 0, 100),
                           "carino_conjunto": (tr("Cariño de más al ir conjuntado"), "", 0, 100),
                           "adolescente_no_gusta_pct": (tr("Probabilidad de que a un adolescente no le guste"), _PCT, 0, 100)}
@@ -141,6 +168,7 @@ _NUMEROS["mundo_abierto"] = {"fuera_dias_max": (tr("Días que cuentan mientras n
 _NUMEROS["novatos"] = {"fragmentos": (tr("Trozos de la ayuda que se le pasan a la IA"), "", 1, 30), "respuestas_sin_ia": (tr("Líneas que se dicen sin IA"), "", 1, 10),
                        "minimo": (tr("Palabras de la pregunta que tienen que salir, como poco"), "", 1, 10)}
 _LISTAS = {
+    "repartidores": tr("Las empresas de reparto que traen el género a tus negocios, una por línea."),
     "ranuras": tr("Los sitios del cuerpo, uno por línea, como id=cómo se dice: mano_derecha=en la mano derecha."),
     "clases": tr("Dónde va cada clase de joya, una por línea, como clase=sitios: anillo=mano_derecha,mano_izquierda."),
     "tipos_elegantes": tr("Tipos de lugar donde se fijan en tu elegancia, uno por línea."),
@@ -154,7 +182,7 @@ _LISTAS = {
 }
 _MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
-            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos}
+            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela}
 _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
@@ -165,7 +193,8 @@ _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), 
             "negocios_vida": tr("Tus negocios: plantilla, barrio y rivales"), "mundo_abierto": tr("El mundo que se abre y mientras no estabas"),
             "novatos": tr("Ayudas para quien empieza: preguntar antes de robar y pregúntale al juego"),
             "banda_heridos": tr("Los tuyos reciben en los tiroteos: noqueados y bajas"),
-            "ninera": tr("La niñera y la guardería"), "ropa_hijos": tr("La ropa de tus hijos: números y frases")}
+            "ninera": tr("La niñera y la guardería"), "ropa_hijos": tr("La ropa de tus hijos: números y frases"),
+            "clientela": tr("La clientela de tus negocios, los repartidores y las llamadas de tu plantilla")}
 
 
 def _campos(seccion):
@@ -243,7 +272,8 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("mundo_abierto", _TITULOS["mundo_abierto"], "ajuste_mundo_abierto"), ("aperturas", tr("Lo que abre cada localidad"), "apertura"),
              ("novatos", _TITULOS["novatos"], "ajuste_novatos"), ("banda_heridos", _TITULOS["banda_heridos"], "ajuste_banda_heridos"),
              ("ninera", _TITULOS["ninera"], "ajuste_ninera"), ("ropa_hijos", _TITULOS["ropa_hijos"], "ajuste_ropa_hijos"),
-             ("prendas_hijos", tr("La ropa de tus hijos: las prendas"), "prenda_hijo")]
+             ("prendas_hijos", tr("La ropa de tus hijos: las prendas"), "prenda_hijo"),
+             ("clientela", _TITULOS["clientela"], "ajuste_clientela")]
 
 
 def aplicar(esquemas, secciones):

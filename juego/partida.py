@@ -2622,7 +2622,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         for pid in self.j.propiedades:
             l = self.lugares.get(pid)
             if l and l.tipo == "negocio":
-                total += int(self.ingreso_negocio(l) * self.sis.apagones.factor_negocio(l) * self.sis.negocios.factor(l) * self.sis.desgaste.factor_negocio(l))      # la calle, los apagones, la plantilla, el barrio y las averías (1.8.5)
+                total += int(self.ingreso_negocio(l) * self.sis.apagones.factor_negocio(l) * self.sis.negocios.factor(l) * self.sis.desgaste.factor_negocio(l) * self.sis.clientela.factor(l))      # y lo vendido (1.8.6)
         self.repartir_ingresos_negocios(total)
         self.cobrar_banco()
         self.ingresos_territorios()

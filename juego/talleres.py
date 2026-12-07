@@ -451,6 +451,7 @@ class Talleres:
             n = int(e.get("mecanicos", 0))
             if n > 0 and not self.tal_precintado(l):
                 bruto = n * AJ("mecanico_rinde") * (0.5 + float(e["fama"]) / 100.0) * (1.0 + (0.25 if "elevador" in e["maquinas"] else 0.0))
+                bruto *= self.sis.clientela.factor_taller(l, e, n)     # gastan piezas de tu estantería: sin piezas, menos (1.8.6)
                 neto = int(bruto * AJ("mecanico_pct") / 100.0 - n * AJ("mecanico_sueldo"))
                 if neto > 0:
                     self.j.banco += neto

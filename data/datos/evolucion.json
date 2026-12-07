@@ -1274,5 +1274,152 @@
       "estilo": "elegante",
       "precio": 60
     }
+  ],
+  "clientela": [
+    {
+      "id": "general",
+      "abre": 9,
+      "cierra": 21,
+      "cierra_ampliado": 23,
+      "clientes_dia": 14,
+      "compra_pct": 75,
+      "finde_pct": 30,
+      "lluvia_pct": -20,
+      "precios_bajos_pct": 20,
+      "precios_altos_pct": -20,
+      "ampliado_pct": 10,
+      "suelo_pct": 35,
+      "queja_pct": 40,
+      "elogio_pct": 6,
+      "sonido_cada": 9,
+      "reparto_min": 120,
+      "reparto_max": 300,
+      "urgente_min": 30,
+      "urgente_max": 60,
+      "urgente_pct": 40,
+      "llamada_pct": 4,
+      "llamadas_dia": 2,
+      "plazo_horas": 4,
+      "llamada_desde": 9,
+      "llamada_hasta": 22,
+      "banda_paga": 800,
+      "banda_exito_pct": 70,
+      "policia_exito_pct": 50,
+      "policia_sospecha": 6,
+      "inspector_multa": 300,
+      "inspector_soborno": 150,
+      "inspector_pillado_pct": 25,
+      "averia_precio": 250,
+      "averia_resta": 15,
+      "incendio_resta": 50,
+      "bomberos_precio": 600,
+      "rival_resta": 15,
+      "rival_dias": 7,
+      "rival_publicidad": 400,
+      "record_bono": 200,
+      "pedido_bono": 350,
+      "famoso_prestigio": 2,
+      "ladron_prestigio": 1,
+      "susto_fama": 2,
+      "taller_piezas_mecanico": 2,
+      "repartidores": [
+        "Repartos La Marina",
+        "Transportes Hermanos Cuesta",
+        "Mensajería El Faro",
+        "Distribuciones Costa Brava"
+      ],
+      "frases_parte": [
+        "En {local}: {c} clientes y {v} ventas."
+      ],
+      "frases_parte_agotado": [
+        "Se ha acabado: {lista}."
+      ],
+      "frases_parte_quejas": [
+        "{q} quejas por lo que faltaba."
+      ],
+      "frases_parte_elogios": [
+        "{e} clientes salen encantados."
+      ],
+      "frases_sin_genero": [
+        "Un cliente pide {seccion} y se va sin nada: no queda.",
+        "«¿No os queda {seccion}?». Se va refunfuñando."
+      ],
+      "frases_encargo": [
+        "Encargas género por {euros}. Lo trae {empresa} en unas {horas} horas."
+      ],
+      "frases_encargo_urgente": [
+        "Encargas género urgente por {euros}. {empresa} lo trae en menos de una hora."
+      ],
+      "frases_reparto_llega": [
+        "Llega la furgoneta de {empresa}: descargan las cajas y los estantes de {local} quedan llenos."
+      ],
+      "frases_reparto_lejos": [
+        "{empresa} ha dejado el género en {local}: los estantes vuelven a estar llenos."
+      ],
+      "frases_repone_solo": [
+        "En {local} se acababa {seccion}: tu encargado ha pedido más con el dinero de la caja, {euros}."
+      ],
+      "frases_llama": [
+        "Te llama {quien}, de {local}:"
+      ],
+      "frases_decide": [
+        "En el móvil, Avisos de tus negocios, para decidir."
+      ],
+      "frases_genero": [
+        "«Jefe, se nos ha acabado {seccion} y la gente se va sin ello. ¿Pido más?»"
+      ],
+      "frases_ladron": [
+        "«Hemos pillado a alguien llevándose cosas sin pagar. ¿Qué hacemos con él?»"
+      ],
+      "frases_bronca": [
+        "«Hay un cliente montando un escándalo en la caja y no hay quien lo calme.»"
+      ],
+      "frases_inspector": [
+        "«Ha venido un inspector de consumo y dice que algo no está en regla.»"
+      ],
+      "frases_averia": [
+        "«Se ha estropeado la cámara frigorífica y hay que arreglarla.»",
+        "«La persiana no baja y la caja registradora hace cosas raras.»"
+      ],
+      "frases_enfermo": [
+        "«Me he puesto malo y hoy no puedo ir. Lo siento mucho.»"
+      ],
+      "frases_incendio": [
+        "«¡Ha prendido algo en el almacén! ¡Sale humo por todas partes!»"
+      ],
+      "frases_banda": [
+        "«Hay unos tipos de {banda} en la puerta preguntando por el dueño, y no vienen de buenas. ¡Ven rápido o manda a alguien!»"
+      ],
+      "frases_rival": [
+        "«Han abierto otro igual a dos calles y nos están quitando clientes.»"
+      ],
+      "frases_record": [
+        "«¡Día récord! No hemos parado ni un minuto.» Te ingresan {euros} de más."
+      ],
+      "frases_pedido": [
+        "«Nos han hecho un pedido grande para una celebración.» Son {euros} de más."
+      ],
+      "frases_famoso": [
+        "«¡Ha entrado alguien famoso y se ha hecho una foto en la puerta!» Se habla bien de {local}."
+      ],
+      "frases_resuelto_banda": [
+        "Los tuyos se plantan en {local} y los de {banda} se van por donde han venido."
+      ],
+      "frases_fallo_banda": [
+        "Los tuyos llegan tarde a {local}: los de {banda} siguen rondando."
+      ],
+      "frases_pagado_banda": [
+        "Pagas {euros} y los de {banda} dejan en paz {local}. Por ahora."
+      ],
+      "frases_policia_bien": [
+        "Una patrulla pasa por {local} y los de {banda} se esfuman."
+      ],
+      "frases_policia_mal": [
+        "La policía llega a {local}, no ve a nadie y se queda mirando más de la cuenta."
+      ],
+      "frases_caduca": [
+        "Nadie ha decidido a tiempo en {local}: {que}."
+      ]
+    }
   ]
 }

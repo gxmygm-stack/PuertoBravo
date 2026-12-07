@@ -212,6 +212,10 @@ POR_DEFECTO = {
     "ninera": "suave",             # la niñera y la guardería: suave | normal | no (ninera.py, issue 114)
     "ropa_hijos": True,            # ropa para tus hijos en las tiendas de ropa (ropa_hijos.py, issue 114)
     "banda_heridos": "noqueados",  # los tuyos reciben en los tiroteos: noqueados | realista | no (banda_heridos.py, foro 1047)
+    "clientela_negocios": "viva",  # la clientela de tus negocios: viva | sencilla (sin sonidos) | no (clientela.py, 1.8.6, issue 134)
+    "reparto_negocios": "repartidor",   # el género que encargas: repartidor | al_momento
+    "llamadas_plantilla": "todas",      # llamadas de tu plantilla: todas | urgentes | no
+    "clientela_repone": "pregunta",     # cuando se acaba el género: pregunta | solo (repone tu encargado) | nadie
     "averias_locales": True,       # averías en tus casas y negocios (desgaste.py)
     "mercado_vivo": True,          # vender mucho de lo mismo baja su precio, y la bolsa nota tus compras (mercado_vivo.py)
     "bolsa_ritmo": "normal",       # cuánto se mueve la bolsa: normal | tranquila | loca (mercado_vivo.py)
@@ -636,6 +640,10 @@ OPCIONES = {
     "ritmo_experiencia": ["normal", "lento", "rapido"],
     "desgaste_armas": ["suave", "realista", "no"],
     "banda_heridos": ["noqueados", "realista", "no"],
+    "clientela_negocios": ["viva", "sencilla", "no"],
+    "reparto_negocios": ["repartidor", "al_momento"],
+    "llamadas_plantilla": ["todas", "urgentes", "no"],
+    "clientela_repone": ["pregunta", "solo", "nadie"],
     "ninera": ["suave", "normal", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
     "autoguardado_minutos": ["no", "10", "20", "30"],

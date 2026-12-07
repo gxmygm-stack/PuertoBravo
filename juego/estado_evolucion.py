@@ -109,3 +109,17 @@ class EstadoNegocios(Estado):
 class EstadoMundoAbierto(Estado):
     """j.mundo_abierto (mundo_abierto.py): las localidades que ya se han abierto."""
     CAMPOS = (("abiertas", "ma_abiertas", []),)
+
+
+class EstadoClientela(Estado):
+    """j.clientela (clientela.py, 1.8.6): los clientes y las ventas de hoy, los repartos en camino y los avisos de tu plantilla."""
+    CAMPOS = (("hoy", "cl_hoy", {}),                 # {id del negocio: {"c": clientes, "v": ventas, "p": perdidas, "agot": [secciones], "q", "e"}}
+              ("parte", "cl_parte", []),             # el parte de ayer, frase a frase
+              ("avisos", "cl_avisos", []),           # lo que espera tu respuesta: [{"local", "tipo", "hasta", "texto", ...}]
+              ("repartos", "cl_repartos", []),       # [{"local", "llenar": {sección: cuántas}, "llega": minuto, "empresa"}]
+              ("averias", "cl_averias", []),         # los negocios con una avería sin arreglar
+              ("incendio", "cl_incendio", []),       # los que han tenido un incendio hoy
+              ("rival", "cl_rival", {}),             # {id del negocio: hasta qué día le quita clientes un rival}
+              ("llamadas_hoy", "cl_llamadas_hoy", 0),
+              ("ultima", "cl_ultima", None),         # el último minuto del juego en que se contaron los clientes
+              ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
