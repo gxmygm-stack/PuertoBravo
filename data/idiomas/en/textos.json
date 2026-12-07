@@ -2811,6 +2811,8 @@
 "Alquileres de los pisos de {edificio}: {euros} euros de {n}.": "Rent from the flats in {edificio}: {euros} euros from {n}.",
 "Alquileres: {euros} euros de {n}.": "Rent: {euros} euros from {n}.",
 "Alquiláis una lancha y salís despacio. {n} quiere llevar el timón, y le dejas.": "You rent a boat and set off slowly. {n} wants to take the helm, and you let them.",
+"Alquimia": "Alchemy",
+"Alquimia: todos los sonidos del juego hechos con el Generador de Sonidos Extendidos: la física del pack Modelado físico con un acabado nuevo, más sonidos de su catálogo propio donde el anterior iba por descripción. Pack extendido: disparos, explosiones, truenos, sirenas y claxon oídos de lejos y desde dentro de un local, tres tomas de los sonidos que más se repiten y el pitido de oídos tras un estallido.": "Alchemy: all the sounds of the game made with the Extended Sound Generator: the physics of the Physical modelling pack with a new finish, plus sounds from its own catalogue where the previous one went by description. Extended pack: gunshots, explosions, thunder, sirens and horns heard from far away and from inside a venue, three takes of the most repeated sounds and ear ringing after a blast.",
 "Alt": "Alt",
 "Alt+{upper} abre dos menús de la barra: «{v}» y «{titulo}».": "Alt+{upper} opens two menus in the bar: \"{v}\" and \"{titulo}\".",
 "Alt+{upper} está repetido: {origen} y {origen2}.": "Alt+{upper} is duplicated: {origen} and {origen2}.",

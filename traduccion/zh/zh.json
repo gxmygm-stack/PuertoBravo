@@ -2815,6 +2815,8 @@
 "Alquileres de los pisos de {edificio}: {euros} euros de {n}.": "{edificio}的公寓租金：{n}套共{euros}欧元。",
 "Alquileres: {euros} euros de {n}.": "租金收入：来自{n}的{euros}欧元。",
 "Alquiláis una lancha y salís despacio. {n} quiere llevar el timón, y le dejas.": "你们租了条快艇缓缓出海。{n}想掌舵，你便让给了对方。",
+"Alquimia": "炼金术",
+"Alquimia: todos los sonidos del juego hechos con el Generador de Sonidos Extendidos: la física del pack Modelado físico con un acabado nuevo, más sonidos de su catálogo propio donde el anterior iba por descripción. Pack extendido: disparos, explosiones, truenos, sirenas y claxon oídos de lejos y desde dentro de un local, tres tomas de los sonidos que más se repiten y el pitido de oídos tras un estallido.": "炼金术：游戏的全部音效都用「扩展音效生成器」制作：采用物理建模音效包的物理模型并重新打磨，原先按描述生成的地方改用生成器自带目录中的音效。扩展包：从远处和从室内听到的枪声、爆炸、雷声、警笛和喇叭，最常重复音效的三种录制，以及爆炸后的耳鸣。",
 "Alt": "Alt 键",
 "Alt+{upper} abre dos menús de la barra: «{v}» y «{titulo}».": "Alt+{upper}同时对应菜单栏中的两个菜单：“{v}”和“{titulo}”。",
 "Alt+{upper} está repetido: {origen} y {origen2}.": "Alt+{upper}快捷键重复：{origen}与{origen2}。",

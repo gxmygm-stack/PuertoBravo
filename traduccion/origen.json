@@ -8865,6 +8865,12 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"Alquimia": [
+"componentes_extra/sonidos_alquimia/pack/pack.json"
+],
+"Alquimia: todos los sonidos del juego hechos con el Generador de Sonidos Extendidos: la física del pack Modelado físico con un acabado nuevo, más sonidos de su catálogo propio donde el anterior iba por descripción. Pack extendido: disparos, explosiones, truenos, sirenas y claxon oídos de lejos y desde dentro de un local, tres tomas de los sonidos que más se repiten y el pitido de oídos tras un estallido.": [
+"componentes_extra/sonidos_alquimia/pack/pack.json"
+],
 "Alt": [
 "juego/aprender_teclas.py",
 "editor/accesibilidad/revision_teclado.py",
