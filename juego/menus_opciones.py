@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -611,6 +611,7 @@ def opciones(app, abrir=True, construir=False):
                   tr("Con el vuelo real. Con sí, cada aparato tiene su depósito; el juego avisa en la reserva, y si se acaba, el motor se para y planeas. Se reposta aterrizado en un helipuerto, un aeropuerto o un aeródromo, con Intro, "
                   "en Repostar; en tu hangar; o desde el móvil, en Mis vehículos, donde te lo traen. Las gasolineras no sirven para lo que vuela. "
                   "Con no, el depósito no se gasta nunca, y sigues pilotando igual: despegue, altura, aterrizaje y travesías. Lo único que quita el pilotaje es el vuelo real."), depende="vuelo_real"),
+            *vehiculos_mas.opciones(si_no),      # marchas, carga, firme, suciedad, localizador, maletero y ancla (1.8.6, issue 143)
         ], tr("Cómo caminas y cómo conduces.")),
         seccion(tr("Orientación y avisos"), [
             *novatos.opciones(lista_p, si_no),      # preguntar antes de robar y pregúntale al juego (1.8.5, foro 1023)

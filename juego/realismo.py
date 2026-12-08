@@ -264,6 +264,7 @@ class Realismo:
             self.multar((tr('exceso de velocidad muy grave, a {int} por hora donde el límite es {int2}') if grave else
                          tr('exceso de velocidad, a {int} por hora donde el límite es {int2}')).format(int=(kmh), int2=(int(aj('limite_ciudad')))),
                         aj("multa_velocidad") * (2 if grave else 1), aj("puntos_velocidad") * (2 if grave else 1))
+            self.sis.vehiculos_mas.registro()                         # a veces miran el maletero (vehiculos_mas.py, issue 143)
 
     def carne_txt(self):
         if not self.normas_activas():

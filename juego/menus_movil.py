@@ -271,6 +271,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.metas.opciones_movil(Opcion),                   # tus metas de vida y los resúmenes (metas.py, issue 141)
                  *p.sis.familia_prota.opciones_movil(Opcion),           # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
                  *p.sis.oficios.opciones_movil(Opcion),                 # trabajos turbios sin sitio fijo (oficios_jugados.py, issue 143)
+                 *p.sis.vehiculos_mas.opciones_movil(Opcion),           # la marcha, el localizador, el ancla (vehiculos_mas.py, issue 143)
                  *p.sis.bajos_fondos.opciones_movil(Opcion),            # la clínica clandestina, condenas por otro e infiltrados (bajos_fondos.py, issue 143)
                  *p.sis.robo_casas.opciones_movil(Opcion),              # robar en una casa (robo_casas.py, issue 143)              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)
                  Opcion(tr("Misiones disponibles"), misiones, ayuda=tr("Las misiones que puedes hacer ahora, con dónde empieza cada una. Intro marca el sitio en el GPS.")),

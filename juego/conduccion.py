@@ -670,7 +670,7 @@ class Conduccion:
             return
         if self.chofer_tecla(k):                                 # conduce tu chófer: las teclas de conducir no hacen nada
             return
-        if self.crucero_tecla(k, mayus):                         # con la velocidad fija, Mayúsculas flechas la cambian (ayudas_juego.py)
+        if self.crucero_tecla(k, mayus) or self.sis.vehiculos_mas.tecla(k, mayus):      # la velocidad fija (ayudas_juego.py) o el cambio manual (vehiculos_mas.py)
             return
         if k in (pygame.K_LEFT, pygame.K_RIGHT) and self.modo_asistido():
             g = 1 if k == pygame.K_RIGHT else -1
@@ -972,7 +972,7 @@ class Conduccion:
         Es el tope al conducir tú y el objetivo del piloto cuando va a toda velocidad."""
         from . import sistemas
         return (v.modelo["vel_max"] * self.factor_averia_velocidad(v) * sistemas.factor_velocidad(v)
-                * (0.55 + 0.45 * min(1.0, v.salud / (0.5 * v.salud_max))) * (1 + 0.01 * self.nivel("conduccion") + self.sis.habilidades.extra("velocidad")) * self.factor_nitro(v) * self.sis.desgaste.factor_vel(v))
+                * (0.55 + 0.45 * min(1.0, v.salud / (0.5 * v.salud_max))) * (1 + 0.01 * self.nivel("conduccion") + self.sis.habilidades.extra("velocidad")) * self.factor_nitro(v) * self.sis.desgaste.factor_vel(v) * self.sis.vehiculos_mas.factor_vel(v))
 
     # --------------------------------------------------------- conducir
     def conducir(self, dt):
@@ -1010,7 +1010,7 @@ class Conduccion:
                 self.son("motor_seco", cat="interfaz")
                 self.decir(tr("El motor no arranca: no queda combustible."))
         elif pygame.K_UP in t:
-            v.vel += mo["acel"] * sistemas.factor_aceleracion(v) * dt * (2.5 if v.vel < 0 else 1.0)
+            v.vel += mo["acel"] * sistemas.factor_aceleracion(v) * self.sis.vehiculos_mas.factor_acel(v) * dt * (2.5 if v.vel < 0 else 1.0)
         elif pygame.K_DOWN in t:
             if v.vel > 0.3:
                 v.vel = max(0.0, v.vel - freno * dt)
