@@ -5547,6 +5547,9 @@
 "Aceptar el reto a navaja de {n}, {apodo}: {e} de apuesta": [
 "juego/duelos.py"
 ],
+"Aceptar el sobre": [
+"data/datos/misiones_historias.json"
+],
 "Aceptar el trato": [
 "data/datos/inquilinos.json"
 ],
@@ -5809,6 +5812,9 @@
 ],
 "Acompaña a tus pasos con zapatos de vestir, mocasines, tacones, botines o zuecos: un taconeo seco.": [
 "juego/catalogo_sonidos.py"
+],
+"Acompaña al Sastre desde El Ancla Oxidada hasta la Taberna La Sirena, sin perderle.": [
+"data/datos/misiones_historias.json"
 ],
 "Acompaña al abogado Montalvo desde el Hotel Miramar hasta la estación de tren de Puerto Bravo.": [
 "data/mods/rocaviva.json"
@@ -6613,6 +6619,9 @@
 ],
 "Ahora el trabajo. Esta mañana unos hombres que no son de aquí se han llevado mi camión del hielo de la Lonja. Debajo del hielo iba whisky del bueno.": [
 "data/mods/new_calder.json"
+],
+"Ahora entiendo por qué los cargamentos salían torcidos. Gracias. Te debo una.": [
+"data/datos/misiones_historias.json"
 ],
 "Ahora eres de la banda. Cuando la detengan, tú caes con ellos.": [
 "data/datos/evolucion.json"
@@ -12041,6 +12050,9 @@
 "Así que tú eres quien ha dejado a mis muchachos tirados en la puerta del Jardín de Limones. Siéntate, que no muerdo los martes.": [
 "data/mods/new_calder.json"
 ],
+"Así que tú eres quien le arregla los recados a El Chispas. Siéntate, que de pie se te nota la cárcel.": [
+"data/datos/misiones_historias.json"
+],
 "Así que tú eres quien se ha quedado con nosotros. Mi hija dice que eres de fiar. Mi hija dice muchas cosas, y casi todas las apunta en un libro.": [
 "data/mods/new_calder.json"
 ],
@@ -12714,6 +12726,9 @@
 "Avisa {a} minutos antes; se ven {b} días": [
 "editor/esquema_agenda_ayudas.py"
 ],
+"Avisar a Tito para que se marche": [
+"data/datos/misiones_historias.json"
+],
 "Avisar a un agente": [
 "data/datos/vida.json"
 ],
@@ -13053,6 +13068,9 @@
 ],
 "Ay, ya tengo unos cuantos, pero los llevo bien.": [
 "juego/respuestas_datos1.py"
+],
+"Ayer fui a ver a tu padre. Le llevé flores y le conté lo que has hecho. Ve tú también, que hace mucho que no le hablas.": [
+"data/datos/misiones_historias.json"
 ],
 "Ayer hice lentejas para un regimiento. Llevo tres días comiendo lentejas.": [
 "juego/respuestas_datos1.py"
@@ -14431,6 +14449,9 @@
 ],
 "Belmonte y yo nos tratamos de tú.": [
 "juego/respuestas_datos1.py"
+],
+"Belmonte ya no manda en Puerto Bravo. En La Gaviota, tu tía Encarna tiene algo que decirte, y la ciudad sigue su vida.": [
+"data/datos/misiones_historias.json"
 ],
 "Belmonte ya no manda en la ciudad. Le cuentas a la lápida que por fin has vuelto a casa, y por primera vez en mucho tiempo, te lo crees.": [
 "data/datos/museos.json"
@@ -16954,6 +16975,9 @@
 "Caja de los sueldos": [
 "data/datos/misiones_extra2.json"
 ],
+"Caja de lubinas": [
+"data/datos/misiones_historias.json"
+],
 "Caja de metal precioso y maquinaria de precisión. Hace falta mucha mano.": [
 "data/datos/joyeria.json"
 ],
@@ -18951,6 +18975,9 @@
 ],
 "Cartera de Casilda": [
 "data/datos/misiones_honrada.json"
+],
+"Cartera de piel": [
+"data/datos/misiones_historias.json"
 ],
 "Carteristas entre el gentío": [
 "editor/esquema_mundo_cuenta.py",
@@ -21215,6 +21242,9 @@
 ],
 "Cobras ya y entras en la cárcel en su lugar. Te queda el antecedente.": [
 "juego/bajos_fondos.py"
+],
+"Cobras ya. Los pescadores seguirán vendiendo a mitad de precio.": [
+"data/datos/misiones_historias.json"
 ],
 "Cobras {euros} euros: {motivo}.": [
 "juego/social_red.py",
@@ -27344,8 +27374,14 @@
 "Controles desde el nivel {a}, pinchos desde el {b}, perros desde el {e}": [
 "editor/esquema_policia.py"
 ],
+"Contárselo a La Morena": [
+"data/datos/misiones_historias.json"
+],
 "Contárselo a Matilde y llevar las pruebas a la inspectora": [
 "data/datos/misiones_honrada.json"
+],
+"Contárselo a la subastadora": [
+"data/datos/misiones_historias.json"
 ],
 "Contárselo todo": [
 "juego/menus_iglesia.py"
@@ -28391,6 +28427,9 @@
 "Cuando una llamada llega a la policía": [
 "editor/esquema_caos.py"
 ],
+"Cuando uno levanta la mano, el otro se toca la gorra y se calla. Al acabar, se reparten las cajas en el aparcamiento.": [
+"data/datos/misiones_historias.json"
+],
 "Cuando va al juez": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -28472,6 +28511,9 @@
 ],
 "Cuarenta años bajé a La Encantada, y te digo que esa mina está cerrada. Pues anoche había luces en la bocamina.": [
 "data/mods/penas_altas.json"
+],
+"Cuarenta años en este espigón, y es la primera vez que el mar me echa.": [
+"data/datos/misiones_historias.json"
 ],
 "Cuarenta años. Mi Ezequiel no mandó a nadie a morir. Ahora lo sabe toda la sierra. Con eso me basta.": [
 "data/mods/rocaviva.json"
@@ -30645,6 +30687,13 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
 "data/datos/personajes.json",
 "data/mods/el_diablo.json",
 "data/mods/new_calder.json",
@@ -33447,6 +33496,9 @@
 "Dejaste {v} en {nombre}, {v2}. Te espera allí.": [
 "juego/partida.py"
 ],
+"Deje las cañas, Tomás. Agárrese a mí y no se suelte.": [
+"data/datos/misiones_historias.json"
+],
 "Dejáis la regla escrita en la caja para quien vuelva a jugar.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -34315,6 +34367,9 @@
 "Desde aquí, una cita acerca menos, en el trabajo rindes menos y vendes menos coches.": [
 "editor/esquema.py"
 ],
+"Desde arriba, Puerto Bravo parece pequeña. Las luces se encienden calle a calle, como cada noche.": [
+"data/datos/misiones_historias.json"
+],
 "Desde cualquier vehículo, de tierra, de agua o de aire, puedes usar con Control también las armas cuerpo a cuerpo, el lanzallamas, el extintor y las minas. La I elige el arma y la Q fija el objetivo.": [
 "data/datos/trucos.json"
 ],
@@ -34912,6 +34967,12 @@
 "juego/reconquista.py",
 "data/datos/vida.json"
 ],
+"Después de todo": [
+"data/datos/misiones_historias.json"
+],
+"Después de todo, la historia era solo el principio. Lo demás lo escribes tú.": [
+"data/datos/misiones_historias.json"
+],
 "Después de una fantasía que le encanta": [
 "editor/esquema_noches.py"
 ],
@@ -35258,6 +35319,9 @@
 "Devuelve al 100 por ciento todos los sonidos de esta lista. Los demás no se tocan.": [
 "juego/menus_ajustes.py"
 ],
+"Devuelve al Sastre a El Ancla Oxidada. Ahora va medio ciego bajo las vendas: no corras.": [
+"data/datos/misiones_historias.json"
+],
 "Devuelve la caja a Radio Taxi Luna.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -35421,6 +35485,9 @@
 "Dice que no": [
 "editor/esquema_social_foro.py"
 ],
+"Dice que no vio nada, pero le tiemblan las manos.": [
+"data/datos/misiones_historias.json"
+],
 "Dice que no, con la policía detrás": [
 "editor/esquema_social_foro.py"
 ],
@@ -35463,6 +35530,9 @@
 ],
 "Dicen cosas. Unas buenas y otras no tanto.": [
 "juego/respuestas_datos2.py"
+],
+"Dicen en el hospital que se pondrá bien. Que lo único que tiene roto es el orgullo.": [
+"data/datos/misiones_historias.json"
 ],
 "Dicen que aquí cayó el gordo el año que cerró la mina.": [
 "data/mods/rocaviva.json"
@@ -36479,6 +36549,9 @@
 ],
 "Dos compañeros discuten por los turnos del fin de semana y los dos te miran a ti.": [
 "data/datos/vida.json"
+],
+"Dos compradores. Nunca pujan el uno contra el otro, y el pescado se queda en la mitad de lo que vale.": [
+"data/datos/misiones_historias.json"
 ],
 "Dos cortes secos y el racimo que cae en el cubo.": [
 "juego/catalogo_sonidos.py"
@@ -39069,6 +39142,14 @@
 ],
 "El Ribereño te ha llevado hasta su guarida. Recupera la caja.": [
 "data/mods/rocaviva.json"
+],
+"El Sastre": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
 ],
 "El Sordo": [
 "data/mods/isla_de_los_vientos.json"
@@ -42172,6 +42253,9 @@
 "El hombre rubio se aleja. Pell vuelve a la fiesta con una sonrisa de cartel electoral. Nadie más ha oído nada. Nadie, salvo tú.": [
 "data/mods/new_calder.json"
 ],
+"El hombre se palpa el bolsillo y grita. Despista a la policía antes de volver con La Urraca.": [
+"data/datos/misiones_historias.json"
+],
 "El horario de la cárcel": [
 "editor/esquema_justicia.py"
 ],
@@ -44318,6 +44402,9 @@
 "El que se siente apartado acaba buscando otra mesa. Te lo dije. Ahora no hay tiempo de llorarlo: la Cala, corre.": [
 "data/mods/new_calder.json"
 ],
+"El que sobra": [
+"data/datos/misiones_historias.json"
+],
 "El que suena con la H al volante.": [
 "editor/esquema_vehiculos.py"
 ],
@@ -45070,8 +45157,14 @@
 "El taxi te deja en {nombre} por {coste} euros. Son las {hora_txt}.": [
 "juego/menus_movil.py"
 ],
+"El taxista": [
+"data/datos/misiones_historias.json"
+],
 "El taxista de hoy conducía como en las películas. Llegué con el corazón en la boca.": [
 "data/datos/vida_protagonista.json"
+],
+"El taxista dice la verdad": [
+"data/datos/misiones_historias.json"
 ],
 "El taxista te da conversación por el camino: «{rumor}»": [
 "juego/rumores.py",
@@ -45613,6 +45706,13 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"El viejo Tomás": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
+"El viejo Tomás se ha quedado en el espigón con sus cañas, como cada tarde. A su edad no oye ni el mar que se le echa encima.": [
+"data/datos/misiones_historias.json"
+],
 "El viejo local del sindicato: carteles de huelgas antiguas, una cafetera que no se apaga y un salón de actos donde se decide todo a mano alzada. Aquí está Severino Lasa.": [
 "data/mods/rocaviva.json"
 ],
@@ -45627,6 +45727,9 @@
 ],
 "El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda.": [
 "juego/catalogo_sonidos.py"
+],
+"El viento trae el ruido del puerto: una grúa, una sirena de barco, gaviotas. La ciudad no se para por nadie.": [
+"data/datos/misiones_historias.json"
 ],
 "El viento y el francotirador": [
 "juego/heridas.py"
@@ -46199,6 +46302,9 @@
 ],
 "Ella anota todo con una sonrisa y te dice que te llamarán. No lo harán.": [
 "data/datos/evolucion.json"
+],
+"Ella decide. En el muelle se sabrá que no se te escapa nada.": [
+"data/datos/misiones_historias.json"
 ],
 "Ella se lo cuenta a todo el que pasa. La cola empieza a disolverse y el encargado sale a ver qué pasa.": [
 "data/datos/evolucion.json"
@@ -46880,6 +46986,9 @@
 "En Cala Brava, por la carretera de la costa, un viejo capitán busca tripulación.": [
 "data/datos/misiones_extra.json"
 ],
+"En El Ancla Oxidada, un falsificador al que busca media comisaría necesita llegar entero a una clínica que no sale en ninguna guía.": [
+"data/datos/misiones_historias.json"
+],
 "En El Ancla. Pues ya sé con quién tengo que hablar. Gracias.": [
 "data/mods/costa_dorada.json"
 ],
@@ -47173,6 +47282,9 @@
 ],
 "En el Centro Español suena una gaita desafinada y huele a empanada de bonito. Hay gente de Puerto Bravo, de Galicia, de Asturias y de Cádiz.": [
 "data/mods/new_calder.json"
+],
+"En el Mercado Central me guardan una caja. Tráemela antes de que se siente a la mesa.": [
+"data/datos/misiones_historias.json"
 ],
 "En el Museo del Mar, {quien} lleva un buen rato delante del cuadro de un naufragio, con los brazos cruzados.": [
 "data/datos/vida_cotidiana.json"
@@ -48243,6 +48355,9 @@
 "En la cola de la noria, un turista lleva la cartera asomando del bolsillo de atrás. A su lado, un hombre con chaqueta gris no deja de mirar a todas partes. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"En la cola del autobús se para. Un roce y la cartera cae al suelo, entre la gente: recógela con Intro antes de que se dé cuenta.": [
+"data/datos/misiones_historias.json"
+],
 "En la colina hay unos chavales con motos, Los Vigías. Vigilan los chalés por cuatro perras y saben quién entra y quién sale de cada casa.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -48333,6 +48448,9 @@
 "En la lonja de San Lucero ya no se paga a nadie por descargar. Doña Remedios preside la junta del mercado y te guarda siempre el primer plato. De Los Lagartos queda una pintada medio borrada.": [
 "data/datos/misiones_extra2.json"
 ],
+"En la lonja de pescado, la subastadora cree que dos compradores se ponen de acuerdo para hundir el precio a los pescadores.": [
+"data/datos/misiones_historias.json"
+],
 "En la lonja os dan {e} por lo pescado.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -48389,6 +48507,9 @@
 ],
 "En la más baja no baja nadie.": [
 "editor/esquema_estadio_universidad.py"
+],
+"En la nave 7 del muelle de carga, la jefa de una cuadrilla de estibadores sabe que uno de los suyos habla con la policía. No sabe cuál.": [
+"data/datos/misiones_historias.json"
 ],
 "En la nevera": [
 "editor/esquema.py"
@@ -48463,6 +48584,9 @@
 ],
 "En la plaza Mayor hay un músico callejero y un corro de gente escuchando. ¿Cuál es tu plan?": [
 "data/datos/evolucion.json"
+],
+"En la plaza Mayor, una carterista con muchos años de oficio quiere ver si tienes los dedos que dicen.": [
+"data/datos/misiones_historias.json"
 ],
 "En la primera no cuenta. Sin valor, se sacan de la carretera.": [
 "editor/esquema_tren.py"
@@ -50300,6 +50424,10 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
 "data/datos/ocio_mesa.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
@@ -50849,6 +50977,9 @@
 ],
 "Entra un señor que ya ha visitado todos los concesionarios de la comarca.": [
 "data/datos/vida.json"
+],
+"Entra un temporal en la bahía. En el espigón se ha quedado un pescador viejo, y la patrona del puerto no tiene a nadie más a quien pedírselo.": [
+"data/datos/misiones_historias.json"
 ],
 "Entra un tipo con una chaqueta demasiado grande para el calor que hace.": [
 "data/datos/vida.json"
@@ -53307,6 +53438,9 @@
 "Eso ya lo tienes puesto.": [
 "juego/sistemas.py"
 ],
+"Eso, en su idioma, es casi un abrazo. Toma, te lo has ganado.": [
+"data/datos/misiones_historias.json"
+],
 "Espacio": [
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -53699,6 +53833,9 @@
 ],
 "Esta noche atraca en la Cala del Contrabando la Gaviota Negra, una goleta de la Cofradía de Puerto Bravo. Trae ron en latas de sardinas.": [
 "data/mods/new_calder.json"
+],
+"Esta noche cena aquí la crítica de El Muelle. La que cerró dos restaurantes con una sola columna.": [
+"data/datos/misiones_historias.json"
 ],
 "Esta noche cenan aquí las tres familias de la ciudad. Una tregua, un brindis, una foto para el periódico. La paz es buena para los negocios.": [
 "data/mods/new_calder.json"
@@ -54931,6 +55068,9 @@
 ],
 "Están en el Ayuntamiento de Puerto Bravo.": [
 "juego/menus_justicia.py"
+],
+"Están en la playa sacando barcas del agua. Corre, que las olas ya saltan por encima del muro.": [
+"data/datos/misiones_historias.json"
 ],
 "Están en {b}.": [
 "juego/menus_crimen.py"
@@ -60765,6 +60905,9 @@
 "Ha grabado su disco": [
 "data/datos/social_foro.json"
 ],
+"Ha gritado, sí. Pero no te ha visto la cara, y eso es lo que cuenta.": [
+"data/datos/misiones_historias.json"
+],
 "Ha hecho el viaje a Japón de su vida": [
 "juego/suenos.py",
 "data/datos/social_foro.json"
@@ -60934,6 +61077,9 @@
 ],
 "Habla con las frases de": [
 "editor/esquema.py"
+],
+"Habla con los tres testigos: el Mercado Central, la estación de autobuses y el quiosco junto a la Taberna La Sirena, por ese orden, en siete minutos.": [
+"data/datos/misiones_historias.json"
 ],
 "Habla con quien está en un {lugar}.": [
 "juego/historia_mas.py"
@@ -61804,6 +61950,9 @@
 "Han pasado por la farmacia, por Paco y por la lavandería. Doscientos a la semana cada uno, «por si pasa algo». Dos han pagado.": [
 "data/datos/misiones_honrada.json"
 ],
+"Han pasado unas semanas desde la noche de la mansión. En La Gaviota ya no se baja la voz para hablar de Belmonte.": [
+"data/datos/misiones_historias.json"
+],
 "Han pasado {n} cosas esta noche. Las oyes en el móvil, en Parte de la noche.": [
 "juego/avisos_juego.py",
 "data/datos/evolucion.json"
@@ -62329,6 +62478,9 @@
 "juego/grabaciones.py",
 "data/datos/golpes_oficios.json"
 ],
+"Has visto el apaño. Uno de los compradores te ha visto a ti, y te ofrece un sobre por callarte. ¿Qué haces?": [
+"data/datos/misiones_historias.json"
+],
 "Has votado en las elecciones: el sobre que roza la ranura y cae dentro de la urna.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62615,6 +62767,9 @@
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
 ],
+"Hay negocios que levantar, una familia que te llama, oficios que aprender y metas que todavía no te has puesto. Y si un día tienes hijos, alguien a quien pasarle el testigo.": [
+"data/datos/misiones_historias.json"
+],
 "Hay niebla espesa: se ve muy poco.": [
 "juego/clima.py",
 "editor/esquema_mundo_cuenta.py",
@@ -62840,6 +62995,9 @@
 ],
 "Hay una cisterna llena en la desaladora, y un barrio entero esperando.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Hay una doctora que trabaja en el sótano de La Sirena. Te deja otra cara. Duele, cuesta caro y no pregunta.": [
+"data/datos/misiones_historias.json"
 ],
 "Hay una esquina de la alfombra que insiste en levantarse. {n} lleva un rato alisándola con el pie mientras tú hablas. Al terminar le preguntas qué ha oído. Te devuelve entera la frase que más te costó decir, hasta la pausa del medio. «La alfombra me da igual. Cuando me importa algo tengo que mover los pies.»": [
 "data/datos/relatos_privados.json"
@@ -63467,6 +63625,9 @@
 ],
 "Historias de Villaseca": [
 "data/datos/misiones_extra.json"
+],
+"Historias de la ciudad": [
+"data/datos/misiones_historias.json"
 ],
 "Historias de la sierra y más encargos": [
 "data/datos/misiones_extra2.json"
@@ -68662,6 +68823,13 @@
 "La Mina La Esperanza, en Monteferro. El trabajo más duro y mejor pagado de la comarca. Cuando la mina pasa a la cooperativa de los mineros, la nómina sube.": [
 "data/datos/vida.json"
 ],
+"La Morena": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
 "La N": [
 "juego/vuelo_pantalla.py"
 ],
@@ -68791,6 +68959,14 @@
 ],
 "La Universidad de San Lucero investiga por qué los estudiantes duermen tan poco.": [
 "juego/extras2.py"
+],
+"La Urraca": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
 ],
 "La X, de servicio con la grúa": [
 "editor/esquema_vehiculos_calle.py"
@@ -69918,6 +70094,18 @@
 "La chatarrería de los Herreros": [
 "data/datos/vida.json"
 ],
+"La chica conoce al conductor: es su primo. Lo cuenta llorando. La berlina gris aparece esa misma tarde.": [
+"data/datos/misiones_historias.json"
+],
+"La chica del quiosco": [
+"data/datos/misiones_historias.json"
+],
+"La chica del quiosco no levanta la vista del cambio. Las manos le tiemblan.": [
+"data/datos/misiones_historias.json"
+],
+"La chica del quiosco oculta algo": [
+"data/datos/misiones_historias.json"
+],
 "La churrera": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json",
@@ -70232,6 +70420,13 @@
 "La cruz está en la cala del sur de Isla Tortuga, junto al muelle.": [
 "data/datos/museos.json"
 ],
+"La crítica cena sola, despacio, y apunta algo en una libreta entre plato y plato. Rosendo no sale de la cocina.": [
+"data/datos/misiones_historias.json"
+],
+"La crítica de El Muelle": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
 "La crítica de El Muelle no ha tenido un buen día en tu restaurante.": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
@@ -70239,6 +70434,9 @@
 "La crítica de El Muelle pone tu restaurante por las nubes.": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
+],
+"La crítica más temida de El Muelle cena esta noche en el Sibarita, y al cocinero le falta lo único que no puede faltar: el pescado.": [
+"data/datos/misiones_historias.json"
 ],
 "La crónica": [
 "editor/esquema_mundo_cuenta.py"
@@ -70444,6 +70642,17 @@
 "La despensa": [
 "juego/menus_cocina.py"
 ],
+"La detective Salas": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
+"La detective Salas te pregunta qué crees. ¿A quién señalas?": [
+"data/datos/misiones_historias.json"
+],
 "La detención corriente son 8 horas.": [
 "editor/esquema.py"
 ],
@@ -70509,6 +70718,10 @@
 ],
 "La doble vida. Ciento cincuenta euros cada noche y el respeto de Los Calaveras. Si se sabe, se acabó el aprecio del barrio.": [
 "data/datos/misiones_honrada.json"
+],
+"La doctora": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
 ],
 "La doctora no repite tan pronto: vuelve el {dia}.": [
 "juego/bajos_fondos.py"
@@ -70774,6 +70987,9 @@
 ],
 "La familia del rehén pide una prueba de vida antes de pagar nada. ¿Qué haces?": [
 "data/datos/evolucion.json"
+],
+"La familia me paga a mí. Hay tres testigos: una pescadera del mercado, un taxista de la estación y la chica del quiosco del puerto.": [
+"data/datos/misiones_historias.json"
 ],
 "La familia no olvida.": [
 "data/mods/new_calder.json"
@@ -71625,6 +71841,9 @@
 "La lonja, donde al amanecer se subasta el pescado a gritos. Aquí te compran todo lo que pesques.": [
 "data/datos/ciudad.json"
 ],
+"La lubina sabía a mar de esta mañana. Hacía tiempo que no me pasaba en esta ciudad.": [
+"data/datos/misiones_historias.json"
+],
 "La luz": [
 "data/datos/estadio_universidad.json"
 ],
@@ -71963,6 +72182,9 @@
 ],
 "La mitad si te temen.": [
 "editor/esquema_familia_peligro.py"
+],
+"La mitad, y una lección gratis. Pegad[o|a] a él, sin prisa. La prisa es lo que ve la policía.": [
+"data/datos/misiones_historias.json"
 ],
 "La mochila está vacía": [
 "juego/mochila.py"
@@ -72363,6 +72585,14 @@
 "La pasas por encima": [
 "editor/esquema_vuelo.py"
 ],
+"La patrona Herminia": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
 "La patrulla la para en el puerto. La zona de baño vuelve a ser segura.": [
 "data/datos/evolucion.json"
 ],
@@ -72464,6 +72694,15 @@
 ],
 "La pesca y los juegos del casino, de la feria y del gimnasio.": [
 "juego/catalogo_sonidos.py"
+],
+"La pescadera": [
+"data/datos/misiones_historias.json"
+],
+"La pescadera dice la verdad": [
+"data/datos/misiones_historias.json"
+],
+"La pescadera recordó mal: vio otro coche, a otra hora. La chica mentía por miedo. El taxista era el único que miraba.": [
+"data/datos/misiones_historias.json"
 ],
 "La peña del fondo canta sin parar, con el bombo y una trompeta desafinada.": [
 "juego/estadio.py",
@@ -73590,6 +73829,16 @@
 ],
 "La subasta de la lonja. Hoy se paga a {f} veces": [
 "juego/pesca_mas.py"
+],
+"La subastadora": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
+"La subastadora los echa de la lonja delante de todos. Los pescadores aplauden.": [
+"data/datos/misiones_historias.json"
 ],
 "La subida a la presa": [
 "data/mods/rocaviva.json"
@@ -74832,6 +75081,9 @@
 ],
 "Las flores": [
 "editor/esquema_foro_183.py"
+],
+"Las flores de Encarna siguen frescas. En la lápida, el nombre de tu padre y una fecha que todavía duele.": [
+"data/datos/misiones_historias.json"
 ],
 "Las fotos de los restos de {n} helicópteros de la policía.": [
 "juego/justicia.py",
@@ -76729,6 +76981,9 @@
 ],
 "Le encuentras": [
 "editor/esquema_policia.py"
+],
+"Le encuentras en el bar y se lo dices al oído. Esa misma noche, Tito no duerme en la ciudad.": [
+"data/datos/misiones_historias.json"
 ],
 "Le enseñas a Lucia el mechero de plata. Ella sonríe por primera vez y te lleva a la mesa de su padre.": [
 "data/mods/new_calder.json"
@@ -78846,6 +79101,9 @@
 "Llega a tu taller el coche de otro jugador": [
 "editor/esquema_talleres.py"
 ],
+"Llega al Espigón de los pescadores antes de que el mar lo cubra. Tienes dos minutos y medio.": [
+"data/datos/misiones_historias.json"
+],
 "Llega al campo de girasoles y después al molino viejo antes de que prendan fuego: tres minutos y veinte segundos.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -79415,6 +79673,9 @@
 "Lleva además: {lista}.": [
 "juego/astillero.py"
 ],
+"Lleva al viejo Tomás hasta el Hospital General. Va empapado y tiembla: no le dejes atrás.": [
+"data/datos/misiones_historias.json"
+],
 "Lleva algo en el bolsillo": [
 "editor/esquema_mente_vida.py"
 ],
@@ -79573,6 +79834,9 @@
 ],
 "Lleva la caja al Almacén Siete.": [
 "data/datos/misiones.json"
+],
+"Lleva la caja al Restaurante Sibarita, antes de que llegue la crítica.": [
+"data/datos/misiones_historias.json"
 ],
 "Lleva la caja de libros al centro cívico.": [
 "data/datos/misiones_honrada.json"
@@ -80007,6 +80271,9 @@
 ],
 "Llevo una semana descargando ron con los de la Gaviota Negra aquí mismo. Esos del abrigo gris nos quieren echar de la Cala. A nosotros, que somos de Puerto Bravo.": [
 "data/mods/new_calder.json"
+],
+"Llevo veinte años cantando precios en esta lonja. Sé cuándo una subasta huele mal.": [
+"data/datos/misiones_historias.json"
 ],
 "Llevo veinte años jugando al mismo número. Algún día tocará.": [
 "juego/respuestas_datos2.py"
@@ -80687,6 +80954,9 @@
 "Lo dijo de broma, entre dos sorbos. Hoy no te parece tanta broma.": [
 "data/datos/museos.json"
 ],
+"Lo dijo la radio a mediodía: temporal del norte. Medio puerto ha amarrado a tiempo. El otro medio, no.": [
+"data/datos/misiones_historias.json"
+],
 "Lo echas al mar con la manguera para que se disuelva": [
 "data/datos/evolucion.json"
 ],
@@ -80859,6 +81129,9 @@
 ],
 "Lo has tomado. Aquí lo diriges, lo llevas en persona, lo defiendes y lo usas de tapadera.": [
 "juego/locales.py"
+],
+"Lo he hecho, papá. No como tú querías, pero lo he hecho.": [
+"data/datos/misiones_historias.json"
 ],
 "Lo hecho, hecho está. Ahora, mirar adelante.": [
 "juego/respuestas_datos2.py"
@@ -83391,6 +83664,9 @@
 ],
 "Lo que quieras, para la parroquia. Cuenta para tu prestigio, poco a poco, y para una penitencia de limosna o de devolver algo.": [
 "juego/menus_iglesia.py"
+],
+"Lo que quieras. Los muertos no preguntan.": [
+"data/datos/misiones_historias.json"
 ],
 "Lo que quita al rumor desmentirlo": [
 "editor/esquema_crimen_memoria.py"
@@ -86522,6 +86798,9 @@
 "Los pescadores amarran los barcos: el gasóleo les come el jornal.": [
 "data/datos/alcaldia.json"
 ],
+"Los pescadores cobrarán lo que es suyo. Los dos compradores no te lo van a agradecer.": [
+"data/datos/misiones_historias.json"
+],
 "Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.": [
 "juego/extras2.py",
 "juego/extras2.py"
@@ -86924,6 +87203,9 @@
 ],
 "Los temas de cada asignatura": [
 "editor/esquema_estadio_universidad.py"
+],
+"Los temporales y las catástrofes vienen en cuatro fases: aviso, golpe, rescate y reconstrucción. En cada una hay algo que puedes hacer por la ciudad.": [
+"data/datos/misiones_historias.json"
 ],
 "Los tengo a todos contra la pared. Nadie se mueve.": [
 "juego/golpes.py",
@@ -88133,6 +88415,9 @@
 "Manos de mecánic[o|a]": [
 "juego/extras2.py"
 ],
+"Manos ligeras": [
+"data/datos/misiones_historias.json"
+],
 "Manos rápidas": [
 "juego/extras2.py",
 "juego/vida.py"
@@ -88241,6 +88526,9 @@
 ],
 "Mar de Poniente": [
 "data/datos/mapas/mar.json"
+],
+"Mar de fondo": [
+"data/datos/misiones_historias.json"
 ],
 "Mar, río o lago. Solo pica en los puntos de pesca de esas aguas. Sin marcar ninguna, pica en cualquier sitio.": [
 "editor/esquema.py"
@@ -88951,6 +89239,9 @@
 ],
 "Mañana se paga la nómina entera, por primera vez desde el verano. Aquí no se te va a olvidar.": [
 "data/datos/misiones_extra3.json"
+],
+"Mañana toca recoger lo que el mar ha dejado y arreglar lo que ha roto. Eso también es trabajo de todos.": [
+"data/datos/misiones_historias.json"
 ],
 "Mañana vence el préstamo de {titulo}. Devuélvelo en la Biblioteca Municipal.": [
 "juego/biblioteca.py",
@@ -90986,6 +91277,9 @@
 "Mi caja. Bien. ¿Sabes una cosa? Los Calaveras no tienen dinero para estas armas. Alguien se las paga. Alguien con torre propia.": [
 "data/datos/misiones.json"
 ],
+"Mi cara está pegada en todas las comisarías de la costa. Ya no puedo ni comprar tabaco.": [
+"data/datos/misiones_historias.json"
+],
 "Mi cartera... Vacía. Bueno. Qué se le va a hacer. Al menos el carné.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -91759,6 +92053,9 @@
 ],
 "Mira a todos lados menos a ti. Eso que dice no es verdad.": [
 "data/datos/mente_vida.json"
+],
+"Mira al de la chaqueta clara, el del reloj de oro. Cada mañana cruza la plaza hasta la estación de autobuses con la cartera en el bolsillo de atrás.": [
+"data/datos/misiones_historias.json"
 ],
 "Mira el precinto: es de fábrica y lleva el sello de la empresa. Si marca de más, viene así de casa.": [
 "data/mods/bahia_del_ocaso.json"
@@ -94368,6 +94665,9 @@
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
 ],
+"Nadie me ha mirado dos veces. Hacía años que no me pasaba.": [
+"data/datos/misiones_historias.json"
+],
 "Nadie mira lo que echa cada uno.": [
 "juego/menus_iglesia.py"
 ],
@@ -94434,6 +94734,9 @@
 ],
 "Nadie sabrá de dónde salen, pero se acaba sabiendo. Ganas fama y ánimo.": [
 "data/datos/misiones_extra.json"
+],
+"Nadie sale herido, pero La Morena se queda sin respuesta y tú, con un secreto.": [
+"data/datos/misiones_historias.json"
 ],
 "Nadie se arriesga. Desde entonces, lo viejo se pone delante y lo nuevo detrás.": [
 "data/datos/evolucion.json"
@@ -94687,6 +94990,19 @@
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
@@ -96948,6 +97264,9 @@
 ],
 "No le pasa nada, pero el miedo le tiene en vela. Al menos está a salvo.": [
 "data/datos/evolucion.json"
+],
+"No le prometo nada. Lea el domingo.": [
+"data/datos/misiones_historias.json"
 ],
 "No le queda ni un palmo de pintura buena.": [
 "data/datos/talleres.json"
@@ -103928,6 +104247,9 @@
 "Pasa. Soy Fergus Kinnane. Me han dicho que dejaste a cuatro de mis muchachos sin peaje y a uno sin dientes. Hiciste bien.": [
 "data/mods/new_calder.json"
 ],
+"Pasa. Tú, no: tú esperas fuera y no tocas nada.": [
+"data/datos/misiones_historias.json"
+],
 "Pasada la medianoche, entre dos golpes de mar, se oyó una voz débil: «Punta Gris, Punta Gris, vemos la luz». Rosario se agarró a la mesa. Les fue cantando las rocas una a una, como quien guía a un ciego por su propia casa.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -104242,6 +104564,9 @@
 ],
 "Pase al hueco perfecto, y gol de tu equipo.": [
 "juego/deportes.py"
+],
+"Pase lo que pase, mañana a las seis se vuelve a subastar. El mar no espera a nadie.": [
+"data/datos/misiones_historias.json"
 ],
 "Pase privado. Luces bajas, música lenta y un baile solo para ti, a un palmo y sin tocar. Sales con el pulso acelerado.": [
 "juego/menus_adultos.py"
@@ -107901,6 +108226,9 @@
 "Por eso te doy granadas. Lánzalas con Espacio hacia el objetivo fijado. Y no te quedes cerca.": [
 "data/datos/misiones_extra.json"
 ],
+"Por eso te llamo a ti. Vigila la puerta de atrás de la comisaría del puerto. Si entra alguien de los míos, quiero saberlo.": [
+"data/datos/misiones_historias.json"
+],
 "Por eso te lo pido a ti y no voy yo. Cuando lo tengas, despista a la policía y llévalo al desguace, que allí le cambiamos hasta el nombre.": [
 "data/datos/misiones.json"
 ],
@@ -108185,6 +108513,9 @@
 ],
 "Porque queremos formar una familia": [
 "juego/menus_familia.py"
+],
+"Porque si me paran por el camino, prefiero que haya alguien al lado que sepa correr.": [
+"data/datos/misiones_historias.json"
 ],
 "Porque tenemos mucho cariño que dar": [
 "juego/menus_familia.py"
@@ -108991,6 +109322,9 @@
 ],
 "Pregúntale al juego con Mayúsculas F1": [
 "juego/novatos.py"
+],
+"Pregúntales. Uno dirá la verdad, otro recordará mal y otro mentirá. Siempre es así.": [
+"data/datos/misiones_historias.json"
 ],
 "Pregúntame qué se cuenta por ahí y te digo lo último.": [
 "juego/respuestas_datos2.py"
@@ -112105,6 +112439,9 @@
 "Puestos, del primero al más alto": [
 "editor/esquema_honrado.py"
 ],
+"Puja a puja": [
+"data/datos/misiones_historias.json"
+],
 "Pujan {euros}.": [
 "juego/pesca_mas.py"
 ],
@@ -113469,6 +113806,9 @@
 "Quimera Doce": [
 "data/datos/vehiculos.json"
 ],
+"Quince días sin espejos. Y tú, apréndete el camino. Si un día te hace falta, me mandas un mensaje desde el móvil. Pero no vengas dos veces seguidas: no repito tan pronto.": [
+"data/datos/misiones_historias.json"
+],
 "Quinta": [
 "juego/vehiculos_mas.py"
 ],
@@ -114352,6 +114692,9 @@
 ],
 "Quédate de [interventor|interventora] junto a la mesa y escucha el recuento. Si alguien mete un sobre de más, lo oirás.": [
 "data/datos/misiones_urna.json"
+],
+"Quédate entre las cajas y mira bien, sin que te vean. Yo tengo que seguir cantando.": [
+"data/datos/misiones_historias.json"
 ],
 "Quédate junto al ayuntamiento durante el recuento y escucha. Cuando oigas pasos que se acercan, quédate quiet[o|a] o agáchate con la X.": [
 "data/datos/misiones_urna.json"
@@ -117756,6 +118099,9 @@
 "juego/volante.py",
 "data/datos/accesibilidad.json"
 ],
+"Rojo no. Gris oscuro, una berlina. Lo sé porque se me cruzó en la parada y tuve que frenar.": [
+"data/datos/misiones_historias.json"
+],
 "Rol": [
 "juego/menus_enlinea.py"
 ],
@@ -117957,6 +118303,13 @@
 ],
 "Rosario llevaba treinta años subiendo los ciento doce escalones del faro de Punta Gris. Los contaba sin querer, como quien reza, y en el ciento doce siempre se paraba a mirar el mar antes de encender la luz.": [
 "data/datos/estadio_universidad.json"
+],
+"Rosendo, el cocinero": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
 ],
 "Rosi, la de las fiestas": [
 "juego/tactica.py",
@@ -118775,6 +119128,9 @@
 "Salas": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"Salas apunta, sin mucha fe. Dos días después, el coche rojo resulta ser de un panadero que estaba en otra ciudad.": [
+"data/datos/misiones_historias.json"
 ],
 "Salas de los museos": [
 "editor/esquema_museos.py"
@@ -121367,6 +121723,9 @@
 ],
 "Se lo cuentas a tu manera, con más gracia que la audioguía. {n} se ríe.": [
 "juego/menus_museo.py"
+],
+"Se lo cuentas todo. La Morena no dice nada; solo apaga el cigarro despacio.": [
+"data/datos/misiones_historias.json"
 ],
 "Se lo das ahora, si te llega. Cuanto más, más os acerca. Una vez al día.": [
 "juego/convivencia.py"
@@ -124885,6 +125244,9 @@
 "Si pagas, no hay redada. Si llega la medianoche sin pagar, una redada te cuesta el tributo de un día de todos tus barrios.": [
 "juego/sistemas.py"
 ],
+"Si pescas, en la lonja puedes subastar tu captura en lugar de venderla de una vez. Cada día se paga distinto, y las pujas suben o se paran.": [
+"data/datos/misiones_historias.json"
+],
 "Si pierdes un barrio. Deja de pagarte, pasa a ser de la banda que te lo quitó, y si te quedas sin ninguno, tu banda se queda sin sitio. Se puede volver a conquistar igual que la primera vez.": [
 "juego/menus_extra.py"
 ],
@@ -125082,6 +125444,9 @@
 ],
 "Si te gusta pescar, en el espigón pican bien al atardecer.": [
 "juego/respuestas_datos1.py"
+],
+"Si te ha gustado el oficio, en el móvil, en Trabajos turbios, hay más como este: carterista, estafas, falsificaciones. Todo cobrado en negro, y todo con su riesgo.": [
+"data/datos/misiones_historias.json"
 ],
 "Si te han dejado, que les den. Hay más peces en el mar.": [
 "juego/respuestas_datos2.py"
@@ -125338,6 +125703,9 @@
 ],
 "Sigue al chófer cuando salga a buscarle el coche. Quiero saber con quién se sienta mi padre y qué firma.": [
 "data/mods/new_calder.json"
+],
+"Sigue al hombre del reloj de oro sin que te descubra. Guíate por el sonido de sus pasos; la tecla O te dice a cuánto va.": [
+"data/datos/misiones_historias.json"
 ],
 "Sigue al rato, más tranquila. La entrevista es honesta y ella se siente respetada.": [
 "data/datos/evolucion.json"
@@ -126297,6 +126665,9 @@
 "Siéntate. El cordero es de nuestros pastos, y el vino de nuestras viñas. Todo lo que ves en esta mesa es nuestro, y quiero que sigas viéndolo.": [
 "data/mods/rocaviva.json"
 ],
+"Siéntate. Hoy no hay recados, ni favores, ni nadie a quien perseguir.": [
+"data/datos/misiones_historias.json"
+],
 "Siéntate. Me llaman El Diablo. No por lo que hago: porque nunca aviso.": [
 "data/mods/el_diablo.json"
 ],
@@ -127177,6 +127548,9 @@
 "Somos pocos, pero bien avenidos.": [
 "juego/respuestas_datos1.py"
 ],
+"Somos seis. A cinco los conozco desde niños. El sexto es Tito, que llegó en primavera y paga las rondas con billetes nuevos.": [
+"data/datos/misiones_historias.json"
+],
 "Son cuatro, pero hacen ruido por cuarenta.": [
 "juego/respuestas_datos1.py"
 ],
@@ -127559,6 +127933,9 @@
 "Sospecha si el local esconde algo y llamas a la policía": [
 "editor/esquema_evolucion.py"
 ],
+"Sospechar no es saber.": [
+"data/datos/misiones_historias.json"
+],
 "Sospechas apendicitis: ayunas, pruebas y aviso al cirujano": [
 "data/datos/evolucion.json"
 ],
@@ -127930,6 +128307,9 @@
 ],
 "Sube al Faro Viejo, al noreste del pueblo, y mira el candado.": [
 "data/mods/costa_dorada.json"
+],
+"Sube al Mirador de la Bahía.": [
+"data/datos/misiones_historias.json"
 ],
 "Sube al Platino GT de Belmonte, aparcado frente al casino.": [
 "data/datos/misiones.json"
@@ -131389,6 +131769,9 @@
 "Te guardas el libro dentro del abrigo. Isaac y Callery se miran, y por una vez están de acuerdo en algo: no te van a perdonar.": [
 "data/mods/new_calder.json"
 ],
+"Te guardas el sobre. La subastadora te mira desde el estrado y no dice nada.": [
+"data/datos/misiones_historias.json"
+],
 "Te guardas las llaves. Remedios se levanta de la mesa sin terminar el café.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -134661,6 +135044,9 @@
 "Tienes activado el modo de guerra de barrios en la calle: los barrios no se conquistan desde el móvil. Ve al barrio y planta cara a la banda allí: vienen a por ti en oleadas, cada una más dura, y tu banda acude a ayudarte. Si ganas, el barrio te paga {precio} euros cada medianoche.": [
 "juego/menus_extra.py"
 ],
+"Tienes buen ojo. Si algún día quieres colgar tu propia placa, la licencia de detective se pide en la comisaría.": [
+"data/datos/misiones_historias.json"
+],
 "Tienes cogido el {p} de {c}.": [
 "juego/mesa_ajedrez.py"
 ],
@@ -135408,6 +135794,9 @@
 "Tiroteo entre bandas: los vecinos no se atreven a salir.": [
 "data/datos/vida_protagonista.json"
 ],
+"Tito sale por la puerta de atrás de la comisaría con un sobre bajo el brazo. Mira a los dos lados y se va silbando.": [
+"data/datos/misiones_historias.json"
+],
 "Titubea, se pone rojo y se marcha. La cola aplaude por lo bajo; nadie quiere problemas.": [
 "data/datos/evolucion.json"
 ],
@@ -136076,6 +136465,9 @@
 ],
 "Toma. Es una remachadora de astillero. Le hemos hecho unos arreglos.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Toma. Y lo que has visto en ese sótano, olvídalo antes que yo.": [
+"data/datos/misiones_historias.json"
 ],
 "Tomar algo en el bar: {e}": [
 "juego/espectaculos.py"
@@ -137185,6 +137577,9 @@
 "Tres candidatos": [
 "data/datos/misiones_urna.json"
 ],
+"Tres cargamentos seguidos, y las tres veces la policía esperando en el muelle. Alguien de los míos canta.": [
+"data/datos/misiones_historias.json"
+],
 "Tres carriles y todo viene de frente: oye por dónde y cámbiate de carril.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -137351,6 +137746,9 @@
 ],
 "Tres tratos que propones tú: devolverles un barrio tuyo a cambio de dinero, comprarles uno sin pegar un tiro, o cobrarles un tributo diario por dejarles estar. Lo que contestan depende de tu fuerza y de cómo te lleves con ellos, y no es igual cada día.": [
 "juego/menus_extra.py"
+],
+"Tres versiones": [
+"data/datos/misiones_historias.json"
 ],
 "Tres válvulas, una noche y toda la ciudad mirando.": [
 "data/mods/bahia_del_ocaso.json"
@@ -138360,6 +138758,9 @@
 ],
 "Tu mejor medalla en cada reto de las escuelas.": [
 "juego/menus_lugar.py"
+],
+"Tu mitad. Y un consejo: esto no se hace dos veces en la misma plaza el mismo día.": [
+"data/datos/misiones_historias.json"
 ],
 "Tu mote como jefe, de hasta treinta letras: los de tu banda te llaman así, y quien se une a ella también. Vacío, te llaman por tu nombre.": [
 "juego/sistemas.py"
@@ -140650,6 +141051,12 @@
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
 ],
+"Un coche rojo y alto. Lo vio desde el puesto, a cincuenta metros.": [
+"data/datos/misiones_historias.json"
+],
+"Un coche rojo, grande, de esos altos. Iba muy deprisa. Lo vi desde el puesto, clarísimo.": [
+"data/datos/misiones_historias.json"
+],
 "Un coche sin distintivos lleva rato parado cerca, con el motor encendido. Te están mirando.": [
 "data/datos/crimen_memoria.json"
 ],
@@ -142533,6 +142940,9 @@
 "Un reloj que no se atrasa ni un segundo en cien mil años. Lo pone en hora una señal de radio.": [
 "data/datos/museos.json"
 ],
+"Un repartidor atropellado en la calle de la Sal. El coche no paró. La policía lo tiene en un cajón.": [
+"data/datos/misiones_historias.json"
+],
 "Un repartidor con prisa": [
 "data/datos/talleres.json"
 ],
@@ -143556,6 +143966,9 @@
 "Una banda rompe la tregua": [
 "editor/esquema.py"
 ],
+"Una banda se pudre desde dentro. Si un día tienes la tuya y crece, la policía también intentará colarte a alguien: las pistas llegan al móvil, y hay que señalar al que es, no al que parece.": [
+"data/datos/misiones_historias.json"
+],
 "Una banda te ha quitado un barrio: una campana grave y notas que bajan.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -143600,6 +144013,12 @@
 ],
 "Una berlina cómoda y equilibrada.": [
 "data/datos/vehiculos.json"
+],
+"Una berlina gris con el faro roto, en un taller de La Colina. El dueño confiesa antes de que Salas termine la pregunta.": [
+"data/datos/misiones_historias.json"
+],
+"Una berlina gris. Se le cruzó de cerca.": [
+"data/datos/misiones_historias.json"
 ],
 "Una berlina negra de cuatro puertas con estribos, faros redondos y una bocina que suena a pato. El coche de todo el mundo en 1929.": [
 "data/mods/new_calder.json"
@@ -143735,6 +144154,9 @@
 "Una camilla en un sótano que huele a lejía. Al despertar, la cara te arde bajo las vendas. Cuando te las quiten, nadie te va a reconocer.": [
 "juego/bajos_fondos.py"
 ],
+"Una camilla, una lámpara que zumba y un olor a lejía que se mete en la garganta. Una hora después, el Sastre sale con la cara vendada y los ojos de otro.": [
+"data/datos/misiones_historias.json"
+],
 "Una camioneta blanca con botellas que tintinean. Lleva leche por la mañana y otra cosa por la noche. Con la tecla J haces el reparto.": [
 "data/mods/new_calder.json"
 ],
@@ -143790,6 +144212,9 @@
 ],
 "Una capa suave que acompaña a cada paso, no otro paso.": [
 "editor/esquema_acustica.py"
+],
+"Una cara que no es la mía": [
+"data/datos/misiones_historias.json"
 ],
 "Una caracola con un cordel. No sirve para nada, pero da conversación.": [
 "data/mods/costa_dorada.json"
@@ -144091,6 +144516,9 @@
 ],
 "Una despedida de las que se cuentan: música, disfraces, brindis y alguna promesa que nadie va a cumplir.": [
 "juego/adultos_ciudad.py"
+],
+"Una detective privada busca a quien atropelló a un repartidor y se dio a la fuga. Hay tres testigos, y cada uno vio una cosa distinta.": [
+"data/datos/misiones_historias.json"
 ],
 "Una detención": [
 "juego/reserva_policia.py",
@@ -144896,6 +145324,9 @@
 ],
 "Una mercancía": [
 "editor/esquema_servidor_social.py"
+],
+"Una mesa para la crítica": [
+"data/datos/misiones_historias.json"
 ],
 "Una mesa y los libros de cuentas. Aquí se trata.": [
 "juego/sistemas.py"
@@ -148984,6 +149415,9 @@
 "Ve a la comisaría central y sigue al sargento sin que te descubra cuando salga de servicio. Guíate por sus pasos.": [
 "data/mods/new_calder.json"
 ],
+"Ve a la comisaría del puerto y vigila la puerta de atrás, sin que te vean. Cuando oigas pasos que se acercan, quédate quiet[o|a] o agáchate con la X.": [
+"data/datos/misiones_historias.json"
+],
 "Ve a la escombrera vieja y acaba con los de la galería tres.": [
 "data/mods/penas_altas.json"
 ],
@@ -149078,6 +149512,9 @@
 "Ve al Casino Belmonte y llega hasta la puerta, a pie.": [
 "data/mods/el_diablo.json"
 ],
+"Ve al Cementerio de la Alameda, a la tumba de tu padre.": [
+"data/datos/misiones_historias.json"
+],
 "Ve al Centro Español de New Calder, en el Barrio de los Bravos. Las tres familias esperan en la sala de baile.": [
 "data/mods/new_calder.json"
 ],
@@ -149098,6 +149535,9 @@
 ],
 "Ve al Hotel Miramar y recoge el maletín de documentos.": [
 "data/datos/misiones.json"
+],
+"Ve al Mercado Central y recoge la caja de lubinas. Tienes cuatro minutos.": [
+"data/datos/misiones_historias.json"
 ],
 "Ve al Mercado Central.": [
 "data/datos/misiones_honrada.json"
@@ -150557,6 +150997,9 @@
 "Vigila la sede sin que te vean. Luego, si puedes, quédate con lo que saquen.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Vigila la subasta desde cerca, sin que te vean los compradores. Cuando oigas pasos que se acercan, quédate quiet[o|a] o agáchate con la X.": [
+"data/datos/misiones_historias.json"
+],
 "Vigila la terraza del Club de campo de Ashford sin que te vean. Cuando oigas pasos, quédate quiet[o|a] o agáchate con la X.": [
 "data/mods/new_calder.json"
 ],
@@ -151710,6 +152153,9 @@
 "Vuelve a la Farmacia del Mercado.": [
 "data/mods/costa_dorada.json"
 ],
+"Vuelve a la Fuente de los Delfines, en la plaza Mayor.": [
+"data/datos/misiones_historias.json"
+],
 "Vuelve a la Luna Llena antes de que abran las puertas.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -152512,6 +152958,9 @@
 ],
 "Y el pagaré de Remedios volvió por correo, sin cobrar, con una línea escrita detrás: de ti no quiero nada, ni siquiera lo que me debes.": [
 "data/mods/new_calder.json"
+],
+"Y el proveedor me ha dejado tirado. Sin lubina no hay menú, y sin menú no hay restaurante.": [
+"data/datos/misiones_historias.json"
 ],
 "Y en bares, discotecas, el casino y el salón recreativo": [
 "editor/esquema_evolucion.py"
@@ -153511,6 +153960,9 @@
 "Ya sabes pilotar. En los helipuertos puedes coger un helicóptero o pagar un vuelo, y en Autos San Lucero los venden.": [
 "data/datos/misiones_extra2.json"
 ],
+"Ya sabes quién es el chivato. La Morena espera en la nave. ¿Qué haces?": [
+"data/datos/misiones_historias.json"
+],
 "Ya sabes todo lo que se puede saber desde fuera.": [
 "juego/robo_casas.py"
 ],
@@ -154108,6 +154560,9 @@
 ],
 "Yo no veo películas. Las vivo.": [
 "juego/respuestas_datos2.py"
+],
+"Yo no vi nada. Bueno, un coche, como todos. Estaba cobrando.": [
+"data/datos/misiones_historias.json"
 ],
 "Yo no voy detrás de nadie.": [
 "juego/respuestas_datos2.py"
@@ -158305,6 +158760,10 @@
 "el Saltamontes": [
 "data/datos/vida.json"
 ],
+"el Sastre": [
+"data/datos/misiones_historias.json",
+"data/datos/misiones_historias.json"
+],
 "el Solar del Centro": [
 "data/datos/constructor.json"
 ],
@@ -159126,6 +159585,9 @@
 "el hombre del anillo antiguo": [
 "juego/esquiva.py"
 ],
+"el hombre del reloj de oro": [
+"data/datos/misiones_historias.json"
+],
 "el horario ampliado del ocio": [
 "data/datos/alcaldia.json"
 ],
@@ -159818,6 +160280,9 @@
 ],
 "el viejo Matías": [
 "data/datos/vida.json"
+],
+"el viejo Tomás": [
+"data/datos/misiones_historias.json"
 ],
 "el volante le tiembla a partir de cierta velocidad": [
 "data/datos/vida.json"
@@ -186706,6 +187171,9 @@
 "¿Quitar «{n}»? Cuesta ánimo y te sube el estrés": [
 "juego/menus_mente_vida.py"
 ],
+"¿Quién anda ahí? No veo nada con tanta agua.": [
+"data/datos/misiones_historias.json"
+],
 "¿Quién donó el cofre?": [
 "data/datos/museos.json"
 ],
@@ -187158,11 +187626,17 @@
 "¿Y lo mío, agente? Yo también salgo en ese libro, en alguna página.": [
 "data/mods/new_calder.json"
 ],
+"¿Y los de rescate?": [
+"data/datos/misiones_historias.json"
+],
 "¿Y para qué quiere un trompetista una canción de piano que no puede tocar?": [
 "data/mods/new_calder.json"
 ],
 "¿Y para qué quieres saberlo?": [
 "juego/respuestas_datos1.py"
+],
+"¿Y por qué no vas tú solo?": [
+"data/datos/misiones_historias.json"
 ],
 "¿Y quieres que entre yo sol[o|a] ahí?": [
 "data/datos/misiones.json"
@@ -187170,8 +187644,14 @@
 "¿Y quién manda a los Ribereños?": [
 "data/mods/rocaviva.json"
 ],
+"¿Y qué gano yo con eso?": [
+"data/datos/misiones_historias.json"
+],
 "¿Y qué haces?": [
 "data/mods/el_diablo.json"
+],
+"¿Y qué le digo?": [
+"data/datos/misiones_historias.json"
 ],
 "¿Y si me oyen?": [
 "data/mods/rocaviva.json"
