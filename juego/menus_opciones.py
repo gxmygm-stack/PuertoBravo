@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -781,6 +781,7 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("La calle: gente, policía y bandas"), [
             si_no("sucesos", tr("Sucesos callejeros al azar"), tr("Atracos, pandilleros y maletines perdidos que aparecen de vez en cuando por la calle.")),
             *robo_casas.opciones(si_no),                 # robar en casas con sigilo y de oído (issue 143)
+            *bajos_fondos.opciones(si_no),               # cara nueva, condena por otro, recursos, cárcel e infiltrados (issue 143)
             dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
                        None, tr("Qué sucesos callejeros salen"), "sucesos"),

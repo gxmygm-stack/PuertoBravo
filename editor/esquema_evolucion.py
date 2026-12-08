@@ -3,7 +3,7 @@ joyas que llevas puestas (juego/joyas_puestas.py), el armero de tu banda (arsena
 modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un ascenso (ascensos.py) y los intereses del
 banco (banco_intereses.py)."""
 from juego.i18n import tr
-from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
+from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
 
 
@@ -278,6 +278,27 @@ _NUMEROS["robo_casas"] = {
     "metros": (tr("Metros de la casa para vigilarla o entrar"), "", 1, 100), "botin_calma": (tr("Botín al registrar con calma, en veces"), "", 0, 10),
     "botin_prisa": (tr("Botín al registrar deprisa, en veces"), "", 0, 10), "perista_pct": (tr("Lo que te da el perista, por ciento"), _PCT, 0, 100),
     "fama": (tr("Fama en la calle por un robo"), "", 0, 10)}
+_NUMEROS["bajos_fondos"] = {
+    "cara_precio": (tr("Precio de una cara nueva"), "", 0, 1000000), "cara_salud": (tr("Salud que se pierde con la operación"), "", 0, 100),
+    "cara_animo": (tr("Ánimo que se pierde con la operación"), "", 0, 100), "cara_dias": (tr("Días hasta poder repetir"), "", 1, 3650),
+    "oferta_pct": (tr("Probabilidad de una oferta de cumplir condena por otro cada día"), _PCT, 0, 100),
+    "oferta_dias_min": (tr("Días de esa condena, como poco"), "", 1, 3650), "oferta_dias_max": (tr("Y como mucho"), "", 1, 3650),
+    "oferta_por_dia": (tr("Lo que pagan por cada día"), "", 0, 100000), "oferta_caduca": (tr("Días para decidirlo"), "", 1, 30),
+    "oferta_fama": (tr("Fama en la calle por aceptarla"), "", 0, 10),
+    "recurso_precio": (tr("Lo que cuesta recurrir"), "", 0, 1000000), "recurso_dias": (tr("Días hasta la respuesta"), "", 1, 365),
+    "recurso_pct": (tr("Probabilidad de que te rebajen la condena"), _PCT, 0, 100), "recurso_rebaja": (tr("Cuánto la rebajan, por ciento"), _PCT, 0, 100),
+    "soborno_precio": (tr("Lo que cuesta comprar a un funcionario"), "", 0, 1000000),
+    "trapicheo_min": (tr("Lo que se gana trapicheando, como poco"), "", 0, 100000), "trapicheo_max": (tr("Y como mucho"), "", 0, 100000),
+    "trapicheo_guardia": (tr("Ganancia con un funcionario comprado, en veces"), "", 0, 10),
+    "pillado_pct": (tr("Probabilidad de que te pillen trapicheando"), _PCT, 0, 100), "pillado_guardia_pct": (tr("Y con un funcionario comprado"), _PCT, 0, 100),
+    "pillado_conducta": (tr("Conducta que baja si te pillan"), "", 0, 100), "motin_pct": (tr("Probabilidad de un motín cada día"), _PCT, 0, 100),
+    "motin_conducta": (tr("Conducta que baja si te unes"), "", 0, 100), "motin_salud": (tr("Salud que pierdes si te unes"), "", 0, 100),
+    "motin_dias": (tr("Días de condena de más"), "", 0, 365), "motin_dias_pct": (tr("Probabilidad de que te los sumen"), _PCT, 0, 100),
+    "ayudar_conducta": (tr("Conducta que sube si ayudas a los funcionarios"), "", 0, 100),
+    "infiltrado_pct": (tr("Probabilidad de que te cuelen un infiltrado cada día"), _PCT, 0, 100), "infiltrado_banda": (tr("Gente en la banda para que pase"), "", 1, 100),
+    "infiltrado_dias": (tr("Días hasta la redada si no lo encuentras"), "", 1, 365), "pista_pct": (tr("Probabilidad de una pista cada día"), _PCT, 0, 100),
+    "investigar_precio": (tr("Lo que cuesta que alguien investigue"), "", 0, 1000000), "redada_busqueda": (tr("Búsqueda tras la redada"), "", 0, 5),
+    "acierto_fama": (tr("Fama en la calle al dar con él"), "", 0, 10), "error_lealtad": (tr("Lealtad que pierde a quien señalas sin razón"), "", 0, 100)}
 _NUMEROS["negocios_mas"] = {
     "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
     "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
@@ -327,7 +348,7 @@ _LISTAS = {
 _MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
-            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas}
+            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos}
 _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
@@ -350,7 +371,7 @@ _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), 
             "oficios_jugados_aj": tr("Los oficios que se juegan: números y frases"),
             "deportes": tr("Deportes que juegas tú: fútbol, surf y caballo"), "metas_aj": tr("Metas de vida y resumen: números y frases"),
             "alquileres": tr("Alquileres: precios y frases"), "familia_prota_aj": tr("Tu familia: números y frases"),
-            "robo_casas": tr("Robar en casas: ruido, botín y frases")}
+            "robo_casas": tr("Robar en casas: ruido, botín y frases"), "bajos_fondos": tr("Los bajos fondos: cara nueva, condenas por otro, recursos, cárcel e infiltrados")}
 
 
 def _campos(seccion):
@@ -381,7 +402,16 @@ ESQUEMAS["enfermedad"] = {"titulo": tr("Enfermedad"), "resumen": lambda d: d.get
     c("sonido", tr("Sonido del síntoma"), "texto", tr("Uno de los sonidos del juego: tos, dolor..."))]}
 ESQUEMAS["opcion_oficio"] = {"titulo": tr("Respuesta de un caso"), "resumen": lambda d: d.get("t", "?"), "campos": [
     c("t", tr("Lo que haces"), req=True), c("nota", tr("Cómo sale"), "opcion", ops=[("bien", tr("bien")), ("regular", tr("regular")), ("mal", tr("mal"))], req=True),
-    c("r", tr("Lo que pasa"), "largo", req=True)]}
+    c("r", tr("Lo que pasa"), "largo", req=True),
+    c("efectos", tr("Lo que trae"), "objeto", tr("Solo en los trabajos turbios: búsqueda, fama, antecedente..."), sub="efectos_oficio")]}
+ESQUEMAS["efectos_oficio"] = {"titulo": tr("Lo que trae una respuesta"), "resumen": lambda d: ", ".join(f"{k} {v}" for k, v in d.items()) or tr("nada"), "campos": [
+    c("busqueda", tr("Búsqueda de la policía que sube"), "entero", minimo=0, maximo=5, defecto=0),
+    c("fama", tr("Fama en la calle"), "entero", minimo=-5, maximo=5, defecto=0),
+    c("prestigio", tr("Prestigio"), "entero", minimo=-5, maximo=5, defecto=0),
+    c("animo", tr("Ánimo"), "entero", minimo=-30, maximo=30, defecto=0),
+    c("salud", tr("Salud que se pierde"), "entero", minimo=-100, maximo=0, defecto=0),
+    c("antecedente", tr("Antecedente que queda"), "texto", tr("El delito, corto: hurto, estafa... Vacío: ninguno.")),
+    c("gravedad", tr("Gravedad del antecedente"), "entero", minimo=1, maximo=3, defecto=1)]}
 ESQUEMAS["caso_oficio"] = {"titulo": tr("Caso de un oficio"), "resumen": lambda d: d.get("texto", "?")[:60], "campos": [
     c("texto", tr("La situación y la pregunta"), "largo", req=True), c("sonido", tr("Sonido"), "texto", tr("Uno de los sonidos del juego, o vacío.")),
     c("opciones", tr("Respuestas"), "lista", tr("Tres: una bien, una regular y una mal. El juego las desordena."), sub="opcion_oficio", req=True)]}
@@ -394,6 +424,12 @@ ESQUEMAS["oficio_jugado"] = {"titulo": tr("Oficio que se juega"), "resumen": lam
     c("requisito_nivel", tr("De nivel"), "entero", minimo=1, maximo=10, defecto=1, grupo=tr("Requisitos")),
     c("requisito_oficio", tr("Requisito: jornadas bien hechas de otro oficio"), "texto", tr("Su identificador. Vacío: no hace falta."), grupo=tr("Requisitos")),
     c("requisito_jornadas", tr("Cuántas"), "entero", minimo=1, maximo=1000, defecto=1, grupo=tr("Requisitos")),
+    c("turbio", tr("Es un trabajo turbio"), "si_no", tr("Sale con la opción Trabajos turbios, cobra en negro y da fama en la calle."), grupo=tr("Turbio")),
+    c("movil", tr("Se hace desde el móvil"), "si_no", tr("Sin sitio fijo: sale en el móvil, en Trabajos turbios."), grupo=tr("Turbio")),
+    c("requiere_objeto", tr("Requisito: llevar este objeto"), "texto", tr("Su identificador: portatil, ganzua... Vacío: no hace falta."), grupo=tr("Requisitos")),
+    c("objeto_txt", tr("Cómo se dice ese objeto"), "texto", tr("Con su artículo: un portátil."), grupo=tr("Requisitos")),
+    c("hora_desde", tr("Solo desde esta hora"), "entero", tr("Igual que la de hasta: a cualquier hora."), minimo=0, maximo=23, defecto=0, grupo=tr("Requisitos")),
+    c("hora_hasta", tr("Hasta esta hora"), "entero", minimo=0, maximo=23, defecto=0, grupo=tr("Requisitos")),
     c("paga", tr("Paga por caso bien hecho"), "entero", minimo=0, maximo=100000, defecto=30), c("horas", tr("Horas de la jornada"), "entero", minimo=1, maximo=24, defecto=6),
     c("casos_jornada", tr("Casos por jornada"), "entero", minimo=1, maximo=20, defecto=4), c("sonido", tr("Sonido al empezar"), "texto"),
     c("intro", tr("Lo que se dice al empezar"), "largo"),
@@ -561,7 +597,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("metas_aj", _TITULOS["metas_aj"], "ajuste_metas_aj"), ("metas_vida", tr("Las metas de vida"), "meta_vida"), ("alquileres", _TITULOS["alquileres"], "ajuste_alquileres"),
              ("familia_prota_aj", _TITULOS["familia_prota_aj"], "ajuste_familia_prota_aj"), ("familia_protagonista", tr("Tu familia: cada miembro"), "miembro_familia"),
              ("reglas", tr("Reglas del mundo: cuándo, si, qué pasa"), "regla"),
-             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
+             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
              ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras")]
 
 

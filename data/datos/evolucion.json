@@ -4737,6 +4737,3349 @@
           ]
         }
       ]
+    },
+    {
+      "id": "carterista",
+      "nombre": "carterista",
+      "nombre_f": "carterista",
+      "lugares": [
+        "plaza_mayor",
+        "puerto_bravo_tren",
+        "sl_mercado",
+        "noria"
+      ],
+      "tipos": [],
+      "paga": 40,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "multitud",
+      "intro": "Te mezclas con la gente, las manos en los bolsillos y la mirada perdida. En el gentío nadie se fija en nadie, y de eso vives.",
+      "turbio": true,
+      "casos": [
+        {
+          "texto": "En la cola de la noria, un turista lleva la cartera asomando del bolsillo de atrás. A su lado, un hombre con chaqueta gris no deja de mirar a todas partes. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Te alejas: el de la chaqueta gris tiene pinta de policía de paisano",
+              "nota": "bien",
+              "r": "Al rato ves al de gris enseñar una placa a otro listillo. Hoy no era tu día con ese turista, pero sí con tu libertad.",
+              "efectos": {}
+            },
+            {
+              "t": "Vas a por la cartera igualmente, rápido",
+              "nota": "mal",
+              "r": "La mano de la chaqueta gris te agarra la muñeca. Sales corriendo y te libras por poco, pero ya tienen tu cara.",
+              "efectos": {
+                "busqueda": 2,
+                "fama": -1,
+                "antecedente": "hurto",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Esperas a que la cola avance y lo intentas en la bajada",
+              "nota": "regular",
+              "r": "Consigues unos billetes, pero el de gris te ha mirado dos veces. Mejor cambiar de zona un tiempo.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "En la estación de tren anuncian un retraso y la gente se arremolina frente al panel. ¿Cómo aprovechas el lío?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Te quedas al margen, eliges a alguien distraído y no tienes prisa",
+              "nota": "bien",
+              "r": "Una señora con prisa por llamar a su hija ni nota que su monedero cambia de dueño. Paciencia de pescador.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Te metes en el centro del barullo a tocar todo lo que puedas",
+              "nota": "mal",
+              "r": "Tantas manos a la vez llaman la atención. Un chaval grita «¡ladrón!» y tienes que saltar al andén.",
+              "efectos": {
+                "busqueda": 2,
+                "animo": -3
+              }
+            },
+            {
+              "t": "Pruebas con dos bolsillos seguidos y te vas",
+              "nota": "regular",
+              "r": "Uno sale bien y el otro solo tenía pañuelos. Al menos no te has quedado a ver el espectáculo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un niño del mercado de San Lucero te ha visto meter la mano en un bolso. Te mira con los ojos muy abiertos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le guiñas un ojo y te pierdes entre los puestos sin correr",
+              "nota": "bien",
+              "r": "El niño duda, se encoge de hombros y vuelve a mirar los caramelos. Correr te habría delatado.",
+              "efectos": {}
+            },
+            {
+              "t": "Le das un billete para que se calle",
+              "nota": "regular",
+              "r": "El niño lo coge, pero se lo cuenta a su madre al volver a casa. Alguien en el mercado ya te conoce de vista.",
+              "efectos": {
+                "fama": -1
+              }
+            },
+            {
+              "t": "Le dices en voz baja que si habla, se va a enterar",
+              "nota": "mal",
+              "r": "El niño rompe a llorar y la gente se gira. Asustar a un crío no es de profesionales, y en la calle se comenta.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2,
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Abres una cartera que acabas de levantar y dentro hay un carné, una foto de familia y una receta médica. Poco dinero. ¿Qué haces con ella?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te quedas el dinero y la tiras entera en un buzón, para que vuelva a su dueño",
+              "nota": "bien",
+              "r": "Alguien la devolverá con los papeles. Tienes tus códigos, y en la calle eso se respeta.",
+              "efectos": {
+                "fama": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Te lo quedas todo, a ver si los papeles valen algo",
+              "nota": "mal",
+              "r": "Los papeles queman en el bolsillo y no los quiere nadie. Encima, si te paran, te pillan con la prueba.",
+              "efectos": {
+                "busqueda": 1,
+                "animo": -2
+              }
+            },
+            {
+              "t": "Coges el dinero y la dejas en un banco de la plaza",
+              "nota": "regular",
+              "r": "Puede que alguien la encuentre, puede que no. No es lo peor que has hecho hoy.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "En la plaza Mayor hay un músico callejero y un corro de gente escuchando. ¿Cuál es tu plan?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Aplaudes como uno más y trabajas cuando todos aplauden",
+              "nota": "bien",
+              "r": "Cuando la gente tiene las manos ocupadas, no cuida los bolsillos. Te llevas un buen pellizco sin un solo grito.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Le quitas al músico la gorra con las monedas",
+              "nota": "mal",
+              "r": "El músico se lanza detrás de ti y medio corro también. Robar al que toca es de mala gente, y lo saben todos.",
+              "efectos": {
+                "busqueda": 2,
+                "fama": -3,
+                "antecedente": "hurto",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Esperas al final, cuando la gente se dispersa",
+              "nota": "regular",
+              "r": "Hay menos gente despistada de lo que pensabas. Sacas algo, pero poco.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Llevas toda la mañana con buena racha. Te notas con suerte y aún queda gente en la calle. ¿Sigues?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues hasta la noche, la suerte hay que aprovecharla",
+              "nota": "mal",
+              "r": "Las caras se repiten y los vigilantes ya han hablado entre ellos. Al final del día te toca correr.",
+              "efectos": {
+                "busqueda": 2,
+                "salud": -5
+              }
+            },
+            {
+              "t": "Haces un par más y cambias de barrio",
+              "nota": "regular",
+              "r": "Has repartido el riesgo, aunque te has quedado más de lo prudente.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo dejas aquí: la racha es justo cuando más te miran",
+              "nota": "bien",
+              "r": "Te vas con el bolsillo lleno y sin que nadie se acuerde de tu cara. Saber parar es la mitad del oficio.",
+              "efectos": {
+                "animo": 3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Otro carterista se acerca y te dice que esta zona es suya, que te largues o pagues. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le plantas cara delante de todos",
+              "nota": "mal",
+              "r": "Os ponéis a discutir en mitad de la plaza. Lo que menos necesita un carterista es público mirando.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Le ofreces repartir una parte a cambio de trabajar tranquilamente",
+              "nota": "bien",
+              "r": "Acepta, y además te avisa de dónde suelen ponerse los vigilantes. Un rival puede ser un aliado.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Te vas a otra zona sin decir nada",
+              "nota": "regular",
+              "r": "Pierdes el mejor sitio de la plaza, pero también te ahorras un problema.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Te das cuenta de que la mujer a la que acabas de quitar el monedero está buscando dinero para pagar una medicina en la farmacia. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Disimulas, le dices que se le ha caído algo, y se lo devuelves",
+              "nota": "bien",
+              "r": "Te da las gracias y hasta te invita a un café. Hoy no cobras, pero esta noche duermes bien.",
+              "efectos": {
+                "animo": 5,
+                "fama": 1
+              }
+            },
+            {
+              "t": "Te vas sin mirar atrás",
+              "nota": "mal",
+              "r": "El dinero te sabe a poco. Hay días en los que el oficio pesa más que el bolsillo.",
+              "efectos": {
+                "animo": -6
+              }
+            },
+            {
+              "t": "Le dejas unas monedas en el mostrador sin que te vea",
+              "nota": "regular",
+              "r": "Algo es algo. Te quedas con el resto y con la conciencia a medias.",
+              "efectos": {
+                "animo": -1
+              }
+            }
+          ]
+        }
+      ],
+      "hora_desde": 10,
+      "hora_hasta": 22
+    },
+    {
+      "id": "pirata",
+      "nombre": "pirata informático",
+      "nombre_f": "pirata informática",
+      "lugares": [],
+      "tipos": [],
+      "requiere_objeto": "portatil",
+      "objeto_txt": "un portátil",
+      "paga": 80,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "notificacion",
+      "intro": "Enciendes el portátil en un rincón tranquilo, con la pantalla bien inclinada. Para el mundo eres una persona más mirando el correo.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Te piden apagar un rato las cámaras de un aparcamiento de Las Torres. Antes de nada, ¿qué haces?",
+          "sonido": "camara_foto",
+          "opciones": [
+            {
+              "t": "Te pasas unos días observando cómo funciona el sistema y quién lo vigila",
+              "nota": "bien",
+              "r": "Descubres que un vigilante revisa las grabaciones cada mañana. Lo tienes en cuenta y nadie nota el apagón.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Entras esa misma noche, sin mirar nada antes",
+              "nota": "mal",
+              "r": "Saltan avisos que no esperabas. Alguien en una sala de control apunta la hora y empieza a hacer preguntas.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "intrusión informática",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Preguntas a un conocido cómo es ese sistema",
+              "nota": "regular",
+              "r": "Te da una idea vaga y te pide un favor a cambio. Sale bien, pero ahora le debes algo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Has entrado en el sistema de alarmas de una joyería de El Centro. Ves que podrías desactivar todas las de la calle. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Solo tocas la de la joyería, como pediste",
+              "nota": "bien",
+              "r": "Nadie relaciona nada. Cuanto más pequeño el rastro, menos gente buscándolo.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Las apagas todas, para lucirte",
+              "nota": "mal",
+              "r": "Media calle sin alarmas a la vez llama la atención de cualquiera. Esa noche la policía patrulla el barrio entero.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": 1
+              }
+            },
+            {
+              "t": "Apagas la de la joyería y la de al lado, por si acaso",
+              "nota": "regular",
+              "r": "Funciona, pero el técnico de la tienda de al lado se extraña y llama a la empresa.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Al terminar un trabajo, te queda la duda de si has dejado huellas en el sistema. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te tomas tu tiempo y revisas con calma todo lo que has tocado",
+              "nota": "bien",
+              "r": "Te llevas una hora más, pero sales sin dejar ni una pista. Las prisas son para los que acaban en la comisaría.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Cierras y a dormir, total, nadie mira esas cosas",
+              "nota": "mal",
+              "r": "Alguien sí mira. Semanas después, un agente de la unidad informática empieza a tirar del hilo.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "intrusión informática",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Borras lo más evidente y te vas",
+              "nota": "regular",
+              "r": "Queda algo suelto, pero difícil de encontrar. Esperas que nadie tenga ganas de buscar.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente te pide cambiar los semáforos de un cruce de El Puerto para que un camión pase sin parar. ¿Aceptas?",
+          "sonido": "radio_cambio",
+          "opciones": [
+            {
+              "t": "Te niegas: con semáforos se puede matar a alguien",
+              "nota": "bien",
+              "r": "El cliente se enfada, pero tú tienes una línea que no cruzas. Otros piratas te respetan por ello.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Aceptas y lo haces en hora punta",
+              "nota": "mal",
+              "r": "Hay un choque en el cruce. Nadie muere de milagro y toda la ciudad habla de ello. Te buscan con ganas.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -2,
+                "animo": -8,
+                "antecedente": "sabotaje",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Aceptas, pero solo a las cuatro de la mañana, cuando no pasa nadie",
+              "nota": "regular",
+              "r": "Sale sin daños, pero cobras menos y el cliente se queja. Al menos nadie corrió peligro.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Estás dentro del sistema de un cajero automático de prueba que te han pedido revisar. De pronto, el sistema parece reaccionar a lo que haces. ¿Qué haces?",
+          "sonido": "notificacion",
+          "opciones": [
+            {
+              "t": "Sigues como si nada, seguro que es casualidad",
+              "nota": "mal",
+              "r": "No lo era. Alguien te estaba viendo trabajar y ya tiene una dirección para empezar a buscar.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "intrusión informática",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Te sales enseguida y dejas el trabajo para otro día",
+              "nota": "bien",
+              "r": "Pierdes la paga de hoy, pero no el portátil ni la libertad. Otro día será.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Te quedas un minuto más para ver qué pasa",
+              "nota": "regular",
+              "r": "Ves que era una alarma automática. Sales a tiempo, pero ya han apuntado que alguien entró.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un desconocido te ofrece mucho dinero por entrar en el ordenador de un coche de lujo aparcado en Playa Dorada. Dice que es suyo y ha perdido las llaves. ¿Qué haces?",
+          "sonido": "movil",
+          "opciones": [
+            {
+              "t": "Pides más datos y averiguas de quién es el coche antes de nada",
+              "nota": "bien",
+              "r": "Resulta que el coche es de un concejal. El desconocido era un ladrón cualquiera. Te has librado de un lío gordo.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Lo haces sin preguntar, el dinero es el dinero",
+              "nota": "mal",
+              "r": "El coche aparece al día siguiente desmontado y la policía llega hasta ti por los mensajes. Mal negocio.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "robo de vehículo",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que solo trabajas con gente conocida",
+              "nota": "regular",
+              "r": "Se va molesto. No ganas nada, pero tampoco pierdes nada.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un grupo de piratas jóvenes te pide que les enseñes. Te admiran y te ofrecen pagar. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Les dices que se busquen un trabajo honrado mientras puedan",
+              "nota": "regular",
+              "r": "Se marchan desilusionados. Tal vez les hayas hecho un favor, tal vez lo encuentren en otro lado.",
+              "efectos": {
+                "animo": 1
+              }
+            },
+            {
+              "t": "Aceptas y les cuentas tus trabajos para impresionar",
+              "nota": "mal",
+              "r": "Uno de ellos presume en un foro de lo que le contaste. Tu forma de trabajar ya no es un secreto.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": 1,
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Les das consejos generales sin contar nada tuyo",
+              "nota": "bien",
+              "r": "Te tienen respeto y no saben nada que pueda señalarte. Así se forma una red sin ponerse en peligro.",
+              "efectos": {
+                "prestigio": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Tu portátil empieza a ir lento y se calienta mucho. Tienes un trabajo importante esta noche. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo usas igual, ya lo arreglarás mañana",
+              "nota": "mal",
+              "r": "A mitad del trabajo se cuelga. Al reiniciar, has perdido la conexión y dejado un buen rastro.",
+              "efectos": {
+                "busqueda": 1,
+                "animo": -4
+              }
+            },
+            {
+              "t": "Aplazas el trabajo y revisas el equipo con calma",
+              "nota": "bien",
+              "r": "Era un ventilador sucio. Al día siguiente todo va como la seda y el cliente lo entiende.",
+              "efectos": {}
+            },
+            {
+              "t": "Pides prestado el portátil de un amigo",
+              "nota": "regular",
+              "r": "Funciona, pero ahora tu trabajo ha pasado por un equipo que no controlas. Mejor no repetirlo.",
+              "efectos": {
+                "prestigio": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estafador",
+      "nombre": "estafador por teléfono",
+      "nombre_f": "estafadora por teléfono",
+      "lugares": [],
+      "tipos": [],
+      "paga": 45,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "telefono_taller",
+      "intro": "Tienes una lista de números, una voz amable y mucha cara. Al otro lado de la línea, alguien está a punto de oír justo lo que quería oír.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Llamas a un hombre mayor diciéndole que ha ganado un premio en un sorteo de Puerto Bravo. Duda y pregunta en qué sorteo. ¿Qué haces?",
+          "sonido": "telefono_taller",
+          "opciones": [
+            {
+              "t": "Inventas un nombre de sorteo muy largo y te enredas",
+              "nota": "mal",
+              "r": "El hombre apunta el nombre y se lo cuenta a su hija, que llama a la policía. Tu número ya está en una lista.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "estafa",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Le dices que mejor lo consulte con su familia y cuelgas",
+              "nota": "bien",
+              "r": "Cuando alguien duda, insistir es lo peor. Pierdes una llamada, no la libertad.",
+              "efectos": {}
+            },
+            {
+              "t": "Le das prisa: el premio caduca en una hora",
+              "nota": "regular",
+              "r": "Se pone nervioso y cuelga. Has perdido la llamada y lo has asustado sin necesidad.",
+              "efectos": {
+                "animo": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una víctima ya está a punto de hacer la transferencia cuando oyes a alguien de fondo preguntándole con quién habla. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Cuelgas al momento",
+              "nota": "bien",
+              "r": "Mejor perder una que caer por una. Los que siguen hablando son los que salen en las noticias.",
+              "efectos": {}
+            },
+            {
+              "t": "Le dices que no se lo cuente a nadie, que es un secreto",
+              "nota": "mal",
+              "r": "Eso es justo lo que dice un estafador, y el de fondo lo sabe. Te quitan el teléfono y te graban la voz.",
+              "efectos": {
+                "busqueda": 2,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Pides hablar con la otra persona para convencerla también",
+              "nota": "regular",
+              "r": "No cuela, pero tampoco te denuncian. Te has expuesto para nada.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Te ofrecen comprar una lista de números de teléfono de gente mayor que vive sola. ¿La compras?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "La compras y llamas a todos esa misma tarde",
+              "nota": "mal",
+              "r": "Esa lista la han vendido a diez como tú. Los números ya estaban avisados y la policía está atenta.",
+              "efectos": {
+                "busqueda": 2,
+                "animo": -3
+              }
+            },
+            {
+              "t": "La rechazas: aprovecharte de la soledad es pasarse de la raya",
+              "nota": "bien",
+              "r": "Te quedas con tus llamadas a empresas y gente con dinero. Tienes tus límites, y eso te hace distinto.",
+              "efectos": {
+                "animo": 3,
+                "fama": 1
+              }
+            },
+            {
+              "t": "La compras pero solo usas unos cuantos números",
+              "nota": "regular",
+              "r": "Sacas algo, pero te queda un mal sabor de boca. No es tu mejor día.",
+              "efectos": {
+                "animo": -3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Usas el mismo teléfono para todas las llamadas desde hace semanas. Te va bien. ¿Lo cambias?",
+          "sonido": "movil",
+          "opciones": [
+            {
+              "t": "Lo cambias cada pocos días, aunque cueste",
+              "nota": "bien",
+              "r": "Cuesta dinero y paciencia, pero nadie consigue juntar tus llamadas. Un buen estafador no deja patrón.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo cambias solo cuando note algo raro",
+              "nota": "regular",
+              "r": "Te salvas por los pelos el día que notas algo raro. Esperar a las señales es arriesgado.",
+              "efectos": {
+                "busqueda": 1
+              }
+            },
+            {
+              "t": "Para qué, si va bien",
+              "nota": "mal",
+              "r": "Un día, la policía ha juntado todas las denuncias con ese número. Toca tirarlo todo y esconderse.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "estafa",
+                "gravedad": 2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Llamas a una empresa de Monteferro haciéndote pasar por un proveedor y te pasan con una secretaria muy desconfiada. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pides perdón por la molestia y cuelgas con educación",
+              "nota": "bien",
+              "r": "No te ha delatado nada. Llamarás otro día, con otra voz y a otra persona.",
+              "efectos": {}
+            },
+            {
+              "t": "Te enfadas y le exiges hablar con su jefe",
+              "nota": "mal",
+              "r": "La secretaria lo apunta todo y avisa al jefe, que conoce bien a su proveedor. Te han calado.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Insistes con más detalles inventados",
+              "nota": "regular",
+              "r": "Ella anota todo con una sonrisa y te dice que te llamarán. No lo harán.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Una mujer te cuenta llorando que es su último dinero, que está enferma. Le estás pidiendo una «tasa» por un premio falso. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues con el guion, todas lloran",
+              "nota": "mal",
+              "r": "Te llevas su dinero. Por la noche no puedes dejar de pensar en esa voz.",
+              "efectos": {
+                "animo": -8
+              }
+            },
+            {
+              "t": "Cuelgas y no vuelves a llamar a ese número",
+              "nota": "bien",
+              "r": "Hay dinero que no vale lo que cuesta. Esa noche duermes mejor que otras.",
+              "efectos": {
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le pides la mitad, por compasión",
+              "nota": "regular",
+              "r": "Te das cuenta de que la compasión a medias no existe. La conciencia te pica un buen rato.",
+              "efectos": {
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Tu socio te propone ir en persona a recoger el dinero de una víctima a su casa. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Vas tú, que eres más convincente",
+              "nota": "mal",
+              "r": "En la puerta te espera la víctima con un vecino y una cámara. Ahora tu cara está en el móvil de medio barrio.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "estafa",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que no: el teléfono es para no dar la cara",
+              "nota": "bien",
+              "r": "Tu socio va de todas formas y lo detienen. Tú sigues fuera, y él sabe que no le dejaste tirado: le avisaste.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Mandas a un chaval al que no conoces",
+              "nota": "regular",
+              "r": "El chaval cobra y se queda con la mitad. Encima, ahora sabe para quién trabaja.",
+              "efectos": {
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un viejo amigo te reconoce la voz en una llamada. Has marcado su número sin saberlo. ¿Qué haces?",
+          "sonido": "telefono_taller",
+          "opciones": [
+            {
+              "t": "Disimulas, cambias la voz y cuelgas",
+              "nota": "regular",
+              "r": "Se queda con la duda. No volverá a fiarse de las llamadas raras, y tú tampoco de esa lista.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Le dices que es una broma y le invitas a cenar",
+              "nota": "bien",
+              "r": "Os reís un rato y te pide que tengas cuidado. Hay amistades que valen más que una estafa.",
+              "efectos": {
+                "animo": 4
+              }
+            },
+            {
+              "t": "Le intentas estafar igual, que es un trabajo",
+              "nota": "mal",
+              "r": "Se lo cuenta a todo el grupo de amigos. Ahora eres quien les quiso timar, y algunos ya no te saludan.",
+              "efectos": {
+                "fama": -2,
+                "animo": -6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secuestrador",
+      "nombre": "secuestrador",
+      "nombre_f": "secuestradora",
+      "lugares": [],
+      "tipos": [],
+      "paga": 300,
+      "horas": 8,
+      "casos_jornada": 4,
+      "sonido": "latido",
+      "intro": "Es el trabajo más gordo y el que más asusta. Aquí no se improvisa: un error y toda la ciudad sale a buscarte.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Tienes en la mira a un empresario de Playa Dorada. Sabes poco de él. ¿Por dónde empiezas?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le sigues durante semanas para conocer sus costumbres, sus horarios y su escolta",
+              "nota": "bien",
+              "r": "Ya sabes cuándo está menos protegido. La vigilancia es el noventa por ciento del trabajo.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Vas a por él mañana mismo, que la ocasión la pintan calva",
+              "nota": "mal",
+              "r": "Resulta que lleva escolta que no habías visto. Te ven la cara y el empresario cambia de rutina.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Preguntas por él en los bares del barrio",
+              "nota": "regular",
+              "r": "Te enteras de cosas, pero alguien le cuenta al empresario que preguntan por él.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Durante la vigilancia, el empresario parece mirar tu coche dos días seguidos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues igual, será casualidad",
+              "nota": "mal",
+              "r": "No lo era. Llama a la policía con tu matrícula. Tu coche ya no sirve para nada.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Cambias de coche y de sitio, y te alejas unos días",
+              "nota": "bien",
+              "r": "Cuando vuelves, ya no sospecha nada. La paciencia salva más trabajos que el valor.",
+              "efectos": {}
+            },
+            {
+              "t": "Cambias de sitio pero no de coche",
+              "nota": "regular",
+              "r": "Te ve una vez más y se mosquea. Has perdido un poco de ventaja.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Ya tienes al rehén en un piso seguro de Villaseca. Está asustado y no para de temblar. ¿Qué haces?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "Le dejas sin comer para que esté más dócil",
+              "nota": "mal",
+              "r": "Se pone enfermo y empiezas a temer por su vida. Ahora tienes dos problemas en vez de uno.",
+              "efectos": {
+                "fama": -3,
+                "animo": -8
+              }
+            },
+            {
+              "t": "Le das comida, agua y una manta, y le hablas con calma",
+              "nota": "bien",
+              "r": "El rehén se tranquiliza. Un rehén sano es lo único que vale en una negociación.",
+              "efectos": {
+                "animo": 2
+              }
+            },
+            {
+              "t": "Le dejas solo y en silencio",
+              "nota": "regular",
+              "r": "No le pasa nada, pero el miedo le tiene en vela. Al menos está a salvo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "La familia del rehén pide una prueba de vida antes de pagar nada. ¿Qué haces?",
+          "sonido": "camara_foto",
+          "opciones": [
+            {
+              "t": "Le haces una foto con el periódico de hoy",
+              "nota": "bien",
+              "r": "La familia se calma y empieza a reunir el dinero. Ahora te creen.",
+              "efectos": {}
+            },
+            {
+              "t": "Te niegas: el que manda eres tú",
+              "nota": "mal",
+              "r": "La familia piensa que el rehén ha muerto y llama a la policía. Todo se complica.",
+              "efectos": {
+                "busqueda": 3
+              }
+            },
+            {
+              "t": "Les dejas oír su voz por teléfono unos segundos",
+              "nota": "regular",
+              "r": "Les vale, pero la policía ya está escuchando la línea y analiza el sonido de fondo.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "La familia ofrece menos de lo que pides. Dice que no tiene más. ¿Qué haces?",
+          "sonido": "telefono_taller",
+          "opciones": [
+            {
+              "t": "Amenazas a gritos con hacerle daño al rehén",
+              "nota": "mal",
+              "r": "La familia se asusta y llama a la policía. Ahora te buscan con todo y el rehén corre peligro.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -3,
+                "antecedente": "secuestro",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Aceptas un poco más de lo que ofrecen y cierras el trato",
+              "nota": "bien",
+              "r": "Ganas menos de lo soñado, pero cada día más es un día más de riesgo. Saber cerrar es oro.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Les das tres días más para reunir todo",
+              "nota": "regular",
+              "r": "Lo consiguen, pero tres días son mucho tiempo para que alguien hable.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Llega el día de la entrega. La familia elige un sitio en El Centro, lleno de gente. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Cambias el sitio a última hora, a un lugar que conoces bien",
+              "nota": "bien",
+              "r": "La familia te obedece y nadie tiene tiempo de preparar nada. La entrega sale limpia.",
+              "efectos": {}
+            },
+            {
+              "t": "Vas allí, total, es un sitio cualquiera",
+              "nota": "mal",
+              "r": "Hay policía de paisano en cada esquina. Escapas por los pelos y sin el dinero.",
+              "efectos": {
+                "busqueda": 3,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Mandas a un mensajero que no sabe nada",
+              "nota": "regular",
+              "r": "Recoge el dinero, pero lo siguen. Te toca dejarlo tirado y perder una parte.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Cobras el rescate. Ahora toca soltar al rehén. ¿Cómo lo haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo dejas con los ojos vendados en un parque, con dinero para un taxi",
+              "nota": "bien",
+              "r": "Llega a casa sano. Sin daño al rehén, la policía tiene menos prisa en buscarte.",
+              "efectos": {
+                "animo": 3
+              }
+            },
+            {
+              "t": "Lo abandonas en un descampado de noche",
+              "nota": "regular",
+              "r": "Pasa frío y miedo, pero llega a una gasolinera. No te has ganado ningún amigo.",
+              "efectos": {
+                "fama": -1
+              }
+            },
+            {
+              "t": "No lo sueltas hasta pedir más dinero",
+              "nota": "mal",
+              "r": "La familia pierde la paciencia y la policía entra con todo. Esto ya es una caza.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -2,
+                "antecedente": "secuestro",
+                "gravedad": 3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Uno de tus cómplices quiere gastar ya su parte en un coche nuevo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dejas, cada uno es libre",
+              "nota": "mal",
+              "r": "El coche llama la atención y la policía empieza a tirar del hilo. Pronto llegan a ti.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Le convences de esperar unos meses y gastar poco a poco",
+              "nota": "bien",
+              "r": "Se aguanta las ganas. Nadie pregunta de dónde sale el dinero. El silencio es el mejor socio.",
+              "efectos": {}
+            },
+            {
+              "t": "Le amenazas para que se calle",
+              "nota": "regular",
+              "r": "Se calla, pero ahora te tiene rencor. Un cómplice resentido es una bomba.",
+              "efectos": {
+                "fama": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falsificador",
+      "nombre": "falsificador",
+      "nombre_f": "falsificadora",
+      "lugares": [
+        "pb_gestoria",
+        "pb_imprenta"
+      ],
+      "tipos": [],
+      "paga": 70,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "sello_documentos",
+      "intro": "Entre papeles, tintas y sellos, tu trabajo es que lo falso parezca de verdad. Aquí el enemigo es la prisa.",
+      "turbio": true,
+      "casos": [
+        {
+          "texto": "Un cliente quiere un carné de conducir del Puerto con urgencia, para esta misma tarde. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que lo bueno lleva su tiempo y le das cita para dentro de tres días",
+              "nota": "bien",
+              "r": "Se queja, pero vuelve. El carné sale perfecto y no tiene ningún problema en un control.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le haces uno rápido, que paga bien",
+              "nota": "mal",
+              "r": "Le paran en un control y el agente nota algo raro en el papel. El cliente canta tu nombre en la comisaría.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "falsificación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le cobras el doble por hacerlo en un día",
+              "nota": "regular",
+              "r": "Sale aceptable, pero no perfecto. Mejor que no lo miren muy de cerca.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "En la gestoría entra un inspector del Ayuntamiento justo cuando tienes un sello falso encima de la mesa. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Lo tapas con una carpeta con naturalidad y le atiendes con una sonrisa",
+              "nota": "bien",
+              "r": "El inspector no ve nada raro. Los nervios delatan más que los papeles.",
+              "efectos": {}
+            },
+            {
+              "t": "Te pones nervios[o|a] e intentas esconderlo de golpe",
+              "nota": "mal",
+              "r": "El gesto llama la atención del inspector, que se acerca a mirar. Tienes un problema.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "falsificación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Sales a buscar un café y dejas que se ocupe tu compañero",
+              "nota": "regular",
+              "r": "Tu compañero se apaña, pero el inspector se ha fijado en tu cara.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente te pide un permiso de armas falso. Paga muy bien. ¿Aceptas?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te niegas: eso trae problemas de verdad",
+              "nota": "bien",
+              "r": "No sabes qué hará con el arma, y no quieres saberlo. Hay trabajos que no se aceptan.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Aceptas sin preguntar",
+              "nota": "mal",
+              "r": "Meses después, el arma aparece en un asalto. La policía tira del permiso hasta tu imprenta.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -1,
+                "antecedente": "falsificación",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Aceptas pero le cobras el triple",
+              "nota": "regular",
+              "r": "Ganas mucho dinero y también mucho miedo. No duermes bien en una semana.",
+              "efectos": {
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Te ofrecen tintas y papel muy baratos, de dudosa procedencia. ¿Los compras?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Los compras: barato es barato",
+              "nota": "mal",
+              "r": "La tinta se corre a los pocos días. Tres clientes vuelven enfadados y uno habla más de la cuenta.",
+              "efectos": {
+                "busqueda": 1,
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Pruebas una muestra antes de comprar nada",
+              "nota": "bien",
+              "r": "La tinta no vale. Sigues con tu proveedor de siempre, que es caro pero fiable.",
+              "efectos": {}
+            },
+            {
+              "t": "Compras un poco para trabajos sin importancia",
+              "nota": "regular",
+              "r": "Te sirve para cosas pequeñas, pero tu taller ya no huele igual a calidad.",
+              "efectos": {
+                "prestigio": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un desconocido llega diciendo que viene de parte de un buen cliente tuyo, pero no sabe contestar a una pregunta sencilla sobre él. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le atiendes igual, ya que ha llegado hasta aquí",
+              "nota": "mal",
+              "r": "Era un agente de paisano. Te llevas una visita sorpresa en el taller a la semana siguiente.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "falsificación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que te has equivocado de persona, que aquí solo se hacen fotocopias",
+              "nota": "bien",
+              "r": "Se marcha sin nada. Más tarde, tu cliente te confirma que no envió a nadie.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le pides que vuelva otro día con tu cliente",
+              "nota": "regular",
+              "r": "No vuelve. Te queda la duda de quién era.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Al revisar un documento terminado, ves un pequeño fallo en el sello que casi nadie notaría. ¿Qué haces?",
+          "sonido": "sello_documentos",
+          "opciones": [
+            {
+              "t": "Lo repites entero, aunque pierdas una tarde",
+              "nota": "bien",
+              "r": "Nadie notará nunca nada. Tu fama de trabajo limpio vale más que una tarde.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Lo entregas así, casi nadie lo nota",
+              "nota": "mal",
+              "r": "Justo lo nota el funcionario más quisquilloso de la ciudad. El cliente vuelve furioso.",
+              "efectos": {
+                "busqueda": 1,
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Lo retocas a mano lo mejor que puedes",
+              "nota": "regular",
+              "r": "Pasa, pero ya no es tu mejor trabajo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Tu ayudante en la imprenta lleva días haciendo preguntas sobre los «encargos especiales». ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le cuentas todo para que te ayude más",
+              "nota": "mal",
+              "r": "A la semana se pelea contigo por el sueldo y te amenaza con contarlo. Ahora te tiene cogid[o|a].",
+              "efectos": {
+                "busqueda": 1,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Le das trabajos normales y mantienes lo especial aparte",
+              "nota": "bien",
+              "r": "Se cansa de preguntar. Lo que no sabe no lo puede contar.",
+              "efectos": {}
+            },
+            {
+              "t": "Le subes el sueldo para que no pregunte",
+              "nota": "regular",
+              "r": "Deja de preguntar, pero ahora sabe que hay algo que callar.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente quiere un título universitario falso para trabajar de médico. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo haces, que no es asunto tuyo",
+              "nota": "mal",
+              "r": "El falso médico se equivoca con un paciente y sale en las noticias. Los investigadores buscan a quien hizo el título.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -2,
+                "animo": -6,
+                "antecedente": "falsificación",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Le dices que no: un médico falso puede matar a alguien",
+              "nota": "bien",
+              "r": "Tienes tus límites, y eso te hace dormir tranquilamente. En el gremio te respetan.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le das largas hasta que se canse",
+              "nota": "regular",
+              "r": "Se va a otra imprenta. No lo has hecho tú, pero alguien lo hará.",
+              "efectos": {
+                "animo": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furgon",
+      "nombre": "asaltante de furgones",
+      "nombre_f": "asaltante de furgones",
+      "lugares": [],
+      "tipos": [],
+      "paga": 250,
+      "horas": 8,
+      "casos_jornada": 4,
+      "sonido": "sirena_lejana",
+      "intro": "Un furgón blindado lleva más dinero del que verás en tu vida. Para tocarlo hace falta paciencia, un buen plan y nervios de acero.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Te pasan el soplo de un furgón que recoge dinero en El Centro. ¿Qué haces primero?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo sigues varios días para ver sus rutas y sus horarios",
+              "nota": "bien",
+              "r": "Descubres que cambia la ruta los martes y que se para siempre en la misma gasolinera. Ya tienes un plan.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Vas a por él el primer día que lo ves",
+              "nota": "mal",
+              "r": "No sabías que llevaba un coche de escolta detrás. Te escapas de milagro.",
+              "efectos": {
+                "busqueda": 3,
+                "salud": -15
+              }
+            },
+            {
+              "t": "Pagas al soplón por más datos",
+              "nota": "regular",
+              "r": "Te da algunos útiles y otros falsos. Ahora tiene algo que contar si le aprietan.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Mientras sigues al furgón, ves que uno de los guardias anota algo mirando tu coche. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues detrás, quizás anota otra cosa",
+              "nota": "mal",
+              "r": "Anotaba tu matrícula. Los guardias avisan y el furgón cambia de ruta toda la semana.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Te desvías tranquilamente y dejas pasar unos días",
+              "nota": "bien",
+              "r": "Cuando vuelves con otro coche, nadie te mira. Paciencia de cazador.",
+              "efectos": {}
+            },
+            {
+              "t": "Te desvías y vuelves a seguirlo por otra calle",
+              "nota": "regular",
+              "r": "No te han visto otra vez, pero has tentado la suerte.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Tu equipo quiere hacerlo un viernes por la tarde, en una calle llena de gente. ¿Qué dices?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Que sí, que con gente se huye mejor",
+              "nota": "mal",
+              "r": "Con gente hay testigos, móviles grabando y alguien que se hace el héroe. Sale fatal.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -2,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Que no: mejor un tramo tranquilo, sin gente que pueda salir herida",
+              "nota": "bien",
+              "r": "Nadie se cruza en vuestro camino ni corre peligro. Es lo más limpio.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Que sí, pero a primera hora, cuando hay menos gente",
+              "nota": "regular",
+              "r": "Hay menos testigos, pero los hay. Alguno da una descripción bastante buena.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Llega el momento. Los guardias abren la puerta y uno de ellos parece muy nervioso. ¿Qué haces?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "Le hablas con calma y le dices que nadie va a salir herido si colabora",
+              "nota": "bien",
+              "r": "Se tranquiliza y obedece. Todo dura dos minutos y nadie sale herido.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Le gritas para que se asuste más",
+              "nota": "mal",
+              "r": "El guardia se bloquea y pulsa la alarma. Tienes segundos para salir de ahí.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "robo con intimidación",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Le ignoras y vas al dinero",
+              "nota": "regular",
+              "r": "Sale bien, pero el guardia hace algo raro y has tenido suerte.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Ya tienes las sacas. Suena una sirena a lo lejos. ¿Cómo huyes?",
+          "sonido": "sirena_lejana",
+          "opciones": [
+            {
+              "t": "Huyes a toda velocidad por la avenida",
+              "nota": "mal",
+              "r": "Una patrulla te ve y empieza la persecución. Pierdes la mitad de las sacas en un callejón.",
+              "efectos": {
+                "busqueda": 3,
+                "salud": -15
+              }
+            },
+            {
+              "t": "Cambias de coche en un garaje preparado y sales despacio",
+              "nota": "bien",
+              "r": "Mientras la policía busca un coche que va a toda velocidad, tú vas al límite de velocidad. Nadie te mira.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Te escondes en un aparcamiento hasta que pase",
+              "nota": "regular",
+              "r": "Funciona, pero pasas horas con el corazón en la boca.",
+              "efectos": {
+                "animo": -3,
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Las sacas llevan un dispositivo que puede soltar tinta si se abren mal. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Las abres a la fuerza ya mismo",
+              "nota": "mal",
+              "r": "Una explosión de tinta te deja los billetes manchados y las manos teñidas. No vale nada.",
+              "efectos": {
+                "animo": -6,
+                "busqueda": 1
+              }
+            },
+            {
+              "t": "Las llevas a alguien de confianza que sabe tratar con eso",
+              "nota": "bien",
+              "r": "Cobra su parte, pero el dinero sale limpio. Cada uno en lo suyo.",
+              "efectos": {}
+            },
+            {
+              "t": "Las guardas hasta encontrar a alguien",
+              "nota": "regular",
+              "r": "Pasan días con las sacas en tu casa. Un riesgo innecesario.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Al repartir, un miembro del equipo dice que le toca más porque se ha arriesgado más. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Mantienes el reparto acordado y le explicas que todos os habéis arriesgado",
+              "nota": "bien",
+              "r": "Gruñe, pero acepta. Los tratos se respetan, y eso mantiene unido al equipo.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le das lo que pide para no discutir",
+              "nota": "regular",
+              "r": "Paz por hoy, pero los demás ya piensan que basta con quejarse.",
+              "efectos": {
+                "prestigio": -1
+              }
+            },
+            {
+              "t": "Le dices que se calle o no cobra nada",
+              "nota": "mal",
+              "r": "Se va con su rencor y una historia que contar. Un equipo roto habla con la policía.",
+              "efectos": {
+                "busqueda": 2,
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Pasada una semana, todo está tranquilo. ¿Qué haces con el dinero?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te compras algo bonito, que te lo has ganado",
+              "nota": "mal",
+              "r": "Alguien en el barrio se fija en tu nuevo lujo. Las preguntas llegan pronto.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Lo escondes y lo vas gastando poco a poco durante meses",
+              "nota": "bien",
+              "r": "Nadie nota nada raro. El dinero no huele si se gasta despacio.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo inviertes en un negocio de un conocido",
+              "nota": "regular",
+              "r": "El negocio va regular y tu conocido ahora sabe que tienes dinero de sobra.",
+              "efectos": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chantajista",
+      "nombre": "chantajista",
+      "nombre_f": "chantajista",
+      "lugares": [],
+      "tipos": [],
+      "paga": 120,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "camara_foto",
+      "intro": "En Puerto Bravo todo el mundo tiene algo que esconder. Tú solo tienes que estar en el sitio justo, con la cámara a punto.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Ves a un concejal salir de un hotel de Playa Dorada de madrugada con alguien que no es su pareja. ¿Qué haces?",
+          "sonido": "camara_foto",
+          "opciones": [
+            {
+              "t": "Sacas fotos desde lejos, sin que te vean, y te vas",
+              "nota": "bien",
+              "r": "Tienes unas buenas fotos y nadie sabe que existen. Ahora decides con calma qué hacer.",
+              "efectos": {}
+            },
+            {
+              "t": "Te acercas para sacar una foto más clara y usas el flash",
+              "nota": "mal",
+              "r": "El concejal te ve y su escolta sale corriendo detrás de ti. Te libras por poco, pero tu cara ya la conocen.",
+              "efectos": {
+                "busqueda": 2,
+                "salud": -5
+              }
+            },
+            {
+              "t": "Sacas una foto rápida con el móvil",
+              "nota": "regular",
+              "r": "La foto es mala, borrosa. Vale algo, pero poco.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Tienes las fotos. ¿Qué haces con ellas?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se las vendes a una revista de cotilleos",
+              "nota": "regular",
+              "r": "Cobras una buena cantidad y un escándalo de un día. Nadie te debe nada, y nada te debes.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Contactas con el concejal de forma anónima, pidiendo una cantidad razonable",
+              "nota": "bien",
+              "r": "Paga sin rechistar y sin hacer preguntas. Un chantaje pequeño se paga; uno grande se denuncia.",
+              "efectos": {}
+            },
+            {
+              "t": "Le pides una fortuna, que es rico",
+              "nota": "mal",
+              "r": "El concejal prefiere denunciar a pagar lo imposible. La policía rastrea tus mensajes.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "extorsión",
+                "gravedad": 2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "El concejal ha pagado. Unos meses después, se te acaba el dinero. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le vuelves a pedir dinero, que sigue teniendo",
+              "nota": "mal",
+              "r": "Esta vez tiene preparada a la policía. Un chantaje sin fin acaba siempre igual.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "extorsión",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Le dejas en paz: un trato es un trato",
+              "nota": "bien",
+              "r": "No te arriesgas a perder lo que ya tienes. Y en la calle se sabe que cumples tu palabra.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le mandas un mensaje para recordarle que sigues ahí, sin pedir nada",
+              "nota": "regular",
+              "r": "Se asusta y contrata a un detective. Ahora alguien te busca.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente te pide fotos comprometidas de su socio para usarlas en un pleito. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas y sigues al socio con discreción",
+              "nota": "bien",
+              "r": "Consigues lo que querías. Lo que haga tu cliente con ellas es cosa suya.",
+              "efectos": {}
+            },
+            {
+              "t": "Aceptas y además le ofreces las fotos al socio por más dinero",
+              "nota": "mal",
+              "r": "Ahora tienes a dos enemigos. Ambos saben quién eres.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2,
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Aceptas, pero te quedas con una copia por si acaso",
+              "nota": "regular",
+              "r": "Un seguro tiene sentido, pero también te puede quemar si alguien lo encuentra.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Mientras sigues a alguien, te das cuenta de que otro también te está siguiendo a ti. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te das la vuelta y le preguntas qué quiere",
+              "nota": "mal",
+              "r": "Era un detective privado. Ahora sabe exactamente cómo eres y dónde vives.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Paras, te metes en una tienda y das vueltas hasta perderle",
+              "nota": "bien",
+              "r": "Le pierdes en una galería con dos salidas. Hoy no trabajas, pero sigues sin cara.",
+              "efectos": {}
+            },
+            {
+              "t": "Sigues con tu trabajo e intentas no hacerle caso",
+              "nota": "regular",
+              "r": "Consigues las fotos, pero alguien te ha visto. Mal asunto.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Las fotos que tienes de una mujer pueden destrozarle la vida y la de sus hijos. Su marido te ofrece mucho por ellas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se las vendes al marido, es su problema",
+              "nota": "mal",
+              "r": "Esa familia se rompe en mil pedazos. El dinero no te dura y la culpa sí.",
+              "efectos": {
+                "animo": -8,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Las borras: hay daños que no se cobran",
+              "nota": "bien",
+              "r": "Pierdes el negocio, pero hay cosas con las que no se juega.",
+              "efectos": {
+                "animo": 4
+              }
+            },
+            {
+              "t": "Le pides a la mujer que te pague para no dárselas",
+              "nota": "regular",
+              "r": "Te paga, pero vive asustada. No es tu mejor trabajo.",
+              "efectos": {
+                "animo": -3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Guardas todas tus fotos en un pendrive en casa. ¿Lo cambias?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Haces copias cifradas en varios sitios seguros",
+              "nota": "bien",
+              "r": "Si algún día te pasa algo, tienes tu seguro de vida. Y nadie sabe dónde.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo dejas en el cajón de la mesita",
+              "nota": "mal",
+              "r": "Un día te roban la casa. El ladrón no sabe lo que tiene, pero alguien lo sabrá pronto.",
+              "efectos": {
+                "busqueda": 1,
+                "animo": -4
+              }
+            },
+            {
+              "t": "Lo escondes en un bote del armario de la cocina",
+              "nota": "regular",
+              "r": "Más seguro que la mesita, pero no mucho.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un periodista de Puerto Bravo te propone colaborar: él publica y tú pones las fotos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas y le cuentas de dónde sale todo",
+              "nota": "mal",
+              "r": "El periodista te cita como fuente en una nota. Ahora todos tus objetivos saben quién eres.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2
+              }
+            },
+            {
+              "t": "Aceptas solo las fotos que no tienen víctimas inocentes, sin dar tu nombre",
+              "nota": "bien",
+              "r": "Destapáis algún chanchullo de verdad. Hasta te sientes bien por una vez.",
+              "efectos": {
+                "fama": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le dices que no trabajas con periodistas",
+              "nota": "regular",
+              "r": "Se queda con la duda y con tu cara. Quizás algún día te busque.",
+              "efectos": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tahur",
+      "nombre": "tahúr",
+      "nombre_f": "tahúr",
+      "lugares": [
+        "pb_gran_casino"
+      ],
+      "tipos": [],
+      "paga": 90,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "dinero",
+      "intro": "Bajo las lámparas del Gran Casino, las cartas pasan de mano en mano. Tú sabes que la suerte se puede ayudar un poco, si nadie mira.",
+      "turbio": true,
+      "casos": [
+        {
+          "texto": "Llevas tres manos seguidas ganando en la mesa de cartas. El crupier ha empezado a fijarse en ti. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Pierdes la siguiente a propósito y te levantas a tomar algo",
+              "nota": "bien",
+              "r": "El crupier deja de mirarte. Has ganado bien y sin alarmas. Un buen tahúr sabe perder.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Sigues ganando, que la racha no se corta",
+              "nota": "mal",
+              "r": "El crupier hace una seña y llega el jefe de sala. Te acompañan a la puerta y te prohíben la entrada.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2,
+                "antecedente": "fraude en el juego",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Cambias de mesa",
+              "nota": "regular",
+              "r": "Te libras, pero el crupier ya ha avisado a sus compañeros de que hay alguien con suerte.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Tu cómplice en la mesa te hace una seña que no entiendes. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Haces la jugada que creías que te indicaba",
+              "nota": "mal",
+              "r": "Te equivocas y pierdes lo de toda la noche. Encima, el cómplice se pone nervioso y repite la seña.",
+              "efectos": {
+                "animo": -4,
+                "busqueda": 1
+              }
+            },
+            {
+              "t": "No haces nada raro y juegas una mano normal",
+              "nota": "bien",
+              "r": "Más tarde, en el baño, te dice que era una advertencia: había un vigilante detrás. Bien hecho.",
+              "efectos": {}
+            },
+            {
+              "t": "Le preguntas con la mirada",
+              "nota": "regular",
+              "r": "Nadie se da cuenta, pero has perdido la ocasión.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "En la mesa hay un señor muy rico que ha bebido de más y apuesta como un loco. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le ganas todo lo que puedas, que para eso está",
+              "nota": "mal",
+              "r": "Su familia monta un escándalo al día siguiente. El casino revisa la grabación de tu mesa.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Le ganas un poco y dejas que otros se lleven el resto",
+              "nota": "bien",
+              "r": "Se marcha con algo menos de dinero y sin rencores. Nadie se acuerda de ti.",
+              "efectos": {}
+            },
+            {
+              "t": "Juegas limpio contra él",
+              "nota": "regular",
+              "r": "Ganas algo, pero menos de lo que podías. Una noche normal.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Te ofrecen unas cartas marcadas de una forma que solo tú y tus cómplices saben reconocer. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Las rechazas: si las encuentran, es tu fin",
+              "nota": "bien",
+              "r": "Las cartas aparecen en otra mesa días después. Detienen a quien las usaba. Tú sigues jugando.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Las usas esa misma noche",
+              "nota": "mal",
+              "r": "Los de seguridad cambian las barajas a mitad de partida y encuentran las tuyas. Tienes un gran problema.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "fraude en el juego",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Las usas en una sola partida corta",
+              "nota": "regular",
+              "r": "Ganas un poco, pero has dejado una prueba en la mesa.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Te das cuenta de que en la mesa de al lado hay otro tahúr trabajando. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te acercas a hacerte su amig[o|a]",
+              "nota": "regular",
+              "r": "Os tomáis una copa, pero su forma de trabajar no te inspira confianza.",
+              "efectos": {}
+            },
+            {
+              "t": "Le dejas trabajar y tú te mantienes lejos de su mesa",
+              "nota": "bien",
+              "r": "Si le pillan, no te arrastra. Cada uno en su casa y el casino en la de todos.",
+              "efectos": {}
+            },
+            {
+              "t": "Le delatas a seguridad para ganarte su confianza",
+              "nota": "mal",
+              "r": "En el mundo de las cartas eso no se perdona. Se corre la voz y nadie quiere trabajar contigo.",
+              "efectos": {
+                "fama": -3,
+                "prestigio": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "El jefe de seguridad del casino te invita a tomar algo en su despacho. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Vas con calma, como cualquier cliente que se ha divertido",
+              "nota": "bien",
+              "r": "Solo quería saber si estabas a gusto. Un tahúr asustado es un tahúr culpable.",
+              "efectos": {}
+            },
+            {
+              "t": "Te niegas y te vas corriendo del casino",
+              "nota": "mal",
+              "r": "Eso confirma todas sus sospechas. Mañana no podrás entrar en ningún casino de la costa.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2
+              }
+            },
+            {
+              "t": "Vas, pero muy nervios[o|a]",
+              "nota": "regular",
+              "r": "No te acusa de nada, pero te ha mirado mucho. Mejor no volver en un tiempo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Has ganado mucho esta noche. ¿Cómo sales del casino?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Cobras todo en caja y sales por la puerta principal, como un rey",
+              "nota": "regular",
+              "r": "Todo bien, pero la gente de la puerta te ha visto salir con los bolsillos llenos.",
+              "efectos": {}
+            },
+            {
+              "t": "Cambias una parte, te dejas otra para jugar otro día y sales con discreción",
+              "nota": "bien",
+              "r": "Nadie sabe cuánto has ganado. Mañana podrás volver.",
+              "efectos": {}
+            },
+            {
+              "t": "Sales con todas tus fichas en el bolsillo y la cobras otro día",
+              "nota": "mal",
+              "r": "Te esperan dos tipos a la salida, que han visto lo que has ganado. Mala noche.",
+              "efectos": {
+                "salud": -15,
+                "animo": -5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un viejo tahúr retirado te ofrece enseñarte un truco a cambio de una parte de tus ganancias. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas, pero solo después de verle jugar",
+              "nota": "bien",
+              "r": "Sabe lo que hace. Aprendes cosas de verdad y no le debes nada que no hayas pactado.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Aceptas sin probar nada",
+              "nota": "mal",
+              "r": "Su truco es viejo y en el casino ya lo conocen todos. Te pillan a la primera.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Rechazas, prefieres aprender por tu cuenta",
+              "nota": "regular",
+              "r": "Sigues con lo tuyo. Te ahorras su parte, pero también lo que sabía.",
+              "efectos": {}
+            }
+          ]
+        }
+      ],
+      "hora_desde": 20,
+      "hora_hasta": 4
+    },
+    {
+      "id": "arte_falso",
+      "nombre": "falsificador de arte",
+      "nombre_f": "falsificadora de arte",
+      "lugares": [
+        "museo",
+        "sl_museo"
+      ],
+      "tipos": [],
+      "paga": 150,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "murmullo",
+      "intro": "Pasas horas mirando los cuadros del museo como quien reza. Copiar no es difícil; lo difícil es que un experto se lo crea.",
+      "turbio": true,
+      "casos": [
+        {
+          "texto": "Te encargan copiar un cuadro de un pintor antiguo de Puerto Bravo. ¿Cómo empiezas?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te pasas días en el museo estudiando el original, sus colores y sus pinceladas",
+              "nota": "bien",
+              "r": "Conoces el cuadro como si lo hubieras pintado. La copia empieza bien.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Lo copias de una foto de un libro",
+              "nota": "mal",
+              "r": "Los colores salen fatal. Cualquiera que haya visto el original lo notaría.",
+              "efectos": {
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Vas al museo una tarde y haces unos apuntes",
+              "nota": "regular",
+              "r": "Algo has aprendido, pero quedan detalles que no recuerdas.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un vigilante del museo te pregunta por qué vienes todos los días a mirar el mismo cuadro. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le cuentas que estudias Bellas Artes y que te enamora ese pintor",
+              "nota": "bien",
+              "r": "El vigilante sonríe y te cuenta anécdotas del cuadro. Ahora tienes un amigo en el museo.",
+              "efectos": {}
+            },
+            {
+              "t": "Te pones nervios[o|a] y te vas sin contestar",
+              "nota": "mal",
+              "r": "El vigilante lo apunta en su libreta. Si algún día pasa algo con ese cuadro, ya sabe a quién buscar.",
+              "efectos": {
+                "busqueda": 1
+              }
+            },
+            {
+              "t": "Le dices que te gusta el arte, sin más",
+              "nota": "regular",
+              "r": "Se queda con la duda, pero no le das importancia.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Tienes la copia terminada. Hay que venderla en una subasta de El Centro. ¿Qué haces?",
+          "sonido": "aplausos",
+          "opciones": [
+            {
+              "t": "Le inventas un buen historial: de qué familia viene, dónde estuvo guardada",
+              "nota": "bien",
+              "r": "El subastador se lo cree y lo vende con su mejor cara. El comprador está feliz.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "La llevas sin papeles, ya preguntarán",
+              "nota": "mal",
+              "r": "El subastador sospecha y llama a un experto. Te toca salir con prisas.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "fraude",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Dices que es una copia antigua de un discípulo del pintor",
+              "nota": "regular",
+              "r": "Vale menos, pero se vende sin preguntas.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un experto en arte va a examinar tu cuadro antes de la subasta. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te pones a su lado y le cuentas la historia del cuadro con mucho detalle",
+              "nota": "mal",
+              "r": "Demasiado detalle. El experto nota que sabes más de lo que debería saber un vendedor. Desconfía.",
+              "efectos": {
+                "busqueda": 1,
+                "prestigio": -1
+              }
+            },
+            {
+              "t": "Dejas que lo examine con calma, contestas solo lo que pregunta",
+              "nota": "bien",
+              "r": "No encuentra nada raro. Dice que es un buen cuadro y se marcha.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Intentas convencerle de que lo mire otro día",
+              "nota": "regular",
+              "r": "Le da más curiosidad. Al final lo mira, y no ve nada, pero ya tiene la mosca detrás de la oreja.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un coleccionista quiere comprar tu cuadro, pero antes quiere hacerle unas pruebas en un laboratorio. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas, confías en tu trabajo",
+              "nota": "mal",
+              "r": "El laboratorio encuentra materiales que no existían cuando se pintó el original. Es un desastre.",
+              "efectos": {
+                "busqueda": 2,
+                "prestigio": -2,
+                "antecedente": "fraude",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que ya tienes otro comprador y lo vendes a otro con menos exigencias",
+              "nota": "bien",
+              "r": "Vendes a buen precio y nadie toca el cuadro con lupa.",
+              "efectos": {}
+            },
+            {
+              "t": "Bajas el precio para que no haga las pruebas",
+              "nota": "regular",
+              "r": "Acepta, pero ahora se pregunta por qué tanta prisa.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un ladrón te propone cambiar un cuadro del museo de San Lucero por tu copia. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te niegas: un cuadro de un museo es de todos",
+              "nota": "bien",
+              "r": "El ladrón se va molesto. Prefieres engañar a coleccionistas ricos que robar a la gente.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Aceptas y te pones a pintar",
+              "nota": "mal",
+              "r": "El cambio sale mal. El museo descubre el robo y tu copia es la prueba.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -1,
+                "antecedente": "robo de obra de arte",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Le pides tiempo para pensarlo",
+              "nota": "regular",
+              "r": "El ladrón lo hace con otra copia, peor que la tuya. Se descubre en una semana.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Una exposición del museo va a mostrar un cuadro que vendiste hace años como auténtico. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te vas de vacaciones a Cala Brava una temporada",
+              "nota": "bien",
+              "r": "Si alguien descubre algo, tú no estás. Y nadie lo descubre.",
+              "efectos": {
+                "animo": 2
+              }
+            },
+            {
+              "t": "Vas a la inauguración a ver cómo queda",
+              "nota": "mal",
+              "r": "Un experto lo examina delante de ti y frunce el ceño. Te reconoce de una subasta.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Te quedas en casa y no lees los periódicos",
+              "nota": "regular",
+              "r": "No pasa nada, pero lo pasas fatal.",
+              "efectos": {
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un joven pintor de talento te pide que le enseñes a copiar cuadros. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le enseñas a pintar bien, sin hablarle de falsificaciones",
+              "nota": "bien",
+              "r": "Se hace un gran pintor por su cuenta. Algún día puede que te lo agradezca.",
+              "efectos": {
+                "animo": 4
+              }
+            },
+            {
+              "t": "Le enseñas a falsificar y le metes en el negocio",
+              "nota": "mal",
+              "r": "Es demasiado joven y habla con todos. Pronto se sabe quién es su maestro.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Le dices que no tienes tiempo",
+              "nota": "regular",
+              "r": "Se marcha desilusionado. Es una pena.",
+              "efectos": {
+                "animo": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aduanas",
+      "nombre": "contrabandista",
+      "nombre_f": "contrabandista",
+      "lugares": [
+        "emb_puerto"
+      ],
+      "tipos": [],
+      "paga": 120,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "sirena_barco",
+      "intro": "En el muelle, entre grúas y contenedores, cada caja tiene un papel que dice lo que lleva. Tu trabajo es que el papel diga lo que conviene.",
+      "turbio": true,
+      "casos": [
+        {
+          "texto": "Te llega un contenedor con mercancía que no debería estar ahí. Hay que rellenar la declaración. ¿Qué haces?",
+          "sonido": "sello_documentos",
+          "opciones": [
+            {
+              "t": "Pones una mercancía parecida y aburrida, que nadie quiera mirar",
+              "nota": "bien",
+              "r": "Nadie abre un contenedor de tornillos. Pasa sin problemas.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Pones algo muy caro para que parezca importante",
+              "nota": "mal",
+              "r": "Las cosas caras se revisan. El inspector abre el contenedor y se lleva una sorpresa.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "contrabando",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Dejas la declaración a medio rellenar",
+              "nota": "regular",
+              "r": "Lo devuelven para que la completes. Has perdido un día y alguien se ha fijado.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un inspector de aduanas te insinúa que por un pequeño regalo no mirará tu contenedor. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das el sobre y te olvidas",
+              "nota": "regular",
+              "r": "Funciona, pero ahora siempre querrá más. Has creado una costumbre.",
+              "efectos": {}
+            },
+            {
+              "t": "Le dices que no hace falta, que todo está en regla, y le invitas a mirar",
+              "nota": "bien",
+              "r": "Mira por encima y no encuentra nada, como esperabas. Ahora te tiene por gente seria.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le das un sobre enorme para asegurarte",
+              "nota": "mal",
+              "r": "Sospecha de tanta generosidad y avisa a su jefe. Era una trampa.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "soborno",
+                "gravedad": 2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Aparece un perro de la policía en el muelle, olfateando contenedores. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te quedas en tu sitio, como cualquier trabajador",
+              "nota": "bien",
+              "r": "El perro pasa de largo. Tu contenedor no tenía nada que le interesara.",
+              "efectos": {}
+            },
+            {
+              "t": "Te alejas con prisa hacia tu coche",
+              "nota": "mal",
+              "r": "Un agente nota tus prisas y te pide la documentación. Mal momento.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Te pones a hablar con otro trabajador para disimular",
+              "nota": "regular",
+              "r": "Funciona, aunque no podías parar de mirar al perro.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un capitán de barco te ofrece meter una carga en su barco sin papeles. Paga el triple. ¿Qué haces?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "Aceptas, sin preguntar qué es",
+              "nota": "mal",
+              "r": "Resulta que eran armas. Si se descubre, no es un problema de aduanas, sino de cárcel larga.",
+              "efectos": {
+                "busqueda": 3,
+                "animo": -6,
+                "antecedente": "contrabando de armas",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Preguntas qué es y te niegas si no te gusta la respuesta",
+              "nota": "bien",
+              "r": "Eran armas. Te niegas. Hay mercancías con las que no se juega.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Aceptas, pero pides más dinero por el riesgo",
+              "nota": "regular",
+              "r": "Cobras mucho, pero no duermes tranquilamente.",
+              "efectos": {
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un nuevo inspector llega al puerto. Tiene fama de no aceptar sobornos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pones a prueba con un pequeño regalo",
+              "nota": "mal",
+              "r": "Lo denuncia. Ahora tienes una investigación encima.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "soborno",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Paras los envíos dudosos unas semanas hasta conocer cómo trabaja",
+              "nota": "bien",
+              "r": "Descubres que revisa los martes y los jueves. Ajustas tus envíos y sigues.",
+              "efectos": {}
+            },
+            {
+              "t": "Sigues como siempre y cruzas los dedos",
+              "nota": "regular",
+              "r": "Tienes suerte un par de veces, pero no siempre la tendrás.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un compañero del puerto te pide que le metas a él en el negocio. Tiene problemas de dinero. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le metes, que es buena gente",
+              "nota": "mal",
+              "r": "Con deudas, la gente habla a quien le pague. Pronto alguien te pregunta por tu negocio.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            },
+            {
+              "t": "Le prestas algo de dinero, pero lo dejas fuera",
+              "nota": "bien",
+              "r": "Te lo agradece y no sabe nada que pueda contar.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Le dices que no sabes de qué habla",
+              "nota": "regular",
+              "r": "Se queda con la duda. Te mira raro desde entonces.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Una noche de temporal, te piden descargar un contenedor con prisas. ¿Qué haces?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "Esperas a que pase el temporal, aunque el cliente se enfade",
+              "nota": "bien",
+              "r": "Al día siguiente, con calma, todo sale perfecto. El cliente se aguanta.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo descargas con la grúa en pleno viento",
+              "nota": "mal",
+              "r": "El contenedor se golpea y se abre. Lo que lleva se ve desde todo el muelle.",
+              "efectos": {
+                "busqueda": 3,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Lo descargas a mano, con dos ayudantes",
+              "nota": "regular",
+              "r": "Acabáis de madrugada y molidos, pero sin problemas.",
+              "efectos": {
+                "salud": -5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Ves que un contenedor de tu cliente lleva personas dentro. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Haces como que no lo has visto",
+              "nota": "mal",
+              "r": "No puedes dejar de pensar en ello. Hay cosas que no se pueden callar.",
+              "efectos": {
+                "animo": -10,
+                "fama": -2
+              }
+            },
+            {
+              "t": "Das un aviso anónimo para que los saquen a tiempo, sin decir quién eres",
+              "nota": "bien",
+              "r": "Los rescatan a tiempo. Pierdes un cliente, pero hay líneas que no se cruzan.",
+              "efectos": {
+                "animo": 6
+              }
+            },
+            {
+              "t": "Le dices al cliente que no vuelvas a trabajar con él",
+              "nota": "regular",
+              "r": "Te quitas de en medio, pero esas personas siguen ahí.",
+              "efectos": {
+                "animo": -5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cobrador",
+      "nombre": "cobrador de deudas",
+      "nombre_f": "cobradora de deudas",
+      "lugares": [],
+      "tipos": [],
+      "paga": 60,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "timbre",
+      "intro": "Un prestamista del barrio te da una lista de nombres que le deben dinero. Tú vas a recordárselo, y de cómo lo hagas depende todo.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Llamas a la puerta de un hombre de Barrio Viejo que debe dinero desde hace meses. Abre su hija pequeña. ¿Qué haces?",
+          "sonido": "timbre",
+          "opciones": [
+            {
+              "t": "Le dices que vuelves otro día y te vas",
+              "nota": "bien",
+              "r": "Al día siguiente encuentras al padre a solas. Le hablas con calma y acordáis un plazo.",
+              "efectos": {}
+            },
+            {
+              "t": "Le pides a la niña que llame a su padre, pase lo que pase",
+              "nota": "mal",
+              "r": "El padre sale furioso y monta un escándalo en la escalera. Los vecinos llaman a la policía.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2
+              }
+            },
+            {
+              "t": "Le dejas una nota para su padre",
+              "nota": "regular",
+              "r": "La nota llega, pero el padre ya sabe que vienes y se esconde.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un deudor te dice que no puede pagar todo, pero que puede ir pagando poco a poco. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Aceptas un plan de pagos y lo apuntas todo",
+              "nota": "bien",
+              "r": "Va pagando cada semana. Un deudor con plan es un deudor que paga.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le dices que o paga todo hoy o se va a enterar",
+              "nota": "mal",
+              "r": "No tiene nada que dar y se lo cuenta a la policía. Tu jefe no está contento.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "amenazas",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Aceptas, pero subes los intereses",
+              "nota": "regular",
+              "r": "Paga, pero tarda más y le cuesta. Todos pierden un poco.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Tu jefe te pide que le «des un susto» a un deudor que no paga. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pegas para que aprenda",
+              "nota": "mal",
+              "r": "El deudor va al hospital y la policía a tu casa. Esto ya no es un cobro, es un delito grave.",
+              "efectos": {
+                "busqueda": 3,
+                "fama": -2,
+                "antecedente": "lesiones",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Vas a hablar con él, le explicas la situación sin amenazas y buscas una solución",
+              "nota": "bien",
+              "r": "Te cuenta que lo han despedido. Le ayudas a buscar trabajo y empieza a pagar.",
+              "efectos": {
+                "fama": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le gritas mucho delante de su casa",
+              "nota": "regular",
+              "r": "Se asusta y paga algo, pero los vecinos te han visto.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Descubres que el prestamista ha cobrado a un deudor el triple de lo que le prestó. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues cobrando, que no es asunto tuyo",
+              "nota": "regular",
+              "r": "Cobras tu comisión, pero te sabe mal.",
+              "efectos": {
+                "animo": -3
+              }
+            },
+            {
+              "t": "Le dices al prestamista que eso no está bien y dejas ese cobro",
+              "nota": "bien",
+              "r": "Se enfada, pero te respeta por tener tus límites. El deudor lo sabrá algún día.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Le cobras el triple al deudor y te quedas tú con la diferencia",
+              "nota": "mal",
+              "r": "El prestamista se entera. Ahora eres tú quien le debe algo, y no es dinero.",
+              "efectos": {
+                "fama": -2,
+                "salud": -10
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un deudor te ofrece pagar su deuda con un reloj caro que no parece suyo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo aceptas, el oro es oro",
+              "nota": "mal",
+              "r": "El reloj era robado. Cuando lo vendes, el perista te dice que quema y que la policía ya lo busca.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "receptación",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Lo rechazas y le das una semana más para pagar en dinero",
+              "nota": "bien",
+              "r": "Paga a la semana. El reloj se queda con quien lo tenga que tener.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo aceptas, pero lo escondes hasta que se olvide",
+              "nota": "regular",
+              "r": "No sabes cuánto tardará en enfriarse. Mientras, lo tienes en casa.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un deudor te dice que está enfermo y que no puede pagar este mes. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das un mes más y se lo explicas a tu jefe",
+              "nota": "bien",
+              "r": "Tu jefe gruñe, pero acepta. El deudor paga en cuanto se recupera.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Le dices que la enfermedad no paga deudas",
+              "nota": "mal",
+              "r": "Su familia se queja a todo el barrio. Ahora te llaman de todo.",
+              "efectos": {
+                "fama": -3
+              }
+            },
+            {
+              "t": "Le cobras la mitad este mes",
+              "nota": "regular",
+              "r": "Paga como puede. No es el mejor trato, pero algo es algo.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un deudor muy grande y fuerte te amenaza con pegarte si vuelves por allí. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Vuelves con dos amigos más fuertes",
+              "nota": "mal",
+              "r": "Acaba en pelea en plena calle. La policía llega y todos acabáis en comisaría.",
+              "efectos": {
+                "busqueda": 2,
+                "salud": -15,
+                "antecedente": "riña",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Te vas y le dejas un mensaje tranquilo: que la deuda no desaparece",
+              "nota": "bien",
+              "r": "Días después, el deudor te llama más calmado y acordáis un plazo.",
+              "efectos": {}
+            },
+            {
+              "t": "Te vas y le dices a tu jefe que no vuelves",
+              "nota": "regular",
+              "r": "Tu jefe manda a otro y tú pierdes la comisión.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un conocido te propone hacer de prestamista tú, con tu propio dinero. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Prestas a todo el barrio a intereses altísimos",
+              "nota": "mal",
+              "r": "Pronto no cobras a nadie y todos te miran como a un usurero. La policía empieza a preguntar.",
+              "efectos": {
+                "busqueda": 1,
+                "fama": -2
+              }
+            },
+            {
+              "t": "Prestas poco y solo a gente de confianza, con intereses razonables",
+              "nota": "bien",
+              "r": "Ganas algo y nadie te tiene rencor. Un negocio que dura.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Rechazas la idea, prefieres cobrar para otros",
+              "nota": "regular",
+              "r": "Sigues con tu comisión, sin arriesgar tu dinero.",
+              "efectos": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perista",
+      "nombre": "perista",
+      "nombre_f": "perista",
+      "lugares": [],
+      "tipos": [],
+      "paga": 70,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "movil",
+      "intro": "Todo lo que se roba en Puerto Bravo acaba buscando comprador. Tú lo compras barato y lo vendes caro, si no te quemas por el camino.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Un chaval te ofrece un collar de oro con un precio ridículo. Dice que era de su abuela. ¿Qué haces?",
+          "sonido": "movil",
+          "opciones": [
+            {
+              "t": "Le preguntas un par de cosas y lo miras con calma antes de decidir",
+              "nota": "bien",
+              "r": "No sabe ni cuánto pesa. Le ofreces poco, porque sabes que quema, y lo guardas un tiempo.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo compras y lo vendes esa misma tarde",
+              "nota": "mal",
+              "r": "Era de un robo de anoche. La policía sigue el collar hasta tu comprador, y tu comprador hasta ti.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "receptación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Lo compras, pero lo guardas un par de semanas",
+              "nota": "regular",
+              "r": "Es menos peligroso, pero ahora lo tienes en casa.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un desconocido te trae diez móviles nuevos en sus cajas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Los compras todos, que es buen negocio",
+              "nota": "mal",
+              "r": "Eran de una tienda asaltada ayer. Salen en las noticias. Ahora tienes diez problemas.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "receptación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "No los compras: tanto móvil nuevo es demasiado reciente",
+              "nota": "bien",
+              "r": "A los dos días, detienen al desconocido. Tú no tienes nada.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Compras solo dos para probar",
+              "nota": "regular",
+              "r": "Te salen bien, pero ahora estás en la lista de clientes de alguien muy torpe.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un ladrón conocido te pide que le tases un cuadro que no sabes si es bueno. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das un precio a ojo, a ver si cuela",
+              "nota": "mal",
+              "r": "Era un cuadro valioso y lo has malvendido. El ladrón se entera y te lo echa en cara.",
+              "efectos": {
+                "fama": -2
+              }
+            },
+            {
+              "t": "Le dices que lo consultarás con un experto de confianza",
+              "nota": "bien",
+              "r": "El experto te dice que es valioso pero demasiado conocido para venderlo aquí. Mejor no tocarlo.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le ofreces poco por si acaso",
+              "nota": "regular",
+              "r": "Lo rechaza y se lo lleva a otro. Ni ganas ni pierdes.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente habitual llega muy nervioso y quiere vender algo urgentemente. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le compras lo que trae sin preguntar",
+              "nota": "mal",
+              "r": "Lo seguían. La policía entra en tu local tras él.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "receptación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que vuelva cuando esté tranquilo",
+              "nota": "bien",
+              "r": "Vuelve a la semana, ya sin prisas. El negocio sale bien.",
+              "efectos": {}
+            },
+            {
+              "t": "Le compras a mitad de precio por el riesgo",
+              "nota": "regular",
+              "r": "Le cuesta aceptarlo, pero no le queda otra. Tienes la mercancía, y él tiene rencor.",
+              "efectos": {
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un agente de policía de paisano se hace pasar por vendedor y te ofrece algo. ¿Cómo te das cuenta?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te fijas en que pregunta demasiado y sabe poco del oficio",
+              "nota": "bien",
+              "r": "Le dices que no te interesa. Se va con las manos vacías.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "No te das cuenta y compras",
+              "nota": "mal",
+              "r": "Te detienen en el acto. Te toca contar historias en la comisaría.",
+              "efectos": {
+                "busqueda": 3,
+                "antecedente": "receptación",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Te parece raro y le compras solo una cosa pequeña",
+              "nota": "regular",
+              "r": "Te libra de la detención, pero ya estás fichad[o|a].",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Tienes el almacén lleno de cosas que no se venden. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Haces un mercadillo en tu local para vender todo",
+              "nota": "mal",
+              "r": "Demasiada gente y demasiadas cosas a la vista. Algún vecino avisa.",
+              "efectos": {
+                "busqueda": 2
+              }
+            },
+            {
+              "t": "Lo vas sacando poco a poco a compradores de otras ciudades",
+              "nota": "bien",
+              "r": "Tarda, pero sale todo sin hacer ruido.",
+              "efectos": {}
+            },
+            {
+              "t": "Lo tiras al mar",
+              "nota": "regular",
+              "r": "Pierdes dinero, pero te quitas peso de encima.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una señora mayor llega llorando: le han robado el anillo de su difunto marido y cree que pasó por tus manos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que no sabes nada y la echas",
+              "nota": "mal",
+              "r": "Se lo cuenta a todo el barrio. Ahora te llaman sin corazón.",
+              "efectos": {
+                "fama": -3,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Si lo tienes, se lo devuelves sin pedir nada",
+              "nota": "bien",
+              "r": "Te abraza llorando. En el barrio se sabe, y te respetan por ello.",
+              "efectos": {
+                "fama": 2,
+                "animo": 5
+              }
+            },
+            {
+              "t": "Se lo vendes por lo que te costó",
+              "nota": "regular",
+              "r": "Lo recupera, pero le ha costado. Al menos se lo lleva.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un perista rival quiere quitarte tus mejores clientes. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le denuncias de forma anónima",
+              "nota": "mal",
+              "r": "En la calle se sabe enseguida quién ha sido. Nadie quiere trabajar con un chivato.",
+              "efectos": {
+                "fama": -3
+              }
+            },
+            {
+              "t": "Ofreces mejores precios y un trato más serio",
+              "nota": "bien",
+              "r": "Tus clientes se quedan contigo. La competencia se combate trabajando mejor.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Hablas con él para repartiros los barrios",
+              "nota": "regular",
+              "r": "Llegáis a un acuerdo, pero no te fías de él.",
+              "efectos": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medico_clandestino",
+      "nombre": "médico clandestino",
+      "nombre_f": "médica clandestina",
+      "lugares": [],
+      "tipos": [],
+      "requisito_titulos": [
+        "sanitario",
+        "grado_enfermeria"
+      ],
+      "paga": 150,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "curar",
+      "intro": "Hay heridos que no pueden ir al hospital sin que alguien haga preguntas. Te llaman a ti, a cualquier hora, y tú vas con tu maletín.",
+      "turbio": true,
+      "movil": true,
+      "casos": [
+        {
+          "texto": "Te llaman a las tres de la mañana: un hombre con una herida que sangra mucho en un piso de El Puerto. ¿Qué haces?",
+          "sonido": "movil",
+          "opciones": [
+            {
+              "t": "Vas con todo el material y te aseguras de que nadie te sigue",
+              "nota": "bien",
+              "r": "Llegas a tiempo, curas la herida y te vas sin que nadie te vea. Has salvado una vida.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Vas corriendo, con lo que tienes a mano",
+              "nota": "mal",
+              "r": "Te falta material y la cura sale a medias. El hombre empeora y tienen que llevarlo a urgencias.",
+              "efectos": {
+                "busqueda": 1,
+                "prestigio": -1,
+                "animo": -4
+              }
+            },
+            {
+              "t": "Pides que te lo traigan a tu casa",
+              "nota": "regular",
+              "r": "Lo traen, pero ahora sabe dónde vives.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "El herido tiene una herida grave que tú no puedes curar en casa. Su banda no quiere hospitales. ¿Qué haces?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "Lo curas como puedes en casa",
+              "nota": "mal",
+              "r": "No basta. El herido empeora y la banda te culpa a ti.",
+              "efectos": {
+                "fama": -2,
+                "animo": -8,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Les explicas con calma que, si no va al hospital, se muere, y que la culpa no será tuya",
+              "nota": "bien",
+              "r": "Te hacen caso y lo dejan en la puerta del hospital. Sobrevive.",
+              "efectos": {
+                "fama": 1,
+                "animo": 4
+              }
+            },
+            {
+              "t": "Haces lo que puedes y les dices que vigilen la fiebre",
+              "nota": "regular",
+              "r": "Sobrevive por suerte. La próxima vez puede que no.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Mientras curas a un herido, te das cuenta de que está buscado por la policía. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo curas y te vas, no es tu problema",
+              "nota": "bien",
+              "r": "Has hecho tu trabajo: curar. Lo demás, que lo juzgue otro.",
+              "efectos": {}
+            },
+            {
+              "t": "Llamas a la policía de forma anónima en cuanto sales",
+              "nota": "mal",
+              "r": "La banda sabe quién ha estado allí. Ahora tienes enemigos peligrosos.",
+              "efectos": {
+                "fama": -3,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Le cobras el doble por el riesgo",
+              "nota": "regular",
+              "r": "Paga, pero no le hace gracia. Estos tipos tienen buena memoria.",
+              "efectos": {
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente te pide medicamentos fuertes para el dolor, sin estar herido. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se los das, que paga bien",
+              "nota": "mal",
+              "r": "Se los vende a otros. Pronto la policía investiga de dónde salen.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "tráfico de medicamentos",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que no, que tú solo curas",
+              "nota": "bien",
+              "r": "Se va molesto. Tú sigues con las manos limpias.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le das una dosis pequeña",
+              "nota": "regular",
+              "r": "No le basta y vuelve a pedirte más. Has abierto una puerta que no debías.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una mujer embarazada llega a tu casa con contracciones. No tiene papeles y tiene miedo de ir al hospital. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le explicas que en el hospital la atenderán sin preguntar, y la acompañas",
+              "nota": "bien",
+              "r": "Da a luz sin problemas. Te lo agradece con lágrimas.",
+              "efectos": {
+                "animo": 6,
+                "fama": 1
+              }
+            },
+            {
+              "t": "La atiendes en casa con lo que tienes",
+              "nota": "regular",
+              "r": "Sale bien, pero has corrido un riesgo enorme. Ha habido suerte.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Le dices que no es tu especialidad y la echas",
+              "nota": "mal",
+              "r": "Se marcha sola en mitad de la noche. No sabes qué ha pasado y no puedes dormir.",
+              "efectos": {
+                "animo": -8,
+                "fama": -1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una banda quiere contratarte en exclusiva, pagándote un sueldo fijo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas, que el sueldo fijo es oro",
+              "nota": "mal",
+              "r": "Ahora eres de la banda. Cuando la detengan, tú caes con ellos.",
+              "efectos": {
+                "busqueda": 1,
+                "prestigio": -1
+              }
+            },
+            {
+              "t": "Rechazas: curas a todo el que lo necesite, sin bandos",
+              "nota": "bien",
+              "r": "Te respetan todos. Quien cura sin bandos vive más.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Aceptas, pero sigues curando a otros a escondidas",
+              "nota": "regular",
+              "r": "Funciona un tiempo, pero si se enteran, se van a enfadar.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Se te acaba el material médico. Un conocido del hospital te ofrece robarlo para ti. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceptas, que te hace falta",
+              "nota": "mal",
+              "r": "El hospital nota que falta material y tu conocido cae. Él dice tu nombre.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "receptación",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Lo compras en farmacias, poco a poco, aunque cueste más",
+              "nota": "bien",
+              "r": "Te cuesta más dinero, pero nadie tiene nada que contar.",
+              "efectos": {}
+            },
+            {
+              "t": "Le pides solo lo justo para una semana",
+              "nota": "regular",
+              "r": "Nadie lo nota esta vez. La próxima, quién sabe.",
+              "efectos": {
+                "busqueda": 1
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un herido muy nervioso no quiere que le cures y te amenaza con irse. ¿Qué haces?",
+          "sonido": "curar",
+          "opciones": [
+            {
+              "t": "Le dices que se vaya si quiere, que tú no pierdes nada",
+              "nota": "mal",
+              "r": "Se va y lo encuentran desmayado en la calle. Su banda viene a pedirte explicaciones.",
+              "efectos": {
+                "fama": -2,
+                "salud": -10
+              }
+            },
+            {
+              "t": "Te sientas, le hablas con calma y le explicas qué vas a hacer y por qué",
+              "nota": "bien",
+              "r": "Se tranquiliza y te deja trabajar. La confianza cura casi tanto como la venda.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Le das algo para que se calme sin preguntarle",
+              "nota": "regular",
+              "r": "Funciona, pero se despierta enfadado. No le ha gustado nada.",
+              "efectos": {
+                "fama": -1
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "reglas": [

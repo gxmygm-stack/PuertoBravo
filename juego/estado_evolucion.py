@@ -218,6 +218,14 @@ class EstadoRoboCasas(Estado):
     CAMPOS = (("casa", "rc_casa", {}),)
 
 
+class EstadoBajosFondos(Estado):
+    """j.bajos_fondos (bajos_fondos.py, 1.8.6, issue 143): la cara nueva, la oferta de cumplir condena por otro, el recurso y el infiltrado."""
+    CAMPOS = (("cara", "bf_cara", -999),             # el día de la última cara nueva
+              ("oferta", "bf_oferta", {}),           # {"dias", "euros", "quien", "hasta"}: quien paga por que cumplas su condena
+              ("recurso", "bf_recurso", {}),         # {"dia"}: cuándo llega la respuesta del recurso
+              ("infiltrado", "bf_infiltrado", {}))   # {"id", "desde"}: quién de tu banda trabaja para la policía
+
+
 class EstadoNegociosMas(Estado):
     """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}

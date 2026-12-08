@@ -956,7 +956,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "disfraz_policia": "normal", "placa_policia": "normal", "placa_busqueda": "normal",   # y el disfraz y la placa, de la 1.8.4 (foro)
              "atracos_noche": "a_veces", "elecciones_votar": "todo",   # y los atracos de noche y votar, de la 1.8.5 (foro 976, issue 114)
              "tragaperras": "variadas",                                  # y las tragaperras de cada sitio, de la 1.8.6 (issue 135)
-             "robo_casas": True}                                         # y robar en casas, de la 1.8.6 (issue 143)
+             "robo_casas": True,                                         # y robar en casas, de la 1.8.6 (issue 143)
+             "cara_nueva": True, "condena_por_otro": True, "recursos_juicio": True, "sociedad_carcel": True, "infiltrados": True}   # y los bajos fondos (issue 143)
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

@@ -18,6 +18,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
+from . import portatil
 
 AJ = Ajustes("oficios_jugados_aj", {"regular_pct": 40, "categoria_jornadas": 5, "categoria_pct": 15, "categorias": 4, "prestigio_bien": 0.5},
              {"frases_fin": [tr("Acaba tu jornada de {oficio}: {bien} bien, {regular} regular y {mal} mal. Cobras {euros}.")],
@@ -25,6 +26,8 @@ AJ = Ajustes("oficios_jugados_aj", {"regular_pct": 40, "categoria_jornadas": 5, 
               "frases_hoy": [tr("Hoy ya has trabajado de {oficio}. Vuelve mañana.")],
               "frases_requisito_titulo": [tr("Para trabajar de {oficio} hace falta uno de estos estudios: {lista}.")],
               "frases_requisito_habilidad": [tr("Para trabajar de {oficio} hace falta estar en forma: {hab} de nivel {n}.")],
+              "frases_requisito_objeto": [tr("Para {oficio} hace falta {objeto}.")],
+              "frases_requisito_hora": [tr("{oficio}: solo entre las {a} y las {b}.")],
               "frases_requisito_oficio": [tr("Para trabajar de {oficio} hace falta haber hecho antes {n} jornadas bien de {otro}.")]},
              cero=("regular_pct", "categoria_pct", "prestigio_bien"))
 
@@ -71,11 +74,22 @@ class OficiosJugados(Subsistema):
     def registro(self, o):
         return self.st().oficios.setdefault(o["id"], {"jornadas": 0, "bien": 0, "categoria": 1, "ultima": -1})
 
+    def opciones_movil(self, Opcion_):
+        """«Trabajos turbios» en el móvil, con los que no tienen sitio fijo."""
+        return opciones_movil(self.p, Opcion_) if self.turbios_activos() else []
+
     # ------------------------------------------------------------------ dónde y quién
+    def turbios_activos(self):
+        return _cfg(self.p, "trabajos_turbios", True) is not False and not getattr(self.p, "en_servidor", False)
+
+    def vale(self, o):
+        """Si este oficio sale con las opciones de ahora: los turbios, con su opción."""
+        return self.turbios_activos() if o.get("turbio") else self.activo()
+
     def del_lugar(self, l):
-        if not self.activo() or l is None:
+        if l is None:
             return []
-        return [o for o in oficios() if l.id in (o.get("lugares") or []) or getattr(l, "tipo", "") in (o.get("tipos") or [])]
+        return [o for o in oficios() if self.vale(o) and (l.id in (o.get("lugares") or []) or getattr(l, "tipo", "") in (o.get("tipos") or []))]
 
     def motivo(self, o):
         """Lo que falta para poder trabajar de esto, o vacío."""
@@ -90,6 +104,13 @@ class OficiosJugados(Subsistema):
         hab, nivel = o.get("requisito_habilidad"), int(o.get("requisito_nivel", 1) or 1)
         if hab and p.nivel(hab) < nivel:
             return AJ.frase("frases_requisito_habilidad", oficio=nombre, hab=HABILIDAD_TXT.get(hab, hab), n=nivel)
+        obj = o.get("requiere_objeto")
+        if obj and int(p.j.objetos.get(obj, 0) or 0) <= 0 and not (obj == "portatil" and portatil.tiene(p)):
+            return AJ.frase("frases_requisito_objeto", oficio=nombre, objeto=o.get("objeto_txt") or obj)
+        if o.get("hora_desde") is not None and o.get("hora_hasta") is not None and o.get("hora_desde") != o.get("hora_hasta"):
+            h, a, b = int(p.reloj // 60) % 24, int(o["hora_desde"]), int(o["hora_hasta"])
+            if not (a <= h < b if a <= b else (h >= a or h < b)):
+                return AJ.frase("frases_requisito_hora", oficio=nombre, a=a, b=b)
         if o.get("requisito_oficio"):
             otro = oficio(o["requisito_oficio"])
             n = int(o.get("requisito_jornadas", 1) or 1)
@@ -145,6 +166,7 @@ class OficiosJugados(Subsistema):
                 cuenta[nota] += 1
                 p.son({"bien": "nivel", "regular": "menu_mover", "mal": "error"}[nota], cat="interfaz", vol=0.6)
                 p.app.decir(str(x.get("r", "")), True)
+                aplicar_efectos(p, x.get("efectos"))                # lo que trae esta respuesta: búsqueda, fama, antecedentes...
                 self._caso(o, casos[1:], cuenta, azar)
             return f
         if c.get("sonido"):
@@ -163,13 +185,20 @@ class OficiosJugados(Subsistema):
         reg = self.registro(o)
         n = self.paga(o, cuenta)
         p.pasar_horas(int(o.get("horas", 6)))
-        if n:
+        if n and o.get("turbio"):
+            p.j.dinero += n                                      # en negro, sin factura (honrado.py)
+            if hasattr(p, "hon_negro"):
+                p.hon_negro(n)
+            p.son("dinero", cat="interfaz", vol=0.5)
+        elif n:
             p.dar_dinero(n, tr("Tu jornada de {oficio}").format(oficio=self.nombre_de(o)))
         reg["jornadas"] += 1
         buena = cuenta["bien"] > cuenta["mal"]
         if buena:
             reg["bien"] += 1
-            if hasattr(p, "cambiar_ciudadania"):
+            if o.get("turbio") and hasattr(p, "cambiar_reputacion"):
+                p.cambiar_reputacion(AJ("prestigio_bien"))       # lo turbio da fama en la calle, no prestigio
+            elif hasattr(p, "cambiar_ciudadania"):
                 p.cambiar_ciudadania(AJ("prestigio_bien"))
         p.j.stats["jornadas_oficio"] = p.j.stats.get("jornadas_oficio", 0) + 1
         texto = AJ.frase("frases_fin", oficio=self.nombre_de(o), bien=cuenta["bien"], regular=cuenta["regular"], mal=cuenta["mal"], euros=euros(n))
@@ -179,6 +208,28 @@ class OficiosJugados(Subsistema):
             p.son("nivel", cat="interfaz")
             texto += " " + AJ.frase("frases_sube", oficio=self.nombre_de(o), n=nueva)
         p.app.decir(texto, True)
+
+
+def aplicar_efectos(p, ef):
+    """Lo que trae una respuesta de un caso: {"busqueda": n, "fama": n, "prestigio": n, "animo": n, "salud": n, "antecedente": texto}."""
+    if not isinstance(ef, dict):
+        return
+    j = p.j
+    try:
+        if ef.get("busqueda"):
+            j.estrellas = max(0, min(5, int(j.estrellas or 0) + int(ef["busqueda"])))
+        if ef.get("fama") and hasattr(p, "cambiar_reputacion"):
+            p.cambiar_reputacion(float(ef["fama"]))
+        if ef.get("prestigio") and hasattr(p, "cambiar_ciudadania"):
+            p.cambiar_ciudadania(float(ef["prestigio"]))
+        if ef.get("animo") and hasattr(p, "cambiar_animo"):
+            p.cambiar_animo(float(ef["animo"]))
+        if ef.get("salud"):
+            j.salud = max(1.0, min(float(j.salud_max), float(j.salud) + float(ef["salud"])))
+        if ef.get("antecedente") and hasattr(p, "hon_antecedente"):
+            p.hon_antecedente(int(ef.get("gravedad", 1) or 1), str(ef["antecedente"]))
+    except (TypeError, ValueError, AttributeError):
+        pass
 
 
 def con_lugar(p, l, ops):
@@ -192,8 +243,33 @@ def con_lugar(p, l, ops):
     return list(ops) + extra
 
 
+def opciones_movil(p, Opcion_):
+    """Los trabajos turbios que no tienen sitio: se hacen desde el móvil, en «Trabajos turbios»."""
+    of = p.sis.oficios
+    lista = [o for o in oficios() if o.get("movil") and of.vale(o)]
+    if not lista:
+        return []
+
+    def menu():
+        def ops():
+            out = []
+            for o in lista:
+                motivo = of.motivo(o)
+                out.append(Opcion(tr("{oficio}{m}").format(oficio=of.nombre_de(o).capitalize(), m=(". " + motivo) if motivo else ""), (lambda o=o: (p.app.cerrar(m), of.jornada(o))),
+                                  ayuda=o.get("intro") or tr("Unos cuantos casos: eliges qué haces, y cada cosa tiene sus consecuencias.")))
+            out.append(Opcion(tr("Volver"), lambda: p.app.cerrar(m)))
+            return out
+        m = Menu(p.app, tr("Trabajos turbios"), ops)
+        p.app.abrir(m)
+    return [Opcion_(tr("Trabajos turbios"), menu, ayuda=tr("Estafas por teléfono, pirateo con el portátil, chantajes y otros trabajos que no tienen sitio fijo. Cada uno con su riesgo."))]
+
+
 def opciones(si_no):
-    return [si_no("oficios_jugados", tr("Oficios que se juegan"),
+    return [si_no("trabajos_turbios", tr("Trabajos turbios"),
+                  tr("Con sí, que es lo de serie, además de los oficios honrados salen trabajos turbios: carterismo, pirateo con el portátil, estafas, secuestros, "
+                     "falsificaciones, furgones blindados, chantajes, trampas en el casino, arte falso y más, cada uno en su sitio o desde el móvil. Cada respuesta tiene "
+                     "sus consecuencias: búsqueda de la policía, fama en la calle, antecedentes. Se cobra en negro. Con no, no salen.")),
+            si_no("oficios_jugados", tr("Oficios que se juegan"),
                   tr("Con sí, que es lo de serie, en el hospital, la comisaría, la redacción de El Muelle, la playa, el restaurante, la discoteca, el cuartel y otros "
                      "sitios puedes trabajar una jornada de enfermero, médico, abogado, periodista, fotógrafo, profesor, socorrista, cocinero, DJ, cartero, guía, "
                      "guardacostas o soldado: casos en los que decides qué haces, y cobras según cómo te vaya. Algunos piden un título o estar en forma. Con no, no salen."))]
