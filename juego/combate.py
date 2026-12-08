@@ -327,8 +327,9 @@ class Combate:
             if not self.truco_municion(a):
                 m["cargador"] -= 1
             self.cm_disparo(x, y)                                # los casquillos quedan en el suelo (pruebas_crimen.py)
+            self.sis.heridas.al_disparar(m, a)                   # el silenciador que se gasta, la munición y la pólvora (heridas.py)
             self.app.vibrar(0.35, 0.1, 70)                       # el retroceso en el mando, se acierte o no
-            if m.get("silenciador"):                             # con silenciador: un chasquido seco, y nadie se entera
+            if m.get("silenciador") or self.sis.heridas.silenciosa(a):      # con silenciador o subsónica: un chasquido seco, y nadie se entera
                 self.son(a["sonido"], vol=0.3, tono=random.uniform(1.5, 1.6))
             else:
                 self.son(a["sonido"], vol=0.75, tono=random.uniform(0.96, 1.04))
@@ -364,7 +365,7 @@ class Combate:
                 caos.golpe_a_mano(self, a, x, y)                 # nadie a tu alcance: el vehículo que tienes pegado (caos.py, 1.8.4, issue 92)
             return
         d = self.dist_tiro(o, x, y)                              # volando, la altura también cuenta
-        if d > a["alcance"]:
+        if d > a["alcance"] * self.sis.heridas.factor_alcance(a):      # la expansiva alcanza menos (heridas.py)
             if fuego and self.t - self.t_fuera_alcance > 2.5:
                 self.t_fuera_alcance = self.t
                 self.decir(tr('Fuera de alcance: {metros}.').format(metros=(M.metros(d))))
@@ -379,12 +380,13 @@ class Combate:
             prob *= 0.75
         if self.cfg["dificultad"] == "facil":
             prob = min(1.0, prob + 0.12)
-        prob = max(0.05, min(1.0, prob + 0.012 * self.nivel("punteria") + self.mod_punteria() + self.vc_punteria() + self.mira_bonus() + self.sis.habilidades.extra("acierto") + self.sis.desgaste.disparo(j.arma)))
+        prob = max(0.05, min(1.0, prob + 0.012 * self.nivel("punteria") + self.mod_punteria() + self.vc_punteria() + self.mira_bonus() + self.sis.habilidades.extra("acierto") + self.sis.desgaste.disparo(j.arma) + self.sis.heridas.punteria_tiro(a, d)))
         if getattr(self, "cubierto", None):
             prob *= 0.85                                         # desde detrás de algo se apunta peor
         if random.random() > prob:
             if fuego:
                 self.son("bala_impacto", xy=(o.x + random.uniform(-2, 2), o.y + random.uniform(-2, 2)), ref=8, maxd=120, vol=0.6)
+                self.sis.heridas.al_fallar(o, a)                 # rebotes y fuego de supresión (heridas.py)
             return
         if self.cfg["aviso_acierto"]:                        # has dado: un toque agudo y un golpe corto en el mando
             self.son("tono_objetivo", cat="interfaz", vol=0.45, tono=self.tono_acierto(o, a["dano"]))      # más agudo cuanto menos le queda, con su opción
@@ -393,12 +395,12 @@ class Combate:
             pass
         elif isinstance(o, Vehiculo):
             self.son("bala_impacto", xy=(o.x, o.y), ref=10, maxd=150)
-            self.danar_vehiculo(o, a["dano"] * 0.55)
+            self.danar_vehiculo(o, a["dano"] * 0.55 * self.sis.heridas.factor_vehiculo(a))
         else:
             if not fuego:
                 self.son(a["sonido"], xy=(o.x, o.y), ref=6)
             self.ganar_xp("punteria", 4)
-            self.danar_persona(o, a["dano"] * (self.vp_fuerza() if not fuego else 1.0))      # cuerpo a cuerpo pega más quien está en forma
+            self.danar_persona(o, a["dano"] * (self.vp_fuerza() * self.sis.combate_mas.remate(o) if not fuego else self.sis.heridas.factor_persona(a)))      # cuerpo a cuerpo pega más quien está en forma
 
     def _lanzar_explosivo(self, a, x, y):
         j = self.j
@@ -667,7 +669,7 @@ class Combate:
             dano -= abs_
             if j.blindaje <= 0:
                 self.decir(tr("El chaleco ya no aguanta más."))
-        j.salud -= dano
+        j.salud -= dano + self.sis.heridas.al_herido(dano, origen)      # dónde te dan y si sangra (heridas.py, issue 143)
         self.app.vibrar(min(1.0, 0.3 + dano / 40.0), 0.4, 220)
         if origen:
             self.son("dolor", vol=0.7)
@@ -982,7 +984,7 @@ class Combate:
                 continue
             if p.tipo == "perro_policia":                        # lo mueve persecucion.py
                 continue
-            if getattr(p, "acecha", False) or getattr(p, "t_gas", 0) > 0:     # quien te sigue lo mueve el suceso; con el gas en la cara, nadie ataca ni persigue (defensa.py)
+            if getattr(p, "acecha", False) or getattr(p, "t_gas", 0) > 0 or getattr(p, "rehen", False):     # el rehén va contigo (combate_mas.py); quien te sigue lo mueve el suceso; con el gas en la cara, nadie ataca ni persigue (defensa.py)
                 continue
             if p.estado == "sigue" and p.tipo == "civil":            # alguien que se ha venido contigo un rato
                 self.paso_seguidor(p, dt)
@@ -1140,7 +1142,7 @@ class Combate:
                 continue
             if self.sis.heridos.disparo_a_los_tuyos(p, a, d, alcance):      # a veces apunta a uno de los tuyos (banda_heridos.py, foro 1047)
                 continue
-            prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance)
+            prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance) * self.sis.heridas.supresion(p) * self.sis.combate_mas.punteria_policia(p)      # bajo tu fuego, o con un rehén, apunta peor
             if j.agachado:
                 prob *= 0.45
             if j.veh:
@@ -1298,6 +1300,8 @@ class Combate:
         if self.truco_no_detienen():                             # con el truco, se le escapa a la policía (trucos.py)
             return
         nivel = j.estrellas
+        if nivel > 0 and self.sis.heridas.polvora_en_detencion():      # la ropa huele a pólvora (heridas.py)
+            self.jus_apuntar(tr("restos de pólvora en la ropa"), 2)
         if not sin_trato and self.cfg["multas"] and 1 <= j.estrellas <= 2 and j.dinero >= self.coste_multa() and not self.mision and not self.jus_buscado():
             self._trato_policia()                                # con poca búsqueda y dinero en el bolsillo, se puede arreglar
             return

@@ -3,7 +3,7 @@ joyas que llevas puestas (juego/joyas_puestas.py), el armero de tu banda (arsena
 modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un ascenso (ascensos.py) y los intereses del
 banco (banco_intereses.py)."""
 from juego.i18n import tr
-from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
+from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
 
 
@@ -299,6 +299,26 @@ _NUMEROS["bajos_fondos"] = {
     "infiltrado_dias": (tr("Días hasta la redada si no lo encuentras"), "", 1, 365), "pista_pct": (tr("Probabilidad de una pista cada día"), _PCT, 0, 100),
     "investigar_precio": (tr("Lo que cuesta que alguien investigue"), "", 0, 1000000), "redada_busqueda": (tr("Búsqueda tras la redada"), "", 0, 5),
     "acierto_fama": (tr("Fama en la calle al dar con él"), "", 0, 10), "error_lealtad": (tr("Lealtad que pierde a quien señalas sin razón"), "", 0, 100)}
+_NUMEROS["heridas"] = {
+    "zona_pct": (tr("Probabilidad de que se diga dónde te dan"), _PCT, 0, 100), "cabeza_pct": (tr("De ellas, en la cabeza"), _PCT, 0, 100),
+    "brazo_pct": (tr("En un brazo"), _PCT, 0, 100), "pierna_pct": (tr("En una pierna"), _PCT, 0, 100), "cabeza_dano": (tr("Daño en la cabeza, en veces"), "", 1, 5),
+    "brazo_punteria": (tr("Puntería que se pierde con un brazo herido"), "", 0, 1), "pierna_velocidad": (tr("Velocidad con una pierna herida, en veces"), "", 0.1, 1),
+    "cura_horas": (tr("Horas para que se curen solas"), "", 1, 240), "sangra_pct": (tr("Probabilidad de que una herida sangre"), _PCT, 0, 100),
+    "sangra_suave_pct": (tr("Y con hemorragias suaves"), _PCT, 0, 100), "sangra_ps": (tr("Salud que se pierde por segundo sangrando"), "", 0, 10),
+    "sangra_segundos": (tr("Segundos hasta que se corta sola"), "", 1, 1000), "shock_salud": (tr("Salud por debajo de la que entras en shock"), "", 1, 100),
+    "silenciador_usos": (tr("Disparos que aguanta un silenciador"), "", 1, 10000), "silenciador_aviso": (tr("Cuántos le quedan al avisar"), "", 1, 1000),
+    "perforante_veh": (tr("Daño de la perforante a los vehículos, en veces"), "", 1, 5), "expansiva_dano": (tr("Daño de la expansiva a la gente, en veces"), "", 1, 5),
+    "expansiva_alcance": (tr("Alcance con la expansiva, en veces"), "", 0.1, 1), "precio_especial": (tr("Precio de la munición especial"), "", 0, 100000),
+    "balas_especial": (tr("Balas que trae"), "", 1, 1000), "alto_metros": (tr("Metros a los que la policía ve un arma larga"), "", 1, 100),
+    "alto_pct": (tr("Probabilidad de que te den el alto"), _PCT, 0, 100), "rebote_pct": (tr("Probabilidad de que una bala rebote"), _PCT, 0, 100),
+    "rebote_dano": (tr("Daño del rebote"), "", 0, 100), "supresion_segundos": (tr("Segundos que agacha la cabeza"), "", 0.1, 30),
+    "supresion_punteria": (tr("Su puntería mientras, en veces"), "", 0, 1), "viento_metros": (tr("Metros desde los que cuenta el viento"), "", 1, 1000),
+    "viento_fallo": (tr("Lo que resta el viento a la puntería"), "", 0, 1), "polvora_horas": (tr("Horas que la ropa huele a pólvora"), "", 0, 48)}
+_NUMEROS["combate_mas"] = {
+    "rehen_metros": (tr("Metros para agarrar a un rehén"), "", 0.5, 10), "rehen_segundos": (tr("Segundos hasta que se escapa"), "", 5, 3600),
+    "rehen_velocidad": (tr("Tu velocidad con un rehén, en veces"), "", 0.1, 1), "rehen_policia": (tr("Puntería de la policía con un rehén, en veces"), "", 0, 1),
+    "rehen_delito": (tr("Lo que cuenta como delito"), "", 0, 20), "remate_vida": (tr("Vida, por ciento, por debajo de la que se remata"), _PCT, 0, 100),
+    "remate_metros": (tr("Metros del coche"), "", 0.5, 10), "remate_dano": (tr("Daño del remate, en veces"), "", 1, 5)}
 _NUMEROS["negocios_mas"] = {
     "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
     "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
@@ -348,7 +368,7 @@ _LISTAS = {
 _MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
-            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos}
+            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas}
 _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
@@ -371,7 +391,8 @@ _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), 
             "oficios_jugados_aj": tr("Los oficios que se juegan: números y frases"),
             "deportes": tr("Deportes que juegas tú: fútbol, surf y caballo"), "metas_aj": tr("Metas de vida y resumen: números y frases"),
             "alquileres": tr("Alquileres: precios y frases"), "familia_prota_aj": tr("Tu familia: números y frases"),
-            "robo_casas": tr("Robar en casas: ruido, botín y frases"), "bajos_fondos": tr("Los bajos fondos: cara nueva, condenas por otro, recursos, cárcel e infiltrados")}
+            "robo_casas": tr("Robar en casas: ruido, botín y frases"), "bajos_fondos": tr("Los bajos fondos: cara nueva, condenas por otro, recursos, cárcel e infiltrados"),
+            "heridas": tr("Armas y heridas: dónde te dan, hemorragias, munición y más"), "combate_mas": tr("Rehenes y remates")}
 
 
 def _campos(seccion):
@@ -597,7 +618,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("metas_aj", _TITULOS["metas_aj"], "ajuste_metas_aj"), ("metas_vida", tr("Las metas de vida"), "meta_vida"), ("alquileres", _TITULOS["alquileres"], "ajuste_alquileres"),
              ("familia_prota_aj", _TITULOS["familia_prota_aj"], "ajuste_familia_prota_aj"), ("familia_protagonista", tr("Tu familia: cada miembro"), "miembro_familia"),
              ("reglas", tr("Reglas del mundo: cuándo, si, qué pasa"), "regla"),
-             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
+             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("heridas", _TITULOS["heridas"], "ajuste_heridas"), ("combate_mas", _TITULOS["combate_mas"], "ajuste_combate_mas"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
              ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras")]
 
 

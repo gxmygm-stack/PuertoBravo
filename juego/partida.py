@@ -2251,7 +2251,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         x, y = self.pos()
         if self.agente_intro() or self.caza_intro():             # de servicio: detener a quien se ha rendido, o tratar con el conductor que ha parado; o esposar a quien buscas por una recompensa (recompensas.py)
             return
-        if self.tm_intro():                                      # el testigo que has alcanzado: asustarlo, pagarle o dejarlo ir (testigos.py)
+        if self.tm_intro() or self.sis.combate_mas.intro():      # el testigo que has alcanzado (testigos.py); agarrar o soltar a un rehén (combate_mas.py)
             return
         if self.sup_intro():                                     # con la placa de un agente muerto: requisar, pedir paso o sacar información (suplantacion.py)
             return

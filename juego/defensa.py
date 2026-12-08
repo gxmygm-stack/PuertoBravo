@@ -115,6 +115,16 @@ def opciones(lista_p, D):
                     depende=D("sucesos"))]
 
 
+def frase(a, k, **kw):
+    """La frase de esa arma de defensa si la trae en sus datos (la pistola aturdidora, 1.8.6), o la del espray."""
+    propia = (a or {}).get(k)
+    if isinstance(propia, str) and propia.strip():
+        for clave, valor in kw.items():
+            propia = propia.replace("{" + clave + "}", str(valor))
+        return propia
+    return AJ.frase(k, **kw)
+
+
 def es_defensa(a):
     return (a or {}).get("tipo") == "defensa"
 
@@ -216,7 +226,7 @@ class Defensa:
             return False
         if m.get("cargador", 0) <= 0:
             self.son("espray_vacio", vol=0.7)
-            self.decir(AJ.frase("frases_vacio", n=cargas(a)), True)
+            self.decir(frase(a, "frases_vacio", n=cargas(a)), True)
             return False
         m["cargador"] -= 1
         x, y = self.pos()
@@ -227,10 +237,12 @@ class Defensa:
         if dio:
             self.gasear(p, a)
         else:
-            self.decir(AJ.frase("frases_falla", nombre=p.nombre))
+            self.decir(frase(a, "frases_falla", nombre=p.nombre))
         self._gas_ley(p, legitimo)
         rebote = None
-        if d < AJ("rebote_cerca") and random.random() * 100 < AJ("rebote_cerca_pct"):
+        if a.get("sin_rebote"):                                  # la aturdidora no tiene nube que te vuelva
+            pass
+        elif d < AJ("rebote_cerca") and random.random() * 100 < AJ("rebote_cerca_pct"):
             rebote = "frases_rebote_cerca"
         elif random.random() * 100 < AJ("viento_pct"):
             rebote = "frases_rebote_viento"
@@ -238,9 +250,9 @@ class Defensa:
             self.toser_tu(rebote)
         quedan = m["cargador"]
         if quedan <= 0:
-            self.decir(AJ.frase("frases_ultima"))
+            self.decir(frase(a, "frases_ultima"))
         elif quedan <= 2:
-            self.decir(AJ.frase("frases_quedan", n=quedan))
+            self.decir(frase(a, "frases_quedan", n=quedan))
         j.stats["gas_pimienta"] = j.stats.get("gas_pimienta", 0) + 1
         return dio
 
@@ -280,15 +292,16 @@ class Defensa:
         ya = getattr(p, "t_gas", 0) > 0
         p.t_gas = max(getattr(p, "t_gas", 0), dur)
         p.t_tos = 0.0
+        p.sin_tos = bool(a.get("sin_rebote"))                   # la aturdidora no hace toser
         p.t_arresto = 0.0
         p.t_disparo = max(p.t_disparo, 1.0)
         p.amartillado = False
         if p.tipo == "civil" and p.estado in ("pasea", "huye"):
             p.estado = "quieto"
-        self.son("escozor", xy=(p.x, p.y), ref=5, maxd=40, vol=0.8, tono=p.tono)
+        self.son(a.get("sonido_da") or "escozor", xy=(p.x, p.y), ref=5, maxd=40, vol=0.8, tono=p.tono)
         if ya:
             return
-        texto = AJ.frase("frases_rocia", nombre=p.nombre)
+        texto = frase(a, "frases_rocia", nombre=p.nombre)
         if ebrio:
             texto += " " + AJ.frase("frases_ebrio")
         arma = p.arma if p.arma and p.arma != "punos" and p.arma in self.armas_d else None
@@ -328,7 +341,7 @@ class Defensa:
             p.t_gas -= dt
             p.t_tos = getattr(p, "t_tos", 0.0) - dt
             if p.t_gas > 0:
-                if p.t_tos <= 0:
+                if p.t_tos <= 0 and not getattr(p, "sin_tos", False):
                     p.t_tos = AJ("tos_npc_cada") * random.uniform(0.7, 1.3)
                     self.son("tos", xy=(p.x, p.y), ref=4, maxd=35, vol=0.7, tono=p.tono)
                 continue

@@ -685,6 +685,8 @@ def _armeria(p, l):
             if a["id"] not in j.armas:
                 if not se_vende_en(a, "armeria"):                # esa se compra en otro tipo de local; aquí, solo su munición
                     continue
+                if a.get("opcion") and p.cfg.v.get(a["opcion"], True) in (False, "no"):      # un arma que va con su opción (la aturdidora, 1.8.6)
+                    continue
                 if not __import__("juego.epocas", fromlist=["x"]).se_vende_aqui(p, a, "arma"):      # cada armería, lo de su época (1.8.4)
                     continue
                 lista.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(int(a['precio'] * factor)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
@@ -706,6 +708,7 @@ def _armeria(p, l):
                                 (lambda pr=pr: _proteccion(p, pr["nombre"], int(pr["precio"] * factor), int(pr.get("blindaje", 100)))), ayuda=pr.get("desc", "")))
         lista.append(_comprar_objeto(p, "ganzua"))
         lista += __import__("juego.trucos_mundo", fromlist=["x"]).armeria(p, Opcion, comprar, factor, lambda: m.refrescar(False))      # las minas, el lanzallamas y el extintor (trucos)
+        lista += p.sis.heridas.opciones_armeria(Opcion, factor, lambda: m.refrescar(False))      # munición especial (heridas.py, issue 143)
         lista.append(Opcion(tr('Galería de tiro: {precio} euros la tanda').format(precio=(p.precio('galeria_tiro', 20))), tiro, ayuda=tr("Diez dianas que suenan a la izquierda, al centro o a la derecha. Mejora tu puntería y da premio con siete aciertos.")))
         return lista
 

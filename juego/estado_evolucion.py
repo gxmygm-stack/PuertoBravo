@@ -218,6 +218,15 @@ class EstadoRoboCasas(Estado):
     CAMPOS = (("casa", "rc_casa", {}),)
 
 
+class EstadoHeridas(Estado):
+    """j.heridas (heridas.py, 1.8.6, issue 143): dónde te han dado, si sangras, el shock y la pólvora en la ropa."""
+    CAMPOS = (("zonas", "her_zonas", {}),            # {"brazo" | "pierna": minuto en que te dieron}
+              ("sangra", "her_sangra", 0.0),         # segundos de hemorragia que quedan
+              ("shock", "her_shock", False),
+              ("polvora", "her_polvora", 0),         # minuto hasta el que la ropa huele a pólvora
+              ("alto", "her_alto", 0.0))             # hasta cuándo no te vuelven a dar el alto por un arma larga
+
+
 class EstadoBajosFondos(Estado):
     """j.bajos_fondos (bajos_fondos.py, 1.8.6, issue 143): la cara nueva, la oferta de cumplir condena por otro, el recurso y el infiltrado."""
     CAMPOS = (("cara", "bf_cara", -999),             # el día de la última cara nueva

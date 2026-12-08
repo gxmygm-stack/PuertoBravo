@@ -212,6 +212,18 @@ POR_DEFECTO = {
     "recursos_juicio": True,       # recurrir la sentencia desde la cárcel (bajos_fondos.py)
     "sociedad_carcel": True,       # negocios del patio y motines (bajos_fondos.py)
     "infiltrados": True,           # infiltrados de la policía en tu banda (bajos_fondos.py)
+    "heridas_zonas": True,         # dónde te dan: cabeza, pecho, brazo, pierna (heridas.py, issue 143)
+    "hemorragia": "normal",        # hemorragias y shock: normal | suave | no (heridas.py)
+    "silenciador_gasta": True,     # el silenciador se gasta (heridas.py)
+    "municion_especial": True,     # munición perforante, expansiva y subsónica (heridas.py)
+    "armas_a_la_vista": True,      # las armas largas no se esconden a pie (heridas.py)
+    "rebotes": True,               # balas que rebotan (heridas.py)
+    "supresion": True,             # fuego de supresión (heridas.py)
+    "viento_francotirador": True,  # el viento desvía la bala del francotirador (heridas.py)
+    "polvora_ropa": True,          # pólvora en la ropa (heridas.py)
+    "rehenes": True,               # rehenes y escudo humano (combate_mas.py, issue 143)
+    "remates": True,               # remates contra lo que hay alrededor (combate_mas.py)
+    "aturdidoras": True,           # la pistola aturdidora en la armería (defensa.py, issue 143)
     "reglas_mundo": True,          # las reglas del mundo de los datos y los mods: cuándo, si, qué pasa (reglas.py, issues 146 a 148)
     "familia_prota": True,         # tu familia: madre, hermanos y primos en los pueblos (familia_prota.py, issue 141)
     "alquileres": True,            # alquilar coche, bici, scooter o moto de agua (alquileres.py, issue 141)
@@ -688,6 +700,7 @@ OPCIONES = {
     "carnes": ["realista", "desde_cero", "no"],
     "metas_vida": ["semana", "estacion", "no"],
     "desarmar": ["normal", "facil", "dificil", "no"],
+    "hemorragia": ["normal", "suave", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],
     "margen_x": ["amplio", "normal", "estricto"],
