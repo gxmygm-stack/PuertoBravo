@@ -174,7 +174,7 @@ class Clientela(Subsistema):
         r = st.rival.get(l.id)
         if r and int(r) >= self.p.dia:
             f *= 1 - AJ("rival_resta") / 100.0
-        return max(0.0, f)
+        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r))      # la nota, el espionaje y la guerra de precios
 
     def factor_taller(self, l, e, mecanicos):
         """Tus mecánicos contratados gastan piezas de tu estantería: sin piezas, arreglan menos (talleres.dia_talleres)."""
@@ -611,7 +611,8 @@ class Clientela(Subsistema):
         hora = int(p.reloj // 60) % 24
         ritmo = max(0.3, self._demanda(l, hora) / max(0.1, AJ("clientes_dia") / 12.0))
         st.t_sonido = random.uniform(0.5, 1.5) * AJ("sonido_cada") / ritmo
-        nombre = random.choices(["campanilla_tienda", "escaner_caja", "murmullo", "caja", "cliente_contento"], weights=[30, 25, 20, 15, 10])[0]
+        nombre = random.choices(["campanilla_tienda", "escaner_caja", "murmullo", "caja", "cliente_contento", "cliente_enfadado"],
+                                weights=p.sis.negocios_vivos.pesos_sonido(l, [30, 25, 20, 15, 10, 0]))[0]      # cómo va el negocio se oye (negocios_vivos.py)
         p.son(nombre, cat="ambiente", vol=0.35)
 
     # ------------------------------------------------------------------ cada día
@@ -632,6 +633,7 @@ class Clientela(Subsistema):
                     t += " " + AJ.frase("frases_parte_elogios", e=d["e"])
                 partes.append(t)
         st.parte = partes
+        p.sis.negocios_vivos.al_cerrar_dia(st.hoy)              # reseñas, inspecciones, críticos, la plantilla (negocios_vivos.py)
         st.hoy = {}
         st.incendio = []
         st.llamadas_hoy = 0

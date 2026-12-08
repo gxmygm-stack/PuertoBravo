@@ -10,7 +10,7 @@ from .estado_votar import EstadoVotar
 from .estado_bano import EstadoBano
 from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
-from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
+from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas)
 from .subsistemas import Estado
 
@@ -48,6 +48,13 @@ class Jugador:
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)
         self.deterioro = EstadoDeterioro()  # el último nivel de deterioro que se te ha dicho (estado_deterioro.py, issue 122)
+        self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)
+        self.sonido_mas = EstadoSonidoMas()           # enciclopedia de sonidos, grabadora y oído (sonido_mas.py, issue 144)
+        self.mundo_vida = EstadoMundoVida()           # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py, issue 144)
+        self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
+        self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
+        self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
+        self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)
         self.heridas = EstadoHeridas()                 # dónde te dan, hemorragias, pólvora en la ropa (heridas.py, issue 143)
         self.bajos_fondos = EstadoBajosFondos()       # la cara nueva, condenas por otro, recursos, infiltrados (bajos_fondos.py, issue 143)
         self.robo_casas = EstadoRoboCasas()           # robar en casas con sigilo (robo_casas.py, issue 143)

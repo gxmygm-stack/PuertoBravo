@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -439,6 +439,7 @@ def opciones(app, abrir=True, construir=False):
                     depende=D("pack_extendido", cuando=lambda c: packs.es_extendido(c["pack_sonidos"]) and c["pack_extendido"])),
             si_no("igualar_volumen", tr("Igualar el volumen de los sonidos cambiados"), tr("Lleva cada sonido de un pack, o que hayas sustituido a mano, al mismo nivel que tenía el original, para que ninguno quede demasiado fuerte ni demasiado flojo."), al_cambiar=app.recargar_sonidos),
             Opcion(tr("Ajustar el volumen de cada sonido"), lambda: volumen_sonidos(app), ayuda=tr("Todos los sonidos del juego, por los mismos grupos que en Aprender los sonidos, y con un buscador. Intro los hace sonar y las flechas izquierda y derecha suben o bajan ese sonido en concreto, del 30 al 200 por ciento. Se suma a los volúmenes generales de arriba: primero se aplica el de cada sonido y encima el de efectos, ambiente o avisos. Dice cuántos tienes cambiados y deja restablecer uno, un grupo o todos.")),
+            *sonido_mas.opciones(si_no),         # enciclopedia, subtítulos, silbar, grabadora y oído (1.8.6, issue 144)
         ], tr("Volúmenes, música de ambiente y packs de sonidos.")),
         Opcion(tr("Teclas y mando"), lambda: teclas_y_mando(app, mando),
                ayuda=tr("El teclado y el mando: cambiar las teclas por categorías, cambiar los botones por funciones o botón a botón, la vibración y los nombres de los botones, "
@@ -1111,6 +1112,12 @@ def opciones(app, abrir=True, construir=False):
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)
             negocios_mas.opcion(si_no),         # los negocios nuevos (1.8.6, issue 135)
             *clientela.opciones(lista_p, depende=D("clientela_negocios", cuando=lambda c: c["clientela_negocios"] != "no")),      # clientes, repartidores y llamadas (1.8.6, issue 134)
+            *historia_mas.opciones(si_no),               # origen, relaciones, heredero, casos e historias (1.8.6, issue 145)
+            *mundo_vida.opciones(si_no),                 # viajes, granja, salidas, sociedad y catástrofes (1.8.6, issue 144)
+            *vida_mas.opciones(si_no),                   # sueño, crédito, seguros, directo, crónicas, casa y aficiones (1.8.6, issue 144)
+            *ciudad_mas.opciones(si_no),                 # cruceros, ferias, barrio de moda, mercadillo, aire e internet (1.8.6, issue 144)
+            *pesca_mas.opciones(si_no),                  # mareas, vedas, subasta, vivero y turistas (1.8.6, issue 144)
+            *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)
             *mercado_vivo.opciones(lista_p, si_no),      # el mercado nota lo que vendes y la bolsa (1.8.5)
             *mascotas_mas.opciones(si_no),      # más con tu perro y un gato en casa (1.8.5)
             *desgaste.opciones(lista_p, si_no),      # armas que se ensucian y averías de tus locales (1.8.5)

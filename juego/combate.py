@@ -1227,7 +1227,7 @@ class Combate:
             return
         if self.trabajo:
             self.terminar_trabajo(None)
-        coste = min(j.dinero, self.precio("hospital_urgencias", 150))
+        coste = 0 if self.sis.vida_mas.cubre_hospital() else min(j.dinero, self.precio("hospital_urgencias", 150))      # el seguro de vida (vida_mas.py)
         j.dinero -= coste
         j.animo = max(0.0, j.animo - 12)
         j.efectos = []

@@ -454,6 +454,7 @@ class Mente:
             return self.sis.movil.al_sonar(kw if kw is not None else {})      # tu tono y tu modo, y lo que llega queda apuntado (movil_vivo.py)
         if not nombre or getattr(self, "j", None) is None or self.en_servidor:
             return
+        self.sis.sonido_mas.al_sonar(nombre, xy, kw)             # la enciclopedia, los subtítulos y el oído (sonido_mas.py, 1.8.6)
         if estres_activo(self):
             suc = getattr(self, "_mv_sucesos", None)
             if suc is None or getattr(self, "_mv_sucesos_de", None) is not AJE.l.get("sucesos"):

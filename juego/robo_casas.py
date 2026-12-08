@@ -255,7 +255,7 @@ class RoboCasas(Subsistema):
         cosa = azar.choice(COSAS.get(hid) or [tr("algo de valor")])
         d["botin"] += n
         d["cosas"].append(cosa)
-        p.decir(tr("En {h} encuentras {c}.").format(h=dict((a, b) for a, b, _ in HABITACIONES)[hid], c=cosa))
+        p.decir(tr("En {h} encuentras {c}.").format(h=dict((a, b) for a, b, _ in HABITACIONES)[hid], c=cosa) + " " + p.sis.historia_mas.cuarto(azar))      # lo que cuenta el cuarto (historia_mas.py)
         self._casa(azar)
 
     def _vuelven(self, azar):

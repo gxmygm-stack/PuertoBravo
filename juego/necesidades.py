@@ -61,6 +61,8 @@ class Necesidades:
                 self.decir(texto)
 
     def pasar_necesidades(self, minutos, durmiendo=False):
+        if durmiendo:
+            self.sis.vida_mas.al_dormir(minutos)                 # cómo has dormido (vida_mas.py, 1.8.6)
         if not self.vida_realista() or minutos <= 0:
             return
         j = self.j

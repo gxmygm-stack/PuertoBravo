@@ -24,7 +24,9 @@ def test_las_reglas_de_serie_estan_y_la_opcion_existe(robot):
     assert config.POR_DEFECTO["reglas_mundo"] is True
     ids = {r["id"] for r in RG.reglas()}
     assert {"lluvia_moto_noche", "detenido_con_hijos", "busqueda_y_pareja"} <= ids
-    assert all(r["cuando"] in VG.EVENTOS for r in RG.reglas())
+    propios = {e.get("texto") for r in RG.reglas() for e in r.get("hacer", []) if e.get("que") == "evento"}      # los del dominó (1.8.6)
+    assert all(r["cuando"] in VG.EVENTOS or r["cuando"] in propios for r in RG.reglas())
+    assert any(r["id"].startswith("domino_") for r in RG.reglas())
 
 
 def test_una_regla_se_cumple_con_su_espera_y_sus_condiciones(robot):

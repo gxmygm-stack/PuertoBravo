@@ -418,6 +418,7 @@ class RoboVehiculos:
                 self.decir(AJ.frase("frases_inmovilizador" if frustra else "frases_alarma_huye", coche=nombre))
             return None
         r = self._rb_robar(cosa, mapa, x, y, quien, seg, rng)
+        self.sis.vida_mas.al_robo_coche()                        # el seguro de coche (vida_mas.py, 1.8.6)
         if oye:
             self._rb_saber(r, AJ.frase("frases_alarma_tarde", coche=nombre))
         elif movil:

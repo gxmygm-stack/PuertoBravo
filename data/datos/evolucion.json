@@ -8327,6 +8327,119 @@
       ],
       "probabilidad": 50,
       "espera_dias": 2
+    },
+    {
+      "id": "domino_abates_venganza",
+      "nombre": "Dominó: quien cae deja a alguien con ganas de venganza",
+      "cuando": "abates",
+      "si": [
+        {
+          "que": "azar",
+          "op": "<",
+          "valor": 25
+        }
+      ],
+      "hacer": [
+        {
+          "que": "marca",
+          "texto": "venganza",
+          "valor": 1
+        },
+        {
+          "que": "evento",
+          "texto": "domino_venganza"
+        }
+      ],
+      "espera_dias": 2
+    },
+    {
+      "id": "domino_venganza_rumor",
+      "nombre": "Dominó: la venganza corre por la calle",
+      "cuando": "domino_venganza",
+      "hacer": [
+        {
+          "que": "notificar",
+          "texto": "Un mensaje sin firma: «Sabemos lo que hiciste. Mira bien detrás de ti estos días.»"
+        },
+        {
+          "que": "evento",
+          "texto": "domino_calle_tensa"
+        }
+      ]
+    },
+    {
+      "id": "domino_calle_tensa",
+      "nombre": "Dominó: la policía refuerza la calle",
+      "cuando": "domino_calle_tensa",
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "Se nota tensión en la calle: hay más patrullas de lo normal y la gente camina deprisa."
+        }
+      ]
+    },
+    {
+      "id": "domino_venganza_olvida",
+      "nombre": "Dominó: la venganza se olvida",
+      "cuando": "dia",
+      "si": [
+        {
+          "que": "marca",
+          "dato": "venganza",
+          "op": "==",
+          "valor": 1
+        },
+        {
+          "que": "azar",
+          "op": "<",
+          "valor": 30
+        }
+      ],
+      "hacer": [
+        {
+          "que": "marca",
+          "texto": "venganza",
+          "valor": ""
+        },
+        {
+          "que": "decir",
+          "texto": "Parece que quien buscaba venganza se ha cansado de esperar. Por ahora."
+        }
+      ]
+    },
+    {
+      "id": "domino_ingreso_hacienda",
+      "nombre": "Dominó: un gran ingreso llama la atención",
+      "cuando": "gran_ingreso",
+      "si": [
+        {
+          "que": "azar",
+          "op": "<",
+          "valor": 20
+        }
+      ],
+      "hacer": [
+        {
+          "que": "evento",
+          "texto": "domino_hacienda_mira"
+        }
+      ],
+      "espera_dias": 3
+    },
+    {
+      "id": "domino_hacienda_mira",
+      "nombre": "Dominó: alguien de Hacienda pregunta por ti",
+      "cuando": "domino_hacienda_mira",
+      "hacer": [
+        {
+          "que": "notificar",
+          "texto": "Tu gestor te avisa: alguien de Hacienda ha preguntado por tus cuentas. Conviene tener los papeles en orden."
+        },
+        {
+          "que": "animo",
+          "valor": -3
+        }
+      ]
     }
   ]
 }

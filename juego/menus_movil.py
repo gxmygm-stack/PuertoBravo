@@ -124,6 +124,9 @@ def movil(p, aparato="movil", enchufe=None):
         p.abandonar_mision()
 
     def taxi():
+        if p.sis.mundo_vida.huelga_transporte():                 # huelga de transporte (mundo_vida.py, 1.8.6)
+            app.son("error")
+            return app.decir(tr("Hoy hay huelga de transporte: no hay taxis."), True)
         if j.estrellas:
             app.son("error")
             app.decir(tr("Ningún taxista te recoge mientras te busca la policía."), True)
@@ -271,6 +274,12 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.metas.opciones_movil(Opcion),                   # tus metas de vida y los resúmenes (metas.py, issue 141)
                  *p.sis.familia_prota.opciones_movil(Opcion),           # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
                  *p.sis.oficios.opciones_movil(Opcion),                 # trabajos turbios sin sitio fijo (oficios_jugados.py, issue 143)
+                 *p.sis.historia_mas.opciones_movil(Opcion),            # tu origen, tus relaciones, casos e historias (historia_mas.py, issue 145)
+                 *p.sis.sonido_mas.opciones_movil(Opcion),              # enciclopedia de sonidos, grabadora y silbar (sonido_mas.py, issue 144)
+                 *p.sis.mundo_vida.opciones_movil(Opcion),              # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py)
+                 *p.sis.vida_mas.opciones_movil(Opcion),                # emitir en directo y tus aficiones (vida_mas.py, issue 144)
+                 *p.sis.ciudad_mas.opciones_movil(Opcion),              # comprar por internet (ciudad_mas.py, issue 141)
+                 *p.sis.negocios_vivos.opciones_movil(Opcion),          # las reseñas de tus negocios (negocios_vivos.py, issue 144)
                  *p.sis.vehiculos_mas.opciones_movil(Opcion),           # la marcha, el localizador, el ancla (vehiculos_mas.py, issue 143)
                  *p.sis.bajos_fondos.opciones_movil(Opcion),            # la clínica clandestina, condenas por otro e infiltrados (bajos_fondos.py, issue 143)
                  *p.sis.robo_casas.opciones_movil(Opcion),              # robar en una casa (robo_casas.py, issue 143)              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)

@@ -218,6 +218,66 @@ class EstadoRoboCasas(Estado):
     CAMPOS = (("casa", "rc_casa", {}),)
 
 
+class EstadoHistoriaMas(Estado):
+    """j.historia_mas (historia_mas.py, 1.8.6, issues 145, 147 y 141): tu origen, tus relaciones, el caso y la historia en curso."""
+    CAMPOS = (("origen", "hm_origen", ""),
+              ("ajustes", "hm_ajustes", {}),         # {persona: {eje: lo que se ha movido}}
+              ("heredero", "hm_heredero", ""), ("antes", "hm_antes", []),     # los que fuiste antes de pasar el testigo
+              ("caso", "hm_caso", {}), ("casos", "hm_casos", 0),
+              ("cadena", "hm_cadena", {}), ("cadenas", "hm_cadenas", 0))
+
+
+class EstadoSonidoMas(Estado):
+    """j.sonido_mas (sonido_mas.py, 1.8.6, issue 144): lo que has oído, tu grabadora y tu oído."""
+    CAMPOS = (("oidos", "sm_oidos", []),             # los sonidos del juego que ya has oído
+              ("grabadora", "sm_grabadora", False),
+              ("archivo", "sm_archivo", []),         # tus paisajes sonoros
+              ("vendidas", "sm_vendidas", []),
+              ("oido", "sm_oido", 0.0))              # lo gastado del oído
+
+
+class EstadoMundoVida(Estado):
+    """j.mundo_vida (mundo_vida.py, 1.8.6, issues 144, 141 y 147): viajes, la granja, la sociedad y la catástrofe en curso."""
+    CAMPOS = (("viajes", "mv2_viajes", 0), ("granja", "mv2_granja", False), ("faena", "mv2_faena", -1),
+              ("manifestacion", "mv2_manifestacion", ""), ("huelga", "mv2_huelga", False), ("sindicato", "mv2_sindicato", False),
+              ("sangre", "mv2_sangre", -999),
+              ("catastrofe", "mv2_catastrofe", {}))  # {"cat", "fase": aviso | golpe | rescate | reconstruccion, "dia", "ayudado", "obra"}
+
+
+class EstadoVidaMas(Estado):
+    """j.vida_mas (vida_mas.py, 1.8.6, issues 144, 141 y 147): el sueño, el crédito, los seguros, el directo, las crónicas y las aficiones."""
+    CAMPOS = (("sueno", "vm_sueno", 1.0),            # cómo dormiste la última vez, de 0 a 1
+              ("deuda", "vm_deuda", 0), ("cuota", "vm_cuota", 0), ("impagadas", "vm_impagadas", 0), ("moroso", "vm_moroso", False),
+              ("seguros", "vm_seguros", []),         # "coche", "vida", "hogar"
+              ("directo", "vm_directo", False), ("seguidores", "vm_seguidores", 0), ("hoy_seguidores", "vm_hoy_seg", 0), ("hoy_donado", "vm_hoy_don", 0),
+              ("cronica", "vm_cronica", ""), ("diagnosticada", "vm_diagnosticada", False), ("medicada", "vm_medicada", -1),
+              ("aficiones", "vm_aficiones", {}))     # {afición: nivel}
+
+
+class EstadoCiudadMas(Estado):
+    """j.ciudad_mas (ciudad_mas.py, 1.8.6, issues 144 y 141): el día, el barrio de moda, el aire y tus compras por internet."""
+    CAMPOS = (("hoy", "cm_hoy", ""),                 # "crucero" | "feria" | ""
+              ("moda", "cm_moda", ""), ("decae", "cm_decae", ""),
+              ("aire", "cm_aire", 20.0),             # de 0, limpio, a 100
+              ("pedidos", "cm_pedidos", []),         # [{"id", "nombre", "precio", "llega"}]
+              ("robados", "cm_robados", []))         # los paquetes que se llevaron del portal
+
+
+class EstadoPescaMas(Estado):
+    """j.pesca_mas (pesca_mas.py, 1.8.6, issue 144): el vivero de peces."""
+    CAMPOS = (("vivero", "pm_vivero", False),)
+
+
+class EstadoNegociosVivos(Estado):
+    """j.negocios_vivos (negocios_vivos.py, 1.8.6, issues 144 y 141): la nota, la limpieza y lo que pasa en cada negocio tuyo."""
+    CAMPOS = (("nota", "nv_nota", {}),               # {id del negocio: estrellas de 1 a 5}
+              ("limpieza", "nv_limpieza", {}),       # {id: de 0 a 100}
+              ("resena", "nv_resena", {}),           # {id: la última reseña}
+              ("malos", "nv_malos", {}),             # {id: días seguidos vendiendo poco}
+              ("espiado", "nv_espiado", {}),         # {id: hasta qué día dura la ventaja}
+              ("premios", "nv_premios", 0))
+
+
 class EstadoHeridas(Estado):
     """j.heridas (heridas.py, 1.8.6, issue 143): dónde te han dado, si sangras, el shock y la pólvora en la ropa."""
     CAMPOS = (("zonas", "her_zonas", {}),            # {"brazo" | "pierna": minuto en que te dieron}
