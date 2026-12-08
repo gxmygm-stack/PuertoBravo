@@ -25,7 +25,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Opcion
 from .formato import euros
-from . import ocio
+from . import ocio, cruces
 
 AJ = Ajustes("salud_vida", {
     "consulta": 40, "seguro_semana": 60, "seguro_hospital_pct": 50, "seguro_dentista_pct": 50, "dentista": 180,
@@ -192,7 +192,7 @@ class Salud(Subsistema):
         est = _estacion(self.p)
         f = AJ("suaves_pct") / 100.0 if self.modo() == "suaves" else 1.0
         for e in enfermedades():
-            prob = float(e.get("prob", 0) or 0) * f
+            prob = float(e.get("prob", 0) or 0) * f * cruces.factor_enfermar(self.p)      # el aire y la salud (cruces.py)
             if prob <= 0 or (e.get("estaciones") and est not in e["estaciones"]):
                 continue
             if e.get("alergicos") and not self.alergico():

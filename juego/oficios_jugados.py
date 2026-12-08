@@ -18,7 +18,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import portatil
+from . import portatil, adultos_ciudad, cruces
 
 AJ = Ajustes("oficios_jugados_aj", {"regular_pct": 40, "categoria_jornadas": 5, "categoria_pct": 15, "categorias": 4, "prestigio_bien": 0.5},
              {"frases_fin": [tr("Acaba tu jornada de {oficio}: {bien} bien, {regular} regular y {mal} mal. Cobras {euros}.")],
@@ -84,6 +84,8 @@ class OficiosJugados(Subsistema):
 
     def vale(self, o):
         """Si este oficio sale con las opciones de ahora: los turbios, con su opción."""
+        if o.get("adultos") and not adultos_ciudad.activo(self.p):      # los oficios de la noche, con el contenido para adultos (adultos_ciudad.py)
+            return False
         return self.turbios_activos() if o.get("turbio") else self.activo()
 
     def del_lugar(self, l):
@@ -95,6 +97,9 @@ class OficiosJugados(Subsistema):
         """Lo que falta para poder trabajar de esto, o vacío."""
         p = self.p
         nombre = self.nombre_de(o)
+        herida = cruces.herida_impide(p, o)                      # las heridas y el trabajo (cruces.py)
+        if herida:
+            return herida
         titulos = [t for t in (o.get("requisito_titulos") or []) if t]
         if titulos:
             tengo = set(p.hon_titulos()) if hasattr(p, "hon_titulos") else set()
@@ -183,7 +188,7 @@ class OficiosJugados(Subsistema):
     def _fin(self, o, cuenta):
         p = self.p
         reg = self.registro(o)
-        n = self.paga(o, cuenta)
+        n = int(self.paga(o, cuenta) * cruces.factor_paga(p))      # con una herida o malo, rindes menos (cruces.py)
         p.pasar_horas(int(o.get("horas", 6)))
         if n and o.get("turbio"):
             p.j.dinero += n                                      # en negro, sin factura (honrado.py)
@@ -235,7 +240,7 @@ def aplicar_efectos(p, ef):
 def con_lugar(p, l, ops):
     """menus_lugar._menu_lugar: los oficios de este sitio, al final de su menú."""
     extra = (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
-             + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l)) if hasattr(p, "sis") else []      # y los deportes y alquileres
+             + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l)) if hasattr(p, "sis") else []      # y los deportes y alquileres
     if not extra:
         return ops
     if callable(ops):

@@ -221,6 +221,8 @@ POR_DEFECTO = {
     "supresion": True,             # fuego de supresión (heridas.py)
     "viento_francotirador": True,  # el viento desvía la bala del francotirador (heridas.py)
     "polvora_ropa": True,          # pólvora en la ropa (heridas.py)
+    "cruces": True,                # los sistemas se cruzan: tiempo y vuelos, heridas y trabajo, antecedentes y banco... (cruces.py, issues 147 y 148)
+    "ciudad_adultos": True,        # la ciudad para adultos, con el contenido para adultos (adultos_ciudad.py, issue 141)
     "origen": True,         # historia_mas.py (1.8.6, issue 145)
     "relaciones": True,     # historia_mas.py (1.8.6, issue 145)
     "casos_investigacion": True,# historia_mas.py (1.8.6, issue 145)

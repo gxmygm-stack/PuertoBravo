@@ -26,7 +26,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import cafeina
+from . import cafeina, cruces
 
 AJ = Ajustes("vida_mas", {
     "sueno_casa": 1.0, "sueno_hotel": 0.95, "sueno_coche": 0.5, "sueno_calle": 0.3, "sueno_carcel": 0.55, "sueno_animo": 6,
@@ -130,9 +130,12 @@ class VidaMas(Subsistema):
             return tr("Estás en la lista de morosos: el banco no te da nada.")
         if st.deuda > 0:
             return tr("Aún debes {euros} del crédito anterior.").format(euros=euros(st.deuda))
+        no, extra = cruces.credito(p)                            # los antecedentes y el banco (cruces.py)
+        if no:
+            return no
         n = max(0, min(int(n), AJ.entero("credito_max")))
         semanas = AJ.entero("credito_semanas")
-        total = int(n * (1 + AJ("credito_interes") / 100))
+        total = int(n * (1 + (AJ("credito_interes") + extra) / 100))
         st.deuda, st.cuota, st.impagadas = total, max(1, total // semanas), 0
         p.j.banco += n
         p.son("dinero", cat="interfaz")
@@ -161,7 +164,7 @@ class VidaMas(Subsistema):
                 st.deuda, st.moroso = 0, False
         for k in ("coche", "vida", "hogar"):
             if k in st.seguros:
-                p.j.banco -= AJ.entero("seguro_" + k)
+                p.j.banco -= int(AJ.entero("seguro_" + k) * cruces.factor_seguro(p))      # con antecedentes, más caro (cruces.py)
 
     # ------------------------------------------------------------------ los seguros
     def seguro(self, k):
@@ -205,6 +208,8 @@ class VidaMas(Subsistema):
         if don > 0:
             p.j.banco += don
             st.hoy_donado += don
+        if cual == "sube_busqueda" and cruces.activo(p) and hasattr(p, "cambiar_reputacion"):
+            p.cambiar_reputacion(0.5)                            # el directo y la fama (cruces.py)
         if cual == "sube_busqueda" and AJ("directo_delito") > 0 and hasattr(p, "jus_apuntar"):
             p.jus_apuntar(tr("el vídeo de tu directo"), AJ("directo_delito"))
             p.decir(AJ.frase("frases_directo_delito"))

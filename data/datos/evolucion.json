@@ -8080,6 +8080,825 @@
           ]
         }
       ]
+    },
+    {
+      "id": "relaciones_publicas",
+      "nombre": "relaciones públicas",
+      "nombre_f": "relaciones públicas",
+      "lugares": [],
+      "tipos": [
+        "discoteca"
+      ],
+      "paga": 60,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "murmullo",
+      "hora_desde": 22,
+      "hora_hasta": 5,
+      "adultos": true,
+      "intro": "Te toca llenar el club esta noche: sonrisa, lista de invitados y el móvil echando humo. Si la sala está vacía a la una, el jefe te lo recordará toda la semana.",
+      "casos": [
+        {
+          "texto": "Un grupo de seis llega sin reserva y el que manda asegura que es amigo del dueño. En la lista no aparece nadie con ese nombre. ¿Qué haces?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Les ofreces una mesa de pie con una ronda a buen precio y llamas al encargado para comprobarlo",
+              "nota": "bien",
+              "r": "El encargado no lo conoce de nada, pero el grupo se queda contento con la mesa y gasta bastante. Nadie pierde la cara.",
+              "efectos": {
+                "fama": 1
+              }
+            },
+            {
+              "t": "Les dejas pasar a la zona reservada sin preguntar",
+              "nota": "mal",
+              "r": "A la media hora llega la mesa que sí había reservado y se encuentra su sitio ocupado. El jefe te lo descuenta de la noche.",
+              "efectos": {
+                "prestigio": -2,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Les dices que sin reserva no hay nada que hacer",
+              "nota": "regular",
+              "r": "Se marchan refunfuñando al club de enfrente. Has cumplido la norma, pero la sala se ve más vacía.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente habitual, de los que dejan buenas propinas, te pide en voz baja que le consigas «algo para animar la noche». ¿Qué le respondes?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Le dices sonriendo que de eso no sabes nada y le invitas a una copa de la casa",
+              "nota": "bien",
+              "r": "Se ríe, acepta la copa y no vuelve a preguntar. Sigue siendo cliente y tú sigues sin líos.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le pasas el número de un conocido que se mueve por la zona",
+              "nota": "mal",
+              "r": "Esa misma noche hay redada en la puerta de atrás y tu número sale en el móvil del conocido. Explicarlo va a costar.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "favorecer el trapicheo",
+                "gravedad": 2
+              }
+            },
+            {
+              "t": "Le dices que no y te alejas sin más",
+              "nota": "regular",
+              "r": "Lo toma como un desplante. Esta noche no deja propina y se va antes de lo habitual.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "El jefe te exige cien personas dentro antes de la una. Son las doce y media y vas por sesenta. ¿Qué haces?",
+          "sonido": "notificacion",
+          "opciones": [
+            {
+              "t": "Escribes a tus contactos de siempre con una invitación a la primera copa",
+              "nota": "bien",
+              "r": "En veinte minutos entra un río de gente conocida. No llegas a cien, pero el jefe ve la sala llena y se calma.",
+              "efectos": {
+                "fama": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Sales a la calle a captar a cualquiera que pase",
+              "nota": "regular",
+              "r": "Consigues una docena de personas, aunque alguna no tiene muy claro dónde se ha metido. Suficiente para salvar la noche.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Prometes por redes barra libre gratis para todos",
+              "nota": "mal",
+              "r": "Se llena, sí, pero de gente que exige la barra libre que no existe. Hay gritos en la puerta y el jefe se entera de quién lo ha prometido.",
+              "efectos": {
+                "prestigio": -2,
+                "fama": -1,
+                "animo": -6
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una clienta te cuenta que un hombre de la barra no deja de seguirla por la sala aunque ella se ha apartado varias veces. ¿Cómo actúas?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Avisas a seguridad con discreción y acompañas a la clienta a un reservado tranquilo",
+              "nota": "bien",
+              "r": "El de seguridad invita al hombre a salir sin montar escándalo. La clienta te da las gracias y vuelve con sus amigas.",
+              "efectos": {
+                "prestigio": 2,
+                "animo": 4
+              }
+            },
+            {
+              "t": "Le dices que no se preocupe, que seguro que no es nada",
+              "nota": "mal",
+              "r": "Al rato ella se marcha muy afectada y deja una reseña durísima sobre el club. El jefe quiere saber quién la atendió.",
+              "efectos": {
+                "fama": -2,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Hablas tú con el hombre para que la deje en paz",
+              "nota": "regular",
+              "r": "Se pone gallito, pero acaba marchándose a otra zona. Ha funcionado, aunque te has llevado un empujón.",
+              "efectos": {
+                "salud": -5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un promotor de otro club te ofrece un sobre si le pasas tu lista de contactos. ¿Qué decides?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Rechazas el sobre y le cuentas al jefe la oferta",
+              "nota": "bien",
+              "r": "El jefe aprecia la lealtad y te sube el porcentaje de la entrada. Tus contactos siguen siendo tuyos.",
+              "efectos": {
+                "prestigio": 2
+              }
+            },
+            {
+              "t": "Coges el sobre y le das la lista",
+              "nota": "mal",
+              "r": "En una semana media ciudad sabe que vendes a tu gente. Te escriben menos y el jefe empieza a sospechar.",
+              "efectos": {
+                "fama": -2,
+                "prestigio": -2
+              }
+            },
+            {
+              "t": "Le dices que te lo pensarás para no cerrar la puerta",
+              "nota": "regular",
+              "r": "Ni ganas ni pierdes, pero el promotor vuelve a insistir cada noche. Es incómodo.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Llega una persona famosa de la ciudad con su séquito y pide que nadie le haga fotos. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Le preparas un reservado apartado y avisas al personal de que nada de móviles en esa zona",
+              "nota": "bien",
+              "r": "Pasa una noche tranquila y gasta generosamente. A la salida te deja su tarjeta para la próxima.",
+              "efectos": {
+                "fama": 2,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le sientas en la zona central para que se vea que el club está de moda",
+              "nota": "mal",
+              "r": "En diez minutos hay veinte móviles apuntándole. Se marcha enfadado y su gente no volverá.",
+              "efectos": {
+                "fama": -2,
+                "prestigio": -1
+              }
+            },
+            {
+              "t": "Le sientas donde hay sitio y le dices que harás lo posible",
+              "nota": "regular",
+              "r": "Alguna foto se escapa, pero no pasa a mayores. Se va pronto, sin quejarse ni volver.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Son las tres y un grupo que has traído tú ha bebido de más. Uno ya no se tiene en pie. ¿Qué haces?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Le sacas a tomar el aire con agua y pides un taxi para él y un amigo sobrio",
+              "nota": "bien",
+              "r": "Se va a casa entero. Al día siguiente el grupo te escribe para darte las gracias y reservar otra noche.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Le dices a la barra que le sigan sirviendo, que paga bien",
+              "nota": "mal",
+              "r": "Acaba mareado en el baño y hay que llamar a una ambulancia. El club se lleva una inspección y tú, la culpa.",
+              "efectos": {
+                "prestigio": -2,
+                "busqueda": 1,
+                "animo": -6
+              }
+            },
+            {
+              "t": "Avisas a sus amigos para que se encarguen y sigues con lo tuyo",
+              "nota": "regular",
+              "r": "Se lo llevan como pueden. Ha salido bien por los pelos.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Al cierre, el jefe te paga menos de lo acordado porque «la noche ha sido floja». Tú sabes que no es verdad. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Le enseñas con calma la lista de entradas de tu gente y le pides lo pactado",
+              "nota": "bien",
+              "r": "Gruñe, pero las cuentas son las cuentas. Te paga lo tuyo y toma nota de que llevas el control.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Lo aceptas para no buscarte problemas",
+              "nota": "regular",
+              "r": "Te vas a casa con menos dinero y la sensación de que la próxima vez te recortará más.",
+              "efectos": {
+                "animo": -4
+              }
+            },
+            {
+              "t": "Le gritas delante de los camareros y amenazas con irte al club de enfrente",
+              "nota": "mal",
+              "r": "Te paga, pero esa misma semana te dice que ya no cuenta contigo. Las noticias vuelan entre clubes.",
+              "efectos": {
+                "prestigio": -2,
+                "fama": -1,
+                "animo": -3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portero_noche",
+      "nombre": "portero de discoteca",
+      "nombre_f": "portera de discoteca",
+      "lugares": [],
+      "tipos": [
+        "discoteca"
+      ],
+      "paga": 55,
+      "horas": 7,
+      "casos_jornada": 4,
+      "sonido": "musica_local",
+      "hora_desde": 22,
+      "hora_hasta": 6,
+      "requisito_habilidad": "resistencia",
+      "requisito_nivel": 2,
+      "adultos": true,
+      "intro": "Te colocas en la puerta con el auricular puesto y la cola ya dobla la esquina. Esta noche decides tú quién entra y quién no.",
+      "casos": [
+        {
+          "texto": "Un chaval con cara de muy joven te enseña un carné que parece de otra persona. ¿Qué haces?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Le dejas pasar, que hay mucha cola",
+              "nota": "mal",
+              "r": "Una hora después la inspección encuentra a dos menores dentro. Multa al club y bronca para ti.",
+              "efectos": {
+                "prestigio": -2,
+                "busqueda": 1,
+                "antecedente": "dejar entrar a menores",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Le preguntas la fecha de nacimiento y el signo del zodiaco del carné",
+              "nota": "bien",
+              "r": "Titubea, se pone rojo y se marcha. La cola aplaude por lo bajo; nadie quiere problemas.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Le dices que no y le devuelves el carné sin más",
+              "nota": "regular",
+              "r": "Se va protestando y lo intenta por la puerta de atrás. Tienes que avisar por el auricular.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Dos hombres empiezan a empujarse en la cola por quién estaba antes. Uno levanta el puño. ¿Cómo actúas?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Te pones en medio con las manos abiertas y les hablas bajo y firme",
+              "nota": "bien",
+              "r": "Tu calma les baja los humos. Al final ninguno entra esta noche, pero tampoco hay sangre.",
+              "efectos": {
+                "prestigio": 1,
+                "fama": 1
+              }
+            },
+            {
+              "t": "Agarras al del puño y lo tiras al suelo",
+              "nota": "mal",
+              "r": "El otro aprovecha y te golpea por la espalda. Acabas con un labio partido y alguien lo ha grabado.",
+              "efectos": {
+                "salud": -15,
+                "fama": -1,
+                "antecedente": "pelea en la puerta",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Pides refuerzos por el auricular y esperas",
+              "nota": "regular",
+              "r": "Llegan tus compañeros justo cuando vuela el primer golpe. Se resuelve, pero la cola se ha asustado.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente te ofrece un billete grande para saltarse la cola. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Lo rechazas y le mandas al final de la cola",
+              "nota": "regular",
+              "r": "Se va indignado. Has sido justo, pero el encargado opina que un cliente con dinero nunca sobra.",
+              "efectos": {}
+            },
+            {
+              "t": "Le dices que la única forma de entrar antes es reservar mesa y le das el contacto del club",
+              "nota": "bien",
+              "r": "Reserva mesa allí mismo y el club gana más que con el billete. El encargado te felicita.",
+              "efectos": {
+                "prestigio": 2
+              }
+            },
+            {
+              "t": "Te guardas el billete y le dejas pasar",
+              "nota": "mal",
+              "r": "La cola lo ve todo. Uno se queja al encargado y a ti te descuentan la noche.",
+              "efectos": {
+                "prestigio": -2,
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Una mujer sale del club llorando y dice que le han robado el bolso dentro. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "La sientas, le das agua y avisas al encargado para revisar la zona y las cámaras",
+              "nota": "bien",
+              "r": "Aparece el bolso debajo de un sofá, sin el dinero pero con las llaves y el móvil. Ella te lo agradece de corazón.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le dices que eso no es cosa tuya y sigues con la cola",
+              "nota": "mal",
+              "r": "Ella se lo cuenta a todo el que pasa. La cola empieza a disolverse y el encargado sale a ver qué pasa.",
+              "efectos": {
+                "fama": -2,
+                "animo": -3
+              }
+            },
+            {
+              "t": "Le das el teléfono de la policía para que haga la denuncia",
+              "nota": "regular",
+              "r": "Es lo correcto, pero se va con la sensación de que en el club nadie la ha ayudado.",
+              "efectos": {}
+            }
+          ]
+        },
+        {
+          "texto": "Un hombre que ya echaste hace una hora vuelve con dos amigos y viene a por ti. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Te metes detrás de la puerta, la cierras y avisas a seguridad y a la policía",
+              "nota": "bien",
+              "r": "Golpean el cristal un rato y se van al oír la sirena. Sin un rasguño.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Sales a su encuentro para dejar claro quién manda",
+              "nota": "mal",
+              "r": "Tres contra uno. Te llevas una buena paliza antes de que lleguen tus compañeros.",
+              "efectos": {
+                "salud": -25,
+                "animo": -8
+              }
+            },
+            {
+              "t": "Intentas razonar con ellos desde la puerta",
+              "nota": "regular",
+              "r": "Consigues ganar tiempo hasta que llegan los demás, pero te cae un puñetazo de propina.",
+              "efectos": {
+                "salud": -8
+              }
+            }
+          ]
+        },
+        {
+          "texto": "El encargado te pide que no dejes entrar a nadie «que no dé buena imagen», y te señala a un grupo por su ropa humilde. ¿Qué haces?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Les dejas pasar con normalidad: cumplen las normas del local",
+              "nota": "bien",
+              "r": "Pasan una buena noche sin dar problemas. El encargado refunfuña, pero no tiene nada que reprochar.",
+              "efectos": {
+                "fama": 1,
+                "prestigio": -1
+              }
+            },
+            {
+              "t": "Les dices que el local está completo",
+              "nota": "regular",
+              "r": "Se marchan sin protestar. Te quedas con mal sabor de boca.",
+              "efectos": {
+                "animo": -4
+              }
+            },
+            {
+              "t": "Les echas de la cola delante de todos con malos modos",
+              "nota": "mal",
+              "r": "Uno lo graba y al día siguiente el vídeo da vueltas por la ciudad. El club tiene que pedir disculpas y tú, buscar otro sitio.",
+              "efectos": {
+                "fama": -2,
+                "prestigio": -2,
+                "animo": -5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un conocido te propone dejar pasar por la puerta de servicio a unos amigos suyos con «mercancía» a cambio de una parte. ¿Qué respondes?",
+          "sonido": "notificacion",
+          "opciones": [
+            {
+              "t": "Aceptas: es dinero fácil",
+              "nota": "mal",
+              "r": "La mercancía acaba en manos de la policía esa misma noche, y alguien recuerda quién abrió la puerta.",
+              "efectos": {
+                "busqueda": 2,
+                "antecedente": "colaborar con el contrabando",
+                "gravedad": 3
+              }
+            },
+            {
+              "t": "Le dices que no y no vuelves a mencionarlo",
+              "nota": "regular",
+              "r": "Se va molesto. Al menos tú no te has manchado las manos, aunque ese conocido ya no te saluda.",
+              "efectos": {}
+            },
+            {
+              "t": "Le dices que no y avisas al encargado de que vigilen la puerta de servicio",
+              "nota": "bien",
+              "r": "Cierran la puerta con candado y ponen una cámara. El encargado se acuerda de quién avisó.",
+              "efectos": {
+                "prestigio": 2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "A las cinco de la mañana un cliente se desploma en la acera, muy pálido. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pones de lado, compruebas que respira y llamas a emergencias",
+              "nota": "bien",
+              "r": "La ambulancia llega rápido y te dicen que has hecho lo correcto. El cliente se recuperará.",
+              "efectos": {
+                "prestigio": 2,
+                "animo": 5
+              }
+            },
+            {
+              "t": "Le apartas a un portal para que no espante a la clientela",
+              "nota": "mal",
+              "r": "Nadie lo vigila y empeora. Cuando por fin llega la ayuda, te toca dar muchas explicaciones.",
+              "efectos": {
+                "prestigio": -2,
+                "busqueda": 1,
+                "animo": -8
+              }
+            },
+            {
+              "t": "Buscas a sus amigos para que se lo lleven",
+              "nota": "regular",
+              "r": "Tardas en dar con ellos y lo llevan a urgencias en un taxi. Llega bien, pero ha sido un riesgo.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bailarin_club",
+      "nombre": "bailarín de club",
+      "nombre_f": "bailarina de club",
+      "lugares": [],
+      "tipos": [
+        "discoteca"
+      ],
+      "paga": 70,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "aplausos",
+      "hora_desde": 23,
+      "hora_hasta": 5,
+      "adultos": true,
+      "intro": "Calientas en el camerino mientras retumba el bajo al otro lado de la pared. Esta noche tienes tres pases en el escenario del club y el público no perdona un paso en falso.",
+      "casos": [
+        {
+          "texto": "Justo antes del primer pase, el técnico te dice que la música de tu coreografía no carga. ¿Qué haces?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Le pides una canción con el mismo ritmo e improvisas sobre la marcha",
+              "nota": "bien",
+              "r": "Nadie nota que no era lo previsto. Al terminar, el técnico te aplaude desde la cabina.",
+              "efectos": {
+                "fama": 1,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Sales con la canción que haya y repites siempre los mismos pasos",
+              "nota": "regular",
+              "r": "Cumples, pero el público se aburre a mitad del pase y vuelve a sus copas.",
+              "efectos": {
+                "animo": -2
+              }
+            },
+            {
+              "t": "Te niegas a salir hasta que lo arreglen",
+              "nota": "mal",
+              "r": "El escenario queda vacío diez minutos y el encargado te lo recuerda a gritos.",
+              "efectos": {
+                "prestigio": -2,
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente de la primera fila intenta subirse al escenario mientras bailas. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Sigues bailando hacia el otro lado y haces la señal acordada a seguridad",
+              "nota": "bien",
+              "r": "En segundos el de seguridad lo devuelve a su sitio con buenas palabras. El público ni se entera.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Paras y le empujas tú para bajarlo",
+              "nota": "mal",
+              "r": "Cae mal, se arma un revuelo y te tuerces el tobillo. Se acabó la noche para ti.",
+              "efectos": {
+                "salud": -15,
+                "fama": -1,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Te quedas quiet[o|a] esperando a que alguien haga algo",
+              "nota": "regular",
+              "r": "Seguridad tarda en reaccionar. Al final lo bajan, pero el pase se ha estropeado.",
+              "efectos": {
+                "animo": -4
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Al terminar un número, el público lanza billetes al escenario y un compañero intenta quedarse con los tuyos. ¿Qué haces?",
+          "sonido": "dinero",
+          "opciones": [
+            {
+              "t": "Lo recoges todo y propones repartirlo según las normas del club",
+              "nota": "bien",
+              "r": "El encargado lo cuenta delante de todos y cada uno se lleva lo suyo. Se acabaron los roces.",
+              "efectos": {
+                "prestigio": 1,
+                "animo": 2
+              }
+            },
+            {
+              "t": "Le dejas quedárselos para no discutir",
+              "nota": "regular",
+              "r": "Te ahorras una pelea, pero esta noche cobras bastante menos de lo que has ganado.",
+              "efectos": {
+                "animo": -4
+              }
+            },
+            {
+              "t": "Os enzarzáis a empujones detrás del telón",
+              "nota": "mal",
+              "r": "Os separan los de seguridad y el encargado os multa a los dos. Y tu codo se resiente.",
+              "efectos": {
+                "salud": -5,
+                "prestigio": -2
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente bien vestido te espera a la salida del camerino y te ofrece mucho dinero por «una fiesta privada» en su yate. ¿Qué respondes?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Le dices con educación que solo bailas en el club y avisas al encargado",
+              "nota": "bien",
+              "r": "El encargado le pide que no vuelva a esa zona. Te vas a casa tranquil[o|a] y sin sustos.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Aceptas sin preguntar nada más",
+              "nota": "mal",
+              "r": "La fiesta resulta ser una tapadera de un negocio turbio y acabas en una redada de madrugada.",
+              "efectos": {
+                "busqueda": 2,
+                "animo": -8,
+                "antecedente": "presencia en una redada",
+                "gravedad": 1
+              }
+            },
+            {
+              "t": "Le dices que lo pensarás y te vas por la otra puerta",
+              "nota": "regular",
+              "r": "Sigue apareciendo varias noches. No ha pasado nada, pero te pone nervios[o|a].",
+              "efectos": {
+                "animo": -3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Llevas tres pases seguidos y empiezas a notar un pinchazo en la rodilla. Queda el último número, el más largo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Hablas con el encargado y cambias el último número por uno más suave",
+              "nota": "bien",
+              "r": "El público lo disfruta igual y tu rodilla te lo agradece mañana.",
+              "efectos": {
+                "animo": 2
+              }
+            },
+            {
+              "t": "Lo haces entero, con saltos y todo",
+              "nota": "mal",
+              "r": "En el último salto la rodilla dice basta. Te toca reposo varios días.",
+              "efectos": {
+                "salud": -20,
+                "animo": -6
+              }
+            },
+            {
+              "t": "Lo haces recortando los saltos sin avisar a nadie",
+              "nota": "regular",
+              "r": "Llegas al final, aunque los compañeros van descoordinados por tu cambio.",
+              "efectos": {
+                "salud": -5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un grupo en una despedida grita cosas groseras y no deja de interrumpir tu número. ¿Cómo lo manejas?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Paras la música, sonríes y le pides al presentador que les recuerde las normas del local",
+              "nota": "regular",
+              "r": "Se callan un rato, aunque el ritmo de la noche se ha roto.",
+              "efectos": {}
+            },
+            {
+              "t": "Les respondes con insultos desde el escenario",
+              "nota": "mal",
+              "r": "Se arma una discusión a gritos y el encargado corta tu pase. Vídeo incluido.",
+              "efectos": {
+                "fama": -2,
+                "prestigio": -1,
+                "animo": -5
+              }
+            },
+            {
+              "t": "Conviertes la burla en parte del número y te llevas al resto de la sala a tu favor",
+              "nota": "bien",
+              "r": "La sala entera se ríe contigo y el grupo acaba aplaudiendo. Cae una buena lluvia de propinas.",
+              "efectos": {
+                "fama": 2,
+                "animo": 5
+              }
+            }
+          ]
+        },
+        {
+          "texto": "El dueño te exige un cuarto pase sin pagártelo, «por la crisis». ¿Qué haces?",
+          "sonido": "notificacion",
+          "opciones": [
+            {
+              "t": "Le recuerdas lo que firmaste y le ofreces hacerlo a cambio de la tarifa de un pase",
+              "nota": "bien",
+              "r": "Acepta a regañadientes. Has cobrado lo justo y él sabe que conoces tu valor.",
+              "efectos": {
+                "prestigio": 1
+              }
+            },
+            {
+              "t": "Lo haces gratis para tenerle contento",
+              "nota": "regular",
+              "r": "Se lo apunta como costumbre. La semana que viene te pedirá otro.",
+              "efectos": {
+                "animo": -4,
+                "salud": -3
+              }
+            },
+            {
+              "t": "Te vas a mitad de la noche sin decir nada",
+              "nota": "mal",
+              "r": "El dueño se entera por los clientes y te quita los pases del fin de semana.",
+              "efectos": {
+                "prestigio": -2,
+                "animo": -3
+              }
+            }
+          ]
+        },
+        {
+          "texto": "Un compañero nuevo, muy nervioso, te confiesa que se ha tomado algo para aguantar la noche y no se encuentra bien. ¿Qué haces?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Le sientas en el camerino con agua, avisas al encargado y cubres su pase",
+              "nota": "bien",
+              "r": "Se le pasa con reposo y vigilancia. Al día siguiente te da las gracias y el encargado te paga el pase extra.",
+              "efectos": {
+                "prestigio": 2,
+                "animo": 3
+              }
+            },
+            {
+              "t": "Le dices que salga igual, que en el escenario se le pasará",
+              "nota": "mal",
+              "r": "Se marea a mitad del número y cae del escenario. Ambulancia, inspección y un lío enorme.",
+              "efectos": {
+                "prestigio": -2,
+                "busqueda": 1,
+                "animo": -8
+              }
+            },
+            {
+              "t": "Le dices que se vaya a casa y no le cuentas nada a nadie",
+              "nota": "regular",
+              "r": "Se va solo y llega bien, por suerte. Su hueco en el escenario queda vacío y nadie sabe por qué.",
+              "efectos": {
+                "animo": -2
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "reglas": [

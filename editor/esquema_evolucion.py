@@ -3,7 +3,7 @@ joyas que llevas puestas (juego/joyas_puestas.py), el armero de tu banda (arsena
 modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un ascenso (ascensos.py) y los intereses del
 banco (banco_intereses.py)."""
 from juego.i18n import tr
-from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
+from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
 
 
@@ -406,6 +406,21 @@ _NUMEROS["historia_mas"] = {
     "caso_fallo_animo": (tr("Ánimo que se pierde al fallar"), "", 0, 100), "cadena_pasos_min": (tr("Pasos de una historia, como poco"), "", 1, 20),
     "cadena_pasos_max": (tr("Y como mucho"), "", 1, 20), "cadena_paga": (tr("Lo que paga una historia acabada"), "", 0, 1000000),
     "cadena_pct": (tr("Probabilidad de una historia nueva cada día"), _PCT, 0, 100)}
+_NUMEROS["adultos_ciudad"] = {
+    "despedida_precio": (tr("Precio de una despedida"), "", 0, 100000), "despedida_animo": (tr("Ánimo de una despedida"), "", 0, 100),
+    "despedida_fama": (tr("Fama de una despedida"), "", 0, 10), "despedida_horas": (tr("Horas de una despedida"), "", 1, 24),
+    "resaca_pct": (tr("Probabilidad de resaca"), _PCT, 0, 100), "resaca_animo": (tr("Ánimo que quita la resaca"), "", 0, 100),
+    "foto_pct": (tr("Probabilidad de una foto comprometida"), _PCT, 0, 100), "foto_chantaje": (tr("Lo que piden por la foto"), "", 0, 1000000),
+    "pelea_pct": (tr("Probabilidad de una pelea a la salida"), _PCT, 0, 100), "pelea_salud": (tr("Salud que quita la pelea"), "", 0, 100),
+    "noches_extra": (tr("Lo que dan de más las noches para adultos, en veces"), "", 0, 5), "redada_pct": (tr("Probabilidad de redada cada noche"), _PCT, 0, 100),
+    "redada_multa": (tr("Multa de la redada"), "", 0, 1000000), "noches_prestigio": (tr("Prestigio que se pierde cada día"), "", 0, 10)}
+_NUMEROS["cruces"] = {
+    "levante_precio": (tr("Precio de los vuelos con levante, en veces"), "", 1, 5), "herida_paga": (tr("Paga de un oficio herido o malo, en veces"), "", 0.1, 1),
+    "antecedente_interes": (tr("Interés de más del crédito por cada antecedente, por ciento"), _PCT, 0, 100),
+    "seguro_antecedentes": (tr("Cuota de los seguros con antecedentes, en veces"), "", 1, 5), "fama_alta": (tr("Fama con la que la gente de bien se aleja"), "", 0, 100),
+    "fama_resta": (tr("Clientes que se pierden, en veces"), "", 0, 1), "prestigio_alto": (tr("Prestigio con el que viene más gente"), "", 0, 100),
+    "prestigio_suma": (tr("Clientes de más, en veces"), "", 0, 1), "aire_enfermar": (tr("Probabilidad de enfermar con el aire malo, en veces"), "", 1, 5),
+    "huelga_alquiler": (tr("Precio de alquilar con huelga, en veces"), "", 1, 5)}
 _NUMEROS["negocios_mas"] = {
     "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
     "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
@@ -455,7 +470,7 @@ _LISTAS = {
 _MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
-            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas}
+            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
 _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
@@ -479,7 +494,7 @@ _TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), 
             "deportes": tr("Deportes que juegas tú: fútbol, surf y caballo"), "metas_aj": tr("Metas de vida y resumen: números y frases"),
             "alquileres": tr("Alquileres: precios y frases"), "familia_prota_aj": tr("Tu familia: números y frases"),
             "robo_casas": tr("Robar en casas: ruido, botín y frases"), "bajos_fondos": tr("Los bajos fondos: cara nueva, condenas por otro, recursos, cárcel e infiltrados"),
-            "heridas": tr("Armas y heridas: dónde te dan, hemorragias, munición y más"), "combate_mas": tr("Rehenes y remates"), "vehiculos_mas": tr("Vehículos: marchas, carga, firme, suciedad, localizador, maletero y ancla"), "negocios_vivos": tr("Negocios vivos: reseñas, limpieza, críticos, plantilla, traspaso y premios"), "pesca_mas": tr("La pesca de verdad: mareas, vedas, subasta, vivero y turistas"), "ciudad_mas": tr("Más ciudad: cruceros, ferias, barrio de moda, mercadillo, aire e internet"), "vida_mas": tr("Más vida: sueño, crédito, seguros, directo, crónicas, casa y aficiones"), "mundo_vida": tr("Viajes, granja, salidas, sociedad y catástrofes"), "sonido_mas": tr("Más sonido: enciclopedia, subtítulos, grabadora y oído"), "historia_mas": tr("Historia y relaciones: origen, heredero, casos e historias")}
+            "heridas": tr("Armas y heridas: dónde te dan, hemorragias, munición y más"), "combate_mas": tr("Rehenes y remates"), "vehiculos_mas": tr("Vehículos: marchas, carga, firme, suciedad, localizador, maletero y ancla"), "negocios_vivos": tr("Negocios vivos: reseñas, limpieza, críticos, plantilla, traspaso y premios"), "pesca_mas": tr("La pesca de verdad: mareas, vedas, subasta, vivero y turistas"), "ciudad_mas": tr("Más ciudad: cruceros, ferias, barrio de moda, mercadillo, aire e internet"), "vida_mas": tr("Más vida: sueño, crédito, seguros, directo, crónicas, casa y aficiones"), "mundo_vida": tr("Viajes, granja, salidas, sociedad y catástrofes"), "sonido_mas": tr("Más sonido: enciclopedia, subtítulos, grabadora y oído"), "historia_mas": tr("Historia y relaciones: origen, heredero, casos e historias"), "adultos_ciudad": tr("La ciudad para adultos: despedidas y noches"), "cruces": tr("Los sistemas se cruzan")}
 
 
 def _campos(seccion):
@@ -533,6 +548,7 @@ ESQUEMAS["oficio_jugado"] = {"titulo": tr("Oficio que se juega"), "resumen": lam
     c("requisito_oficio", tr("Requisito: jornadas bien hechas de otro oficio"), "texto", tr("Su identificador. Vacío: no hace falta."), grupo=tr("Requisitos")),
     c("requisito_jornadas", tr("Cuántas"), "entero", minimo=1, maximo=1000, defecto=1, grupo=tr("Requisitos")),
     c("turbio", tr("Es un trabajo turbio"), "si_no", tr("Sale con la opción Trabajos turbios, cobra en negro y da fama en la calle."), grupo=tr("Turbio")),
+    c("adultos", tr("Solo con el contenido para adultos"), "si_no", tr("Los oficios de la noche: solo salen con el contenido para adultos activado."), grupo=tr("Turbio")),
     c("movil", tr("Se hace desde el móvil"), "si_no", tr("Sin sitio fijo: sale en el móvil, en Trabajos turbios."), grupo=tr("Turbio")),
     c("requiere_objeto", tr("Requisito: llevar este objeto"), "texto", tr("Su identificador: portatil, ganzua... Vacío: no hace falta."), grupo=tr("Requisitos")),
     c("objeto_txt", tr("Cómo se dice ese objeto"), "texto", tr("Con su artículo: un portátil."), grupo=tr("Requisitos")),
@@ -705,7 +721,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("metas_aj", _TITULOS["metas_aj"], "ajuste_metas_aj"), ("metas_vida", tr("Las metas de vida"), "meta_vida"), ("alquileres", _TITULOS["alquileres"], "ajuste_alquileres"),
              ("familia_prota_aj", _TITULOS["familia_prota_aj"], "ajuste_familia_prota_aj"), ("familia_protagonista", tr("Tu familia: cada miembro"), "miembro_familia"),
              ("reglas", tr("Reglas del mundo: cuándo, si, qué pasa"), "regla"),
-             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("heridas", _TITULOS["heridas"], "ajuste_heridas"), ("combate_mas", _TITULOS["combate_mas"], "ajuste_combate_mas"), ("vehiculos_mas", _TITULOS["vehiculos_mas"], "ajuste_vehiculos_mas"), ("negocios_vivos", _TITULOS["negocios_vivos"], "ajuste_negocios_vivos"), ("pesca_mas", _TITULOS["pesca_mas"], "ajuste_pesca_mas"), ("ciudad_mas", _TITULOS["ciudad_mas"], "ajuste_ciudad_mas"), ("vida_mas", _TITULOS["vida_mas"], "ajuste_vida_mas"), ("mundo_vida", _TITULOS["mundo_vida"], "ajuste_mundo_vida"), ("sonido_mas", _TITULOS["sonido_mas"], "ajuste_sonido_mas"), ("historia_mas", _TITULOS["historia_mas"], "ajuste_historia_mas"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
+             ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("heridas", _TITULOS["heridas"], "ajuste_heridas"), ("combate_mas", _TITULOS["combate_mas"], "ajuste_combate_mas"), ("vehiculos_mas", _TITULOS["vehiculos_mas"], "ajuste_vehiculos_mas"), ("negocios_vivos", _TITULOS["negocios_vivos"], "ajuste_negocios_vivos"), ("pesca_mas", _TITULOS["pesca_mas"], "ajuste_pesca_mas"), ("ciudad_mas", _TITULOS["ciudad_mas"], "ajuste_ciudad_mas"), ("vida_mas", _TITULOS["vida_mas"], "ajuste_vida_mas"), ("mundo_vida", _TITULOS["mundo_vida"], "ajuste_mundo_vida"), ("sonido_mas", _TITULOS["sonido_mas"], "ajuste_sonido_mas"), ("historia_mas", _TITULOS["historia_mas"], "ajuste_historia_mas"), ("adultos_ciudad", _TITULOS["adultos_ciudad"], "ajuste_adultos_ciudad"), ("cruces", _TITULOS["cruces"], "ajuste_cruces"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
              ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras")]
 
 

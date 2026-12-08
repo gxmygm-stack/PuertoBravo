@@ -218,6 +218,11 @@ class EstadoRoboCasas(Estado):
     CAMPOS = (("casa", "rc_casa", {}),)
 
 
+class EstadoAdultosCiudad(Estado):
+    """j.adultos_ciudad (adultos_ciudad.py, 1.8.6, issue 141): las noches para adultos de tus locales, la resaca y las despedidas."""
+    CAMPOS = (("noches", "ac_noches", []), ("resaca", "ac_resaca", -1), ("despedidas", "ac_despedidas", 0))
+
+
 class EstadoHistoriaMas(Estado):
     """j.historia_mas (historia_mas.py, 1.8.6, issues 145, 147 y 141): tu origen, tus relaciones, el caso y la historia en curso."""
     CAMPOS = (("origen", "hm_origen", ""),

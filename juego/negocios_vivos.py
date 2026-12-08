@@ -24,7 +24,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import clientela
+from . import clientela, cruces
 
 AJ = Ajustes("negocios_vivos", {
     "nota_inicial": 3.0, "nota_ventas": 0.6, "nota_queja": 0.08, "nota_elogio": 0.08, "nota_sucio": 0.15, "nota_factor": 0.06,
@@ -95,8 +95,8 @@ class NegociosVivos(Subsistema):
         """clientela.factor: la nota, el espionaje y la guerra de precios."""
         p, st = self.p, self.st()
         if not self.activo():
-            return p.sis.ciudad_mas.factor(l) * p.sis.mundo_vida.factor_negocios()
-        f = (1.0 + (self.nota(l) - 3.0) * AJ("nota_factor")) * p.sis.ciudad_mas.factor(l) * p.sis.mundo_vida.factor_negocios()      # cruceros, ferias y el barrio de moda
+            return p.sis.ciudad_mas.factor(l) * p.sis.mundo_vida.factor_negocios() * p.sis.adultos_ciudad.factor(l)
+        f = (1.0 + (self.nota(l) - 3.0) * AJ("nota_factor")) * p.sis.ciudad_mas.factor(l) * p.sis.mundo_vida.factor_negocios() * p.sis.adultos_ciudad.factor(l) * cruces.factor_negocio(p)      # cruceros, ferias y el barrio de moda
         if int(st.espiado.get(l.id, -1)) >= p.dia:
             f *= 1 + AJ("espiar_factor")
         if rival and int(rival) >= p.dia:

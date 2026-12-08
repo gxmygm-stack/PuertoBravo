@@ -16,6 +16,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Opcion
 from .formato import euros
+from . import cruces
 
 AJ = Ajustes("alquileres", {"coche": 60, "bici": 8, "scooter": 25, "moto_agua": 45, "fianza": 200},
              {"frases_alquila": [tr("Alquilas {que} por {euros}, más {fianza} de fianza. Lo tienes {donde}.")],
@@ -73,7 +74,7 @@ class Alquileres(Subsistema):
             return p.app.decir(AJ.frase("frases_ya", que=st.nombre), True)
         if que == "scooter" and hasattr(p.sis, "carnes") and not p.sis.carnes.tiene("moto"):
             p.decir(tr("Para el scooter hace falta el carné de moto: si te para un agente, es un delito."))
-        precio = AJ.entero(que) + AJ.entero("fianza")
+        precio = int(AJ.entero(que) * cruces.factor_alquiler(p)) + AJ.entero("fianza")      # la huelga y los alquileres (cruces.py)
         if not p.pagar(precio):
             return None
         modelo, nombre = TIERRA[que]

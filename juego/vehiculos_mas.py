@@ -26,7 +26,7 @@ from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
-from . import combustible
+from . import combustible, cruces
 
 AJ = Ajustes("vehiculos_mas", {
     "marchas": 5, "marcha_base": 0.22, "ahogo_acel": 0.45,
@@ -271,6 +271,8 @@ class VehiculosMas(Subsistema):
                         and not p.sis.carnes.con_licencia(i, p.armas_d)] if hasattr(p.sis, "carnes") else []
         if sin_licencia:
             cosas = (cosas + tr(" y ") if cosas else "") + tr("un arma sin licencia")
+        if cruces.activo(p) and p.j.heridas.polvora > p.dia * 1440 + p.reloj:      # la pólvora y el maletero (cruces.py)
+            cosas = (cosas + tr(" y ") if cosas else "") + tr("restos de pólvora en tu ropa")
         if not cosas:
             p.decir(AJ.frase("frases_registro_limpio", rng=azar))
             return

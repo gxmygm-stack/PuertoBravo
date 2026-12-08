@@ -19,7 +19,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import ocio
+from . import ocio, cruces
 
 AJ = Ajustes("pesca_mas", {
     "marea_buenos": 1.3, "bajamar_buenos": 0.8, "valor_bueno": 30,
@@ -188,7 +188,7 @@ class PescaMas(Subsistema):
     # ------------------------------------------------------------------ los turistas, desde el embarcadero
     def opciones_embarcadero(self, l, cerrar):
         p = self.p
-        if not self.activo() or not any(b.get("en") == l.id for b in (p.j.barcos or [])):
+        if not self.activo() or not any(b.get("en") == l.id for b in (p.j.barcos or [])) or (cruces.activo(p) and p.sis.mundo_vida.fase() == "golpe"):      # la catástrofe y el mar
             return []
 
         def salir():

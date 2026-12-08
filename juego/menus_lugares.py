@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import epocas, ficha_vehiculo, mundo as M
+from . import epocas, ficha_vehiculo, mundo as M, cruces
 from .extras import agua_de
 from .menus import Menu, Opcion
 
@@ -295,7 +295,13 @@ def aeropuerto(p, l):
 
     def volar(dest, medio):
         def f():
-            precio = precio_de(dest, medio)
+            aviso, factor = cruces.vuelos(p)                     # el tiempo y los vuelos (cruces.py, 1.8.6)
+            if not factor:
+                app.son("error")
+                return app.decir(aviso, True)
+            precio = int(precio_de(dest, medio) * factor)
+            if aviso:
+                app.decir(aviso)
             if not p.pagar(precio):
                 return
             app.cerrar(m)

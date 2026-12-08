@@ -17,7 +17,7 @@ un servidor anterior no aparece. Cuatro cosas:
 Todo está en el menú En línea, La calle, y la lonja también en el móvil (Servicios). Los números y las frases están en
 servidor_social.json; el servidor recibe con el mundo del juego («social») lo que tiene que arbitrar.
 """
-from .i18n import tr
+from .i18n import tr, tr_servidor
 import math
 import random
 
@@ -247,12 +247,10 @@ class SocialRed:
                 pila[-1].refrescar(False)
 
     def _so_cm_noticia(self, d, m):
-        from .i18n import tr_servidor
         self.son("notificacion", cat="interfaz")
         self.decir(tr("Prensa de los jugadores: {t}").format(t=tr_servidor(str(m.get("titular", "")))))
 
     def _so_cm_contrato(self, d, m):
-        from .i18n import tr_servidor
         self.son("social_trato", cat="interfaz", vol=0.6)
         self.decir(tr("{de} te ofrece un contrato: {que}, por {n} euros. Míralo en la comunidad del servidor.").format(
             de=m.get("de", ""), que=tr_servidor(str(m.get("encargo", ""))), n=int(m.get("n", 0) or 0)))
