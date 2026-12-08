@@ -3,7 +3,8 @@
   "nombre": "Bahía del Ocaso",
   "autor": "Puerto Bravo",
   "version": "1.0",
-  "descripcion": "Una ciudad grande y nueva en la costa oeste: seis barrios, tres bandas, más de cincuenta lugares y una historia propia en veintiuna misiones, en una ciudad en sequía donde el agua es el contrabando. Con vida honrada, cinco vehículos, tres armas, tres carreras y dos personajes."
+  "descripcion": "Una ciudad grande y nueva en la costa oeste: seis barrios, tres bandas, más de cincuenta lugares y una historia propia en veintiuna misiones, en una ciudad en sequía donde el agua es el contrabando. Con vida honrada, cinco vehículos, tres armas, tres carreras y dos personajes.",
+  "formato": 2
  },
  "lugares": [
   {
