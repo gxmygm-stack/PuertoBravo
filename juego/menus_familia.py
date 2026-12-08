@@ -700,6 +700,10 @@ def solicitud(p):
 def conocer(p):
     app = p.app
     a = p.fam().get("adopcion") or {}
+    if a.get("fase") != "lista":                                 # ya adoptado: la opción seguía en el menú (foro 1090)
+        app.son("error")
+        app.decir(tr("No hay ninguna adopción esperando. Para otra, hay que empezar los papeles de nuevo."), True)
+        return None
     sexo = a.get("sexo") or random.choice("hm")
     a["sexo"] = sexo
     nombre_antes = random.choice(AJ.lista("nombres_nina" if sexo == "m" else "nombres_nino") or ["Sol"])

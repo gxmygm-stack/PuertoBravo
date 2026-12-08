@@ -39,6 +39,7 @@ POR_DEFECTO = {
     "piloto_estilo": "normal",     # normal | prisa | mucha_prisa | temerario: cómo conduce el piloto del GPS
     "piloto_trabajos": True,       # en los trabajos (taxi, ambulancia, autobús...), el piloto sigue solo al destino siguiente sin esperar a la Y
     "piloto_carreras_sin_parar": True,   # en las carreras, el piloto no para en los semáforos aunque lo tengas en normal (1.8.3)
+    "paseo_sucesos": True,         # caminando solo (la U), pararse cuando pasa algo cerca (foro 1023); con no, solo se avisa (foro 1054)
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
     "frenada_auto": True,
@@ -146,6 +147,7 @@ POR_DEFECTO = {
     "entrada_compatible_puesta": False,   # en automático, se puso solo tras un cierre al leer el teclado
     "radar_filtro": "todo",
     "emisora": 1,
+    "cuadro_windows": "f2",        # escribir en el cuadro de texto de Windows: f2 (F2 lo abre) | siempre | no (cuadro_windows.py, foro 1052)
     "radio_pausa": True,           # al bajarte o cambiar de emisora, la canción se queda en pausa y sigue luego por donde iba;
                                    # con no, la emisora sigue «sonando» sin ti, como una radio de verdad
     "ia_activa": False,            # modo IA al hablar con la gente
@@ -737,6 +739,7 @@ OPCIONES = {
     "metas_vida": ["semana", "estacion", "no"],
     "desarmar": ["normal", "facil", "dificil", "no"],
     "hemorragia": ["normal", "suave", "no"],
+    "cuadro_windows": ["f2", "siempre", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],
     "margen_x": ["amplio", "normal", "estricto"],

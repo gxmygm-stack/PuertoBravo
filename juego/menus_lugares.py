@@ -5,7 +5,7 @@ import random
 
 from . import epocas, ficha_vehiculo, mundo as M, cruces
 from .extras import agua_de
-from .menus import Menu, Opcion
+from .menus import Menu, Opcion, pedir_numero
 
 PELICULAS = [
     tr("«El último tranvía»: un drama lentísimo en el que no pasa nada, pero pasa muy bien."),
@@ -654,8 +654,12 @@ def banco(p, l):
                                                                           "no te lo admite y avisa a Hacienda. Ingresar poco a poco, día a día, es una manera de blanquear.")),
            Opcion(tr("Ingresar 100 euros"), mover(100, True), ayuda=AY_INGRESAR), Opcion(tr("Ingresar 500 euros"), mover(500, True), ayuda=AY_INGRESAR),
            Opcion(tr("Ingresar 1000 euros"), mover(1000, True), ayuda=AY_INGRESAR),
+           Opcion(tr("Ingresar otra cantidad"), lambda: pedir_numero(app, tr("¿Cuánto ingresas? Escribe los euros y pulsa Intro"), lambda n: mover(n, True)()),
+                  ayuda=AY_INGRESAR + " " + tr("Escribes tú la cantidad.")),
            Opcion(tr("Retirar 100 euros"), mover(100, False), ayuda=AY_RETIRAR), Opcion(tr("Retirar 500 euros"), mover(500, False), ayuda=AY_RETIRAR),
            Opcion(tr("Retirar 1000 euros"), mover(1000, False), ayuda=AY_RETIRAR),
+           Opcion(tr("Retirar otra cantidad"), lambda: pedir_numero(app, tr("¿Cuánto retiras? Escribe los euros y pulsa Intro"), lambda n: mover(n, False)()),
+                  ayuda=AY_RETIRAR + " " + tr("Escribes tú la cantidad.")),
            Opcion(tr("Retirar todo"), mover(None, False), ayuda=tr("Sacas todo el saldo de la cuenta y lo llevas encima, donde no está a salvo si te detienen o acabas en el hospital.")),
            Opcion(tr("Bolsa: comprar y vender acciones"), lambda: __import__("juego.menus_extra", fromlist=["x"]).bolsa(p), ayuda=tr("Cinco empresas de la comarca. Los precios cambian cada medianoche.")),
            Opcion(tr("Atracar el banco"), lambda: atracar(), ayuda=tr("Necesitas un arma de fuego. Cinco vigilantes, un botín enorme y cuatro niveles de búsqueda. Una vez al día por banco."))]
@@ -664,7 +668,7 @@ def banco(p, l):
         ops.append(Opcion(TEXTO_GOLPE, preparar_golpe, ayuda=AYUDA_GOLPE))
     if not p.en_servidor:
         from . import menus_honrado as mh
-        ops.insert(10, Opcion(lambda: tr("Créditos, hipotecas y obligaciones. ") + mh.banco_txt(p), lambda: mh.menu_banco(p, l),
+        ops.insert(12, Opcion(lambda: tr("Créditos, hipotecas y obligaciones. ") + mh.banco_txt(p), lambda: mh.menu_banco(p, l),
                              ayuda=tr("Pedir un crédito personal, ver tus cuotas y liquidarlas, y consultar lo que te van a cobrar de facturas e impuestos. "
                                    "Lo que te prestan depende de tu prestigio, de tus ingresos estables y de tus antecedentes.")))
     _menu(p, l, ops)

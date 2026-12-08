@@ -37,6 +37,8 @@ def apagar(x, corte=900.0):
 
 # Los sonidos que son señales de ayuda para orientarse: llevan su propio volumen, aparte del de su categoría.
 SENALES = ("baliza", "radar", "tono_", "loc_", "sonar", "lugar_", "semaforo", "cruce", "norte")
+# Los bucles que no cuentan para el tope de sonidos a la vez: muchos fuegos juntos lo llenaban (foro 1055).
+BUCLES_SIN_TOPE = ("fuego",)
 
 # Grabaciones que son música aunque una escena o la puerta de un local las pidan como interfaz o ambiente: siguen el
 # volumen de la música (PR 108, 1.8.5). Las bocinas, las voces, las noticias y las señales de los lugares, no.
@@ -344,7 +346,9 @@ class Mezclador:
             importante = nombre.startswith(IMPORTANTES)
             normal_, importante_, protegido_ = self.limites[:3]
             limite = protegido_ if c.protegido else importante_ if importante else normal_
-            ocupados = sum(not v.fin for v in self.canales)
+            # Los fuegos que arden en bucle tampoco cuentan: con media ciudad ardiendo llenaban el tope y ya no sonaban
+            # los pasos ni los disparos (1.8.6, foro 1055).
+            ocupados = sum(not v.fin and not (v.bucle and v.nombre.startswith(BUCLES_SIN_TOPE)) for v in self.canales)
             # La interfaz y la música (la radio, el hilo musical, Mi música) no cuentan para el tope: el tramo siguiente de
             # una canción siempre entra (1.8.5, issue 130).
             if ocupados >= limite and not bucle and cat not in ("interfaz", "musica"):

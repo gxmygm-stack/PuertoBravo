@@ -512,8 +512,11 @@ class Familia:
         return False, AJ.frase("frases_adopcion_retraso")
 
     def fam_adoptar(self, nombre):
-        """Conocéis al niño o a la niña y se viene a casa."""
-        a = self.fam().pop("adopcion", None) or {}
+        """Conocéis al niño o a la niña y se viene a casa. Sin una adopción lista, nada (foro 1090)."""
+        a = self.fam().get("adopcion") or {}
+        if a.get("fase") != "lista":
+            return None
+        self.fam().pop("adopcion", None)
         anios = 0 if a.get("edad") == "bebe" else random.randint(3, 7)
         edad = self.fam_dias_para(anios) + 1e-6
         h = self.fam_nacer(nombre, sexo=a.get("sexo"), via="adopcion", nacio=self.dia - int(edad * self.fam_ritmo()), pareja=a.get("pareja"), edad=edad)

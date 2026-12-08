@@ -378,7 +378,15 @@ def _comprar_objeto(p, ident):
             p.j.objetos[ident] = p.j.objetos.get(ident, 0) + 1
             p.son("dinero", cat="interfaz")
             p.app.decir(tr('{nombre} comprado. Tienes {v}.').format(nombre=(o['nombre']), v=(p.j.objetos[ident])), True)
-    return Opcion(lambda: tr('{nombre}: {precio} euros').format(nombre=(o['nombre']), precio=(o['precio'])), f, ayuda=o["desc"])
+
+    def varios(n):                                               # Mayúsculas Intro: cuántos, de una vez (foro 1057)
+        if p.pagar(int(o["precio"]) * n):
+            p.j.objetos[ident] = p.j.objetos.get(ident, 0) + n
+            p.son("dinero", cat="interfaz")
+            p.app.decir(tr('Compras {n}: {nombre}. Tienes {v}.').format(n=n, nombre=o['nombre'], v=p.j.objetos[ident]), True)
+    return Opcion(lambda: tr('{nombre}: {precio} euros').format(nombre=(o['nombre']), precio=(o['precio'])), f,
+                  ayuda=o["desc"] + (" " + tr("Mayúsculas Intro compra varios de una vez: dices cuántos.") if ident != "chaleco" else ""),
+                  varios=None if ident == "chaleco" else varios)
 
 
 def _casa(p, l):
@@ -755,6 +763,12 @@ def _surtidor(p, l):
             p.son("dinero", cat="interfaz")
             app.decir(tr('Bidón de gasolina comprado. Llevas {bidon}.').format(bidon=(p.j.objetos['bidon'])), True)
 
+    def bidones(n):                                              # Mayúsculas Intro: cuántos (foro 1057)
+        if p.pagar(C.PRECIO_BIDON * n):
+            p.j.objetos["bidon"] = p.j.objetos.get("bidon", 0) + n
+            p.son("dinero", cat="interfaz")
+            app.decir(tr('Compras {n} bidones de gasolina. Llevas {bidon}.').format(n=n, bidon=p.j.objetos['bidon']), True)
+
     def cuanto():
         v = p.vehiculo_para_repostar()
         if v is None or C.deposito(v.modelo) <= 0:
@@ -765,7 +779,8 @@ def _surtidor(p, l):
             Opcion(tr('Echar diez litros: {int} euros').format(int=(int(round(10 * pl)))), echar(10),
                    ayuda=tr("Echa diez litros al vehículo que llevas o al que has dejado aparcado al lado, o lo que quepa si falta menos. Se paga al momento.")),
             Opcion(lambda: tr('Bidón de gasolina de {LITROS_BIDON} litros: {PRECIO_BIDON} euros. Llevas {get}').format(LITROS_BIDON=(C.LITROS_BIDON), PRECIO_BIDON=(C.PRECIO_BIDON), get=(p.j.objetos.get('bidon', 0))), bidon,
-                   ayuda=tr("Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios."))]
+                   ayuda=tr("Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios. Mayúsculas Intro compra varios de una vez: dices cuántos."),
+                   varios=bidones)]
 
 
 def _tienda(p, l):

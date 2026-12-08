@@ -244,7 +244,9 @@ MENUS = [(tr("Flecha arriba y flecha abajo"), tr("moverte por las opciones")), (
          (tr("Una letra"), tr("salta a la siguiente opción que empieza por ella. Las tildes no cuentan: la A lleva también a lo que empieza por Á")),
          (tr("Suprimir, en Ajustar el volumen de cada sonido"), tr("devuelve el sonido elegido a su volumen de serie. Con mando, se hace desde la lista Sonidos cambiados de ese mismo menú")), (tr("F1"), tr("explicación de la opción actual")),
          (tr("Re Pág y Av Pág"), tr("repasar los mensajes anteriores")),
-         (tr("Tabulador, al escribir un texto"), tr("pasa por las frases o los nombres propuestos, si los hay, y deja escrito el elegido. Mayúsculas Tabulador vuelve al anterior"))]
+         (tr("Tabulador, al escribir un texto"), tr("pasa por las frases o los nombres propuestos, si los hay, y deja escrito el elegido. Mayúsculas Tabulador vuelve al anterior")),
+         (tr("F2, al escribir un texto"), tr("abre el cuadro de texto de Windows con lo que lleves escrito: para escribir en cualquier idioma y con cualquier método de entrada, y editarlo a gusto. Aceptar lo da por escrito")),
+         (tr("Mayúsculas Intro, en una compra"), tr("pregunta cuántos y compra varios de una vez: botiquines, ganzúas, bidones de gasolina, munición para el armero..."))]
 
 
 def _lista(pares):

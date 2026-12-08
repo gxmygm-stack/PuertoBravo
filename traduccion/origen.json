@@ -5524,6 +5524,7 @@
 "juego/online.py"
 ],
 "Aceptar": [
+"juego/cuadro_windows.py",
 "juego/encuentros.py"
 ],
 "Aceptar 200 euros del patrón por callar parte": [
@@ -17872,6 +17873,9 @@
 "Caminando solo, esperar a que pasen los vehículos y el tren": [
 "juego/menus_opciones.py"
 ],
+"Caminando solo, pararse cuando pasa algo cerca": [
+"juego/menus_opciones.py"
+],
 "Caminante": [
 "juego/extras2.py"
 ],
@@ -18138,6 +18142,7 @@
 ],
 "Cancelar": [
 "juego/agenda.py",
+"juego/cuadro_windows.py",
 "juego/marcadores.py",
 "juego/menus.py",
 "juego/menus_social.py",
@@ -22724,6 +22729,9 @@
 "juego/menus_alcaldia.py",
 "juego/menus_poder.py"
 ],
+"Comprar {b} balas de {arma} para el armero: {e} euros": [
+"juego/arsenal_banda.py"
+],
 "Comprar {mercancia} para el encargo: {precio} euros cada {unidad}": [
 "juego/tactica.py"
 ],
@@ -22863,6 +22871,9 @@
 "Compras {n} acciones por {precio} euros. Tienes {v}.": [
 "juego/menus_extra.py"
 ],
+"Compras {n} bidones de gasolina. Llevas {bidon}.": [
+"juego/menus_lugar.py"
+],
 "Compras {n} de {lower} por {v} euros. Llevas {v2}.": [
 "juego/menus_adultos.py"
 ],
@@ -22875,6 +22886,9 @@
 "Compras {n} {unidades} de {mercancia} por {euros} euros. Llevas {total} de {cantidad}.": [
 "juego/tactica.py",
 "data/datos/tactica.json"
+],
+"Compras {n}: {nombre}. Tienes {v}.": [
+"juego/menus_lugar.py"
 ],
 "Comprime el registro de aquella sesión, sin datos personales, en la carpeta data, {c}, y abre la página para contarlo en GitHub. No se envía nada solo.": [
 "juego/informe_fallo.py"
@@ -25762,6 +25776,9 @@
 "juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
+"juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, si vas caminando solo con la U y empieza un suceso cerca (un atraco, algo perdido, una pelea), te paras para que decidas si vas. Con no, solo suena el aviso y sigues caminando: eres tú quien decide pararse.": [
 "juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, sin lluvia el aire se va cargando; los días malos se avisa y correr por la calle quita algo de salud. Con no, el aire siempre está limpio.": [
@@ -33108,6 +33125,9 @@
 "Dejar que {n} decida": [
 "juego/menus_vida_prot.py"
 ],
+"Dejar tus balas de reserva de {arma}: llevas {n}": [
+"juego/arsenal_banda.py"
+],
 "Dejar un donativo en el cepillo": [
 "juego/menus_iglesia.py"
 ],
@@ -33371,6 +33391,9 @@
 "juego/mochila.py"
 ],
 "Dejas en el armero {arma}, con sus balas.": [
+"juego/arsenal_banda.py"
+],
+"Dejas en el armero {n} balas de {arma}. Te quedas con las del cargador.": [
 "juego/arsenal_banda.py"
 ],
 "Dejas en el suelo {nombre}.": [
@@ -52341,6 +52364,7 @@
 "data/mods/new_calder.json"
 ],
 "Esa cantidad no vale.": [
+"juego/menus.py",
 "juego/menus_enlinea.py"
 ],
 "Esa carga solo se mueve de {desde} a {hasta}. Vuelve a esa hora.": [
@@ -52838,11 +52862,24 @@
 "Escribes los euros que cobras cada noche en este barrio.": [
 "juego/proteccion_barrios.py"
 ],
+"Escribes tú la cantidad.": [
+"juego/menus_lugares.py",
+"juego/menus_lugares.py"
+],
+"Escribes tú la cantidad. El cajero admite hasta {tope} euros al día; para más, el banco.": [
+"juego/menus_capo.py"
+],
+"Escribes tú la cantidad. Si en el banco tienes menos, sacas lo que haya.": [
+"juego/menus_capo.py"
+],
 "Escribes una palabra y salen los mensajes del historial que la tienen, lo último primero.": [
 "juego/avisos_juego.py"
 ],
 "Escribes, por ejemplo, abre la puerta, y los que están a menos de {metros} metros oyen tu nombre y abre la puerta. También con Control F10 y, con mando, en el menú de acciones. Hay acciones ya escritas: Tabulador, o el botón {x}, pasa por ellas.": [
 "juego/menus_enlinea.py"
+],
+"Escribir en el cuadro de texto de Windows": [
+"juego/menus_opciones.py"
 ],
 "Escribir lo que quieras": [
 "juego/menus_vida_prot.py"
@@ -56174,6 +56211,12 @@
 "juego/faenas.py",
 "juego/faenas.py",
 "juego/menus_taller.py"
+],
+"F2 abre el cuadro de texto de Windows.": [
+"juego/menus.py"
+],
+"F2, al escribir un texto": [
+"herramientas/generar_datos.py"
 ],
 "F7 y F8": [
 "juego/ayuda.py"
@@ -66520,6 +66563,10 @@
 ],
 "Ingresar en la policía: curso de {precio} euros y {entero} horas": [
 "juego/agente.py"
+],
+"Ingresar otra cantidad": [
+"juego/menus_capo.py",
+"juego/menus_lugares.py"
 ],
 "Ingresar todo el efectivo": [
 "juego/menus_lugares.py"
@@ -89162,6 +89209,12 @@
 "Mayúsculas I": [
 "juego/ayuda.py"
 ],
+"Mayúsculas Intro compra varios de una vez: dices cuántos.": [
+"juego/menus_lugar.py"
+],
+"Mayúsculas Intro, en una compra": [
+"herramientas/generar_datos.py"
+],
 "Mayúsculas J": [
 "juego/ayuda.py",
 "juego/ayuda.py"
@@ -96983,6 +97036,9 @@
 "No hay ninguna actividad conjunta": [
 "juego/online.py"
 ],
+"No hay ninguna adopción esperando. Para otra, hay que empezar los papeles de nuevo.": [
+"juego/menus_familia.py"
+],
 "No hay ninguna copia de seguridad.": [
 "servidor/nucleo.py"
 ],
@@ -98713,6 +98769,9 @@
 ],
 "No te quedan armas en el taller.": [
 "juego/imperio.py"
+],
+"No te quedan balas de reserva de {arma}.": [
+"juego/arsenal_banda.py"
 ],
 "No te quedan botiquines.": [
 "juego/partida.py"
@@ -102911,6 +102970,9 @@
 "Para esa mejora los vecinos tienen que hablar mejor de ti: hacen falta {int} de prestigio y tienes {int2}.": [
 "juego/honrado.py"
 ],
+"Para escribir en cualquier idioma y con cualquier método de entrada, y editar a gusto un texto largo. Con F2, que es lo de serie, en cualquier cuadro de texto del juego (el chat, los nombres, las notas) F2 abre un cuadro de edición de Windows con lo que lleves escrito: lo lee tu lector como cualquier otro, y Aceptar lo da por escrito. Con siempre, se abre solo cada vez que el juego te pide un texto. Con nunca, solo el cuadro del juego. Con el mando, siempre el del juego.": [
+"juego/menus_opciones.py"
+],
 "Para escribir un texto con el mando: cruceta arriba y abajo recorren las letras, cruceta derecha escribe la letra elegida y cruceta izquierda borra la última. {lb} pone un espacio. {rb} cambia entre minúsculas, mayúsculas, números y signos. {x} pasa por las frases o los nombres propuestos, si los hay. {y} lee lo escrito. {a} acepta y {b} cancela": [
 "juego/mando.py"
 ],
@@ -103094,7 +103156,7 @@
 "Para llevarla encima. Si pinchas, la cambias tú desde el móvil, en Servicios, con el vehículo parado.": [
 "juego/menus_lugar.py"
 ],
-"Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios.": [
+"Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios. Mayúsculas Intro compra varios de una vez: dices cuántos.": [
 "juego/menus_lugar.py"
 ],
 "Para llevarlo tú en un vehículo de carga. Sin obra no hay camión.": [
@@ -104349,6 +104411,9 @@
 ],
 "Pasajeros como mucho en una moto": [
 "editor/esquema_aliento_motos.py"
+],
+"Pasan al armero para los tuyos. Te quedas el arma con lo que tenga el cargador.": [
+"juego/arsenal_banda.py"
 ],
 "Pasan de lo que llevas encima al banco. El cajero admite hasta {tope} euros al día; para más, el banco. Si llevas menos, ingresas lo que lleves.": [
 "juego/menus_capo.py"
@@ -117548,6 +117613,9 @@
 "Retirar la solicitud de adopción": [
 "juego/menus_familia.py"
 ],
+"Retirar otra cantidad": [
+"juego/menus_lugares.py"
+],
 "Retirar todo": [
 "juego/menus_lugares.py"
 ],
@@ -118905,6 +118973,9 @@
 ],
 "Sacar mercancía: hay {sum} unidades": [
 "juego/mochila.py"
+],
+"Sacar otra cantidad": [
+"juego/menus_capo.py"
 ],
 "Sacar todo lo de la caja": [
 "juego/menus_banda.py"
@@ -125860,6 +125931,9 @@
 "Sigues detrás, quizás anota otra cosa": [
 "data/datos/evolucion.json"
 ],
+"Sigues en el cuadro del juego. ": [
+"juego/menus.py"
+],
 "Sigues en el desvío a {nombre}. Cuando lo acabes, el GPS irá a {nombre2}.": [
 "juego/partida.py"
 ],
@@ -132253,6 +132327,9 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Te las traen al armero, para que las gasten los tuyos. Mayúsculas Intro compra varias cajas de una vez.": [
+"juego/arsenal_banda.py"
+],
 "Te lavas bien y sigues trabajando, no ha sido nada": [
 "data/datos/evolucion.json"
 ],
@@ -133918,6 +133995,9 @@
 ],
 "Te trae una pista. No siempre es buena.": [
 "juego/bajos_fondos.py"
+],
+"Te traen al armero {n} balas de {arma}.": [
+"juego/arsenal_banda.py"
 ],
 "Te traen chatarra del desguace": [
 "editor/esquema_talleres.py"
@@ -155194,6 +155274,9 @@
 "abogada": [
 "data/datos/vida_protagonista.json"
 ],
+"abre el cuadro de texto de Windows con lo que lleves escrito: para escribir en cualquier idioma y con cualquier método de entrada, y editarlo a gusto. Aceptar lo da por escrito": [
+"herramientas/generar_datos.py"
+],
 "abre el menú contextual": [
 "editor/accesibilidad/revision_teclado.py"
 ],
@@ -157097,8 +157180,14 @@
 "compras votos con sobres": [
 "juego/alcaldia.py"
 ],
+"compras {n} balas de {arma}": [
+"juego/arsenal_banda.py"
+],
 "con": [
 "juego/novatos.py"
+],
+"con F2": [
+"juego/menus_opciones.py"
 ],
 "con alarma": [
 "juego/robo_casas.py"
@@ -158069,6 +158158,9 @@
 ],
 "dejarte el control toda la noche": [
 "data/datos/noches.json"
+],
+"dejas {n} balas de {arma}": [
+"juego/arsenal_banda.py"
 ],
 "dejó el coche hecho un desastre": [
 "data/datos/caos.json"
@@ -166445,6 +166537,7 @@
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
+"juego/menus_opciones.py",
 "juego/policia_golpes.py"
 ],
 "nunca cifra": [
@@ -167265,6 +167358,9 @@
 ],
 "prefiero no decirlo": [
 "juego/menus_opciones.py"
+],
+"pregunta cuántos y compra varios de una vez: botiquines, ganzúas, bidones de gasolina, munición para el armero...": [
+"herramientas/generar_datos.py"
 ],
 "pregunta {k}": [
 "juego/menus_vida_prot.py"
@@ -168472,6 +168568,7 @@
 ],
 "siempre": [
 "juego/menus_charla.py",
+"juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
@@ -175872,6 +175969,9 @@
 ],
 "{nombre} no ha vuelto en {tiempo_txt}, que es lo más que tienes puesto que espere, y dejo de intentarlo. ": [
 "juego/reconexion.py"
+],
+"{nombre} no lleva puesta una emisora del juego: su música es suya y no se oye desde tu asiento.": [
+"juego/enlinea.py"
 ],
 "{nombre} no niega nada. Recoge sus cosas y se va. En la calle se sabe que contigo no se juega.": [
 "juego/bajos_fondos.py"
@@ -186875,8 +186975,18 @@
 "¿Cuánto das?": [
 "juego/menus_iglesia.py"
 ],
+"¿Cuánto ingresas? Escribe los euros y pulsa Intro": [
+"juego/menus_capo.py",
+"juego/menus_lugares.py"
+],
 "¿Cuánto le das a {nombre}? Tienes {dinero} euros": [
 "juego/convivencia.py"
+],
+"¿Cuánto retiras? Escribe los euros y pulsa Intro": [
+"juego/menus_lugares.py"
+],
+"¿Cuánto sacas? Escribe los euros y pulsa Intro": [
+"juego/menus_capo.py"
 ],
 "¿Cuánto se atrasa el reloj?": [
 "data/datos/museos.json"
@@ -186904,6 +187014,9 @@
 ],
 "¿Cuántos son?": [
 "data/datos/misiones_extra2.json"
+],
+"¿Cuántos? Escribe el número y pulsa Intro": [
+"juego/menus.py"
 ],
 "¿Cómo dejamos la barba?": [
 "juego/menus_vida_prot.py"

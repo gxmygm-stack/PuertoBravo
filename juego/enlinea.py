@@ -1001,7 +1001,16 @@ class EnLinea:
         ra = sv.get("radio_ajena")
         mejor = None
         radio = self.app.radio
-        if self.cfg["radio_coches"] and not self.transicion and getattr(self, "interior", None) is None and not radio.sonando_ahora():
+        conductor = self.remotos.get(getattr(self, "pasajero", None)) if getattr(self, "pasajero", None) is not None else None
+        if conductor is not None and self.cfg["radio_coches"] and not self.transicion:
+            # De pasajero se oye la radio de quien conduce, desde dentro y sin que haga falta verle (foro 1064). Su música
+            # propia no se comparte: se avisa una vez.
+            if getattr(conductor, "radio", "") in radio.comunes():
+                mejor = conductor
+            elif not sv.get("radio_pasajero_dicha"):
+                sv["radio_pasajero_dicha"] = True
+                self.decir(tr("{nombre} no lleva puesta una emisora del juego: su música es suya y no se oye desde tu asiento.").format(nombre=conductor.nombre))
+        elif self.cfg["radio_coches"] and not self.transicion and getattr(self, "interior", None) is None and not radio.sonando_ahora():
             x, y = self.pos()
             listas = radio.comunes()
             cerca = [r for r in self.remotos.values() if r.mapa == self.mundo.id and r.visto and r.veh and getattr(r, "radio", "") in listas
@@ -1030,12 +1039,14 @@ class EnLinea:
                 ra["hilo"].start()
         if ra["canal"] is None and ra["listo"] and ra["datos"] is not None:
             self.mez.registrar(SON_RADIO_AJENA, ra["datos"])
-            ra["canal"] = self.son(SON_RADIO_AJENA, bucle=True, xy=(mejor.x, mejor.y), ref=5, maxd=RADIO_AJENA_M, vol=0.45, cat="musica")
+            dentro = mejor is conductor                          # de pasajero, en el mismo coche: más alta y sin posición
+            ra["canal"] = self.son(SON_RADIO_AJENA, bucle=True, xy=self.pos() if dentro else (mejor.x, mejor.y), ref=5, maxd=RADIO_AJENA_M,
+                                   vol=0.8 if dentro else 0.45, cat="musica")
             if not sv.get("radio_ajena_dicha"):                  # la primera vez se explica qué es y cómo se quita
                 sv["radio_ajena_dicha"] = True
                 self.decir(tr('Lo que suena es la radio del vehículo de {nombre}. Si no quieres oír las radios de los demás, se quita en Opciones, Sonido y música.').format(nombre=(mejor.nombre)))
         elif ra["canal"] is not None:
-            ra["canal"].mover(mejor.x, mejor.y)
+            ra["canal"].mover(*(self.pos() if mejor is conductor else (mejor.x, mejor.y)))
 
     def sv_dicho(self, clave, texto, cada=4.0, interrumpir=False):
         """Dice algo, pero no la misma cosa a cada momento."""

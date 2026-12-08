@@ -315,6 +315,12 @@ def opciones(app, abrir=True, construir=False):
                   ayuda_=tr("Solo cuenta si juegas con un personaje hecho por ti. Con sí, las frases de la historia que dicen tu nombre se generan en tu ordenador, con las voces de los personajes, la primera vez que juegas con ese nombre: "
                          "unos segundos de espera al empezar y el resto mientras juegas. Con no, o si tu equipo no puede con el generador, esas frases las dice tu lector de pantalla. ") + vozgen.motivo(),
                   depende="voces_grabadas"),
+            lista_p("cuadro_windows", tr("Escribir en el cuadro de texto de Windows"),
+                    {"f2": tr("con F2"), "siempre": tr("siempre"), "no": tr("nunca")},
+                    tr("Para escribir en cualquier idioma y con cualquier método de entrada, y editar a gusto un texto largo. Con F2, que es lo de serie, "
+                       "en cualquier cuadro de texto del juego (el chat, los nombres, las notas) F2 abre un cuadro de edición de Windows con lo que "
+                       "lleves escrito: lo lee tu lector como cualquier otro, y Aceptar lo da por escrito. Con siempre, se abre solo cada vez que el "
+                       "juego te pide un texto. Con nunca, solo el cuadro del juego. Con el mando, siempre el del juego.")),
         ], tr("Con qué voz habla el juego.")),
         seccion(tr("Pantalla para baja visión"), opciones_pantalla(app, lista_p, si_no),
                 tr("Para quien ve algo: el tamaño de la letra, los colores, el tamaño de la ventana y una línea de estado. Quien juega solo con el lector no nota nada.")),
@@ -463,6 +469,9 @@ def opciones(app, abrir=True, construir=False):
                     {"normal": tr("normal"), "lenta": tr("lenta, se oye menos a menudo"), "rapida": tr("rápida, se oye más a menudo")},
                     tr("Cada cuánto se repite tu respiración agitada mientras te falta el aliento: normal, más espaciada o más seguida."),
                     depende=D("respiracion_volumen", cuando=lambda c: c["respiracion_volumen"] != "apagada")),
+            si_no("paseo_sucesos", tr("Caminando solo, pararse cuando pasa algo cerca"),
+                  tr("Con sí, que es lo de serie, si vas caminando solo con la U y empieza un suceso cerca (un atraco, algo perdido, una pelea), "
+                     "te paras para que decidas si vas. Con no, solo suena el aviso y sigues caminando: eres tú quien decide pararse.")),
             si_no("paseo_esperar", tr("Caminando solo, esperar a que pasen los vehículos y el tren"),
                   tr("Con sí, que es lo de serie, cuando caminas solo con la U hasta el destino del GPS, antes de cruzar una calzada o una vía te paras en la acera "
                   "a que pase el coche o el tren que viene, y sigues cuando no hay peligro. Nunca te para encima de una vía ni en medio de la calzada: si ya estás en ella, terminas de cruzar. "
