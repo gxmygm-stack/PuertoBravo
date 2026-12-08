@@ -1231,6 +1231,7 @@ class Combate:
         j.dinero -= coste
         j.animo = max(0.0, j.animo - 12)
         j.efectos = []
+        self.sis.heridas.curar(todo=True)                        # en el hospital, también las heridas y la hemorragia (heridas.py)
         j.lesion = {}                                            # en el hospital te curan también lo que te dejó un atropello
         cicatriz = self.sis.salud.al_caer()                      # a veces queda una cicatriz (salud.py)
         self.perder_mercancia(todo=False)

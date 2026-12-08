@@ -115,9 +115,11 @@ class Heridas(Subsistema):
         st = self.st()
         if st.sangra > 0:
             st.sangra = 0.0
-            self.p.decir(AJ.frase("frases_cortada"))
+            if not todo:
+                self.p.decir(AJ.frase("frases_cortada"))
         if todo:
             st.zonas.clear()
+            st.shock = False
         elif st.zonas:
             st.zonas.pop("brazo" if "brazo" in st.zonas else next(iter(st.zonas)))
 
