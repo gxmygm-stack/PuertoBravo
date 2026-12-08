@@ -15,6 +15,7 @@ editor. Cada parte con su opción (Opciones, Vida, reputación y consecuencias).
 p.sis.mundo_vida; el estado en j.mundo_vida.
 """
 import random
+import re
 
 from .i18n import tr
 from .ajustes import Ajustes
@@ -67,7 +68,8 @@ def _cfg(p, k, serie=True):
 def _partes(lista):
     out = []
     for t in lista:
-        a, _, b = t.partition("|")
+        partes = re.split(r"\|(?![^\[]*\])", t)               # sin partir dentro de [o|a]
+        a, b = partes[0], (partes[1] if len(partes) > 1 else "")
         out.append((a.strip(), b.strip()))
     return out
 

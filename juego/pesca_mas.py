@@ -13,6 +13,7 @@ Los números, las vedas y las frases están en los datos (evolucion.json, ajuste
 pesca de verdad» (Opciones, Vida, reputación y consecuencias). Solo sin conexión. Subsistema p.sis.pesca_mas.
 """
 import random
+import re
 
 from .i18n import tr
 from .ajustes import Ajustes
@@ -54,7 +55,7 @@ def vedas():
     out = {}
     for t in AJ.lista("vedas"):
         if "|" in t:
-            pez, est = t.split("|", 1)
+            pez, est = re.split(r"\|(?![^\[]*\])", t, maxsplit=1)
             out[pez.strip()] = [x.strip() for x in est.split(",") if x.strip()]
     return out
 

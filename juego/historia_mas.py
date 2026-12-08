@@ -19,6 +19,7 @@ parte con su opción (Opciones, Vida, reputación y consecuencias). Solo sin con
 estado en j.historia_mas.
 """
 import random
+import re
 
 from .i18n import tr
 from .ajustes import Ajustes
@@ -75,7 +76,7 @@ def nivel_txt(n):
 def origenes():
     out = []
     for t in AJ.lista("origenes"):
-        partes = [x.strip() for x in t.split("|")]
+        partes = [x.strip() for x in re.split(r"\|(?![^\[]*\])", t)]      # sin partir dentro de [o|a]
         if len(partes) >= 4:
             out.append({"id": partes[0], "texto": partes[1], "que": partes[2], "valor": partes[3]})
     return out
