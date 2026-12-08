@@ -696,6 +696,94 @@ li { margin-bottom: .3em; }
 <p>Các câu thoại chưa có bản thu âm vẫn được trình đọc màn hình đọc bình thường, vì vậy bạn có thể thu âm dần từng phần một. Nếu sau này bạn thay đổi thứ tự các bước hoặc thứ tự các câu thoại trong một nhiệm vụ, số thứ tự của chúng sẽ thay đổi: hãy tạo lại kịch bản và đổi tên các tệp tương ứng.</p>
 <p>Để chia sẻ một bản mod có giọng lồng tiếng, hãy gửi tệp mod và đính kèm riêng một thư mục chứa các bản thu âm để người dùng chép vào <strong>data\voces\propias</strong>. Hãy sử dụng giọng nói của chính bạn hoặc giọng nhân tạo mà bạn có quyền sử dụng: không dùng giọng sao chép từ người thật hoặc lấy từ các trò chơi hay phim ảnh khác.</p>
 
+<h3>Các quy tắc của thế giới: khi nào, nếu, chuyện gì xảy ra (1.8.6)</h3>
+<p>Một quy tắc thay đổi cách thế giới vận hành mà không cần viết mã. Chúng được thêm trong mục Quy tắc thế giới và có ba phần: <strong>khi nào</strong> thì xét (một sự kiện), <strong>nếu</strong> điều nó đòi hỏi được thỏa mãn (một số điều kiện, tất cả cùng lúc, chỉ xét ván chơi) và <strong>chuyện gì xảy ra</strong> khi đó (một số hiệu ứng, theo thứ tự, từ một danh sách cố định). Ngoài ra còn có xác suất, số ngày chờ giữa lần này và lần sau, độ trễ tính bằng phút trong trò chơi và việc nó chỉ xảy ra một lần mỗi ván hay không. Ví dụ: khi trời bắt đầu mưa, nếu bạn đang đi xe máy và trời tối, trò chơi báo rằng đường trơn.</p>
+<p>Một hiệu ứng có thể phát ra một sự kiện riêng, với tên tùy ý, và một quy tắc khác có thể lắng nghe nó: nhờ vậy chúng nối tiếp nhau như những quân domino, tối đa ba bước. Không có script hay bất cứ thứ gì đụng đến tệp, mạng hay các bản lưu. Người chơi có thể tắt chúng bằng tùy chọn Quy tắc thế giới.</p>
+<p>Các sự kiện của trò chơi:</p>
+<ul>
+<li><code>dia</code>: Một ngày mới bắt đầu, lúc nửa đêm, kèm dia.</li>
+<li><code>hora</code>: Đồng hồ điểm một giờ chẵn, kèm hora.</li>
+<li><code>amanece</code>: Bình minh: bảy giờ sáng.</li>
+<li><code>anochece</code>: Hoàng hôn: chín giờ tối.</li>
+<li><code>cambia_estacion</code>: Một mùa bắt đầu, kèm estacion.</li>
+<li><code>llueve</code>: Trời bắt đầu mưa.</li>
+<li><code>escampa</code>: Trời tạnh mưa.</li>
+<li><code>entra_lugar</code>: Bạn đến một nơi, kèm lugar, tipo.</li>
+<li><code>sale_lugar</code>: Bạn rời một nơi, kèm lugar, tipo.</li>
+<li><code>cambia_localidad</code>: Bạn đến một địa phương khác, kèm mapa.</li>
+<li><code>sube_vehiculo</code>: Bạn lên một phương tiện, kèm modelo.</li>
+<li><code>baja_vehiculo</code>: Bạn xuống một phương tiện, kèm modelo.</li>
+<li><code>sube_busqueda</code>: Cảnh sát bắt đầu truy lùng bạn, hoặc truy lùng gắt hơn, kèm estrellas.</li>
+<li><code>pierde_busqueda</code>: Cảnh sát thôi truy lùng bạn.</li>
+<li><code>detenido</code>: Bạn bị bắt.</li>
+<li><code>caes</code>: Bạn gục ngã và tỉnh dậy ở bệnh viện.</li>
+<li><code>abates</code>: Bạn hạ một kẻ địch, kèm total.</li>
+<li><code>mision_empieza</code>: Một nhiệm vụ bắt đầu, kèm mision.</li>
+<li><code>mision_acaba</code>: Một nhiệm vụ kết thúc, thành công hay thất bại, kèm mision.</li>
+<li><code>empieza_fiesta</code>: Một lễ hội trong lịch bắt đầu ở nơi bạn đang ở, kèm fiesta.</li>
+<li><code>acaba_fiesta</code>: Một lễ hội kết thúc, kèm fiesta.</li>
+<li><code>salud_baja</code>: Bạn còn dưới ba mươi điểm sức khỏe, kèm salud.</li>
+<li><code>enfermas</code>: Bạn bị ốm, kèm enfermedad.</li>
+<li><code>te_curas</code>: Bệnh của bạn khỏi.</li>
+<li><code>ganas_barrio</code>: Một địa bàn trở thành của bạn, kèm barrio.</li>
+<li><code>pierdes_barrio</code>: Bạn mất một địa bàn, kèm barrio.</li>
+<li><code>compras_propiedad</code>: Bạn mua một ngôi nhà hoặc một cơ sở kinh doanh, kèm lugar.</li>
+<li><code>banda_crece</code>: Có người gia nhập băng đảng của bạn, kèm banda.</li>
+<li><code>banda_mengua</code>: Có người rời băng đảng của bạn, hoặc gục ngã, kèm banda.</li>
+<li><code>pareja_nueva</code>: Bạn bắt đầu một mối quan hệ yêu đương, kèm pareja.</li>
+<li><code>ruptura</code>: Mối quan hệ yêu đương của bạn kết thúc.</li>
+<li><code>gran_ingreso</code>: Bạn nhận một lần từ một nghìn euro trở lên, kèm euros.</li>
+</ul>
+<p>Những gì một điều kiện có thể xét, cùng cách so sánh (bằng, khác, lớn hơn, nhỏ hơn...) và giá trị:</p>
+<ul>
+<li><code>hora</code>: giờ (0 đến 23).</li>
+<li><code>estacion</code>: mùa.</li>
+<li><code>dia_semana</code>: ngày trong tuần (1 thứ Hai đến 7 Chủ nhật).</li>
+<li><code>llueve</code>: trời có mưa không.</li>
+<li><code>noche</code>: có phải ban đêm không.</li>
+<li><code>mapa</code>: địa phương.</li>
+<li><code>lugar</code>: nơi bạn đang ở.</li>
+<li><code>tipo_lugar</code>: loại địa điểm.</li>
+<li><code>dinero</code>: số tiền bạn mang theo.</li>
+<li><code>banco</code>: số tiền trong ngân hàng.</li>
+<li><code>estrellas</code>: mức truy lùng của cảnh sát.</li>
+<li><code>fama</code>: danh tiếng giang hồ của bạn.</li>
+<li><code>prestigio</code>: uy tín của bạn.</li>
+<li><code>animo</code>: tâm trạng của bạn.</li>
+<li><code>salud</code>: sức khỏe của bạn.</li>
+<li><code>en_vehiculo</code>: bạn có đang ở trên phương tiện không.</li>
+<li><code>modelo</code>: mẫu phương tiện.</li>
+<li><code>dos_ruedas</code>: bạn có đang đi xe máy, xe đạp hay xe tay ga không.</li>
+<li><code>banda</code>: số người trong băng đảng của bạn.</li>
+<li><code>barrios</code>: các địa bàn của bạn.</li>
+<li><code>pareja</code>: bạn có người yêu không.</li>
+<li><code>hijos</code>: số con bạn có.</li>
+<li><code>enfermo</code>: bạn có đang ốm không.</li>
+<li><code>marca</code>: một dấu do quy tắc khác đặt.</li>
+<li><code>stat</code>: một chỉ số thống kê của ván chơi (tên của nó trong «dato»).</li>
+<li><code>opcion</code>: một tùy chọn (tên của nó trong «dato»).</li>
+<li><code>azar</code>: một lần tung xúc xắc, tính theo phần trăm.</li>
+<li><code>dato</code>: một dữ liệu của sự kiện (tên của nó trong «dato»).</li>
+<li><code>dia</code>: ngày của ván chơi.</li>
+</ul>
+<p>Những gì có thể xảy ra:</p>
+<ul>
+<li><code>decir</code>: nói một đoạn văn bản.</li>
+<li><code>sonido</code>: phát một âm thanh.</li>
+<li><code>notificar</code>: gửi một thông báo đến điện thoại.</li>
+<li><code>dinero</code>: cho hoặc lấy bớt tiền bạn mang theo.</li>
+<li><code>banco</code>: cho hoặc lấy bớt tiền trong ngân hàng.</li>
+<li><code>animo</code>: tăng hoặc giảm tâm trạng.</li>
+<li><code>prestigio</code>: tăng hoặc giảm uy tín.</li>
+<li><code>fama</code>: tăng hoặc giảm danh tiếng giang hồ.</li>
+<li><code>salud</code>: tăng hoặc giảm sức khỏe.</li>
+<li><code>busqueda</code>: tăng hoặc giảm mức truy lùng của cảnh sát.</li>
+<li><code>marca</code>: đặt một dấu (giá trị: nó bằng bao nhiêu; để trống thì xóa dấu).</li>
+<li><code>evento</code>: phát ra một sự kiện riêng, để quy tắc khác có thể lắng nghe.</li>
+<li><code>gps</code>: đánh dấu một địa điểm trên GPS.</li>
+<li><code>enfermar</code>: làm bạn mắc một bệnh.</li>
+<li><code>stat</code>: cộng thêm vào một chỉ số thống kê.</li>
+</ul>
 <h2>6. Âm thanh</h2>
 <p>Mọi thứ bạn thêm vào đều nên có âm thanh. Mỗi địa điểm có một trường âm thanh, là âm thanh bạn nghe thấy khi đi ngang qua cửa và âm thanh nền bên trong, còn vũ khí và phương tiện cũng có âm thanh riêng của chúng. Hãy chọn một trong các âm thanh có sẵn của trò chơi trong danh sách thả xuống. Nếu bạn muốn dùng âm thanh riêng của mình, trong menu Mod chọn Thêm âm thanh riêng bằng <kbd>Control Shift A</kbd>: bạn chọn một tệp WAV, OGG, FLAC hoặc MP3, trình chỉnh sửa sẽ sao chép tệp đó vào <code>data\mods\sonidos</code> với tên không dấu và không dấu cách, và nó sẽ xuất hiện trong mọi danh sách thả xuống chọn âm thanh. Nếu tệp trùng tên với một âm thanh của trò chơi, nó sẽ được thêm tiền tố <code>mod_</code> ở phía trước: bản mod không bao giờ thay thế âm thanh gốc của trò chơi vốn thuộc về mọi gói âm thanh. Cẩm nang hướng dẫn <a href="cambiar_sonidos_vi.html">cambiar_sonidos_vi.html</a> mô tả chi tiết tất cả các âm thanh.</p>
 
@@ -704,6 +792,8 @@ li { margin-bottom: .3em; }
 <p>Phím <kbd>F9</kbd> lưu, kiểm tra và mở trò chơi. Hãy bắt đầu một lượt chơi mới hoặc tải lượt chơi đã có và đi trải nghiệm nội dung của bạn.</p>
 <p>Nếu kết quả kiểm tra cho biết có liên kết trỏ tới một thị trấn không tồn tại, nó cũng giải thích lý do: bạn đã nhập tên thị trấn thay vì mã định danh của nó, hoặc thị trấn đó nằm trong bản mod khác. Các địa điểm dẫn tới một thị trấn phải nằm trong cùng bản mod với thị trấn đó. Khi bạn đổi mã định danh của một thị trấn trong bản mod của mình, mọi thứ trỏ tới nó như địa điểm, lối ra, cuộc đua và bản đồ hàng không sẽ tự động cập nhật theo, và trình chỉnh sửa sẽ thông báo số lượng liên kết mà nó đã thay đổi.</p>
 
+<p>Từ bản 1.8.6, trình kiểm tra (F5) cũng xét các quy tắc của thế giới: sự kiện của chúng có tồn tại hoặc được một quy tắc khác phát ra không, chúng không tự phát ra chính mình và các địa điểm GPS có tồn tại. Và khi lưu, trình chỉnh sửa ghi vào thông tin mod phiên bản định dạng của mod; một bản trò chơi cũ hơn định dạng đó sẽ cảnh báo và không tải mod.</p>
+<p>Hai công cụ dùng trong cửa sổ dòng lệnh, nằm trong thư mục herramientas của mã nguồn trò chơi: <code>simular_dias.py</code> tự chơi một ván trong vài ngày, với các mod của bạn, rồi cho biết những sự kiện nào đã xảy ra, quy tắc nào được thỏa mãn và quy tắc nào không, và có gì bị lỗi không; còn <code>comparar_mods.py</code> so sánh hai mod, từng mục một: những gì chỉ một mod có, những gì cả hai có nhưng đã thay đổi và những trường nào thay đổi.</p>
 <h2>8. Kích hoạt và vô hiệu hóa mod</h2>
 <p>Phím <kbd>Control M</kbd> mở danh sách các hộp kiểm chứa tất cả các bản mod trong thư mục. Những bản mod được đánh dấu chọn là những bản mod mà trò chơi sẽ tải. Một bản mod bị vô hiệu hóa sẽ không bị xóa: tệp của nó được đổi phần mở rộng và trò chơi sẽ bỏ qua nó. Kể từ phiên bản 1.7.3, bạn cũng có thể thực hiện thao tác này ngay bên trong trò chơi, tại mục Tùy chọn, Các bản mod: bật hoặc tắt.</p>
 

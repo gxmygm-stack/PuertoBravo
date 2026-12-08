@@ -3995,6 +3995,9 @@
 "A esta distancia distingues una pequeña cicatriz junto a la ceja de {n}. Os habéis visto muchas veces desde el otro extremo de una habitación. Desde aquí la expresión es distinta.": [
 "data/datos/escenas_privadas.json"
 ],
+"A estas horas, en el puerto solo se oyen motores apagados y alguna caja que cambia de manos sin preguntas.": [
+"data/datos/evolucion.json"
+],
 "A este negocio ya le han vaciado la caja hoy. Vuelve otro día.": [
 "servidor/nucleo.py"
 ],
@@ -4732,6 +4735,9 @@
 "Abate a un enemigo": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Abates a un enemigo": [
+"juego/vigia.py"
+],
 "Abatiste a alguien que ya se había rendido o que no se resistía.": [
 "juego/agente.py",
 "data/datos/vida.json"
@@ -5234,6 +5240,12 @@
 ],
 "Acaba un libro": [
 "editor/esquema_estadio_universidad.py"
+],
+"Acaba una fiesta": [
+"juego/vigia.py"
+],
+"Acaba una misión, bien o mal": [
+"juego/vigia.py"
 ],
 "Acaba una visita guiada": [
 "editor/esquema_museos.py"
@@ -9172,6 +9184,9 @@
 "Amanece. Se han contado cosas que no le contaron a nadie.": [
 "data/datos/vida_protagonista.json"
 ],
+"Amanece: las siete de la mañana": [
+"juego/vigia.py"
+],
 "Amarillo sobre negro": [
 "editor/esquema_agenda_ayudas.py",
 "data/datos/agenda_ayudas.json"
@@ -9584,6 +9599,9 @@
 ],
 "Anochece.": [
 "juego/partida.py"
+],
+"Anochece: las nueve de la noche": [
+"juego/vigia.py"
 ],
 "Anotar la dirección de quien se conecta": [
 "servidor/opciones.py"
@@ -10714,6 +10732,9 @@
 ],
 "Aquí no hay calles que explorar": [
 "juego/orientacion.py"
+],
+"Aquí no hay casas que robar.": [
+"juego/robo_casas.py"
 ],
 "Aquí no hay cobertura.": [
 "juego/movil_vivo.py"
@@ -14899,6 +14920,12 @@
 "Botones restablecidos a su asignación original.": [
 "juego/menus_extra.py"
 ],
+"Botín al registrar con calma, en veces": [
+"editor/esquema_evolucion.py"
+],
+"Botín al registrar deprisa, en veces": [
+"editor/esquema_evolucion.py"
+],
 "Botín al tumbar a otro jugador, en tanto por ciento": [
 "servidor/opciones.py"
 ],
@@ -15358,6 +15385,9 @@
 "Buscar componentes nuevos al arrancar: {v}": [
 "juego/menus_actualizar.py"
 ],
+"Buscar el panel de la alarma y cortarla": [
+"juego/robo_casas.py"
+],
 "Buscar en lo que se ha dicho": [
 "juego/avisos_juego.py"
 ],
@@ -15413,6 +15443,12 @@
 ],
 "Buscar un sonido. Escribe parte de su nombre o de lo que significa": [
 "juego/menus_ajustes.py"
+],
+"Buscar una casa en esta localidad": [
+"juego/robo_casas.py"
+],
+"Buscar una casa, vigilarla para saber cuándo está vacía y entrar con sigilo. Todo hace ruido.": [
+"juego/robo_casas.py"
 ],
 "Buscar una mesa tranquila": [
 "juego/encuentros.py",
@@ -15560,11 +15596,17 @@
 "Búsqueda que te cae cuando tus aliados se defienden de la policía, por ciento": [
 "editor/esquema_foro_183c.py"
 ],
+"Búsqueda si avisan los vecinos": [
+"editor/esquema_evolucion.py"
+],
 "Búsqueda si cuenta a la policía que te escondió": [
 "editor/esquema_inquilinos.py"
 ],
 "Búsqueda si se niega": [
 "editor/esquema_crimen_memoria.py"
+],
+"Búsqueda si te pillan": [
+"editor/esquema_evolucion.py"
 ],
 "Búsqueda {n}": [
 "juego/baja_vision.py"
@@ -16309,6 +16351,9 @@
 "Cada vez que vas de una sección a otra es un paso. Un cliente puede tener la suya en sus datos.": [
 "editor/esquema_locales.py"
 ],
+"Cada vez sabes algo más: el horario, el perro, la alarma, la cámara.": [
+"juego/robo_casas.py"
+],
 "Cada vez tarda un tiempo distinto entre los dos.": [
 "editor/esquema.py"
 ],
@@ -16450,6 +16495,9 @@
 "juego/duelos.py",
 "data/datos/golpes_oficios.json"
 ],
+"Caes en la calle": [
+"data/datos/evolucion.json"
+],
 "Caes en mitad de la pelea.": [
 "juego/combate.py"
 ],
@@ -16463,6 +16511,9 @@
 "Caes torcido: el salto no cuenta como limpio. Entra recto la próxima vez.": [
 "juego/acrobacias.py",
 "data/datos/vida.json"
+],
+"Caes y despiertas en el hospital": [
+"juego/vigia.py"
 ],
 "Cafetería": [
 "data/datos/vida.json"
@@ -22229,6 +22280,9 @@
 "Compras un {u}. Ya tienes {n}.": [
 "juego/negocios_mas.py"
 ],
+"Compras una casa o un negocio": [
+"juego/vigia.py"
+],
 "Compras una herramienta para tu caja": [
 "editor/esquema_mecanico_mas.py"
 ],
@@ -24227,6 +24281,9 @@
 "Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos».": [
 "juego/menus_opciones.py"
 ],
+"Con qué": [
+"editor/esquema_evolucion.py"
+],
 "Con qué sueña, una por línea.": [
 "editor/esquema_evolucion.py"
 ],
@@ -24843,6 +24900,9 @@
 "Con sí, que es lo de serie, en el móvil, en La alcaldía, puedes poner un alcalde títere chantajeándolo con un secreto suyo, o sacar adelante una moción de censura con los concejales que compras o que te deben un favor. Gobiernas desde la sombra, por el móvil; si un periodista o una jueza tiran del hilo, cae tu títere y la causa es para ti. Con no, solo se llega por las urnas.": [
 "juego/alcaldia.py"
 ],
+"Con sí, que es lo de serie, en el móvil, en Robar en una casa, buscas una vivienda, la vigilas para saber cuándo está vacía, si hay perro, alarma o cámara, y entras a oscuras por la puerta, una ventana o la terraza. Dentro, habitación a habitación, todo hace ruido: el perro ladra, la alarma pita, los vecinos llaman a la policía y los dueños pueden volver. Lo que te llevas lo compra el perista. Con no, no sale.": [
+"juego/robo_casas.py"
+],
 "Con sí, que es lo de serie, en el móvil, en Territorios, eliges cuánto cobras de protección en tus barrios: bajo, normal, alto, abusivo o una cantidad exacta, en cada barrio o en todos a la vez. Cobrar poco sube la lealtad del barrio y de tu banda; cobrar mucho da más dinero, pero llegan las quejas, cierran negocios, alguno te denuncia, otra banda se puede aliar con el barrio y, si aprietas demasiado, el barrio se rebela. Cada día te cuenta lo que ha pasado. Con no, se cobra lo de siempre, sin elegir. En un servidor en línea los barrios los lleva el servidor y no se elige.": [
 "juego/menus_opciones.py"
 ],
@@ -24989,6 +25049,9 @@
 ],
 "Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. Con no, se pasa a través de los coches, como antes.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, valen las reglas del mundo de los datos y de los mods: lo que pasa cuando se cumple algo, como que con lluvia y de noche en moto el suelo resbale. Se escriben en el editor de mods, sin código. Con no, ninguna regla hace nada.": [
+"juego/reglas.py"
 ],
 "Con sí, que es lo de serie, vender mucho de lo mismo en pocos días baja su precio: lo robado en las casas de empeños, la mercancía en la calle y las armas sueltas de tu taller; cada día se olvida una parte. Y comprar o vender muchas acciones de golpe mueve su cotización. Con no, los precios no dependen de lo que vendes, como antes. En un servidor en línea no cuenta.": [
 "juego/mercado_vivo.py"
@@ -25495,6 +25558,9 @@
 ],
 "Condiciones": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Condición de una regla": [
+"editor/esquema_evolucion.py"
 ],
 "Conducción": [
 "juego/extras2.py",
@@ -28217,6 +28283,9 @@
 "Cutículas, lima y dos capas de esmalte del color que elijas. Manos de anuncio.": [
 "data/datos/vida_protagonista.json"
 ],
+"Cuál": [
+"editor/esquema_evolucion.py"
+],
 "Cuál de los juegos de mesa es. Con el identificador de uno del juego, tu mod lo cambia: dónde se juega, las apuestas y las reglas.": [
 "editor/esquema_ocio_mesa.py"
 ],
@@ -28248,6 +28317,9 @@
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_ventanillas.py"
+],
+"Cuándo se mira": [
+"editor/esquema_evolucion.py"
 ],
 "Cuándo vuelven": [
 "editor/esquema_crimen_memoria.py"
@@ -28464,6 +28536,9 @@
 "editor/esquema_aliento_motos.py"
 ],
 "Cuánto notan tus negocios la gente de la calle, por ciento": [
+"editor/esquema_evolucion.py"
+],
+"Cuánto o cuál": [
 "editor/esquema_evolucion.py"
 ],
 "Cuánto pagan hoy por la mercancía en cada barrio de esta localidad, y vender aquí lo que te sobra.": [
@@ -29182,6 +29257,9 @@
 "Cómo se arregla": [
 "editor/esquema_talleres.py"
 ],
+"Cómo se compara": [
+"editor/esquema_evolucion.py"
+],
 "Cómo se comporta en el mostrador.": [
 "editor/esquema_locales.py"
 ],
@@ -29658,6 +29736,9 @@
 "Da un veinte por ciento más si tienes prestigio; si no, poco más.": [
 "juego/negocios_vida.py",
 "data/datos/evolucion.json"
+],
+"Da una hora en punto": [
+"juego/vigia.py"
 ],
 "Dados": [
 "juego/catalogo_sonidos.py"
@@ -30936,6 +31017,9 @@
 "De lunes a viernes. Se cobra en el peculio, que te dan al salir; con buena conducta, cada día de taller redime parte de la condena, y tras {n} días te dan un certificado que ayuda en las entrevistas de trabajo.": [
 "juego/menus_justicia.py"
 ],
+"De madrugada en el puerto": [
+"data/datos/evolucion.json"
+],
 "De madrugada solo quedan los taxis y los que no deberían estar.": [
 "juego/respuestas_datos2.py"
 ],
@@ -31822,6 +31906,9 @@
 "Deja de girarlo. «Hay cosas que se cuentan y cosas que se ganan.»": [
 "data/datos/vida_cotidiana.json"
 ],
+"Deja de llover": [
+"juego/vigia.py"
+],
 "Deja de llover.": [
 "juego/clima.py",
 "juego/enlinea.py",
@@ -32609,6 +32696,9 @@
 ],
 "Dentro de cada juego del tiempo libre, F1 dice sus teclas. Con el mando, la cruceta son las flechas, {a} es Intro y {b}, Escape.": [
 "juego/ayuda_teclas.py"
+],
+"Dentro de la casa. Ruido: {n}. Llevas {b}.": [
+"juego/robo_casas.py"
 ],
 "Dentro de tu casa o de un local: cruceta izquierda y derecha para moverte, {a} para usar el sitio; {lt}, el móvil; {lb}, cómo estás; {rb}, la hora; pulsar la palanca izquierda, hambre y sueño; pulsar la palanca derecha, el portátil; {b}, salir; y {vista}, la ayuda": [
 "juego/mando.py"
@@ -34576,6 +34666,9 @@
 "Dicen que {tu} es un santo: en {donde} lo ayuda a todo el mundo.": [
 "data/datos/crimen_memoria.json"
 ],
+"Dicen que {tu} ha vaciado media calle en {donde}, casa por casa.": [
+"data/datos/crimen_memoria.json"
+],
 "Dicen que {tu} le dio una paliza a alguien en {donde}.": [
 "data/datos/crimen_memoria.json"
 ],
@@ -35576,6 +35669,9 @@
 "Dos notas que suben: has acertado. También es un punto en los juegos de la consola.": [
 "juego/catalogo_sonidos.py"
 ],
+"Dos números: desde y hasta, uno por línea. Por ejemplo 9 y 17.": [
+"editor/esquema_evolucion.py"
+],
 "Dos o tres. Echarse atrás se añade sola.": [
 "editor/esquema_justicia.py"
 ],
@@ -36200,6 +36296,9 @@
 ],
 "Días de duelo": [
 "editor/esquema_mente_vida.py"
+],
+"Días de espera entre una vez y otra": [
+"editor/esquema_evolucion.py"
 ],
 "Días de espera tras la visita": [
 "editor/esquema_familia.py"
@@ -37415,6 +37514,9 @@
 "editor/esquema_mente_vida.py",
 "editor/esquema_mente_vida.py",
 "editor/esquema_vida_protagonista.py"
+],
+"Efecto de una regla": [
+"editor/esquema_evolucion.py"
 ],
 "Efecto del hábito": [
 "editor/esquema_mente_vida.py",
@@ -42420,6 +42522,9 @@
 "El periodista te graba": [
 "editor/esquema_alcaldia.py"
 ],
+"El perista te da {e}.": [
+"juego/robo_casas.py"
+],
 "El perito apunta en su libreta: «Caída de manual. Tres vueltas y media, aterrizaje limpio». Nota: {nota}.": [
 "juego/fraude_seguro.py",
 "data/datos/golpes_oficios.json"
@@ -43835,6 +43940,9 @@
 "El testigo no se asusta y te denuncia": [
 "editor/esquema_justicia.py"
 ],
+"El texto": [
+"editor/esquema_evolucion.py"
+],
 "El texto completo está en el archivo LICENSE, en la carpeta del juego y en la página del proyecto. Lo que es de terceros, con su licencia, está en LICENCIAS.md.": [
 "juego/menus_juego.py"
 ],
@@ -45005,6 +45113,9 @@
 "Empezasteis a salir {hace}.": [
 "juego/adultos.py"
 ],
+"Empezáis": [
+"data/datos/evolucion.json"
+],
 "Empezáis a bajar.": [
 "juego/pantallas.py"
 ],
@@ -45028,6 +45139,9 @@
 "Empieza a correr el rumor de que llevas una doble vida. Mientras dure, te costará más ganarte a los vecinos.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Empieza a llover": [
+"juego/vigia.py"
 ],
 "Empieza a llover con fuerza. {Quien} espera bajo un toldo, sin paraguas, mirando el agua como quien mira una cuenta pendiente.": [
 "data/datos/vida_cotidiana.json"
@@ -45121,6 +45235,9 @@
 ],
 "Empieza el suceso de temporada «%s», durante %d minutos.": [
 "servidor/social.py"
+],
+"Empieza el verano: la playa se llena, los chiringuitos abren hasta tarde y el sol de mediodía quema.": [
+"data/datos/evolucion.json"
 ],
 "Empieza el verano: llegan los turistas, abren los chiringuitos y la playa se llena. Hay más carteristas y más policía.": [
 "juego/clima.py",
@@ -45220,6 +45337,9 @@
 "Empieza un contrato de asesinato cerca de ti.": [
 "juego/menus_trucos.py"
 ],
+"Empieza un día nuevo, a medianoche": [
+"juego/vigia.py"
+],
 "Empieza un día nuevo: cobras tus negocios y cambian los precios.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -45241,6 +45361,12 @@
 "Empieza una carrera deportiva.": [
 "juego/catalogo_sonidos.py"
 ],
+"Empieza una estación": [
+"juego/vigia.py"
+],
+"Empieza una fiesta del calendario donde estás": [
+"juego/vigia.py"
+],
 "Empieza una frase de un diálogo.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -45249,6 +45375,9 @@
 ],
 "Empieza una lección": [
 "editor/esquema_estadio_universidad.py"
+],
+"Empieza una misión": [
+"juego/vigia.py"
 ],
 "Empieza una pelea en medio de la pista. Dos chicos se empujan y la gente hace corro. ¿Qué haces?": [
 "data/datos/evolucion.json"
@@ -45373,6 +45502,9 @@
 ],
 "Empiezas tú: tira el dado.": [
 "juego/ocio_mesa.py"
+],
+"Empiezas una relación de pareja": [
+"juego/vigia.py"
 ],
 "Empiezas una tanda de {lower}. Oirás un tono fijo y otro que se mueve. Con flecha arriba y flecha abajo, iguala el tuyo al fijo y mantenlo. Dura {int} segundos. Escape lo deja a medias.": [
 "juego/laboratorio.py"
@@ -45888,6 +46020,9 @@
 ],
 "En el cajero solo se saca dinero. Para ingresar, ve a un banco": [
 "juego/menus_capo.py"
+],
+"En el calabozo solo piensas en tus hijos. ¿Qué les dirán en el colegio?": [
+"data/datos/evolucion.json"
 ],
 "En el cambio de turno": [
 "data/datos/golpes_oficios.json"
@@ -48476,6 +48611,9 @@
 "En {donde} atropellaron a alguien: dicen que conducía {tu}.": [
 "data/datos/crimen_memoria.json"
 ],
+"En {donde} entraron en una casa, pero se fueron casi con las manos vacías.": [
+"data/datos/crimen_memoria.json"
+],
 "En {donde} ha muerto alguien, y señalan a {tu}.": [
 "data/datos/crimen_memoria.json"
 ],
@@ -48526,6 +48664,9 @@
 "En {empresa} se han enterado de tu problema con la policía. {jefe} te apunta un aviso: llevas {avisos} de {tope}.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"En {h} encuentras {c}.": [
+"juego/robo_casas.py"
 ],
 "En {idioma}: {n}": [
 "juego/comunidad.py"
@@ -48977,6 +49118,9 @@
 "Encuentras algo del dueño": [
 "editor/esquema_locales.py"
 ],
+"Encuentras el panel y arrancas un cable. El pitido se calla.": [
+"juego/robo_casas.py"
+],
 "Encuentras el sextante del Tuerto": [
 "editor/esquema_museos.py"
 ],
@@ -49243,6 +49387,9 @@
 "Entra alguien con la capucha puesta que no te mira a la cara.": [
 "data/datos/vida.json"
 ],
+"Entra alguien en tu banda": [
+"juego/vigia.py"
+],
 "Entra alguien sin saludar, dando un portazo.": [
 "data/datos/vida.json"
 ],
@@ -49446,6 +49593,15 @@
 ],
 "Entrar juntos: dos entradas, {e}": [
 "juego/espectaculos.py"
+],
+"Entrar por la puerta, con ganzúa": [
+"juego/robo_casas.py"
+],
+"Entrar por la terraza": [
+"juego/robo_casas.py"
+],
+"Entrar por una ventana": [
+"juego/robo_casas.py"
 ],
 "Entrar volando bajo": [
 "editor/esquema_vuelo.py"
@@ -50918,6 +51074,9 @@
 ],
 "Esconderlo debajo del chándal": [
 "data/datos/justicia.json"
+],
+"Esconderte": [
+"juego/robo_casas.py"
 ],
 "Esconderte en el cuarto secreto": [
 "juego/menus_constructor.py",
@@ -53391,6 +53550,9 @@
 "Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Estás dentro. Silencio. El olor de una casa ajena.": [
+"juego/robo_casas.py"
+],
 "Estás despegando: espera a estar en el aire.": [
 "juego/vuelo.py"
 ],
@@ -53729,6 +53891,9 @@
 ],
 "Estás junto al embalse de Peñanegra: el agua lame la orilla, la presa zumba a lo lejos y, a veces, suena muy bajito una campana.": [
 "juego/catalogo_sonidos.py"
+],
+"Estás lejos de la casa. Sigue el GPS.": [
+"juego/robo_casas.py"
 ],
 "Estás lejos.": [
 "juego/pantallas.py"
@@ -54659,6 +54824,9 @@
 ],
 "Fama en la calle por sacarle a tiros": [
 "editor/esquema_foro_183.py"
+],
+"Fama en la calle por un robo": [
+"editor/esquema_evolucion.py"
 ],
 "Fama en la calle que baja cada día con los chavales del barrio": [
 "editor/esquema_honrado.py"
@@ -59452,6 +59620,9 @@
 "Habéis quedado en {lugar}": [
 "juego/contactos_carcel.py"
 ],
+"Hace algo de ruido, pero si no la cortas, salta.": [
+"juego/robo_casas.py"
+],
 "Hace amigos en dos minutos: al rato juega al pilla pilla con otros tres niños y una niña que no conocía de nada.": [
 "data/datos/familia_vida.json"
 ],
@@ -59960,6 +60131,9 @@
 ],
 "Han detenido a {n}, y no es solo uno de los tuyos.": [
 "juego/banda_romance.py"
+],
+"Han entrado a robar en una casa de {donde}. Dicen que fue {tu}.": [
+"data/datos/crimen_memoria.json"
 ],
 "Han entrado a robar en {casa}: se han llevado {que}.": [
 "juego/capo.py",
@@ -60852,6 +61026,9 @@
 "Hay que tocar la bocina antes de cruzarlos.": [
 "editor/esquema_tren.py"
 ],
+"Hay que trepar: algo de ruido.": [
+"juego/robo_casas.py"
+],
 "Hay quejas por el vuelo: {extra} euros menos.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -60967,6 +61144,9 @@
 ],
 "Hay una banda nueva, Los Lagartos, que cobra por dejar trabajar. Ahora mismo hay tres en la plaza de la Catedral, junto a la Fuente de los Leones, asustando a los tenderos.": [
 "data/datos/misiones_extra.json"
+],
+"Hay una caja de alarma sobre la puerta.": [
+"juego/robo_casas.py"
 ],
 "Hay una caja de contadores retirados en el depósito municipal. Yo no puedo entrar. Tú ya sabes el camino.": [
 "data/mods/bahia_del_ocaso.json"
@@ -62182,6 +62362,9 @@
 "Horas de viaje": [
 "editor/esquema.py"
 ],
+"Horas de vigilar": [
+"editor/esquema_evolucion.py"
+],
 "Horas del camino, en cada sentido": [
 "editor/esquema_familia_vida.py"
 ],
@@ -62224,6 +62407,9 @@
 ],
 "Horas en que aún se llega a un bautizo o un funeral": [
 "editor/esquema_iglesias.py"
+],
+"Horas en que está vacía": [
+"editor/esquema_evolucion.py"
 ],
 "Horas escondido": [
 "editor/esquema_constructor.py"
@@ -63718,6 +63904,8 @@
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
@@ -66891,6 +67079,9 @@
 "juego/robo_vehiculos.py",
 "data/datos/foro_banda.json"
 ],
+"La alarma salta: una sirena que se oye en toda la calle.": [
+"juego/robo_casas.py"
+],
 "La alcaldía": [
 "juego/menus_alcaldia.py"
 ],
@@ -68242,6 +68433,9 @@
 ],
 "La cámara acorazada está vacía y llena de policías: ya lo atracaste hoy.": [
 "juego/menus_lugares.py"
+],
+"La cámara de la entrada te ha grabado. Ojo con lo que se sabe de ti.": [
+"juego/robo_casas.py"
 ],
 "La cámara sin eco": [
 "data/datos/museos.json"
@@ -69849,6 +70043,9 @@
 "La moto más rápida. Un golpe serio y se acabó.": [
 "data/datos/vehiculos.json"
 ],
+"La moto, de noche y con lluvia": [
+"data/datos/evolucion.json"
+],
 "La mudanza": [
 "juego/catalogo_sonidos.py",
 "editor/esquema_mudanza.py"
@@ -70408,6 +70605,9 @@
 ],
 "La policía de aquí es honrada, hij[o|a]. Por eso no da abasto.": [
 "data/datos/misiones_extra.json"
+],
+"La policía deja de buscarte": [
+"juego/vigia.py"
 ],
 "La policía deja de buscarte.": [
 "juego/trucos.py"
@@ -72405,6 +72605,9 @@
 ],
 "Las condenas que constan en tu ficha, cuándo caducan y cómo atenuarlas. Cierran empleos de confianza, créditos y el ingreso en la policía.": [
 "juego/menus_honrado.py"
+],
+"Las condiciones; todas a la vez.": [
+"editor/esquema_evolucion.py"
 ],
 "Las consecuencias": [
 "editor/esquema_familia_peligro.py"
@@ -75349,6 +75552,9 @@
 "Les plantas cara": [
 "editor/esquema_honrado.py"
 ],
+"Les plantas cara. Gritan, y tú sales corriendo con lo que llevas; pero te han visto bien.": [
+"juego/robo_casas.py"
+],
 "Les pones un vídeo largo para cambiar de ritmo": [
 "data/datos/evolucion.json"
 ],
@@ -76141,6 +76347,15 @@
 "Llega el helicóptero médico": [
 "editor/esquema_trucos.py"
 ],
+"Llega el invierno": [
+"data/datos/evolucion.json"
+],
+"Llega el invierno a Puerto Bravo: las noches son largas, el mar se pone bravo y se pasan más resfriados.": [
+"data/datos/evolucion.json"
+],
+"Llega el verano": [
+"data/datos/evolucion.json"
+],
 "Llega gente nueva a la comarca: se hacen llamar {banda}, y vienen a por lo que es tuyo.": [
 "juego/reconquista.py",
 "data/datos/vida.json"
@@ -76384,6 +76599,9 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"Llegas a otra localidad": [
+"juego/vigia.py"
+],
 "Llegas a su barrio": [
 "editor/esquema_policia.py"
 ],
@@ -76392,6 +76610,9 @@
 ],
 "Llegas a tiempo": [
 "editor/esquema_esquiva.py"
+],
+"Llegas a un sitio": [
+"juego/vigia.py"
 ],
 "Llegas a un sitio con gente": [
 "editor/esquema_defensa.py"
@@ -77243,6 +77464,9 @@
 "juego/nochevieja.py",
 "data/datos/mundo_cuenta.json"
 ],
+"Llueve y vas en moto de noche: el asfalto resbala y los charcos no se ven. Cuidado en las curvas.": [
+"data/datos/evolucion.json"
+],
 "Llueve.": [
 "juego/clima.py",
 "juego/clima.py",
@@ -77706,6 +77930,9 @@
 ],
 "Lo dejasteis": [
 "juego/menus_adultos.py"
+],
+"Lo dejáis": [
+"data/datos/evolucion.json"
 ],
 "Lo dejáis al momento, sin pedir confirmación. La relación cae mucho, tu ánimo baja y, si vivíais juntos, se va de casa.": [
 "juego/menus_adultos.py"
@@ -78174,6 +78401,9 @@
 ],
 "Lo más alto que sube. Para pasar una tormenta por encima tiene que ser mayor que la altura de las tormentas.": [
 "editor/esquema_vuelo.py"
+],
+"Lo más callado. Necesitas ganzúas.": [
+"juego/robo_casas.py"
 ],
 "Lo más con que puede empezar un personaje nuevo, en euros.": [
 "servidor/opciones.py"
@@ -79646,6 +79876,9 @@
 "Lo que has sacado de cada pecio del fondo del mar.": [
 "juego/menus_lugar.py"
 ],
+"Lo que has visto vigilándola.": [
+"juego/robo_casas.py"
+],
 "Lo que hay": [
 "editor/esquema_locales.py"
 ],
@@ -79672,6 +79905,9 @@
 ],
 "Lo que hay jugado en esta baza.": [
 "juego/ocio_mesa.py"
+],
+"Lo que hay que llevarse, más o menos": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que hay que recuperar": [
 "editor/esquema.py"
@@ -80503,6 +80739,9 @@
 "Lo que sabes: {nombre}, {rec_amenaza_txt}": [
 "juego/reconquista.py"
 ],
+"Lo que sabes: {t}": [
+"juego/robo_casas.py"
+],
 "Lo que sacas buceando o con el detector: el museo lo compra o lo recibe como donación, con tu nombre en la cartela.": [
 "juego/menus_museo.py"
 ],
@@ -80715,6 +80954,9 @@
 ],
 "Lo que se dice en la grada del equipo.": [
 "juego/menus_estadio.py"
+],
+"Lo que se dice o se avisa; el nombre de la marca o del evento propio.": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que se dice por la calle": [
 "juego/menus_crimen.py"
@@ -81371,6 +81613,9 @@
 ],
 "Lo que te da el banco cada medianoche por el dinero que tienes en él. Con realistas, que es lo de serie, el {t1} por ciento hasta {e1} euros, el {t2} por ciento de ahí hasta {e2} y nada más allá, con un tope de {tope} euros al día; con mucho prestigio, la mitad más. Con generosos, como antes de esta versión: el medio por ciento de todo, o el uno con mucho prestigio, sin tope, y el dinero se dobla solo en unos meses de juego. Con sin intereses, el banco solo guarda.": [
 "juego/banco_intereses.py"
+],
+"Lo que te da el perista, por ciento": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que te da entonces, en días de renta": [
 "editor/esquema_inquilinos.py"
@@ -82879,6 +83124,9 @@
 ],
 "Los efectos de las noticias": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Los efectos, en orden.": [
+"editor/esquema_evolucion.py"
 ],
 "Los encargos de suministro, lo que buscan hoy los receptadores de coches y lo que se paga por la mercancía en cada barrio.": [
 "juego/tactica.py"
@@ -85140,6 +85388,9 @@
 "Marcada": [
 "juego/tareas_grupo.py"
 ],
+"Marcada en el GPS.": [
+"juego/robo_casas.py"
+],
 "Marcado: {v}, en {nombre}. Con pasar por allí ya cuenta como visita.": [
 "juego/reconquista.py"
 ],
@@ -85221,6 +85472,9 @@
 "Marcarla en el GPS": [
 "juego/menus_constructor.py",
 "juego/menus_constructor.py"
+],
+"Marcarla otra vez en el GPS": [
+"juego/robo_casas.py"
 ],
 "Marcarle en el GPS": [
 "juego/menus_enlinea.py"
@@ -87421,6 +87675,9 @@
 "Metros de holgura alrededor de cada vehículo": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Metros de la casa para vigilarla o entrar": [
+"editor/esquema_evolucion.py"
+],
 "Metros de la explosión": [
 "editor/esquema_trucos.py"
 ],
@@ -88045,6 +88302,9 @@
 "Mientras están los papeles, la visita o la espera, podéis echaros atrás. Pide confirmación.": [
 "juego/menus_familia.py"
 ],
+"Mientras estás dentro, en tus barrios se habla de quién manda ahora.": [
+"data/datos/evolucion.json"
+],
 "Mientras estás en otra época, como New Calder en 1929, eres tu bisabuelo o tu bisabuela leyendo su diario. Con en pausa, que es lo de serie, el presente se detiene: no te llegan los avisos de la agenda, ni las llamadas e invitaciones de tu gente, ni las noticias de hoy en la radio, y no pasan los días de tus negocios, tu trabajo, tu pareja, tu familia ni tus pagos. Nada te despide ni se cobra, y por eso tampoco baja lo que los vecinos piensan de ti. Al volver, los días que has pasado fuera no cuentan como días sin ver a los tuyos, ni sin pasar por tus negocios o tus barrios, y el diario te dice que todo sigue como lo dejaste. Con sigue su curso, el presente sigue corriendo mientras estás fuera, como antes de la versión 1.8.5. Solo jugando en solitario.": [
 "juego/epocas.py"
 ],
@@ -88296,6 +88556,9 @@
 ],
 "Minutos de cortesía tras el plazo": [
 "editor/esquema_social_foro.py"
+],
+"Minutos de juego hasta que pasa": [
+"editor/esquema_evolucion.py"
 ],
 "Minutos de juego que dura el efecto, por unidad": [
 "editor/esquema_vida_cotidiana.py"
@@ -89730,6 +89993,9 @@
 "Muchas voces rezan bajito a la vez, sin que se entiendan las palabras: la asamblea responde o alguien reza en silencio.": [
 "juego/catalogo_sonidos.py"
 ],
+"Mucho dinero de golpe y mala fama": [
+"data/datos/evolucion.json"
+],
 "Mucho espacio para almacenar: se alquila por metros a empresas de la zona.": [
 "data/datos/constructor.json"
 ],
@@ -90727,6 +90993,9 @@
 ],
 "Más tiempo en las pruebas contra el reloj y en los minijuegos de reflejos": [
 "juego/accesibilidad.py"
+],
+"Más tiempo, menos ruido, más botín.": [
+"juego/robo_casas.py"
 ],
 "Más uno por pieza. Con cero, no paga.": [
 "editor/esquema_limpieza.py"
@@ -93038,6 +93307,9 @@
 "No hay componentes publicados.": [
 "juego/menus_componentes.py"
 ],
+"No hay cámaras a la vista.": [
+"juego/robo_casas.py"
+],
 "No hay de qué.": [
 "juego/respuestas_datos2.py"
 ],
@@ -94406,6 +94678,9 @@
 "No se muestran ni te avisan al arrancar. Cámbialo en Categorías que te interesan, aquí debajo.": [
 "juego/menus_componentes.py"
 ],
+"No se oye ningún perro.": [
+"juego/robo_casas.py"
+],
 "No se para el servidor": [
 "juego/menus_actualizar.py"
 ],
@@ -95370,6 +95645,9 @@
 "No veo nada.": [
 "juego/respuestas_datos2.py"
 ],
+"No ves ninguna alarma.": [
+"juego/robo_casas.py"
+],
 "No viene nadie": [
 "editor/esquema_justicia.py"
 ],
@@ -95869,6 +96147,9 @@
 ],
 "Nombre de la decisión": [
 "editor/esquema.py"
+],
+"Nombre de la estadística o la marca": [
+"editor/esquema_evolucion.py"
 ],
 "Nombre de la parada": [
 "editor/esquema_tren.py"
@@ -97128,6 +97409,9 @@
 ],
 "Olvida lo que has movido a mano y pone el reparto recomendado: al portátil, el trabajo, los negocios, el banco, la política, las estadísticas y los mapas; al móvil, las llamadas, el GPS, el objetivo y la agenda; lo demás, en los dos.": [
 "juego/portatil.py"
+],
+"Olvidarte de esta casa": [
+"juego/robo_casas.py"
 ],
 "Once": [
 "data/datos/vida_protagonista.json"
@@ -98811,6 +99095,9 @@
 "Para bicicletas, patinetes y cualquier cosa que no lleve motor de gasolina.": [
 "editor/esquema.py"
 ],
+"Para buscar otra.": [
+"juego/robo_casas.py"
+],
 "Para calcular la pausa entre una parte y la siguiente.": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -99061,6 +99348,9 @@
 ],
 "Para ir de pasajero tiene que haber conductor: dale ese papel a uno de los tuyos.": [
 "juego/golpes.py"
+],
+"Para ir hasta ella.": [
+"juego/robo_casas.py"
 ],
 "Para jugadores que hablan español, con unas reglas básicas y un bot que lo modera contra el correo basura. Lo ha creado un jugador.": [
 "data/datos/comunidad.json"
@@ -99353,6 +99643,9 @@
 "Para qué edificio": [
 "editor/esquema_constructor.py"
 ],
+"Para qué es": [
+"editor/esquema_evolucion.py"
+],
 "Para qué estados de pareja": [
 "editor/esquema_familia_vida.py"
 ],
@@ -99554,6 +99847,9 @@
 ],
 "Para una localidad de otro tiempo, como New Calder en 1929. Vacío, la de hoy. Con un año, no se llega volando ni aparece en el mapa de la comarca: solo se entra por sus salidas, por ejemplo una salida a pie.": [
 "editor/esquema.py"
+],
+"Para una marca, una estadística, una opción o un dato del evento: su nombre.": [
+"editor/esquema_evolucion.py"
 ],
 "Para vender en la calle, bájate en un barrio.": [
 "juego/tactica.py"
@@ -100256,6 +100552,9 @@
 ],
 "Pasa el tiempo sentad[o|a] en la iglesia hasta que empieza la misa.": [
 "juego/menus_iglesia.py"
+],
+"Pasa esto": [
+"editor/esquema_evolucion.py"
 ],
 "Pasa media hora y la cola crece. Al final se calma, pero hacía falta otra forma de ayudarle.": [
 "data/datos/evolucion.json"
@@ -102339,6 +102638,9 @@
 "Pierdes lo que te daban y te ganas un enemigo. A cambio, vuelves a dormir.": [
 "data/datos/misiones_honrada.json"
 ],
+"Pierdes un barrio": [
+"juego/vigia.py"
+],
 "Pierdes un cliente.": [
 "juego/menus_taller.py"
 ],
@@ -102939,6 +103241,7 @@
 ],
 "Plantarte": [
 "juego/menus.py",
+"juego/robo_casas.py",
 "juego/sistemas.py"
 ],
 "Plantarte: que vea que no te asusta": [
@@ -106051,6 +106354,9 @@
 "Prisión provisional: tu juicio es el {dia}.": [
 "juego/menus_justicia.py"
 ],
+"Probabilidad": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad al día de que alguien pida entrar, por ciento": [
 "editor/esquema_banda_propia.py"
 ],
@@ -106124,6 +106430,9 @@
 "Probabilidad de aceptar un soborno": [
 "editor/esquema_poder.py"
 ],
+"Probabilidad de alarma": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad de algo de valor entre la chatarra del fondo, por ciento": [
 "editor/esquema_limpieza.py"
 ],
@@ -106168,6 +106477,9 @@
 ],
 "Probabilidad de cruzártelo en su barrio en cada ocasión": [
 "editor/esquema_caos.py"
+],
+"Probabilidad de cámara": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad de dejar una herida que sangra, por ciento": [
 "editor/esquema_vehiculos_calle.py"
@@ -106282,6 +106594,9 @@
 ],
 "Probabilidad de perderlo con una denuncia, por ciento": [
 "editor/esquema_locales.py"
+],
+"Probabilidad de perro": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad de pista cada día": [
 "editor/esquema_crimen_memoria.py"
@@ -106935,6 +107250,9 @@
 "editor/esquema_evolucion.py"
 ],
 "Probabilidad de que vuelva herido": [
+"editor/esquema_evolucion.py"
+],
+"Probabilidad de que vuelvan los dueños": [
 "editor/esquema_evolucion.py"
 ],
 "Probabilidad de que, de visita, te recuerde algo que hiciste": [
@@ -109865,6 +110183,12 @@
 "Quién vive en los pisos de alquiler": [
 "editor/esquema_constructor.py"
 ],
+"Quién vive en una casa que se roba": [
+"editor/esquema_evolucion.py"
+],
+"Quién vive, como se dice": [
+"editor/esquema_evolucion.py"
+],
 "Quiénes son, con su artículo": [
 "editor/esquema_museos.py"
 ],
@@ -110142,6 +110466,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "Qué pasa": [
+"editor/esquema_evolucion.py",
 "editor/esquema_tren.py"
 ],
 "Qué pasa al morir con la muerte permanente. Con preguntar, que es lo de serie, tras la lectura del testamento eliges en un menú: seguir como tu heredero, si lo hay, empezar una partida nueva o terminar aquí con el resumen de tu vida. Con seguir con el heredero, la historia sigue directamente con quien hereda, sin preguntar; si no hay nadie, la partida termina con el resumen de tu vida.": [
@@ -110220,6 +110545,9 @@
 "editor/esquema_vuelo.py"
 ],
 "Qué se mide": [
+"editor/esquema_evolucion.py"
+],
+"Qué se mira": [
 "editor/esquema_evolucion.py"
 ],
 "Qué se puede cazar ahora. Fuera de temporada, o una especie protegida, es una multa si te ve el guarda.": [
@@ -111938,6 +112266,12 @@
 "Registrar la candidatura": [
 "juego/menus_alcaldia.py"
 ],
+"Registrar {h} con calma": [
+"juego/robo_casas.py"
+],
+"Registrar {h} deprisa": [
+"juego/robo_casas.py"
+],
 "Registro": [
 "panel_servidor/ventana.py"
 ],
@@ -111957,8 +112291,20 @@
 "Registro: presentar tu candidatura a la alcaldía. Piden {pr} de prestigio, {f} firmas y {e} euros de fianza": [
 "juego/menus_alcaldia.py"
 ],
+"Regla del mundo": [
+"editor/esquema_evolucion.py"
+],
 "Reglas": [
 "editor/esquema_ocio_mesa.py"
+],
+"Reglas del mundo": [
+"juego/reglas.py"
+],
+"Reglas del mundo, «{i}»": [
+"editor/modelo.py"
+],
+"Reglas del mundo: cuándo, si, qué pasa": [
+"editor/esquema_evolucion.py"
 ],
 "Regular. Días mejores he tenido.": [
 "juego/respuestas_datos1.py"
@@ -113412,6 +113758,19 @@
 "Robar coches por encargo": [
 "juego/banda_tareas.py"
 ],
+"Robar en casas": [
+"juego/robo_casas.py"
+],
+"Robar en casas: quién vive en cada una": [
+"editor/esquema_evolucion.py"
+],
+"Robar en casas: ruido, botín y frases": [
+"editor/esquema_evolucion.py"
+],
+"Robar en una casa": [
+"juego/robo_casas.py",
+"juego/robo_casas.py"
+],
 "Robar una embarcación amarrada": [
 "juego/menus_lugares.py"
 ],
@@ -113910,6 +114269,30 @@
 "Rufo": [
 "data/datos/vida_protagonista.json"
 ],
+"Ruido con el que ladra el perro, y lo que suma": [
+"editor/esquema_evolucion.py"
+],
+"Ruido con el que se despiertan los vecinos": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de entrar con ganzúa": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de entrar por la terraza": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de entrar por una ventana": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de la alarma al saltar": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de registrar con calma": [
+"editor/esquema_evolucion.py"
+],
+"Ruido de registrar deprisa": [
+"editor/esquema_evolucion.py"
+],
 "Ruido en el dial: entra la radio pirata.": [
 "data/datos/servidor_social.json"
 ],
@@ -114030,6 +114413,9 @@
 ],
 "Rápido, estable y elegante.": [
 "data/datos/vehiculos.json"
+],
+"Rápido, pero hace ruido y se te escapan cosas.": [
+"juego/robo_casas.py"
 ],
 "Rápido, pero sin golpes, que una trucha aplastada no la compra nadie.": [
 "data/mods/rocaviva.json"
@@ -114905,6 +115291,9 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Sales a la calle con {botin}. Nadie te ha visto, o eso crees.": [
+"juego/robo_casas.py"
+],
 "Sales a la calle. Hace el mismo tiempo que al entrar, pero no es el mismo día.": [
 "juego/menus_mejoras.py"
 ],
@@ -114946,8 +115335,14 @@
 "Sales con las manos en los bolsillos. En el móvil, en Vida, reputación y consecuencias, ahora hay una línea que antes no te importaba: lo que se sabe de ti.": [
 "data/datos/misiones_honrada.json"
 ],
+"Sales con las manos vacías.": [
+"juego/robo_casas.py"
+],
 "Sales con los libros bajo el brazo. Dentro, los tres hombres siguen dando vueltas.": [
 "data/datos/misiones_extra2.json"
+],
+"Sales con todo, pero te han visto: la policía te busca.": [
+"juego/robo_casas.py"
 ],
 "Sales con un folleto en la mano. Por primera vez en mucho tiempo, alguien con corbata te ha tratado de usted sin que fuera una amenaza.": [
 "data/datos/misiones_honrada.json"
@@ -115228,6 +115623,9 @@
 "Salir con las manos en alto": [
 "juego/policia_golpes.py"
 ],
+"Salir con lo que llevas": [
+"juego/robo_casas.py"
+],
 "Salir con una furgoneta de helados": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
@@ -115262,6 +115660,9 @@
 ],
 "Salir en familia, con {n}": [
 "juego/familia_vida.py"
+],
+"Salir por una ventana": [
+"juego/robo_casas.py"
 ],
 "Salir sin aplaudir": [
 "juego/espectaculos.py"
@@ -115321,6 +115722,9 @@
 ],
 "Saltas la valla a oscuras y cargas {n} unidades de {material} en el vehículo. Nadie te ha visto, de momento.": [
 "data/datos/constructor.json"
+],
+"Saltas por una ventana y corres. Pierdes parte de lo que llevabas.": [
+"juego/robo_casas.py"
 ],
 "Saltas y gritas con todos.": [
 "juego/menus_estadio.py"
@@ -116018,6 +116422,9 @@
 "Se acaba lo que tenías en marcha y la investigación se enfría.": [
 "juego/menus_alcaldia.py"
 ],
+"Se acaba tu relación de pareja": [
+"juego/vigia.py"
+],
 "Se acaba un suceso de temporada": [
 "juego/catalogo_sonidos.py"
 ],
@@ -116096,6 +116503,9 @@
 ],
 "Se acabó. Belmonte ha llenado las oficinas de la compañía de pistoleros y dice que mañana entra la maquinaria a desmantelar la mina.": [
 "data/datos/misiones_extra2.json"
+],
+"Se acabó. La casa se queda en silencio y te cuesta no mirar el móvil.": [
+"data/datos/evolucion.json"
 ],
 "Se acabó. Los tuyos se despiden de ti uno a uno, con un apretón de manos o un abrazo: hoy sois más banda que nunca.": [
 "juego/funeraria.py",
@@ -116599,6 +117009,9 @@
 ],
 "Se enciende un foco y ladra un perro: el vigilante de la obra te ha visto. Llama a la policía.": [
 "juego/constructor.py"
+],
+"Se enciende una luz en la casa de al lado. Alguien grita que va a llamar a la policía.": [
+"juego/robo_casas.py"
 ],
 "Se encienden las luces poco a poco. La gente aplaude sin saber muy bien a quién.": [
 "juego/museos.py",
@@ -117255,6 +117668,9 @@
 "Se oye un helicóptero: la policía te busca también desde el aire. {situar}. Mientras te tenga localizado no podrás despistar a nadie: pégate a una fachada, entra en un edificio o cambia de vehículo sin que te vea.": [
 "juego/calle.py"
 ],
+"Se oye un perro dentro.": [
+"juego/robo_casas.py"
+],
 "Se oye un suspiro largo en el mostrador: alguien tiene prisa.": [
 "data/datos/vida.json"
 ],
@@ -117709,6 +118125,9 @@
 "Se te nota: hablas y te mueves peor que hace un rato.": [
 "data/datos/sustancias.json"
 ],
+"Se te pasa lo que tenías": [
+"juego/vigia.py"
+],
 "Se te pasó el cumpleaños de {n}, y se ha notado.": [
 "juego/sedes_banda.py",
 "data/datos/evolucion.json"
@@ -117792,6 +118211,9 @@
 ],
 "Se va algo refunfuñón pero con las cosas claras. A los dos días te manda recuerdos: ya se le pasó.": [
 "data/datos/evolucion.json"
+],
+"Se va alguien de tu banda, o cae": [
+"juego/vigia.py"
 ],
 "Se va alguien quemado": [
 "editor/esquema_banda_propia.py"
@@ -120293,6 +120715,9 @@
 "Si no sirven": [
 "editor/esquema_alcaldia.py"
 ],
+"Si no te encuentran, sales luego.": [
+"juego/robo_casas.py"
+],
 "Si no te tiene confianza para contarte nada": [
 "editor/esquema_inquilinos.py"
 ],
@@ -120402,6 +120827,9 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Si se cumple todo esto": [
+"editor/esquema_evolucion.py"
 ],
 "Si se cumplen varios, gana el más alto.": [
 "editor/esquema_mundo_cuenta.py"
@@ -121110,6 +121538,9 @@
 ],
 "Sin fuego: solo picar": [
 "editor/esquema.py"
+],
+"Sin ganzúas no abres esa cerradura. Se compran en algunas tiendas.": [
+"juego/robo_casas.py"
 ],
 "Sin gasolina": [
 "editor/esquema_social_foro.py"
@@ -122426,6 +122857,9 @@
 ],
 "Solo tienes que traerla mañana al embarcadero. Sin abogados, sin consejo. Hablaremos como hermanos.": [
 "data/mods/rocaviva.json"
+],
+"Solo una vez por partida": [
+"editor/esquema_evolucion.py"
 ],
 "Solo uno: el que se usa al darle un puesto.": [
 "editor/esquema_familia_vida.py"
@@ -125580,6 +126014,9 @@
 "Te ayuda con la caja": [
 "editor/esquema_golpes.py"
 ],
+"Te bajas de un vehículo": [
+"juego/vigia.py"
+],
 "Te bajas del tranvía en {corto}. {describir}. Son las {hora_txt}.": [
 "juego/menus_lugares.py"
 ],
@@ -125605,6 +126042,9 @@
 "juego/compra.py"
 ],
 "Te burlas de él para que espabile": [
+"data/datos/evolucion.json"
+],
+"Te busca mucho la policía y tienes pareja": [
 "data/datos/evolucion.json"
 ],
 "Te buscaban y te reconocen": [
@@ -126115,6 +126555,9 @@
 "juego/dormir_calle.py",
 "data/datos/social_foro.json"
 ],
+"Te detienen": [
+"juego/vigia.py"
+],
 "Te detienen con orden de busca": [
 "editor/esquema_justicia.py"
 ],
@@ -126124,6 +126567,12 @@
 ],
 "Te detienen esperando juicio: fianza revocada": [
 "editor/esquema_justicia.py"
+],
+"Te detienen y mandas en barrios": [
+"data/datos/evolucion.json"
+],
+"Te detienen y tienes hijos": [
+"data/datos/evolucion.json"
 ],
 "Te detienen.": [
 "juego/catalogo_sonidos.py"
@@ -126269,6 +126718,9 @@
 "Te embisten y huyen. Por suerte, solo hay daños en la lancha.": [
 "data/datos/evolucion.json"
 ],
+"Te empieza a buscar la policía, o te busca más": [
+"juego/vigia.py"
+],
 "Te encargan una foto del faro al atardecer para la guía del museo. ¿Cuándo vas?": [
 "data/datos/evolucion.json"
 ],
@@ -126287,6 +126739,9 @@
 "Te enteras de dónde se reúnen los que ha contratado {dueno}: en {lugar}. Ve allí y que no quede ninguno.": [
 "juego/antiguo_dueno.py",
 "data/datos/foro_banda.json"
+],
+"Te entran de golpe mil euros o más": [
+"juego/vigia.py"
 ],
 "Te entregan el diploma: {nombre}. {abre}": [
 "juego/honrado.py",
@@ -126908,6 +127363,9 @@
 "Te la llevas.": [
 "data/datos/inquilinos.json"
 ],
+"Te la marca en el GPS y te dice quién vive.": [
+"juego/robo_casas.py"
+],
 "Te la ponen al hueco, cerca de la frontal.": [
 "juego/deportes.py"
 ],
@@ -127168,6 +127626,9 @@
 ],
 "Te llega un sobre de {n}, de {casa}: los {euros} euros que le prestaste, con una nota de agradecimiento.": [
 "data/datos/inquilinos.json"
+],
+"Te llega una carta de Hacienda: quieren saber de dónde sale tanto dinero de repente.": [
+"data/datos/evolucion.json"
 ],
 "Te llega una carta del ayuntamiento: ": [
 "juego/fiestas.py"
@@ -127457,6 +127918,9 @@
 "Te marca la terapia en el GPS": [
 "editor/esquema_mente_vida.py"
 ],
+"Te marcan una casa en {barrio}: vive {quien}. Ve hasta allí, vigílala y decide.": [
+"juego/robo_casas.py"
+],
 "Te marchas de un aviso ya empezado": [
 "editor/esquema.py"
 ],
@@ -127472,6 +127936,9 @@
 ],
 "Te metes en la trastienda de {local} y esperas a oscuras. Las sirenas pasan de largo.": [
 "data/datos/vida.json"
+],
+"Te metes en un armario. Pasan de largo; al rato sales por la ventana del baño.": [
+"juego/robo_casas.py"
 ],
 "Te metes la compra bajo la ropa y sales silbando. Nadie se ha fijado.": [
 "juego/compra.py",
@@ -127524,6 +127991,9 @@
 ],
 "Te ofreció dinero y le diste en las narices. Eso en el Horno no se olvida.": [
 "data/mods/rocaviva.json"
+],
+"Te olvidas de esa casa.": [
+"juego/robo_casas.py"
 ],
 "Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo o lo pierdes.": [
 "juego/menus_extra.py"
@@ -127780,6 +128250,9 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
 ],
+"Te pones malo": [
+"juego/vigia.py"
+],
 "Te pones manos a la obra en {taller}.": [
 "juego/menus_taller.py"
 ],
@@ -127884,6 +128357,9 @@
 "Te quedan las joyas de {difunto}: {cosas}. Las grabadas, ahora, son un recuerdo de familia.": [
 "juego/joyeria.py",
 "data/datos/joyeria.json"
+],
+"Te quedan menos de treinta puntos de salud": [
+"juego/vigia.py"
 ],
 "Te quedan pocas": [
 "editor/esquema_defensa.py"
@@ -128294,6 +128770,9 @@
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
 ],
+"Te subes a un vehículo": [
+"juego/vigia.py"
+],
 "Te subes a {nombre}.": [
 "juego/trucos.py"
 ],
@@ -128480,11 +128959,20 @@
 "Te vas de su casa": [
 "juego/catalogo_sonidos.py"
 ],
+"Te vas de un sitio": [
+"juego/vigia.py"
+],
+"Te vas por donde entraste.": [
+"juego/robo_casas.py"
+],
 "Te vas porque lo habéis dejado": [
 "editor/esquema_mudanza.py"
 ],
 "Te vas pronto de la fiesta.": [
 "juego/universidad.py"
+],
+"Te vas seguro, pero pierdes la mitad del botín.": [
+"juego/robo_casas.py"
 ],
 "Te vas sin arreglarlo": [
 "editor/esquema_mecanico_mas.py"
@@ -133315,6 +133803,9 @@
 "Tu pareja. Os acerca más.": [
 "juego/nochevieja.py"
 ],
+"Tu pareja: «¿Vamos a la fiesta? Me apetece verte».": [
+"data/datos/evolucion.json"
+],
 "Tu parte cada semana si callas": [
 "editor/esquema_foro_banda.py"
 ],
@@ -134827,6 +135318,9 @@
 "Un barrio o una localidad, y cómo es. Los que todavía no has pisado dicen sin visitar.": [
 "juego/menus_movil.py"
 ],
+"Un barrio pasa a ser tuyo": [
+"juego/vigia.py"
+],
 "Un barrio pasa a ser tuyo.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -135205,6 +135699,9 @@
 "Un coche a la puerta": [
 "data/datos/familia_peligro.json"
 ],
+"Un coche aparca en la puerta y oyes llaves en la cerradura. ¡Vuelven!": [
+"juego/robo_casas.py"
+],
 "Un coche con las luces apagadas lleva toda la noche parado frente a {casa}. Cuando sales a mirar, arranca despacio.": [
 "data/datos/familia_peligro.json"
 ],
@@ -135417,6 +135914,9 @@
 ],
 "Un cristal grueso y el armero detrás. Aquí se compra.": [
 "juego/sistemas.py"
+],
+"Un cristal roto: hace bastante ruido.": [
+"juego/robo_casas.py"
 ],
 "Un cristal y un empleado. Aquí se opera.": [
 "juego/sistemas.py"
@@ -135691,6 +136191,9 @@
 ],
 "Un estudio moderno en pleno Centro, con plaza de garaje para dos vehículos.": [
 "data/datos/ciudad.json"
+],
+"Un evento: dia, hora, amanece, anochece, llueve, entra_lugar, detenido, sube_busqueda... o uno propio que lance otra regla.": [
+"editor/esquema_evolucion.py"
 ],
 "Un examen corto de frases útiles para atender a turistas.": [
 "data/datos/golpes_oficios.json"
@@ -136306,6 +136809,9 @@
 "Un mensaje de la partida. Para escribir uno, pulsa F10 durante el juego.": [
 "juego/menus_online.py"
 ],
+"Un mensaje de tu pareja: «Dime que no eres tú lo de las noticias. Me estás asustando».": [
+"data/datos/evolucion.json"
+],
 "Un mensaje de {n}, a medianoche: «Te esperé. Una vez.»": [
 "juego/esquiva.py",
 "data/datos/vida_cotidiana.json"
@@ -136515,11 +137021,17 @@
 "Un número entero entre %d y %d.": [
 "servidor/opciones.py"
 ],
+"Un número para el dinero, el ánimo, la salud o la búsqueda; un sonido; un lugar para el GPS; una enfermedad.": [
+"editor/esquema_evolucion.py"
+],
 "Un número por línea.": [
 "editor/esquema_tren.py"
 ],
 "Un número por línea. Desde mil, se dice el nombre; el primero por debajo dice que llega el andén, y los demás, solo los metros.": [
 "editor/esquema_tren.py"
+],
+"Un número, un texto o «true» o «false». Para una tirada, el por ciento.": [
+"editor/esquema_evolucion.py"
 ],
 "Un objeto": [
 "editor/esquema_servidor_social.py"
@@ -136806,6 +137318,9 @@
 ],
 "Un pitido que sale, su eco del fondo y dos pitidos cortos: el sonar de tu barco ha encontrado peces.": [
 "juego/catalogo_sonidos.py"
+],
+"Un pitido: la alarma cuenta los segundos antes de saltar.": [
+"juego/robo_casas.py"
 ],
 "Un plan, mes a mes.": [
 "data/datos/familia_vida.json"
@@ -138492,6 +139007,9 @@
 "Una custom de horquilla larga y manillar alto. Va sin prisa, retumbando: su motor de dos cilindros se oye llegar desde lejos.": [
 "data/datos/vehiculos.json"
 ],
+"Una cámara pequeña apunta a la entrada.": [
+"juego/robo_casas.py"
+],
 "Una de cal y otra de arena": [
 "data/datos/misiones_extra2.json"
 ],
@@ -138691,6 +139209,9 @@
 ],
 "Una fiesta que viene": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Una fiesta y tienes pareja": [
+"data/datos/evolucion.json"
 ],
 "Una flota de taxis de Tánger busca sedanes sin preguntar de dónde vienen.": [
 "data/datos/vida.json"
@@ -138911,6 +139432,9 @@
 "Una hora hablando con la terapeuta. Sales más liger[o|a], como si hubieras dejado una maleta en la consulta.": [
 "juego/mente.py",
 "data/datos/mente_vida.json"
+],
+"Una hora mirando la casa desde la acera de enfrente. {pista}": [
+"juego/robo_casas.py"
 ],
 "Una hora por línea, como 17:00. Sin ninguna, no tiene planetario.": [
 "editor/esquema_museos.py"
@@ -144398,6 +144922,9 @@
 "Ves que unos veteranos le hacen la vida imposible a un recluta nuevo: le esconden las botas y le humillan. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Ves salir a quien vive allí: suele estar fuera de las {a} a las {b}.": [
+"juego/robo_casas.py"
+],
 "Ves una mancha brillante de gasóleo que sale de un barco amarrado en el puerto. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
@@ -144796,6 +145323,9 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
 ],
+"Vigilar la casa una hora": [
+"juego/robo_casas.py"
+],
 "Vigilar un lugar un rato sin que te vean": [
 "editor/esquema.py"
 ],
@@ -144972,6 +145502,9 @@
 ],
 "Vive sol{o} y te atrae. Con mucha confianza, poco a poco puede haber algo entre vosotros; sin ella, le incomoda y baja la confianza.": [
 "juego/inquilinos_trato.py"
+],
+"Vive {q}": [
+"juego/robo_casas.py"
 ],
 "Vive {q}.": [
 "juego/constructor.py"
@@ -145417,6 +145950,7 @@
 "juego/ocio_poquer.py",
 "juego/opciones_dep.py",
 "juego/opciones_dep.py",
+"juego/robo_casas.py",
 "juego/ropa_hijos.py",
 "juego/ropa_hijos.py",
 "juego/sedes_banda.py",
@@ -147620,6 +148154,9 @@
 "Ya sabes pilotar. En los helipuertos puedes coger un helicóptero o pagar un vuelo, y en Autos San Lucero los venden.": [
 "data/datos/misiones_extra2.json"
 ],
+"Ya sabes todo lo que se puede saber desde fuera.": [
+"juego/robo_casas.py"
+],
 "Ya se ha aplicado: %s.\n": [
 "panel_servidor/ventana.py"
 ],
@@ -147875,6 +148412,9 @@
 ],
 "Ya van demasiados: recoges la bola.": [
 "juego/ocio_juegos.py"
+],
+"Ya van unas cuantas veces en el hospital. En urgencias empiezan a conocerte por tu nombre.": [
+"data/datos/evolucion.json"
 ],
 "Ya vas con los puños y no tienes ningún arma guardada.": [
 "juego/combate.py"
@@ -149088,10 +149628,14 @@
 "juego/convivencia.py",
 "juego/dependiente.py",
 "juego/dependiente.py",
-"juego/joyas_puestas.py"
+"juego/joyas_puestas.py",
+"juego/robo_casas.py"
 ],
 "algo con lo que hay en la nevera": [
 "juego/sistemas.py"
+],
+"algo de valor": [
+"juego/robo_casas.py"
 ],
 "algo del baúl de la herencia": [
 "juego/capo.py"
@@ -149116,6 +149660,9 @@
 "juego/enlinea.py",
 "juego/enlinea.py",
 "juego/menus_enlinea.py"
+],
+"alguien con dinero, que viaja mucho": [
+"juego/robo_casas.py"
 ],
 "alguien de tu familia": [
 "data/datos/justicia.json"
@@ -150228,6 +150775,9 @@
 "cascos de moto": [
 "data/datos/servidor_social.json"
 ],
+"casi nada": [
+"juego/robo_casas.py"
+],
 "casilla marcada": [
 "juego/tareas_grupo.py"
 ],
@@ -150621,6 +151171,9 @@
 "con": [
 "juego/novatos.py"
 ],
+"con alarma": [
+"juego/robo_casas.py"
+],
 "con algo de cansancio": [
 "juego/necesidades.py"
 ],
@@ -150660,6 +151213,9 @@
 "con cifrado": [
 "servidor/nucleo.py",
 "servidor/nucleo.py"
+],
+"con cámara": [
+"juego/robo_casas.py"
 ],
 "con efectos, y puedes intervenir": [
 "juego/menus_opciones.py"
@@ -150779,6 +151335,9 @@
 ],
 "con permiso de obra, firmado por ti desde la alcaldía": [
 "juego/constructor.py"
+],
+"con perro": [
+"juego/robo_casas.py"
 ],
 "con picardía": [
 "data/datos/ocio_mesa.json"
@@ -151307,6 +151866,12 @@
 "danés": [
 "juego/i18n.py"
 ],
+"dar o quitar dinero de lo que llevas": [
+"juego/reglas.py"
+],
+"dar o quitar dinero del banco": [
+"juego/reglas.py"
+],
 "daño {_num}, ": [
 "juego/combate.py"
 ],
@@ -151507,6 +152072,9 @@
 "decir qué tiene: eliges la avería": [
 "juego/ayuda.py"
 ],
+"decir un texto": [
+"juego/reglas.py"
+],
 "declarar una guerra": [
 "servidor/nucleo.py"
 ],
@@ -151608,6 +152176,9 @@
 ],
 "delante, derecha, detrás, izquierda": [
 "juego/menus_opciones.py"
+],
+"demasiado": [
+"juego/robo_casas.py"
 ],
 "demasiados avisos por faltar o por hacerlo mal": [
 "juego/honrado.py"
@@ -151898,6 +152469,9 @@
 "juego/agente.py",
 "juego/combate.py",
 "juego/combate.py"
+],
+"distinto de": [
+"editor/esquema_evolucion.py"
 ],
 "divorcio de {get} a {get2} euros": [
 "editor/esquema_mejoras.py"
@@ -152836,6 +153410,7 @@
 "editor/accesibilidad/revision_teclado.py"
 ],
 "el despacho": [
+"juego/robo_casas.py",
 "juego/sistemas.py"
 ],
 "el desplegable": [
@@ -152848,11 +153423,17 @@
 "el detonador de la galería": [
 "data/mods/rocaviva.json"
 ],
+"el dinero del banco": [
+"juego/reglas.py"
+],
 "el dinero que le prestaste cuando le hizo falta": [
 "data/datos/inquilinos.json"
 ],
 "el dinero que le regalaste cuando le hizo falta": [
 "data/datos/inquilinos.json"
+],
+"el dinero que llevas": [
+"juego/reglas.py"
 ],
 "el dinero|estas forrado|eres rico|eres rica|no tengo dinero|estoy sin blanca|la pasta|los precios|todo esta caro|que caro|sube todo|la inflacion|cuesta mucho|llegar a fin de mes": [
 "juego/respuestas_datos1.py"
@@ -152876,6 +153457,7 @@
 ],
 "el dormitorio": [
 "juego/constructor.py",
+"juego/robo_casas.py",
 "juego/sistemas.py",
 "data/datos/constructor.json"
 ],
@@ -152896,6 +153478,12 @@
 ],
 "el día de la madre": [
 "data/datos/mundo_cuenta.json"
+],
+"el día de la partida": [
+"juego/reglas.py"
+],
+"el día de la semana (1 lunes a 7 domingo)": [
+"juego/reglas.py"
 ],
 "el día de los enamorados": [
 "data/datos/mundo_cuenta.json"
@@ -153176,6 +153764,9 @@
 ],
 "el mercado municipal reformado": [
 "data/datos/alcaldia.json"
+],
+"el modelo del vehículo": [
+"juego/reglas.py"
 ],
 "el modo para aprender las teclas es del teclado; con mando, la ayuda de teclas y botones dice lo que hace cada botón": [
 "juego/mando.py"
@@ -153538,6 +154129,7 @@
 ],
 "el salón": [
 "juego/constructor.py",
+"juego/robo_casas.py",
 "juego/sistemas.py",
 "juego/sistemas.py",
 "data/datos/constructor.json"
@@ -153594,6 +154186,9 @@
 "el silbido del capataz": [
 "data/datos/golpes_oficios.json"
 ],
+"el sitio donde estás": [
+"juego/reglas.py"
+],
 "el sombreado": [
 "juego/menus_vida_prot.py"
 ],
@@ -153645,6 +154240,9 @@
 ],
 "el timbre de recepción: llama desde un hotel": [
 "data/datos/golpes_oficios.json"
+],
+"el tipo de sitio": [
+"juego/reglas.py"
 ],
 "el todoterreno de Seisdedos": [
 "data/mods/bahia_del_ocaso.json"
@@ -155291,6 +155889,9 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
+"hacer sonar un sonido": [
+"juego/reglas.py"
+],
 "hacer un viaje a Japón": [
 "juego/suenos.py",
 "data/datos/social_foro.json"
@@ -155505,6 +156106,9 @@
 ],
 "idiomas": [
 "juego/biblioteca.py"
+],
+"igual a": [
+"editor/esquema_evolucion.py"
 ],
 "igual que ayer": [
 "juego/menus_extra.py"
@@ -156166,6 +156770,9 @@
 "la brocha": [
 "juego/menus_vida_prot.py"
 ],
+"la búsqueda de la policía": [
+"juego/reglas.py"
+],
 "la búsqueda sube antes": [
 "panel_servidor/ventana.py"
 ],
@@ -156280,6 +156887,10 @@
 "la casa de antes": [
 "juego/convivencia.py"
 ],
+"la casa de {b}": [
+"juego/robo_casas.py",
+"juego/robo_casas.py"
+],
 "la casa hace trampas": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
@@ -156343,6 +156954,7 @@
 ],
 "la cocina": [
 "juego/constructor.py",
+"juego/robo_casas.py",
 "juego/sistemas.py",
 "data/datos/constructor.json",
 "data/datos/mente_vida.json",
@@ -156533,6 +157145,9 @@
 "la espera": [
 "juego/menus_justicia.py"
 ],
+"la estación": [
+"juego/reglas.py"
+],
 "la estantería de las herramientas: al moverte suena cada una, e Intro la coge": [
 "juego/ayuda.py"
 ],
@@ -156610,6 +157225,9 @@
 "la gente": [
 "juego/nochevieja.py"
 ],
+"la gente de tu banda": [
+"juego/reglas.py"
+],
 "la gente del campo": [
 "data/datos/alcaldia.json"
 ],
@@ -156658,6 +157276,9 @@
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
+],
+"la hora (0 a 23)": [
+"juego/reglas.py"
 ],
 "la hora y el horario: cuándo llegas a la próxima parada y si vas adelantado o retrasado": [
 "juego/ayuda.py"
@@ -156760,6 +157381,9 @@
 "juego/menus_museo.py",
 "juego/menus_trabajos_mundo.py",
 "juego/nochevieja.py"
+],
+"la localidad": [
+"juego/reglas.py"
 ],
 "la lonja": [
 "data/datos/alcaldia.json"
@@ -157390,6 +158014,9 @@
 ],
 "ladra y gime de vez en cuando": [
 "juego/mascotas.py"
+],
+"lanzar un evento propio, que otra regla puede escuchar": [
+"juego/reglas.py"
 ],
 "larga": [
 "juego/menus_opciones.py"
@@ -158054,6 +158681,9 @@
 "los bares cierran {n} horas más tarde": [
 "juego/menus_poder.py"
 ],
+"los barrios tuyos": [
+"juego/reglas.py"
+],
 "los cables del Ayuntamiento": [
 "data/datos/vida.json"
 ],
@@ -158117,6 +158747,9 @@
 "los dos": [
 "juego/asistente.py"
 ],
+"los dueños": [
+"juego/robo_casas.py"
+],
 "los empleos de confianza": [
 "juego/menus_honrado.py"
 ],
@@ -158147,6 +158780,9 @@
 ],
 "los hermanos Ruiz": [
 "data/datos/vida.json"
+],
+"los hijos que tienes": [
+"juego/reglas.py"
 ],
 "los hombres": [
 "juego/menus_opciones.py"
@@ -158286,7 +158922,8 @@
 "juego/trucos.py"
 ],
 "los vecinos": [
-"juego/menus_museo.py"
+"juego/menus_museo.py",
+"juego/robo_casas.py"
 ],
 "los vecinos preparan una revuelta para esta medianoche: baja el precio": [
 "juego/proteccion_barrios.py"
@@ -158390,6 +159027,9 @@
 "manda {n}": [
 "juego/menus_poder.py"
 ],
+"mandar un aviso al móvil": [
+"juego/reglas.py"
+],
 "mano derecha": [
 "juego/menus_enlinea.py",
 "servidor/nucleo.py"
@@ -158439,6 +159079,9 @@
 "marcar todos": [
 "editor/accesibilidad/ayuda.py"
 ],
+"marcar un sitio en el GPS": [
+"juego/reglas.py"
+],
 "mariner[o|a]": [
 "juego/trabajos_mundo.py",
 "data/datos/vida.json"
@@ -158468,6 +159111,12 @@
 "material para su afición": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"mayor o igual que": [
+"editor/esquema_evolucion.py"
+],
+"mayor que": [
+"editor/esquema_evolucion.py"
 ],
 "mañana": [
 "juego/agenda.py",
@@ -158562,8 +159211,12 @@
 "melones": [
 "juego/trabajos_mundo.py"
 ],
+"menor o igual que": [
+"editor/esquema_evolucion.py"
+],
 "menor que": [
-"juego/teclado.py"
+"juego/teclado.py",
+"editor/esquema_evolucion.py"
 ],
 "menos": [
 "juego/menus_enlinea.py",
@@ -160327,6 +160980,9 @@
 "ponen": [
 "juego/sistemas.py"
 ],
+"poner una marca (valor: lo que vale; vacío la quita)": [
+"juego/reglas.py"
+],
 "poner una mina": [
 "juego/trucos_mundo.py"
 ],
@@ -160335,6 +160991,9 @@
 ],
 "ponerte a cubierto tras una pared o un vehículo parado, o salir. A cubierto te alcanzan mucho menos; si te mueves, sales": [
 "juego/ayuda.py"
+],
+"ponerte malo de una enfermedad": [
+"juego/reglas.py"
 ],
 "pones el oído a lo que se habla": [
 "juego/sistemas.py"
@@ -161180,6 +161839,9 @@
 "juego/tactica.py",
 "juego/tactica.py"
 ],
+"robo en una casa con los dueños dentro": [
+"juego/robo_casas.py"
+],
 "robo en una iglesia": [
 "juego/menus_iglesia.py"
 ],
@@ -161598,8 +162260,17 @@
 "señalado por un detenido tras el atraco a {v}": [
 "juego/golpes.py"
 ],
+"si es de noche": [
+"juego/reglas.py"
+],
 "si es hombre o mujer, o que dice él mismo, tienen más formas: se indican debajo de cada una.": [
 "juego/voces.py"
+],
+"si estás malo": [
+"juego/reglas.py"
+],
+"si llueve": [
+"juego/reglas.py"
 ],
 "si no entrenas, lo pagas con la gente.": [
 "data/datos/mente_vida.json"
@@ -161607,8 +162278,17 @@
 "si no lo recuperas antes del día {dia}, lo despiezarán": [
 "juego/robo_vehiculos.py"
 ],
+"si tienes pareja": [
+"juego/reglas.py"
+],
 "si tienes perro, le pides que busque por el olfato el objeto más cercano": [
 "juego/ayuda.py"
+],
+"si vas en moto, bici o scooter": [
+"juego/reglas.py"
+],
+"si vas en un vehículo": [
+"juego/reglas.py"
 ],
 "sicaria": [
 "juego/rivales.py"
@@ -161650,6 +162330,9 @@
 ],
 "sin adiestrar": [
 "juego/perros.py"
+],
+"sin alarma": [
+"juego/robo_casas.py"
 ],
 "sin alcalde": [
 "juego/menus_poder.py"
@@ -161693,6 +162376,9 @@
 ],
 "sin contraseña": [
 "juego/online.py"
+],
+"sin cámara": [
+"juego/robo_casas.py"
 ],
 "sin daño, alcance {_num} metros": [
 "juego/combate.py"
@@ -161765,6 +162451,7 @@
 "editor/modelo.py",
 "editor/modelo.py",
 "editor/modelo.py",
+"editor/modelo.py",
 "editor/modelo.py"
 ],
 "sin oficio fijo": [
@@ -161779,6 +162466,9 @@
 ],
 "sin permiso de obra": [
 "juego/constructor.py"
+],
+"sin perro": [
+"juego/robo_casas.py"
 ],
 "sin poner": [
 "juego/menus_charla.py",
@@ -162119,6 +162809,21 @@
 "subir o bajar el coche en el elevador": [
 "juego/ayuda.py"
 ],
+"subir o bajar el prestigio": [
+"juego/reglas.py"
+],
+"subir o bajar el ánimo": [
+"juego/reglas.py"
+],
+"subir o bajar la búsqueda de la policía": [
+"juego/reglas.py"
+],
+"subir o bajar la fama en la calle": [
+"juego/reglas.py"
+],
+"subir o bajar la salud": [
+"juego/reglas.py"
+],
 "subir o bajar las ventanillas del vehículo": [
 "juego/mando.py"
 ],
@@ -162143,6 +162848,9 @@
 ],
 "suelo urbano, para edificar": [
 "juego/constructor.py"
+],
+"sumar a una estadística": [
+"juego/reglas.py"
 ],
 "suplantar a un agente": [
 "juego/suplantacion.py"
@@ -163004,6 +163712,9 @@
 "juego/familia.py",
 "juego/menus_familia.py"
 ],
+"tu fama en la calle": [
+"juego/reglas.py"
+],
 "tu fama ha llegado demasiado lejos": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
@@ -163145,6 +163856,9 @@
 "juego/portatil.py",
 "juego/portatil.py"
 ],
+"tu prestigio": [
+"juego/reglas.py"
+],
 "tu prima": [
 "juego/familia_prota.py"
 ],
@@ -163157,6 +163871,9 @@
 ],
 "tu router no lo permite": [
 "panel_servidor/ventana.py"
+],
+"tu salud": [
+"juego/reglas.py"
 ],
 "tu taller": [
 "juego/taller_modelos.py",
@@ -163179,6 +163896,9 @@
 ],
 "tu vehículo, {n}": [
 "juego/orientacion.py"
+],
+"tu ánimo": [
+"juego/reglas.py"
 ],
 "tu ánimo ha bajado": [
 "juego/metas.py"
@@ -163552,6 +164272,9 @@
 "un cofre pequeño lleno de monedas": [
 "data/datos/armas.json"
 ],
+"un coleccionista muy desconfiado": [
+"juego/robo_casas.py"
+],
 "un colgante de oro": [
 "juego/mochila.py",
 "data/datos/vida.json"
@@ -163595,6 +164318,9 @@
 "un cáliz de plata": [
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"un dato del evento (en «dato» su nombre)": [
+"juego/reglas.py"
 ],
 "un delito": [
 "juego/periodico.py"
@@ -163673,6 +164399,9 @@
 "un expediente del Consejo": [
 "juego/poder.py",
 "data/datos/poder.json"
+],
+"un fajo de billetes en un calcetín": [
+"juego/robo_casas.py"
 ],
 "un forastero": [
 "data/datos/crimen_memoria.json"
@@ -163950,6 +164679,9 @@
 "juego/dormir_calle.py",
 "data/datos/social_foro.json"
 ],
+"un portátil": [
+"juego/robo_casas.py"
+],
 "un portátil reacondicionado": [
 "data/datos/portatil.json"
 ],
@@ -163994,6 +164726,9 @@
 "un rato antes y a la hora": [
 "juego/menus_opciones.py"
 ],
+"un reloj caro": [
+"juego/robo_casas.py"
+],
 "un reloj de bolsillo de plata": [
 "data/mods/new_calder.json"
 ],
@@ -164002,6 +164737,9 @@
 ],
 "un reloj de oro": [
 "juego/pantallas.py"
+],
+"un reloj de pared antiguo": [
+"juego/robo_casas.py"
 ],
 "un reloj de pulsera": [
 "juego/mochila.py",
@@ -164016,6 +164754,9 @@
 "data/datos/constructor.json"
 ],
 "un robo de coche con violencia": [
+"data/datos/crimen_memoria.json"
+],
+"un robo en una casa": [
 "data/datos/crimen_memoria.json"
 ],
 "un rollo de cable": [
@@ -164055,11 +164796,17 @@
 "juego/testigos.py",
 "data/datos/crimen_memoria.json"
 ],
+"un señor mayor que vive solo": [
+"juego/robo_casas.py"
+],
 "un sitio que sirva": [
 "juego/menus_adultos.py"
 ],
 "un sitio seguro": [
 "juego/familia_peligro.py"
+],
+"un sobre con dinero en un bote de galletas": [
+"juego/robo_casas.py"
 ],
 "un sobre con fotografías": [
 "juego/contratos.py",
@@ -164243,6 +164990,9 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"una caja con dinero": [
+"juego/robo_casas.py"
+],
 "una caja con relojes": [
 "juego/contratos.py",
 "data/datos/vida.json"
@@ -164343,12 +165093,16 @@
 "una cuadrilla contratada por ti": [
 "data/datos/constructor.json"
 ],
+"una cubertería de plata": [
+"juego/robo_casas.py"
+],
 "una cuenta que ya no existe": [
 "panel_servidor/ventana.py",
 "servidor/nucleo.py"
 ],
 "una cámara de fotos": [
 "juego/mochila.py",
+"juego/robo_casas.py",
 "data/datos/vida.json"
 ],
 "una cámara de seguridad": [
@@ -164406,13 +165160,20 @@
 "juego/joyeria.py",
 "data/datos/joyeria.json"
 ],
+"una estadística de la partida (en «dato» su nombre)": [
+"juego/reglas.py"
+],
 "una estudiante": [
 "data/datos/crimen_memoria.json"
 ],
 "una familia con dos niños": [
 "juego/alquiler.py",
+"juego/robo_casas.py",
 "data/datos/inquilinos.json",
 "data/datos/vida.json"
+],
+"una familia con dos niños, un señor mayor que vive solo...": [
+"editor/esquema_evolucion.py"
 ],
 "una familia con tres niños": [
 "data/datos/constructor.json"
@@ -164494,6 +165255,9 @@
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
 ],
+"una marca que puso otra regla": [
+"juego/reglas.py"
+],
 "una marca que ya es de la ciudad": [
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
@@ -164557,6 +165321,9 @@
 "una nueva en el barrio": [
 "data/datos/crimen_memoria.json"
 ],
+"una opción (en «dato» su nombre)": [
+"juego/reglas.py"
+],
 "una pared": [
 "juego/partida.py"
 ],
@@ -164573,6 +165340,9 @@
 "juego/alquiler.py",
 "data/datos/inquilinos.json",
 "data/datos/vida.json"
+],
+"una pareja joven que trabaja de noche": [
+"juego/robo_casas.py"
 ],
 "una parte pequeña": [
 "juego/menus_opciones.py"
@@ -164687,6 +165457,7 @@
 ],
 "una tableta": [
 "juego/mochila.py",
+"juego/robo_casas.py",
 "data/datos/vida.json"
 ],
 "una tarjeta de visita con una H grabada": [
@@ -164694,6 +165465,9 @@
 ],
 "una tecla atendida a mano": [
 "editor/accesibilidad/revision_teclado.py"
+],
+"una tele pequeña": [
+"juego/robo_casas.py"
 ],
 "una tenca": [
 "data/datos/armas.json"
@@ -164704,6 +165478,9 @@
 "una tipa de fuera": [
 "juego/rumores.py",
 "data/datos/crimen_memoria.json"
+],
+"una tirada, por ciento": [
+"juego/reglas.py"
 ],
 "una trastienda": [
 "juego/sedes_banda.py"
@@ -164774,6 +165551,9 @@
 ],
 "unas horas": [
 "juego/menus_opciones.py"
+],
+"unas joyas": [
+"juego/robo_casas.py"
 ],
 "unas monedas antiguas": [
 "juego/mochila.py",
@@ -164972,6 +165752,9 @@
 "juego/mecanico_mas.py",
 "juego/menus_lugar.py",
 "juego/menus_taller.py"
+],
+"vacía de las {a} a las {b}": [
+"juego/robo_casas.py"
 ],
 "vacío": [
 "juego/combate.py",
@@ -166991,7 +167774,13 @@
 "{donde}: el cruce {n} de las vías, avenida {i} y calle {v}, no existe. Las avenidas van de 0 a {v2} y las calles de 0 a {v3}.": [
 "editor/modelo.py"
 ],
+"{donde}: el evento «{e}» no existe y ninguna regla lo lanza: no se cumplirá nunca.": [
+"editor/modelo.py"
+],
 "{donde}: el identificador está repetido dentro del mod.": [
+"editor/modelo.py"
+],
+"{donde}: el sitio «{l}» del GPS no existe.": [
 "editor/modelo.py"
 ],
 "{donde}: en el mar hay que indicar la posición con coordenadas.": [
@@ -167054,6 +167843,9 @@
 "{donde}: las manzanas que no son edificios tienen que ir como \"avenida,calle\": \"tipo\".": [
 "juego/mundo.py"
 ],
+"{donde}: no hace nada.": [
+"editor/modelo.py"
+],
 "{donde}: no puede exigirse a sí misma.": [
 "editor/modelo.py"
 ],
@@ -167064,6 +167856,9 @@
 "editor/modelo.py"
 ],
 "{donde}: posición incorrecta: {e}": [
+"editor/modelo.py"
+],
+"{donde}: se lanza a sí misma; se para a los tres saltos.": [
 "editor/modelo.py"
 ],
 "{donde}: solo hay una parada de tranvía; hacen falta al menos dos para que haya línea.": [
@@ -168665,6 +169460,9 @@
 ],
 "{nombre} está escrito a mano y no se ha cargado. Ábrelo con el editor de mods y guárdalo: el editor lo deja protegido y listo para usar": [
 "juego/mundo.py"
+],
+"{nombre} está hecho con un formato de mods más nuevo ({f}) que el de este juego ({t}): actualiza el juego para usarlo.": [
+"juego/mundo_abierto.py"
 ],
 "{nombre} está vacía": [
 "juego/menus_cocina.py"
@@ -177749,6 +178547,9 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"¡Un perro! Ladra como loco desde el pasillo.": [
+"juego/robo_casas.py"
+],
 "¡Un tirón! Alguien pasa corriendo y te arranca {cosa}. Se pierde entre las calles.": [
 "juego/joyas_puestas.py",
 "data/datos/evolucion.json"
@@ -177808,6 +178609,9 @@
 ],
 "¡Virgen del Carmen, cuánto billete! Con esto arreglo el tejado y aún sobra para invitar al barrio entero.": [
 "data/datos/misiones.json"
+],
+"¡Vuelven los dueños!": [
+"juego/robo_casas.py"
 ],
 "¡Y comienza la carrera! Buena salida de {a}.": [
 "data/datos/ocio.json"

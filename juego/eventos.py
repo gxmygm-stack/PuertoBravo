@@ -10,6 +10,9 @@ Los eventos que emite la partida (añade aquí los nuevos, con lo que llevan):
     dia_nuevo    al pasar la medianoche, también durmiendo y en un servidor, con dia= (el día que empieza).
     epoca_cambia al cruzar de una época a otra (epocas.al_cambiar_mapa), con antes= y despues= (el año, o None para hoy) y
                  textos= (la lista de lo que dirá la voz al llegar, a la que se puede añadir una frase).
+    evento       cada evento público del vigía (vigia.py, 1.8.6), con cual= (su nombre: hora, llueve, entra_lugar, detenido...,
+                 la lista entera en vigia.EVENTOS) y datos= (lo que lleva). Lo escuchan las reglas del mundo (reglas.py), que
+                 también lanzan los suyos propios por aquí. Cada evento público se emite además con su propio nombre.
 
 Un error en quien escucha no se esconde: sale igual que si se le hubiera llamado directamente.
 """

@@ -206,6 +206,8 @@ POR_DEFECTO = {
     "sedes_mapa": "mapa",          # las sedes de tu banda: mapa | antes (1.8.5, foro 1013, sedes_banda.py)
     "llamadas_desconocidos": "si",  # llamadas de desconocidos al móvil: si | pocas | no (movil_vivo.py, 1.8.6, issue 141)
     "movil_bateria": "avisa",      # la batería del móvil: avisa (nunca se apaga) | apaga | no (movil_vivo.py)
+    "robo_casas": True,            # robar en casas con sigilo y de oído (robo_casas.py, issue 143)
+    "reglas_mundo": True,          # las reglas del mundo de los datos y los mods: cuándo, si, qué pasa (reglas.py, issues 146 a 148)
     "familia_prota": True,         # tu familia: madre, hermanos y primos en los pueblos (familia_prota.py, issue 141)
     "alquileres": True,            # alquilar coche, bici, scooter o moto de agua (alquileres.py, issue 141)
     "metas_vida": "semana",        # metas de vida y resumen: semana | estacion | no (metas.py, issue 141)

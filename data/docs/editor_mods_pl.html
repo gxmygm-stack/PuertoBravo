@@ -701,6 +701,94 @@ li { margin-bottom: .3em; }
 <p>Zdania bez nagrania nadal czyta czytnik, więc można nagrywać po trochu. Jeśli potem zmienisz kolejność kroków albo zdań w misji, zmienią się ich numery: wygeneruj scenariusz ponownie i zmień nazwy plików.</p>
 <p>Żeby udostępnić mod z nagraniami, przekaż plik moda i osobno folder z nagraniami do skopiowania do <strong>data\voces\propias</strong>. Używaj własnych głosów albo głosów syntetycznych, do których masz prawo: nie głosów sklonowanych od prawdziwych ludzi ani wziętych z innych gier czy filmów.</p>
 
+<h3>Zasady świata: kiedy, jeśli, co się dzieje (1.8.6)</h3>
+<p>Zasada zmienia zachowanie świata bez pisania kodu. Dodaje się je w sekcji Zasady świata i mają trzy części: <strong>kiedy</strong> są sprawdzane (zdarzenie), <strong>jeśli</strong> spełnione jest to, czego wymagają (warunki, wszystkie naraz, które patrzą tylko na rozgrywkę) i co się wtedy <strong>dzieje</strong> (efekty, po kolei, z zamkniętej listy). Do tego prawdopodobieństwo, dni odstępu między jednym a drugim razem, opóźnienie w minutach gry i to, czy zdarza się tylko raz na rozgrywkę. Na przykład: kiedy zaczyna padać, jeśli jedziesz motocyklem i jest noc, gra ostrzega, że nawierzchnia jest śliska.</p>
+<p>Efekt może wywołać własne zdarzenie, o dowolnej nazwie, a inna zasada może go nasłuchiwać: tak łączą się w łańcuch, jak kostki domina, do trzech kroków. Nie ma skryptów ani niczego, co dotyka plików, sieci czy zapisanych gier. Gracz może je wyłączyć opcją Zasady świata.</p>
+<p>Zdarzenia gry:</p>
+<ul>
+<li><code>dia</code>: Zaczyna się nowy dzień, o północy, z dia.</li>
+<li><code>hora</code>: Wybija pełna godzina, z hora.</li>
+<li><code>amanece</code>: Świta: siódma rano.</li>
+<li><code>anochece</code>: Zapada zmrok: dziewiąta wieczorem.</li>
+<li><code>cambia_estacion</code>: Zaczyna się pora roku, z estacion.</li>
+<li><code>llueve</code>: Zaczyna padać.</li>
+<li><code>escampa</code>: Przestaje padać.</li>
+<li><code>entra_lugar</code>: Docierasz do miejsca, z lugar, tipo.</li>
+<li><code>sale_lugar</code>: Wychodzisz z miejsca, z lugar, tipo.</li>
+<li><code>cambia_localidad</code>: Docierasz do innej miejscowości, z mapa.</li>
+<li><code>sube_vehiculo</code>: Wsiadasz do pojazdu, z modelo.</li>
+<li><code>baja_vehiculo</code>: Wysiadasz z pojazdu, z modelo.</li>
+<li><code>sube_busqueda</code>: Policja zaczyna cię szukać albo szuka cię bardziej, z estrellas.</li>
+<li><code>pierde_busqueda</code>: Policja przestaje cię szukać.</li>
+<li><code>detenido</code>: Zostajesz zatrzymany lub zatrzymana.</li>
+<li><code>caes</code>: Padasz i budzisz się w szpitalu.</li>
+<li><code>abates</code>: Eliminujesz wroga, z total.</li>
+<li><code>mision_empieza</code>: Zaczyna się misja, z mision.</li>
+<li><code>mision_acaba</code>: Kończy się misja, dobrze albo źle, z mision.</li>
+<li><code>empieza_fiesta</code>: Zaczyna się święto z kalendarza tam, gdzie jesteś, z fiesta.</li>
+<li><code>acaba_fiesta</code>: Kończy się święto, z fiesta.</li>
+<li><code>salud_baja</code>: Zostało ci mniej niż trzydzieści punktów zdrowia, z salud.</li>
+<li><code>enfermas</code>: Zachorowujesz, z enfermedad.</li>
+<li><code>te_curas</code>: Mija to, co ci dolegało.</li>
+<li><code>ganas_barrio</code>: Dzielnica staje się twoja, z barrio.</li>
+<li><code>pierdes_barrio</code>: Tracisz dzielnicę, z barrio.</li>
+<li><code>compras_propiedad</code>: Kupujesz dom albo firmę, z lugar.</li>
+<li><code>banda_crece</code>: Ktoś dołącza do twojego gangu, z banda.</li>
+<li><code>banda_mengua</code>: Ktoś odchodzi z twojego gangu albo pada, z banda.</li>
+<li><code>pareja_nueva</code>: Zaczynasz związek, z pareja.</li>
+<li><code>ruptura</code>: Twój związek się kończy.</li>
+<li><code>gran_ingreso</code>: Wpływa do ciebie naraz tysiąc euro albo więcej, z euros.</li>
+</ul>
+<p>Co można sprawdzić w warunku, ze sposobem porównania (równe, różne, większe, mniejsze...) i wartością:</p>
+<ul>
+<li><code>hora</code>: godzina (0 do 23).</li>
+<li><code>estacion</code>: pora roku.</li>
+<li><code>dia_semana</code>: dzień tygodnia (1 poniedziałek do 7 niedziela).</li>
+<li><code>llueve</code>: czy pada.</li>
+<li><code>noche</code>: czy jest noc.</li>
+<li><code>mapa</code>: miejscowość.</li>
+<li><code>lugar</code>: miejsce, w którym jesteś.</li>
+<li><code>tipo_lugar</code>: typ miejsca.</li>
+<li><code>dinero</code>: pieniądze, które masz przy sobie.</li>
+<li><code>banco</code>: pieniądze w banku.</li>
+<li><code>estrellas</code>: poszukiwania policji.</li>
+<li><code>fama</code>: twoja sława na ulicy.</li>
+<li><code>prestigio</code>: twój prestiż.</li>
+<li><code>animo</code>: twój nastrój.</li>
+<li><code>salud</code>: twoje zdrowie.</li>
+<li><code>en_vehiculo</code>: czy jedziesz pojazdem.</li>
+<li><code>modelo</code>: model pojazdu.</li>
+<li><code>dos_ruedas</code>: czy jedziesz motocyklem, rowerem albo skuterem.</li>
+<li><code>banda</code>: ludzie z twojego gangu.</li>
+<li><code>barrios</code>: twoje dzielnice.</li>
+<li><code>pareja</code>: czy masz partnera albo partnerkę.</li>
+<li><code>hijos</code>: dzieci, które masz.</li>
+<li><code>enfermo</code>: czy jesteś chory lub chora.</li>
+<li><code>marca</code>: znacznik ustawiony przez inną zasadę.</li>
+<li><code>stat</code>: statystyka rozgrywki (w «dato» jej nazwa).</li>
+<li><code>opcion</code>: opcja (w «dato» jej nazwa).</li>
+<li><code>azar</code>: losowanie, w procentach.</li>
+<li><code>dato</code>: dana ze zdarzenia (w «dato» jej nazwa).</li>
+<li><code>dia</code>: dzień rozgrywki.</li>
+</ul>
+<p>Co może się stać:</p>
+<ul>
+<li><code>decir</code>: powiedzieć tekst.</li>
+<li><code>sonido</code>: odtworzyć dźwięk.</li>
+<li><code>notificar</code>: wysłać powiadomienie na telefon.</li>
+<li><code>dinero</code>: dać albo zabrać pieniądze, które masz przy sobie.</li>
+<li><code>banco</code>: dać albo zabrać pieniądze z banku.</li>
+<li><code>animo</code>: podnieść albo obniżyć nastrój.</li>
+<li><code>prestigio</code>: podnieść albo obniżyć prestiż.</li>
+<li><code>fama</code>: podnieść albo obniżyć sławę na ulicy.</li>
+<li><code>salud</code>: podnieść albo obniżyć zdrowie.</li>
+<li><code>busqueda</code>: podnieść albo obniżyć poszukiwania policji.</li>
+<li><code>marca</code>: ustawić znacznik (wartość: ile wynosi; pusta go usuwa).</li>
+<li><code>evento</code>: wywołać własne zdarzenie, które inna zasada może nasłuchiwać.</li>
+<li><code>gps</code>: zaznaczyć miejsce w GPS.</li>
+<li><code>enfermar</code>: sprawić, że zachorujesz na chorobę.</li>
+<li><code>stat</code>: dodać do statystyki.</li>
+</ul>
 <h2>6. Dźwięki</h2>
 <p>Wszystko, co dodasz, powinno brzmieć. Każde miejsce ma pole dźwięku, czyli tego, który słychać, gdy przechodzisz obok jego drzwi, i w tle po wejściu, a broń i pojazdy mają swoje. Wybierz z listy rozwijanej jeden z dźwięków gry. Jeśli chcesz własny, w menu Mod wybierz Dodaj własny dźwięk, skrótem <kbd>Control Shift A</kbd>: wskazujesz plik WAV, OGG, FLAC albo MP3, edytor kopiuje go do <code>data\mods\sonidos</code> pod nazwą bez akcentów i spacji, i od razu jest na wszystkich listach dźwięków. Jeśli nazywa się tak jak dźwięk z gry, dostaje przedrostek <code>mod_</code>: mod nigdy nie zastępuje dźwięków gry, bo należą one do wszystkich paczek. Przewodnik <a href="cambiar_sonidos_pl.html">cambiar_sonidos_pl.html</a> opisuje wszystkie dźwięki.</p>
 
@@ -712,6 +800,8 @@ li { margin-bottom: .3em; }
 <p>Jeśli sprawdzenie mówi, że coś wskazuje na nieistniejącą miejscowość, mówi też dlaczego: czy wpisano nazwę miejscowości zamiast jej identyfikatora, czy miejscowość jest w innym modzie. Miejsca, które prowadzą do miejscowości, muszą być w tym samym modzie co ona. Gdy zmienisz identyfikator miejscowości ze swojego moda, wszystko, co na nią wskazywało, miejsca, wyjazdy, wyścigi i mapa z powietrza, zmienia się samo, a edytor mówi, ile odwołań zmienił.</p>
 
 
+<p>Od wersji 1.8.6 sprawdzanie (F5) obejmuje też zasady świata: czy ich zdarzenie istnieje albo wywołuje je inna zasada, czy nie wywołują same siebie i czy miejsca w GPS istnieją. A przy zapisie edytor wpisuje w szczegóły moda wersję formatu modów; gra starsza niż ten format ostrzega i go nie wczytuje.</p>
+<p>Dwa narzędzia do konsoli, w folderze herramientas w kodzie źródłowym gry: <code>simular_dias.py</code> rozgrywa samodzielnie grę przez kilka dni, z twoimi modami, i mówi, które zdarzenia zaszły, które zasady się spełniły, a które nie, i czy coś zawiodło; a <code>comparar_mods.py</code> porównuje dwa mody, sekcja po sekcji: co ma tylko jeden, co mają oba ze zmianami i które pola się zmieniają.</p>
 <h2>8. Włączanie i wyłączanie modów</h2>
 <p>Klawiszami <kbd>Control M</kbd> otwiera się lista pól wyboru ze wszystkimi modami z folderu. Zaznaczone to te, które wczytuje gra. Wyłączony mod nie jest usuwany: jego plik zmienia rozszerzenie, a gra go pomija. Od wersji 1.7.3 można to zrobić także w samej grze, w Opcje, Mody: włącz albo wyłącz.</p>
 

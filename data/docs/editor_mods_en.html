@@ -696,6 +696,94 @@ li { margin-bottom: .3em; }
 <p>Lines without a recording are still read by the screen reader, so you can record little by little. If you later change the order of the steps or of the lines in a mission, their numbers change: generate the script again and rename the files.</p>
 <p>To share a mod with voices, give out the mod file and, separately, a folder with the recordings to copy into <strong>data\voces\propias</strong>. Use your own voices or synthetic voices you have permission to use: not voices cloned from real people or taken from other games or films.</p>
 
+<h3>The rules of the world: when, if, what happens (1.8.6)</h3>
+<p>A rule changes how the world behaves without writing code. Rules are added in the World rules section and have three parts: <strong>when</strong> it's checked (an event), <strong>if</strong> what it asks for is met (some conditions, all at once, that only look at the game) and what <strong>happens</strong> then (some effects, in order, from a closed list). On top of that: the probability, the days to wait between one time and the next, a delay in game minutes, and whether it happens only once per game. For example: when it starts to rain, if you're on a motorbike and it's night, you're warned that the road is slippery.</p>
+<p>An effect can fire an event of your own, with any name you like, and another rule can listen for it: that's how they chain together, like dominoes, up to three steps. There are no scripts and nothing that touches files, the network or saved games. The player can turn them off with the World rules option.</p>
+<p>The game's events:</p>
+<ul>
+<li><code>dia</code>: A new day starts, at midnight, with dia.</li>
+<li><code>hora</code>: An hour strikes, with hora.</li>
+<li><code>amanece</code>: Dawn: seven in the morning.</li>
+<li><code>anochece</code>: Nightfall: nine at night.</li>
+<li><code>cambia_estacion</code>: A season starts, with estacion.</li>
+<li><code>llueve</code>: It starts to rain.</li>
+<li><code>escampa</code>: It stops raining.</li>
+<li><code>entra_lugar</code>: You arrive at a place, with lugar, tipo.</li>
+<li><code>sale_lugar</code>: You leave a place, with lugar, tipo.</li>
+<li><code>cambia_localidad</code>: You arrive in another town, with mapa.</li>
+<li><code>sube_vehiculo</code>: You get into a vehicle, with modelo.</li>
+<li><code>baja_vehiculo</code>: You get out of a vehicle, with modelo.</li>
+<li><code>sube_busqueda</code>: The police start searching for you, or search harder, with estrellas.</li>
+<li><code>pierde_busqueda</code>: The police stop searching for you.</li>
+<li><code>detenido</code>: You're arrested.</li>
+<li><code>caes</code>: You go down and wake up in hospital.</li>
+<li><code>abates</code>: You take down an enemy, with total.</li>
+<li><code>mision_empieza</code>: A mission starts, with mision.</li>
+<li><code>mision_acaba</code>: A mission ends, well or badly, with mision.</li>
+<li><code>empieza_fiesta</code>: A calendar festival starts where you are, with fiesta.</li>
+<li><code>acaba_fiesta</code>: A festival ends, with fiesta.</li>
+<li><code>salud_baja</code>: You have less than thirty health points left, with salud.</li>
+<li><code>enfermas</code>: You fall ill, with enfermedad.</li>
+<li><code>te_curas</code>: Whatever you had goes away.</li>
+<li><code>ganas_barrio</code>: A neighborhood becomes yours, with barrio.</li>
+<li><code>pierdes_barrio</code>: You lose a neighborhood, with barrio.</li>
+<li><code>compras_propiedad</code>: You buy a home or a business, with lugar.</li>
+<li><code>banda_crece</code>: Someone joins your gang, with banda.</li>
+<li><code>banda_mengua</code>: Someone leaves your gang, or falls, with banda.</li>
+<li><code>pareja_nueva</code>: You start a romantic relationship, with pareja.</li>
+<li><code>ruptura</code>: Your romantic relationship ends.</li>
+<li><code>gran_ingreso</code>: A thousand euros or more come in at once, with euros.</li>
+</ul>
+<p>What a condition can look at, with its way of comparing (equal, different, greater, less...) and the value:</p>
+<ul>
+<li><code>hora</code>: the hour (0 to 23).</li>
+<li><code>estacion</code>: the season.</li>
+<li><code>dia_semana</code>: the day of the week (1 Monday to 7 Sunday).</li>
+<li><code>llueve</code>: whether it's raining.</li>
+<li><code>noche</code>: whether it's night.</li>
+<li><code>mapa</code>: the town.</li>
+<li><code>lugar</code>: the place where you are.</li>
+<li><code>tipo_lugar</code>: the type of place.</li>
+<li><code>dinero</code>: the money you carry.</li>
+<li><code>banco</code>: the money in the bank.</li>
+<li><code>estrellas</code>: the police search.</li>
+<li><code>fama</code>: your street reputation.</li>
+<li><code>prestigio</code>: your standing.</li>
+<li><code>animo</code>: your mood.</li>
+<li><code>salud</code>: your health.</li>
+<li><code>en_vehiculo</code>: whether you're in a vehicle.</li>
+<li><code>modelo</code>: the vehicle model.</li>
+<li><code>dos_ruedas</code>: whether you're on a motorbike, bike or scooter.</li>
+<li><code>banda</code>: the people in your gang.</li>
+<li><code>barrios</code>: your neighborhoods.</li>
+<li><code>pareja</code>: whether you have a partner.</li>
+<li><code>hijos</code>: the children you have.</li>
+<li><code>enfermo</code>: whether you're ill.</li>
+<li><code>marca</code>: a mark set by another rule.</li>
+<li><code>stat</code>: a game statistic (its name in «dato»).</li>
+<li><code>opcion</code>: an option (its name in «dato»).</li>
+<li><code>azar</code>: a roll, in percent.</li>
+<li><code>dato</code>: a piece of data from the event (its name in «dato»).</li>
+<li><code>dia</code>: the game day.</li>
+</ul>
+<p>What can happen:</p>
+<ul>
+<li><code>decir</code>: say a text.</li>
+<li><code>sonido</code>: play a sound.</li>
+<li><code>notificar</code>: send a notification to the phone.</li>
+<li><code>dinero</code>: give or take money from what you carry.</li>
+<li><code>banco</code>: give or take money from the bank.</li>
+<li><code>animo</code>: raise or lower your mood.</li>
+<li><code>prestigio</code>: raise or lower your standing.</li>
+<li><code>fama</code>: raise or lower your street reputation.</li>
+<li><code>salud</code>: raise or lower your health.</li>
+<li><code>busqueda</code>: raise or lower the police search.</li>
+<li><code>marca</code>: set a mark (value: what it's worth; empty removes it).</li>
+<li><code>evento</code>: fire an event of your own, which another rule can listen for.</li>
+<li><code>gps</code>: mark a place on the GPS.</li>
+<li><code>enfermar</code>: make you ill with a disease.</li>
+<li><code>stat</code>: add to a statistic.</li>
+</ul>
 <h2>6. Sounds</h2>
 <p>Everything you add should make a sound. Each place has a sound field, which is what you hear when passing its door and in the background inside, and weapons and vehicles have theirs. Choose one of the game's sounds in the drop-down. If you want one of your own, in the Mod menu choose Add your own sound, with <kbd>Control Shift A</kbd>: you pick a WAV, OGG, FLAC or MP3 file, the editor copies it to <code>data\mods\sonidos</code> with a name without accents or spaces, and it appears in every sound drop-down. If it is named like one of the game's sounds, it gets <code>mod_</code> in front: a mod never replaces the game's sounds, which belong to every pack. The guide <a href="cambiar_sonidos_en.html">cambiar_sonidos_en.html</a> describes all the sounds.</p>
 
@@ -704,6 +792,8 @@ li { margin-bottom: .3em; }
 <p><kbd>F9</kbd> saves, checks and opens the game. Start a new game or load one, and go and see your content.</p>
 <p>If the check says something points to a town that doesn't exist, it also says why: whether you entered the town's name instead of its identifier, or the town is in another mod. The places that lead to a town have to be in the same mod as the town. When you change the identifier of a town in your mod, everything that pointed to it, places, exits, races and the air map, changes by itself, and the editor says how many references it changed.</p>
 
+<p>Since 1.8.6, the checker (F5) also looks at the rules of the world: that their event exists or is fired by another rule, that they don't fire themselves, and that the GPS places exist. And when saving, the editor writes the mod format version in the details; a game older than that format warns and doesn't load it.</p>
+<p>Two tools, for the console, in the herramientas folder of the game's source code: <code>simular_dias.py</code> plays a game on its own for a few days, with your mods, and says which events fired, which rules were met and which weren't, and whether anything failed; and <code>comparar_mods.py</code> compares two mods, section by section: what only one of them has, what both have with changes, and which fields change.</p>
 <h2>8. Enabling and disabling mods</h2>
 <p><kbd>Control M</kbd> opens a list of checkboxes with all the mods in the folder. The checked ones are the ones the game loads. A disabled mod is not deleted: its file changes extension and the game ignores it. Since version 1.7.3 you can also do it inside the game, in Options, Mods: turn on or off.</p>
 

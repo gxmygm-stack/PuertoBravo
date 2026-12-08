@@ -208,6 +208,16 @@ class EstadoFamiliaProta(Estado):
     CAMPOS = (("gente", "fp_gente", {}), ("favor", "fp_favor", {}), ("preocupada", "fp_preocupada", -99))
 
 
+class EstadoReglasMundo(Estado):
+    """j.reglas_mundo (reglas.py, 1.8.6, issues 146 a 148): cuántas veces y cuándo se cumplió cada regla, sus marcas y lo que espera."""
+    CAMPOS = (("veces", "rg_veces", {}), ("ultima", "rg_ultima", {}), ("marcas", "rg_marcas", {}), ("cola", "rg_cola", []))
+
+
+class EstadoRoboCasas(Estado):
+    """j.robo_casas (robo_casas.py, 1.8.6, issue 143): la casa que tienes vista, lo que sabes de ella y cómo va el robo."""
+    CAMPOS = (("casa", "rc_casa", {}),)
+
+
 class EstadoNegociosMas(Estado):
     """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}

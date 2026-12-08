@@ -4738,5 +4738,252 @@
         }
       ]
     }
+  ],
+  "reglas": [
+    {
+      "id": "lluvia_moto_noche",
+      "nombre": "La moto, de noche y con lluvia",
+      "cuando": "llueve",
+      "si": [
+        {
+          "que": "dos_ruedas",
+          "valor": true
+        },
+        {
+          "que": "noche",
+          "valor": true
+        }
+      ],
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "Llueve y vas en moto de noche: el asfalto resbala y los charcos no se ven. Cuidado en las curvas."
+        }
+      ],
+      "espera_dias": 1
+    },
+    {
+      "id": "invierno_llega",
+      "nombre": "Llega el invierno",
+      "cuando": "cambia_estacion",
+      "si": [
+        {
+          "que": "estacion",
+          "valor": "invierno"
+        }
+      ],
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "Llega el invierno a Puerto Bravo: las noches son largas, el mar se pone bravo y se pasan más resfriados."
+        }
+      ]
+    },
+    {
+      "id": "verano_llega",
+      "nombre": "Llega el verano",
+      "cuando": "cambia_estacion",
+      "si": [
+        {
+          "que": "estacion",
+          "valor": "verano"
+        }
+      ],
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "Empieza el verano: la playa se llena, los chiringuitos abren hasta tarde y el sol de mediodía quema."
+        }
+      ]
+    },
+    {
+      "id": "detenido_con_hijos",
+      "nombre": "Te detienen y tienes hijos",
+      "cuando": "detenido",
+      "si": [
+        {
+          "que": "hijos",
+          "op": ">=",
+          "valor": 1
+        }
+      ],
+      "hacer": [
+        {
+          "que": "animo",
+          "valor": -8
+        },
+        {
+          "que": "decir",
+          "texto": "En el calabozo solo piensas en tus hijos. ¿Qué les dirán en el colegio?"
+        }
+      ]
+    },
+    {
+      "id": "detenido_con_barrios",
+      "nombre": "Te detienen y mandas en barrios",
+      "cuando": "detenido",
+      "si": [
+        {
+          "que": "barrios",
+          "op": ">=",
+          "valor": 1
+        }
+      ],
+      "hacer": [
+        {
+          "que": "fama",
+          "valor": -2
+        },
+        {
+          "que": "decir",
+          "texto": "Mientras estás dentro, en tus barrios se habla de quién manda ahora."
+        }
+      ]
+    },
+    {
+      "id": "busqueda_y_pareja",
+      "nombre": "Te busca mucho la policía y tienes pareja",
+      "cuando": "sube_busqueda",
+      "si": [
+        {
+          "que": "estrellas",
+          "op": ">=",
+          "valor": 3
+        },
+        {
+          "que": "pareja",
+          "valor": true
+        }
+      ],
+      "hacer": [
+        {
+          "que": "notificar",
+          "texto": "Un mensaje de tu pareja: «Dime que no eres tú lo de las noticias. Me estás asustando»."
+        },
+        {
+          "que": "animo",
+          "valor": -3
+        }
+      ],
+      "espera_dias": 2
+    },
+    {
+      "id": "ruptura_pena",
+      "nombre": "Lo dejáis",
+      "cuando": "ruptura",
+      "hacer": [
+        {
+          "que": "animo",
+          "valor": -10
+        },
+        {
+          "que": "decir",
+          "texto": "Se acabó. La casa se queda en silencio y te cuesta no mirar el móvil."
+        }
+      ]
+    },
+    {
+      "id": "pareja_alegria",
+      "nombre": "Empezáis",
+      "cuando": "pareja_nueva",
+      "hacer": [
+        {
+          "que": "animo",
+          "valor": 8
+        }
+      ]
+    },
+    {
+      "id": "caida_aviso",
+      "nombre": "Caes en la calle",
+      "cuando": "caes",
+      "si": [
+        {
+          "que": "stat",
+          "dato": "muertes",
+          "op": ">=",
+          "valor": 3
+        }
+      ],
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "Ya van unas cuantas veces en el hospital. En urgencias empiezan a conocerte por tu nombre."
+        }
+      ],
+      "una_vez": true
+    },
+    {
+      "id": "madrugada_puerto",
+      "nombre": "De madrugada en el puerto",
+      "cuando": "hora",
+      "si": [
+        {
+          "que": "hora",
+          "valor": 3
+        },
+        {
+          "que": "tipo_lugar",
+          "valor": "embarcadero"
+        }
+      ],
+      "hacer": [
+        {
+          "que": "decir",
+          "texto": "A estas horas, en el puerto solo se oyen motores apagados y alguna caja que cambia de manos sin preguntas."
+        }
+      ],
+      "probabilidad": 50,
+      "espera_dias": 3
+    },
+    {
+      "id": "gran_ingreso_sin_prestigio",
+      "nombre": "Mucho dinero de golpe y mala fama",
+      "cuando": "gran_ingreso",
+      "si": [
+        {
+          "que": "prestigio",
+          "op": "<",
+          "valor": 20
+        },
+        {
+          "que": "dato",
+          "dato": "euros",
+          "op": ">=",
+          "valor": 10000
+        }
+      ],
+      "hacer": [
+        {
+          "que": "notificar",
+          "texto": "Te llega una carta de Hacienda: quieren saber de dónde sale tanto dinero de repente."
+        },
+        {
+          "que": "prestigio",
+          "valor": -1
+        }
+      ],
+      "probabilidad": 40,
+      "espera_dias": 7
+    },
+    {
+      "id": "fiesta_y_pareja",
+      "nombre": "Una fiesta y tienes pareja",
+      "cuando": "empieza_fiesta",
+      "si": [
+        {
+          "que": "pareja",
+          "valor": true
+        }
+      ],
+      "hacer": [
+        {
+          "que": "notificar",
+          "texto": "Tu pareja: «¿Vamos a la fiesta? Me apetece verte»."
+        }
+      ],
+      "probabilidad": 50,
+      "espera_dias": 2
+    }
   ]
 }

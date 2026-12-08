@@ -696,6 +696,94 @@ li { margin-bottom: .3em; }
 <p>As linhas sem gravação ainda são lidas pelo leitor de tela, então você pode gravar aos poucos. Se posteriormente você alterar a ordem das etapas ou das linhas de uma missão, seus números mudam: gere o script novamente e renomeie os arquivos.</p>
 <p>Para compartilhar um mod com vozes, distribua o arquivo do mod e, separadamente, uma pasta com as gravações para copiar<strong>data\voces\propias</strong>. Use suas próprias vozes ou vozes sintéticas que você tem permissão para usar: não vozes clonadas de pessoas reais ou tiradas de outros jogos ou filmes.</p>
 
+<h3>As regras do mundo: quando, se, o que acontece (1.8.6)</h3>
+<p>Uma regra muda como o mundo se comporta sem escrever código. Elas são adicionadas na seção Regras do mundo e têm três partes: <strong>quando</strong> é verificada (um evento), <strong>se</strong> o que ela pede se cumpre (algumas condições, todas ao mesmo tempo, que só olham a partida) e o que <strong>acontece</strong> então (alguns efeitos, em ordem, de uma lista fechada). Além disso, a probabilidade, os dias de espera entre uma vez e outra, um atraso em minutos de jogo e se acontece uma única vez por partida. Por exemplo: quando começa a chover, se você está de moto e é de noite, avisa que o chão está escorregadio.</p>
+<p>Um efeito pode lançar um evento próprio, com o nome que você quiser, e outra regra pode escutá-lo: assim elas se encadeiam, como peças de dominó, até três saltos. Não há scripts nem nada que mexa em arquivos, na rede ou nas partidas salvas. O jogador pode desligá-las com a opção Regras do mundo.</p>
+<p>Os eventos do jogo:</p>
+<ul>
+<li><code>dia</code>: Começa um dia novo, à meia-noite, com dia.</li>
+<li><code>hora</code>: Dá uma hora em ponto, com hora.</li>
+<li><code>amanece</code>: Amanhece: sete da manhã.</li>
+<li><code>anochece</code>: Anoitece: nove da noite.</li>
+<li><code>cambia_estacion</code>: Começa uma estação, com estacion.</li>
+<li><code>llueve</code>: Começa a chover.</li>
+<li><code>escampa</code>: Para de chover.</li>
+<li><code>entra_lugar</code>: Você chega a um lugar, com lugar, tipo.</li>
+<li><code>sale_lugar</code>: Você sai de um lugar, com lugar, tipo.</li>
+<li><code>cambia_localidad</code>: Você chega a outra cidade, com mapa.</li>
+<li><code>sube_vehiculo</code>: Você sobe em um veículo, com modelo.</li>
+<li><code>baja_vehiculo</code>: Você desce de um veículo, com modelo.</li>
+<li><code>sube_busqueda</code>: A polícia começa a te procurar, ou te procura mais, com estrellas.</li>
+<li><code>pierde_busqueda</code>: A polícia para de te procurar.</li>
+<li><code>detenido</code>: Você é preso.</li>
+<li><code>caes</code>: Você cai e acorda no hospital.</li>
+<li><code>abates</code>: Você abate um inimigo, com total.</li>
+<li><code>mision_empieza</code>: Começa uma missão, com mision.</li>
+<li><code>mision_acaba</code>: Acaba uma missão, bem ou mal, com mision.</li>
+<li><code>empieza_fiesta</code>: Começa uma festa do calendário onde você está, com fiesta.</li>
+<li><code>acaba_fiesta</code>: Acaba uma festa, com fiesta.</li>
+<li><code>salud_baja</code>: Restam menos de trinta pontos de saúde, com salud.</li>
+<li><code>enfermas</code>: Você fica doente, com enfermedad.</li>
+<li><code>te_curas</code>: Passa o que você tinha.</li>
+<li><code>ganas_barrio</code>: Um bairro passa a ser seu, com barrio.</li>
+<li><code>pierdes_barrio</code>: Você perde um bairro, com barrio.</li>
+<li><code>compras_propiedad</code>: Você compra uma casa ou um negócio, com lugar.</li>
+<li><code>banda_crece</code>: Alguém entra na sua gangue, com banda.</li>
+<li><code>banda_mengua</code>: Alguém sai da sua gangue, ou cai, com banda.</li>
+<li><code>pareja_nueva</code>: Você começa um relacionamento amoroso, com pareja.</li>
+<li><code>ruptura</code>: Seu relacionamento amoroso acaba.</li>
+<li><code>gran_ingreso</code>: Entram de uma vez mil euros ou mais, com euros.</li>
+</ul>
+<p>O que dá para olhar numa condição, com sua forma de comparar (igual, diferente, maior, menor...) e o valor:</p>
+<ul>
+<li><code>hora</code>: a hora (0 a 23).</li>
+<li><code>estacion</code>: a estação.</li>
+<li><code>dia_semana</code>: o dia da semana (1 segunda a 7 domingo).</li>
+<li><code>llueve</code>: se está chovendo.</li>
+<li><code>noche</code>: se é de noite.</li>
+<li><code>mapa</code>: a cidade.</li>
+<li><code>lugar</code>: o lugar onde você está.</li>
+<li><code>tipo_lugar</code>: o tipo de lugar.</li>
+<li><code>dinero</code>: o dinheiro que você leva.</li>
+<li><code>banco</code>: o dinheiro do banco.</li>
+<li><code>estrellas</code>: a procura da polícia.</li>
+<li><code>fama</code>: sua fama nas ruas.</li>
+<li><code>prestigio</code>: seu prestígio.</li>
+<li><code>animo</code>: seu ânimo.</li>
+<li><code>salud</code>: sua saúde.</li>
+<li><code>en_vehiculo</code>: se você está em um veículo.</li>
+<li><code>modelo</code>: o modelo do veículo.</li>
+<li><code>dos_ruedas</code>: se você está de moto, bicicleta ou scooter.</li>
+<li><code>banda</code>: o pessoal da sua gangue.</li>
+<li><code>barrios</code>: os seus bairros.</li>
+<li><code>pareja</code>: se você tem um par.</li>
+<li><code>hijos</code>: os filhos que você tem.</li>
+<li><code>enfermo</code>: se você está doente.</li>
+<li><code>marca</code>: uma marca que outra regra colocou.</li>
+<li><code>stat</code>: uma estatística da partida (em «dato», o nome dela).</li>
+<li><code>opcion</code>: uma opção (em «dato», o nome dela).</li>
+<li><code>azar</code>: um sorteio, em porcentagem.</li>
+<li><code>dato</code>: um dado do evento (em «dato», o nome dele).</li>
+<li><code>dia</code>: o dia da partida.</li>
+</ul>
+<p>O que pode acontecer:</p>
+<ul>
+<li><code>decir</code>: dizer um texto.</li>
+<li><code>sonido</code>: tocar um som.</li>
+<li><code>notificar</code>: mandar um aviso para o celular.</li>
+<li><code>dinero</code>: dar ou tirar dinheiro do que você leva.</li>
+<li><code>banco</code>: dar ou tirar dinheiro do banco.</li>
+<li><code>animo</code>: subir ou baixar o ânimo.</li>
+<li><code>prestigio</code>: subir ou baixar o prestígio.</li>
+<li><code>fama</code>: subir ou baixar a fama nas ruas.</li>
+<li><code>salud</code>: subir ou baixar a saúde.</li>
+<li><code>busqueda</code>: subir ou baixar a procura da polícia.</li>
+<li><code>marca</code>: colocar uma marca (valor: quanto vale; vazio a remove).</li>
+<li><code>evento</code>: lançar um evento próprio, que outra regra pode escutar.</li>
+<li><code>gps</code>: marcar um lugar no GPS.</li>
+<li><code>enfermar</code>: deixar você doente de uma doença.</li>
+<li><code>stat</code>: somar a uma estatística.</li>
+</ul>
 <h2>6. Sons</h2>
 <p>Tudo o que você acrescentar deve ter som. Cada lugar tem um campo de som, que é o que se ouve ao passar pela porta e ao fundo ao entrar, e as armas e os veículos têm os seus. Escolha na lista um dos sons do jogo. Se quiser um seu, no menu Mod escolha Adicionar um som próprio, com <kbd>Control Shift A</kbd>: você escolhe um arquivo WAV, OGG, FLAC ou MP3, o editor o copia para <code>data\mods\sonidos</code> com um nome sem acentos nem espaços, e ele já aparece em todas as listas de som. Se tiver o mesmo nome de um som do jogo, recebe <code>mod_</code> na frente: um mod nunca substitui os sons do jogo, que são de todos os pacotes. O guia <a href="cambiar_sonidos_pt.html">cambiar_sonidos_pt.html</a> descreve todos os sons.</p>
 
@@ -704,6 +792,8 @@ li { margin-bottom: .3em; }
 <p><kbd>F9</kbd>salva, verifica e abre o jogo. Comece um novo jogo ou carregue um e veja seu conteúdo.</p>
 <p>Se a verificação disser que algo aponta para uma localidade que não existe, diz também por quê: se você pôs o nome da localidade em vez do identificador, ou se a localidade está em outro mod. Os lugares que levam a uma localidade têm de estar no mesmo mod que ela. Ao mudar o identificador de uma localidade do seu mod, tudo o que apontava para ela, lugares, saídas, corridas e o mapa do ar, muda sozinho, e o editor diz quantas referências mudou.</p>
 
+<p>Desde a 1.8.6, o verificador (F5) também olha as regras do mundo: que o evento delas exista ou seja lançado por outra regra, que não lancem a si mesmas e que os lugares do GPS existam. E ao salvar, o editor anota na ficha a versão do formato dos mods; um jogo mais antigo que esse formato avisa e não o carrega.</p>
+<p>Duas ferramentas, para o console, na pasta herramientas do código do jogo: <code>simular_dias.py</code> joga uma partida sozinho por alguns dias, com os seus mods, e diz quais eventos dispararam, quais regras se cumpriram e quais não, e se algo falhou; e <code>comparar_mods.py</code> compara dois mods, seção por seção: o que só um traz, o que os dois trazem com mudanças e quais campos mudam.</p>
 <h2>8. Habilitando e desabilitando mods</h2>
 <p>Com<kbd>Control M</kbd>uma lista de verificação é aberta com todos os mods na pasta. Os marcados são aqueles que o jogo carrega. Um mod desativado não é excluído: seu arquivo muda de extensão e o jogo o ignora.</p>
 
