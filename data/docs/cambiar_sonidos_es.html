@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 826 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 828 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 826 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 828 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -149,10 +149,10 @@ li { margin-bottom: .3em; }
 <li>Armas, el disparo de cada una: 16 sonidos.</li>
 <li>Combate, puntería y heridas: 34 sonidos.</li>
 <li>Policía y emergencias: 37 sonidos.</li>
-<li>Gente de la calle y animales: 21 sonidos.</li>
+<li>Gente de la calle y animales: 22 sonidos.</li>
 <li>Casa, cocina y comida: 26 sonidos.</li>
 <li>Tiendas, dinero y objetos: 14 sonidos.</li>
-<li>Menús, móvil y avisos del juego: 33 sonidos.</li>
+<li>Menús, móvil y avisos del juego: 34 sonidos.</li>
 <li>Misiones, trabajo, reputación y ánimo: 21 sonidos.</li>
 <li>Territorios y bandas: 26 sonidos.</li>
 <li>Jugar en línea y rol: 13 sonidos.</li>
@@ -508,7 +508,7 @@ li { margin-bottom: .3em; }
 <li><code>caza_pista</code>: Una pista. La hoja de una libreta, un lápiz que apunta y dos notas que suben: un vecino te ha dado una pista de quien buscas por una recompensa, y la zona del GPS se estrecha. Dura 0,90 segundos.</li>
 </ul>
 <h3>Gente de la calle y animales</h3>
-<p>21 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
+<p>22 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
 <ul>
 <li><code>acecho</code>: Alguien te sigue. De noche, alguien te sigue a pie: un zumbido grave que crece. Vuelve a sonar cuando aprieta el paso y cuando te corta el paso. Dura 1,80 segundos.</li>
 <li><code>vertido</code>: Alguien tira basura. Un barco o un camión tira basura cerca del agua donde estás: el motor y las bolsas que caen. Suena desde donde ocurre. Dura 2,20 segundos.</li>
@@ -531,6 +531,7 @@ li { margin-bottom: .3em; }
 <li><code>evento</code>: Suceso callejero. Algo está pasando cerca: un atraco, unos pandilleros o un maletín perdido. Ayudar es opcional. Dura 0,74 segundos.</li>
 <li><code>tos</code>: Tos. Alguien tose: quien ha recibido el gas pimienta, desde donde está, o tú, si te ha llegado a ti. Dura 0,85 segundos.</li>
 <li><code>carterista_tiron</code>: Un carterista. Un empujón sordo, el roce rápido de la ropa y unas monedas: entre el gentío, un carterista te ha quitado dinero. Dura 0,90 segundos.</li>
+<li><code>vaca</code>: Vaca. Una vaca muge en la granja: lo oyes al hacer las faenas del día. Dura 2,00 segundos.</li>
 </ul>
 <h3>Casa, cocina y comida</h3>
 <p>26 sonidos. Comer, beber, cocinar en casa y que llamen a la puerta.</p>
@@ -581,7 +582,7 @@ li { margin-bottom: .3em; }
 <li><code>sabotaje</code>: Sabotaje. Has saboteado un camión de una empresa de la bolsa: dos tijeretazos en el metal y el silbido del líquido de frenos. Dura 1,35 segundos.</li>
 </ul>
 <h3>Menús, móvil y avisos del juego</h3>
-<p>33 sonidos. Sonidos cortos de la interfaz. Conviene que sean breves y discretos.</p>
+<p>34 sonidos. Sonidos cortos de la interfaz. Conviene que sean breves y discretos.</p>
 <ul>
 <li><code>portatil_abrir</code>: Abres el portátil. La bisagra que roza al levantar la tapa y un clic suave: abres el ordenador portátil con Mayúsculas M. Dura 0,70 segundos.</li>
 <li><code>gallo</code>: Amanece. Son las siete de la mañana: canta un gallo. Dura 1,10 segundos.</li>
@@ -596,6 +597,7 @@ li { margin-bottom: .3em; }
 <li><code>portatil_cerrar</code>: Cierras el portátil. La tapa que baja, un golpe blando y el clic del imán: cierras el portátil, o lo dejas enchufado en casa. Dura 0,60 segundos.</li>
 <li><code>reloj</code>: Cuenta atrás. Quedan menos de diez segundos: suena con cada segundo. Dura 0,03 segundos.</li>
 <li><code>periodico_diario</code>: El Diario de Puerto Bravo. El golpe sordo de la rotativa y el papel que se abre: compras el periódico de hoy. Dura 1,30 segundos.</li>
+<li><code>movil_vibra</code>: El móvil vibra. Dos zumbidos cortos, como un móvil que vibra sobre la mesa o en el bolsillo: te llega una llamada o un mensaje con el móvil en vibración. Dura 1,00 segundos.</li>
 <li><code>portatil_arranque</code>: El portátil arranca. El ventilador que se pone en marcha y un acorde corto: el portátil estaba apagado y se enciende. Dura 2,00 segundos.</li>
 <li><code>error</code>: Error. Eso no se puede hacer ahora. Dura 0,22 segundos.</li>
 <li><code>dialogo</code>: Frase de un diálogo. Empieza una frase de un diálogo. Dura 0,05 segundos.</li>

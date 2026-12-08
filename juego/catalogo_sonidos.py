@@ -402,6 +402,7 @@ SONIDOS = {
         ("mascota_entregar", tr("Devolver la mascota"), tr("Un gemidito contento y dos notas que suben: se la has devuelto a quien la perdió.")),
         ("mordisco", tr("Mordisco del perro policía"), tr("Un perro policía te alcanza: un gruñido y un mordisco. Te frena, o te tira al suelo un momento.")),
         ("carterista_tiron", tr("Un carterista"), tr("Un empujón sordo, el roce rápido de la ropa y unas monedas: entre el gentío, un carterista te ha quitado dinero.")),
+        ("vaca", tr("Vaca"), tr("Una vaca muge en la granja: lo oyes al hacer las faenas del día.")),
     ],
     "casa": [
         ("cisterna", tr("La cisterna"), tr("Has ido al baño: el pulsador, el agua que baja y la cisterna que se vuelve a llenar.")),
@@ -458,6 +459,7 @@ SONIDOS = {
         ("agenda_aviso", tr("Aviso de la agenda"), tr("Tres notas que suben, como la alarma del móvil: llega la hora de algo de tu agenda, o falta poco. Lo que es se dice a continuación.")),
         ("marcador_enviar", tr("Marcador enviado"), tr("Un barrido que sube: le has pasado un marcador a otro jugador.")),
         ("movil", tr("Móvil"), tr("Abres el móvil, o te llega una llamada o un mensaje.")),
+        ("movil_vibra", tr("El móvil vibra"), tr("Dos zumbidos cortos, como un móvil que vibra sobre la mesa o en el bolsillo: te llega una llamada o un mensaje con el móvil en vibración.")),
         ("portatil_abrir", tr("Abres el portátil"), tr("La bisagra que roza al levantar la tapa y un clic suave: abres el ordenador portátil con Mayúsculas M.")),
         ("portatil_arranque", tr("El portátil arranca"), tr("El ventilador que se pone en marcha y un acorde corto: el portátil estaba apagado y se enciende.")),
         ("portatil_teclear", tr("Tecleas en el portátil"), tr("Unas cuantas pulsaciones planas de teclado: eliges algo en el portátil.")),

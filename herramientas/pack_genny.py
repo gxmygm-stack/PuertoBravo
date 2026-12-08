@@ -1337,6 +1337,11 @@ r("recreativo_ambiente", [seq("chip", "C5:0.08 E5:0.08 G5:0.08 C6:0.16", vel=0.4
                           sfx("blip", freq=1600, dur=0.05, at=2.5, gain=0.3), sfx("crowd", dur=3.0, size=0.2, seed=203, gain=0.25)])
 r("emisora_sintonia", [seq("vibraphone", "C5:0.25 E5:0.25 G5:0.25 C6:0.45 A5:0.8", vel=0.6), nota("vibraphone", "C5 E5 G5", 0.8, at=1.2, vel=0.35)], fx=[TEL])
 
+# ================================================================== la vaca de la granja y el móvil que vibra (1.8.6)
+r("vaca", [sfx("moo", dur=1.6, pitch=1.0, seed=211)], dur=2.0)
+r("movil_vibra", [rep(sfx("tone", freq=165, dur=0.32, wave="saw", gain=0.6, fx=[lp(900), trem(30.0, 0.5), fade(0.02, 0.03)]), 2, 0.5),
+                    rep(sfx("noise", dur=0.32, color="pink", gain=0.2, fx=[bp(1800, 2.0), trem(41.0, 0.9, "square"), fade(0.02, 0.03)]), 2, 0.5)], dur=0.95)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

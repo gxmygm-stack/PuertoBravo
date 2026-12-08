@@ -246,7 +246,7 @@ class NegociosVivos(Subsistema):
                     p.app.cerrar(mc)
                     p.app.decir(self.traspasar(l), True)
                 mc = Menu(p.app, tr("¿Traspasar {local}? Te dan {euros}").format(local=l.nombre, euros=euros(int(float(l.get("precio", 0)) * AJ("traspaso_pct") / 100))),
-                          [Opcion(tr("Sí, traspasarlo"), si, ayuda=tr("Deja de ser tuyo. No se deshace.")), Opcion(tr("No"), lambda: p.app.cerrar(mc))])
+                          [Opcion(tr("Sí, traspasarlo"), si, ayuda=tr("Deja de ser tuyo. No se deshace.")), Opcion(tr("No"), lambda: p.app.cerrar(mc), ayuda=tr("Sigue siendo tuyo."))])
                 p.app.abrir(mc)
             out.append(Opcion(tr("Traspasar el negocio"), traspasar, ayuda=tr("Lo vendes por parte de lo que costó. Antes se te pregunta.")))
         return out

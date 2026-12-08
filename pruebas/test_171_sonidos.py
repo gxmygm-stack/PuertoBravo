@@ -613,7 +613,7 @@ def test_una_configuracion_antigua_conserva_sus_volumenes(app, tmp_path):
         principal = app.pila[-1]
         textos = [o.texto for o in principal.opciones]
         assert "Sonidos cambiados: 6" in textos
-        for linea in ("Vehículos y conducción: 33 sonidos, cambiados: 1", "Sonidos de los lugares: 40 sonidos, cambiados: 1", "Menús, móvil y avisos del juego: 33 sonidos, cambiados: 2",
+        for linea in ("Vehículos y conducción: 33 sonidos, cambiados: 1", "Sonidos de los lugares: 40 sonidos, cambiados: 1", "Menús, móvil y avisos del juego: 34 sonidos, cambiados: 2",
                       "Misiones, trabajo, reputación y ánimo: 21 sonidos, cambiados: 1", "Ambientes y clima: 43 sonidos, cambiados: 1"):
             assert linea in textos, linea
         _ir(app, "Sonidos de los lugares")

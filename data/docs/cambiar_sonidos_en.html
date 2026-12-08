@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 826 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 828 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 826 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 828 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -149,10 +149,10 @@ li { margin-bottom: .3em; }
 <li>Weapons, the shot of each one: 16 sounds.</li>
 <li>Combat, aim and wounds: 34 sounds.</li>
 <li>Police and emergency services: 37 sounds.</li>
-<li>People on the street and animals: 21 sounds.</li>
+<li>People on the street and animals: 22 sounds.</li>
 <li>Home, kitchen and food: 26 sounds.</li>
 <li>Stores, money and items: 14 sounds.</li>
-<li>Menus, phone and game alerts: 33 sounds.</li>
+<li>Menus, phone and game alerts: 34 sounds.</li>
 <li>Missions, work, reputation and mood: 21 sounds.</li>
 <li>Territories and gangs: 26 sounds.</li>
 <li>Online play and roleplay: 13 sounds.</li>
@@ -508,7 +508,7 @@ li { margin-bottom: .3em; }
 <li><code>testigo_denuncia</code>: You have been reported. The crackle of a radio and two tones going down: the witness has reached the police, or has called, and your wanted level goes up. It lasts 1.30 seconds.</li>
 </ul>
 <h3>People on the street and animals</h3>
-<p>21 sounds. Voices without words, other people&#x27;s footsteps and the dog.</p>
+<p>22 sounds. Voices without words, other people&#x27;s footsteps and the dog.</p>
 <ul>
 <li><code>carterista_tiron</code>: A pickpocket. A dull shove, a quick brush of clothing and some coins: in the crowd, a pickpocket has taken money from you. It lasts 0.90 seconds.</li>
 <li><code>paso_npc</code>: Another person&#x27;s footsteps. Someone is walking near you. It lasts 0.08 seconds.</li>
@@ -531,6 +531,7 @@ li { margin-bottom: .3em; }
 <li><code>evento</code>: Street event. Something is happening nearby: a robbery, some gang members or a lost briefcase. Helping is optional. It lasts 0.74 seconds.</li>
 <li><code>perro_olfatea</code>: The dog sniffs. Your dog sniffs out the nearest item. It lasts 0.36 seconds.</li>
 <li><code>mascota_huye</code>: The pet runs off. Little paws running on the pavement and fading away: it got scared and hid a bit further off. Listen for where it sounds again. It lasts 1.40 seconds.</li>
+<li><code>vaca</code>: Vaca. Una vaca muge en la granja: lo oyes al hacer las faenas del día. It lasts 2.00 seconds.</li>
 </ul>
 <h3>Home, kitchen and food</h3>
 <p>26 sounds. Eating, drinking, cooking at home and someone knocking at the door.</p>
@@ -581,7 +582,7 @@ li { margin-bottom: .3em; }
 <li><code>suministro_encargo</code>: Supply job. You accept a supply job or someone tells you who keeps the goods: a pen scratching in a notebook and the notebook snapping shut. It lasts 0.95 seconds.</li>
 </ul>
 <h3>Menus, phone and game alerts</h3>
-<p>33 sounds. Short interface sounds. They should be brief and discreet.</p>
+<p>34 sounds. Short interface sounds. They should be brief and discreet.</p>
 <ul>
 <li><code>nivel</code>: A skill goes up. You have improved in driving, shooting, stamina or fishing. It lasts 0.80 seconds.</li>
 <li><code>logro</code>: Achievement earned. You have earned one of the game&#x27;s achievements. It lasts 1.05 seconds.</li>
@@ -591,6 +592,7 @@ li { margin-bottom: .3em; }
 <li><code>reloj</code>: Countdown. Less than ten seconds left: it sounds every second. It lasts 0.03 seconds.</li>
 <li><code>informe_fallo</code>: Crash report ready. A zipper closing and two notes: the session log is now compressed in the data folder, informes_fallo, ready to attach. It lasts 0.90 seconds.</li>
 <li><code>gallo</code>: Dawn breaks. It is seven in the morning: a rooster crows. It lasts 1.10 seconds.</li>
+<li><code>movil_vibra</code>: El móvil vibra. Dos zumbidos cortos, como un móvil que vibra sobre la mesa o en el bolsillo: te llega una llamada o un mensaje con el móvil en vibración. It lasts 1.00 seconds.</li>
 <li><code>error</code>: Error. You can&#x27;t do that right now. It lasts 0.22 seconds.</li>
 <li><code>guardado</code>: Game saved. The game has been saved. It lasts 0.67 seconds.</li>
 <li><code>pasan_horas</code>: Hours go by. Time jumps ahead: you sleep, hide or wait. It lasts 1.85 seconds.</li>
