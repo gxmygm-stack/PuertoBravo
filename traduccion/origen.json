@@ -7204,6 +7204,9 @@
 "Al acabar un rato con tu hijo adulto": [
 "editor/esquema_familia_vida.py"
 ],
+"Al acabar un turno de trabajo, a veces los compañeros te proponen uno de sus rituales: la apuesta del café, la carrera de carretillas, el concurso de pesca, el silbido del capataz. Te lo dicen al salir y te esperan un rato: te apuntas en el móvil, Encargos y oficios. Son juegos cortos de oído (Intro al oír la señal, flechas alternando, repetir una serie); F1 dice las teclas. Si ganas, sube tu relación con los compañeros de ese oficio y, con buena relación, te invitan de vez en cuando. Puedes decir que no. Respeta la velocidad del juego, el tiempo de más y los reflejos que se resuelven solos (salvo si se apuesta dinero). Con de vez en cuando, que es lo de serie, alguna vez; con a menudo, más; con pocas veces, menos; con nunca, no hay rituales. ": [
+"juego/golpes_oficios.py"
+],
 "Al acabar un turno en el taller": [
 "editor/esquema_joyeria.py"
 ],
@@ -9093,8 +9096,14 @@
 "Algunas mañanas alguien pide ayuda en El Muelle: se le ha perdido el gato o el perro por un barrio de la ciudad. En El Muelle, Se busca, aceptas buscarlo: el GPS te lleva a donde lo vieron, y a partir de ahí se le encuentra por el oído, porque maúlla o ladra de vez en cuando en su sitio, o con el Tabulador. Con Intro, a su lado, lo coges; a veces se asusta y se escapa unos metros. Si llevas a tu perro, avisa cuando lo huele. Luego se lo llevas a quien lo perdió y te da la recompensa, y sube un poco tu prestigio. Si tardas más de un día, lo encuentra por su cuenta. Con de vez en cuando, que es lo de serie, pasa algunos días; con a menudo, más; con pocas veces, menos; con nunca, no pasa. Necesita la red social del móvil. En un servidor en línea no hay mascotas perdidas.": [
 "juego/menus_opciones.py"
 ],
+"Algunas mañanas los vecinos te piden recados en el móvil, Encargos y oficios: la abuela que no vuelve, el gato del tejado, llevarle la compra a quien no puede, ayudar en una mudanza. Lo que buscas suena en su sitio y se coge con Intro; lo que llevas, el GPS te lleva. Pagan poco y suben el prestigio. Con de vez en cuando, que es lo de serie, algunas mañanas; con a menudo, más; con pocas veces, menos; con nunca, no hay recados. ": [
+"juego/golpes_oficios.py"
+],
 "Algunas noches llega un mensaje con el sitio. En los talleres, de noche, siempre hay alguien con ganas de un pique: párate cerca con tu vehículo.": [
 "juego/carreras_ilegales.py"
+],
+"Algunas noches te llega un mensaje con el sitio de una carrera ilegal, y en los talleres, de noche, siempre hay alguien con ganas de un pique. Llega con tu vehículo y párate cerca: te preguntan si corres y cuánto se apuesta. La carrera son unos puntos que marca el GPS (el piloto también sirve); en cada uno te dicen cómo vas. Los rivales tienen nombre y coche. Si ganas, el bote y fama. Si te bajas del vehículo un rato, abandonas. Con algunas noches, que es lo de serie; con muchas noches, casi todas; con pocas, menos; con nunca, no hay carreras ilegales. ": [
+"juego/golpes_oficios.py"
 ],
 "Alguno habrá que lo haga bien, digo yo.": [
 "juego/respuestas_datos1.py"
@@ -16373,6 +16382,9 @@
 "Cada jornada, con su resultado o su día.": [
 "juego/menus_estadio.py"
 ],
+"Cada joyería tiene su nivel de seguridad, de 1 a 3: cuántos guardias hay al atracarla, cuántas piezas te llevas y la búsqueda, de cuatro o cinco estrellas. Con la de cada joyería, que es lo de serie, la de los datos; con baja, un nivel menos; con alta, un nivel más. ": [
+"juego/joyeria.py"
+],
 "Cada jueves mi padre dice que va a misa y su chófer le lleva al Club de campo de Ashford. A misa no se va en limusina, y menos a la de la tarde.": [
 "data/mods/new_calder.json"
 ],
@@ -16742,6 +16754,9 @@
 ],
 "Cada vez que vas de una sección a otra es un paso. Un cliente puede tener la suya en sus datos.": [
 "editor/esquema_locales.py"
+],
+"Cada vez que vendes una joya robada al perista, la policía puede tirar del hilo y buscarte por receptación; y si la intentas vender o tasar en una joyería, pueden llamar a la policía. Con normal, que es lo de serie, la probabilidad de los datos; con poco, la mitad; con mucho, el doble; con nunca, no investiga. Si te detienen, las joyas robadas se quedan en comisaría siempre. ": [
+"juego/joyeria.py"
 ],
 "Cada vez sabes algo más: el horario, el perro, la alarma, la cámara.": [
 "juego/robo_casas.py"
@@ -22490,6 +22505,9 @@
 "Compra las armas que hayas pagado y lo que lleves de valor en la mochila. Ahora no llevas nada de eso.": [
 "juego/menus_lugares.py"
 ],
+"Compra o alquila una parcela en una inmobiliaria o en la oficina de urbanismo de cada localidad, también en el campo, la costa y la montaña, dibuja el plano de oído casilla a casilla o elige uno hecho, pide el permiso de obra y construye: con una constructora, con obreros a jornal o con tus manos, en jornadas al compás. Los materiales se compran en el almacén, te los lleva su camión o los cargas en una furgoneta, o se roban de noche de otra obra. Sin permiso es más barato, pero el inspector puede multarte, precintarla y mandar derribarla. Al terminar, el edificio es tuyo y está en el mapa: vives en él, alquilas sus pisos, abres tu negocio o lo usas para tu banda; tiene facturas, averías, incendios y seguro; se reforma, se amplía y se vende. Con normal, que es lo de serie, las averías, los robos en la obra, los incendios y los impagos según los datos; con sencillo, la mitad; con exigente, la mitad más; con no, no hay nada de esto y lo que ya construiste sigue siendo tuyo. ": [
+"juego/constructor.py"
+],
 "Compra un décimo. Por soñar no cobran.": [
 "juego/respuestas_datos2.py"
 ],
@@ -24687,6 +24705,9 @@
 "Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.": [
 "juego/menus_opciones.py"
 ],
+"Con no, que es lo de serie, los golpes se preparan como siempre. Con sí, al preparar un golpe puedes salir a grabar con el móvil: vas al sitio y, alrededor, suenan los puntos que delatan cómo entrar (una cámara que gira, una puerta de servicio, el cambio de turno de los guardias, un perro, el cuadro de la luz). Acércate a cada uno y se graba solo; Intro sobre él lo describe. Cada punto grabado abre un plan de entrada con efecto de verdad: menos alarma, más tiempo antes de que llegue la policía, menos héroes, más botín. Sin reconocimiento, solo se entra por la fuerza. Lo grabado vale unos días. ": [
+"juego/golpes_oficios.py"
+],
 "Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos y ya no gana logros; se avisa antes. Ni permitirlos ni usarlos guarda la partida: la marca llega a tu partida guardada cuando la guardas, también con el guardado automático o el rápido; si sales sin guardar, tu ranura queda como estaba, sin la marca. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.": [
 "juego/menus_trucos.py"
 ],
@@ -25575,6 +25596,9 @@
 "Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo aprendido en los libros no cuenta. En un servidor en línea de la versión 1.8.1 o posterior hay carné, préstamos y multas como sin conexión; en uno anterior solo se escucha y se estudia en la sala.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, en la Universidad de San Lucero hay asignaturas sueltas y cortas que se aprueban con un juego de oído y abren algo: Retórica, un alegato final en tu juicio que rebaja la pena; Derecho práctico, multas más baratas; Química, preparar un botiquín casero en el laboratorio; Idiomas para el turismo, hacer de guía en los monumentos; Música y ritmo, tocar en los bares por las propinas. Lo aprobado se queda. Necesita la universidad. Con no, no salen. ": [
+"juego/golpes_oficios.py"
+],
 "Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su contrato fijo, acerca los ascensos y abre trabajos de titulado en la Oficina de empleo. Con no, la universidad es un monumento, como antes, y los grados que tengas no cuentan. En un servidor en línea de la versión 1.8.1 o posterior se estudia igual y tu progreso va con tu personaje; en uno anterior no hay matrícula ni clases.": [
 "juego/menus_opciones.py"
 ],
@@ -25583,6 +25607,9 @@
 ],
 "Con sí, que es lo de serie, en la armería se vende una pistola aturdidora: deja a quien le da en el suelo unos segundos, sin quitarle vida. Se usa como el espray, y no cambia nada de tu voz ni de lo que oyes. Con no, no se vende.": [
 "juego/heridas.py"
+],
+"Con sí, que es lo de serie, en la comisaría puedes sacarte la licencia de detective privado y, en el móvil, Encargos y oficios, aceptar casos: infidelidades, desaparecidos, fraudes. Se habla con quien sabe algo, se sigue a alguien por el oído sin acercarte ni alejarte demasiado y se escuchan grabaciones en una pantalla propia: flechas izquierda y derecha para rebobinar y adelantar, arriba y abajo para aislar una capa (voces, motor, pasos, fondo), Espacio para pausar e Intro para apuntar una pista cuando la oyes. Con las pistas, eliges qué pasó. Si eres agente, también hay grabaciones que escuchar en la comisaría. Con no, ni licencia ni casos. ": [
+"juego/golpes_oficios.py"
 ],
 "Con sí, que es lo de serie, en la cárcel se trapichea con tabaco y teléfonos, hay funcionarios que se dejan comprar y de vez en cuando hay motines en los que eliges de qué lado estás. Hace falta tener activado el juicio y la cárcel. Con no, nada de eso.": [
 "juego/bajos_fondos.py"
@@ -25625,6 +25652,9 @@
 ],
 "Con sí, que es lo de serie, hay manifestaciones a las que te puedes unir, un sindicato, se dona sangre en el hospital y algunos días hay huelga de transporte. Con no, nada de esto.": [
 "juego/mundo_vida.py"
+],
+"Con sí, que es lo de serie, hay sitios abandonados que puedes recuperar: el camping junto al faro, el cine viejo, la cala de los pescadores. Al llegar suenan como lo que son (viento, chapas, gaviotas); hay escombros que suenan alrededor y que se quitan con Intro. Luego, por fases, entregas lotes de materiales que se consiguen en distintos sitios de la ciudad, y el sonido cambia: obras, música, gente. Al acabar, la inauguración, ingresos cada día y reseñas que te lee el móvil. Con no, no hay sitios que recuperar. ": [
+"juego/golpes_oficios.py"
 ],
 "Con sí, que es lo de serie, la alcaldesa, los concejales, el comisario, la jueza, el inspector de sanidad y la jefa del puerto tienen cada uno su precio, su miedo, su carácter y sus secretos. En el móvil, Lo que sé de la gente, los descubres siguiéndoles a pie, grabándoles con el móvil (dos misiones cortas de oído) o pagando a un informante; y con un secreto eliges: chantajear, y te deben un favor que gastas cuando quieras (que dejen de buscarte, cerrar una inspección de tus negocios, hacer desaparecer las pruebas, ayuda en el juicio, las licencias en regla o votos en el pleno); venderlo a la prensa, y cae o queda tocado; o callar para siempre. Según su carácter, a quien chantajeas puede denunciarte en el acto o vengarse días después. También se compra un favor con un soborno. Y al revés: alguien que te vio cometer un delito, o que tiene una prueba que la policía no ha encontrado, puede llamarte para pedirte dinero o un recado. Con no, nada de esto. En un servidor en línea no hay secretos ni favores.": [
 "juego/menus_opciones.py"
@@ -28347,6 +28377,9 @@
 ],
 "Cuando se cierra la puerta del ascensor, en la planta de arriba solo queda una silla ocupada. La tuya.": [
 "data/datos/misiones_extra2.json"
+],
+"Cuando se descubre que llevas la placa de un agente muerto, la policía va a por ti en serio: el nivel de búsqueda no baja de un mínimo y no te dejas despistar hasta que tires la placa o pase su tiempo. Con normal, que es lo de serie, nivel {n} durante {mn} minutos del juego, con unidades de intervención y controles; con suave, nivel {s} durante {ms} minutos y sin unidades ni controles; con dura, nivel {d} durante {md} minutos, con unidades más a menudo. Las cifras se cambian en el editor de mods. ": [
+"juego/suplantacion.py"
 ],
 "Cuando se encienden las luces, el asiento de al lado está vacío. En el diario, tu bisabuel[o|a] escribe: hoy he hecho un trato que no puedo contar.": [
 "data/mods/new_calder.json"
@@ -45578,6 +45611,9 @@
 "El título que mejor te describe ahora, según lo que has hecho, y unas cifras. Cambia con lo que hagas.": [
 "juego/menus_mundo_cuenta.py"
 ],
+"El uniforme de un agente muerto no sirve: va con sangre y agujeros, y los agentes se conocen entre sí. Pero su placa sí: a veces queda junto al cuerpo de un agente que has abatido, y se coge con Intro. Con ella en el bolsillo, Intro junto a alguien de la calle o a un coche parado con su conductor: requisar el vehículo, pedir que te dejen pasar o sacarle información. A veces duda, y alguno llama a la policía. Un agente de verdad te reconoce siempre. Pasado un rato, o antes si alguien se fija al usarla, se descubre que su dueño o su dueña está muerto, y empieza una búsqueda especial (la opción de debajo). Arriba del móvil la puedes tirar; si te detienen, se la quedan. Con normal, que es lo de serie, la gente duda a veces; con creíble, poco; con dudosa, a menudo; con no, no hay placas. ": [
+"juego/suplantacion.py"
+],
 "El valle es de quien lo trabaja. Toma, y la escopeta te la quedas.": [
 "data/mods/valdeolmos.json"
 ],
@@ -47140,6 +47176,9 @@
 "En cada punto": [
 "editor/esquema_golpes_oficios.py"
 ],
+"En cada punto de una carrera ilegal puede aparecer la policía: suena la sirena y te busca. Con normal, que es lo de serie, la probabilidad de los datos; con mucho, el doble; con poco, menos de la mitad. ": [
+"juego/golpes_oficios.py"
+],
 "En camino: {n}": [
 "juego/ciudad_mas.py"
 ],
@@ -47662,6 +47701,9 @@
 ],
 "En el móvil, Encargos y oficios, Detective.": [
 "juego/grabaciones.py"
+],
+"En el móvil, Encargos y oficios: buscar un coche al que tirarte. Durante unos minutos, si un coche te arrolla a pie, es tu caída: te guías por el motor y te plantas delante. El perito valora la caída con una nota y alguna frase suya, y cobras según la nota: ni muy despacio ni muy deprisa. Si vas muy deprisa te puedes lesionar; cuantas más veces en el mismo día, más sospecha, y si te pilla, no cobras, te queda un antecedente y te busca la policía. Con normal, que es lo de serie, como se ha dicho; con suave, duele la mitad y casi nunca te pillan; con realista, duele más, puede matarte y te pillan más; con no, no hay fraude. ": [
+"juego/golpes_oficios.py"
 ],
 "En el móvil, Mecánico a domicilio, para aceptarlo.": [
 "juego/mecanico_mas.py"
@@ -48771,6 +48813,9 @@
 ],
 "En las tiendas de ropa, Ropa para tus hijos.": [
 "juego/ropa_hijos.py"
+],
+"En las tiendas de ropa, con los demás uniformes, se vende un disfraz de policía; te lo pones en el móvil, Encargos y oficios, Disfraces. No abre ninguna puerta, y la comisaría tampoco: en su puerta te calan en el acto. De lejos, la gente de la calle te toma por agente: se aparta a tu paso y, si ve algo, a veces no te denuncia. Pero si un agente de verdad o un coche patrulla se te acerca, suena una sospecha que sube de tono; si no te alejas, te cala: es un delito, suplantar a un agente, te buscan y te quitan el disfraz. Con normal, que es lo de serie, como se ha dicho; con suave, la sospecha sube más despacio; con atentos, más deprisa; con no, no hay disfraz. Necesita los disfraces y uniformes encendidos. ": [
+"juego/suplantacion.py"
 ],
 "En las tiendas te rebajan un {entero} por ciento y te fían hasta {hon_fiado_limite} euros; los vecinos a veces miran a otro lado, y si tu ficha está limpia un agente te da el beneficio de la duda una vez al día": [
 "juego/honrado.py"
@@ -69572,6 +69617,9 @@
 "La cabina de pintura": [
 "editor/esquema_talleres.py"
 ],
+"La cadena de la mina a la venta. Al acabar un turno entero en la mina de Monteferro, a veces sale oro, plata o una piedra en bruto: diamante, rubí, esmeralda o zafiro, con sus quilates y su calidad. En la Joyería Brillante de Las Torres el tasador dice lo que vale; se vende, se compran joyas con su certificado, se encargan con un grabado y se recogen a los pocos días, se tallan las piedras y se trabaja de joyero o joyera en el taller, con un juego de oído al compás: tu mano sube, y con ella el valor de lo que haces. Las joyas se regalan desde la ficha de cada persona, en Regalo; el anillo de pedida ayuda a que tu pareja diga que sí al prometeros y las alianzas se ponen en la boda; en el testamento dices quién hereda tus joyas. La joyería se puede atracar, con mucha búsqueda, y lo robado se vende al perista de una casa de empeños. Con normal, que es lo de serie, como se ha dicho; con generosa, el doble de hallazgos y la mano sube el doble; con exigente, la mitad; con no, no hay nada de esto y la joyería solo se ve por fuera. ": [
+"juego/joyeria.py"
+],
 "La cafetera silba. Al lado, la nevera de los refrescos.": [
 "data/datos/vida.json"
 ],
@@ -87371,6 +87419,9 @@
 ],
 "Los títulos que ya tienes son tuyos para siempre. Los que estás sacando se terminan sesión a sesión, una al día.": [
 "juego/menus_honrado.py"
+],
+"Los uniformes (repartidor, basurero, enfermera o enfermero, vigilante, operario) se compran en las tiendas de ropa o se cogen del vestuario de algunos sitios, con riesgo. Puestos (en el móvil, Encargos y oficios), cerca de un sitio donde pegan, suena su puerta de servicio: con Intro te cuelas en el almacén y te llevas algo, y en un golpe abren el plan de entrar disfrazado. Quien puede calarte (un vigilante, una enfermera de verdad) mira de vez en cuando: suena una sospecha que sube de tono; si no te alejas, te descubre, te buscan y no puedes volver en unos días. Con normal, que es lo de serie, como se ha dicho; con suave, la sospecha sube más despacio; con atentos, más deprisa; con no, no hay uniformes. ": [
+"juego/golpes_oficios.py"
 ],
 "Los usas, que son solo dos días": [
 "data/datos/evolucion.json"
@@ -109547,6 +109598,9 @@
 ],
 "Presentarse": [
 "editor/esquema_alcaldia.py"
+],
+"Presentarte a las elecciones de cualquier localidad con alcalde, también las de los mods, y gobernarla. Se pide prestigio entre los vecinos, no tener antecedentes graves ni causas pendientes, una fianza y firmas de apoyo, que se recogen por la calle; cada mandato cumplido rebaja lo que piden y suma apoyo: se empieza en un pueblo y se sube. La campaña se juega: el programa, los mítines en plazas, mercados, lonjas y tabernas, el puerta a puerta, la entrevista y el debate en la radio y las preguntas de la prensa; cada decisión gana o pierde apoyo entre los comerciantes, los pescadores, los mineros, la gente joven, los mayores y la gente del campo. También hay campaña sucia, con sus riesgos. Con todo, que es lo de serie, si ganas gobiernas: el despacho en el ayuntamiento con tu secretaria o secretario y los asuntos del día, el presupuesto, el pleno, las obras que cambian la localidad, los servicios, las crisis, la valoración en la radio y en El Muelle, la reelección y la corrupción, que puede acabar en juicio, destitución y cárcel. Con solo la candidatura, puedes presentarte y ganar, cobrar el sueldo y aplicar tu programa, pero el ayuntamiento se gobierna solo. Con no, nada de esto. Necesita la política municipal con efectos. ": [
+"juego/alcaldia.py"
 ],
 "Presentarte a las elecciones de cualquier localidad y gobernarla: la campaña, el despacho, el presupuesto, el pleno, las obras, las crisis, la corrupción y tomar el ayuntamiento sin elecciones. Cuánto cuesta la campaña, cada cuánto hay crisis y asuntos, y el riesgo de la corrupción.": [
 "juego/menus_opciones.py"
@@ -141379,6 +141433,9 @@
 ],
 "Un duelo a navaja por oído: para por el lado del acero y ataca por el hueco. Gana o pierde la pelea entera.": [
 "juego/menus_justicia.py"
+],
+"Un duelo de oído: el rival ataca por la izquierda, por la derecha o por arriba, y oyes el roce del acero por ese lado. Para con la flecha de ese lado (arriba o abajo para lo de arriba) antes de que llegue; si paras, deja un hueco que suena: ataca con esa flecha. Tabulador dice cómo vais, Escape te rinde y F1 dice las teclas. Hay retos en los bares y tabernas, una vez al día y con apuesta; en el móvil puedes ajustar cuentas con tus rivales; y en el patio de la cárcel puedes sacar el pincho en una pelea. Respeta la velocidad del juego y el tiempo de más de Accesibilidad, y con los reflejos que se resuelven solos se resuelve por ti, salvo si hay dinero apostado. Con normal, que es lo de serie, el tiempo de los datos; con fácil, más; con difícil, menos; con no, no hay duelos. ": [
+"juego/golpes_oficios.py"
 ],
 "Un duelo de oído: paras con la flecha del lado por el que suena el acero y atacas por el hueco. Si ganas, te llevas el doble; si pierdes, la apuesta y algo de salud.": [
 "juego/duelos.py"

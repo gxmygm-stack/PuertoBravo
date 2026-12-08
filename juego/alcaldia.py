@@ -465,7 +465,7 @@ def opciones(lista_p, si_no, D):
                    "serie, si ganas gobiernas: el despacho en el ayuntamiento con tu secretaria o secretario y los asuntos del día, el presupuesto, el pleno, las "
                    "obras que cambian la localidad, los servicios, las crisis, la valoración en la radio y en El Muelle, la reelección y la corrupción, que puede "
                    "acabar en juicio, destitución y cárcel. Con solo la candidatura, puedes presentarte y ganar, cobrar el sueldo y aplicar tu programa, pero el "
-                   "ayuntamiento se gobierna solo. Con no, nada de esto. Necesita la política municipal con efectos. " + SERV),
+                   "ayuntamiento se gobierna solo. Con no, nada de esto. Necesita la política municipal con efectos. ") + SERV,
                 depende=D("politica_municipal", cuando=lambda c: c["politica_municipal"] == "efectos")),
         lista_p("alcaldia_campana", tr("La alcaldía: dificultad de la campaña"),
                 {"normal": tr("normal"), "facil": tr("fácil"), "dificil": tr("difícil")},
