@@ -421,6 +421,7 @@ def embarcadero(p, l):
                 lista.append(Opcion(tr('Zarpar con tu barco: {get}').format(get=(b.get('nombre', b['modelo']))), con_propio(k),
                                     ayuda=tr("Sales al mar con tu barco, gratis y con el estado en que lo dejaste. Al atracar en otro muelle, queda amarrado allí.")))
         lista.append(Opcion(tr('Alquilar una lancha: {precio} euros').format(precio=(p.precio('alquiler_lancha', 60))), alquilar, ayuda=tr("La lancha de alquiler se devuelve sola al atracar en cualquier muelle.")))
+        lista += p.sis.alquileres.moto_agua(lambda modelo, nombre: (app.cerrar(m), _zarpar(p, l, modelo, nombre=nombre)))      # alquileres.py, 1.8.6
         lista.append(Opcion(tr("Robar una embarcación amarrada"), robar, ayuda=tr("Gratis, pero puede que te vean.")))
         lista.append(Opcion(tr("Pescar desde el muelle"), pescar, ayuda=tr("Desde tierra solo pican peces pequeños. Los grandes están mar adentro.")))
         from . import escuelas, limpieza

@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, clientela, salud, negocios_mas, tragaperras      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, tragaperras      # las opciones de la 1.8.6
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -1184,6 +1184,13 @@ def opciones(app, abrir=True, construir=False):
                   "con su coste, el reparto según vuestro régimen económico (gananciales de serie) y, a veces, una pensión. Hasta el divorcio no puedes volver a casarte. "
                   "Con no, una ruptura es como antes, como si no os hubierais casado. En un servidor en línea, como antes."), depende=SENTIMENTAL),
             *salud.opciones(lista_p),                    # enfermedades comunes, médico, farmacia y seguro (issue 141)
+            *movil_vivo.opciones(lista_p),               # las llamadas de desconocidos y la batería del móvil (issue 141)
+            *carnes.opciones(lista_p),                   # el carné de moto, el de coche y la licencia de armas (issue 141)
+            *oficios_jugados.opciones(si_no),            # enfermero, médico, abogado, periodista... jugados (issue 141)
+            *deportes.opciones(si_no),                   # fútbol, surf y caballo (issue 141)
+            *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
+            *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
+            *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)
             lista_p("noche_casa_pareja", tr("Pasar la noche con otra persona en la casa que compartes con tu pareja"),
                     {"nunca": tr("nunca"), "riesgo": tr("arriesgarse")},
@@ -1705,6 +1712,7 @@ def opciones(app, abrir=True, construir=False):
                      "están en la agenda del móvil, y durante sus horas suenan alrededor de su sitio, hay más gente, más controles y carteristas, y en algunas puedes montar un puesto desde el móvil, "
                      "en El tiempo, las estaciones y las fiestas. Con no, no hay fiestas del calendario. En un servidor en línea tampoco.")),
             *nochevieja.opciones(lista_p, D),     # la Nochevieja vivida en la plaza con los tuyos (1.8.4, foro)
+            *fiestas_mas.opciones(si_no),         # Navidad, enamorados, Todos los Santos... (1.8.6, issue 141)
         ], tr("El narrador de los sucesos, la calma después del peligro, el periódico, la tertulia, la crónica, el tiempo, las estaciones y las fiestas.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: menus_charla.opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),

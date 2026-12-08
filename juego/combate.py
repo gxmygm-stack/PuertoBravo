@@ -1321,7 +1321,8 @@ class Combate:
             multa = 0                                            # no hay multa en comisaría: lo que toque, lo dirá la sentencia
         j.dinero -= multa
         conserva = self.truco_conserva()                          # con el truco, no te quitan nada (trucos.py)
-        quitadas = [] if conserva else [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]
+        quitadas = [] if conserva else [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))
+                                        and not (nivel <= 2 and self.sis.carnes.con_licencia(a, self.armas_d))]      # con licencia, las legales se quedan (carnes.py)
         for ident in quitadas:
             del j.armas[ident]
         if todas and not conserva:

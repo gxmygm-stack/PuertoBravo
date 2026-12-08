@@ -447,9 +447,11 @@ class Mente:
             self.son("estres_alivio", cat="interfaz", vol=0.4)
             self.decir(quien_es(AJE.frase("frases_calma")))
 
-    def mv_al_sonar(self, nombre, xy=None):
+    def mv_al_sonar(self, nombre, xy=None, kw=None):
         """Lo que pasa se oye: los sonidos del juego dicen qué te estresa y qué te calma, qué te mancha la ropa, y cuándo
         habla una voz en un momento clave. Lo llama Partida.son."""
+        if nombre == "movil" and getattr(self, "sis", None) is not None and getattr(self, "j", None) is not None:
+            return self.sis.movil.al_sonar(kw if kw is not None else {})      # tu tono y tu modo, y lo que llega queda apuntado (movil_vivo.py)
         if not nombre or getattr(self, "j", None) is None or self.en_servidor:
             return
         if estres_activo(self):

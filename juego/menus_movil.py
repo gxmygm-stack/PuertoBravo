@@ -66,6 +66,8 @@ def movil(p, aparato="movil", enchufe=None):
     app = p.app
     j = p.j
     from . import portatil as _pt
+    if aparato == "movil" and p.sis.movil.sin_bateria():
+        return p.decir(p.sis.movil.sin_bateria_txt(), True)      # sin batería no enciende (movil_vivo.py)
 
     def volver_al_objetivo():
         while app.pila and app.pila[-1] is not p:
@@ -264,7 +266,9 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.banda_negocios.opciones_movil(Opcion),
-                 *p.sis.banda_viva.opciones_movil(Opcion),              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)
+                 *p.sis.banda_viva.opciones_movil(Opcion),
+                 *p.sis.metas.opciones_movil(Opcion),                   # tus metas de vida y los resúmenes (metas.py, issue 141)
+                 *p.sis.familia_prota.opciones_movil(Opcion),           # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)
                  Opcion(tr("Misiones disponibles"), misiones, ayuda=tr("Las misiones que puedes hacer ahora, con dónde empieza cada una. Intro marca el sitio en el GPS.")),
                  Opcion(tr("Diario: lo que ha pasado y repetir misiones"), diario,
                         ayuda=tr("Un resumen de por dónde vas en la historia y la lista de las misiones que has hecho. Desde ahí puedes repetir cualquiera.")),
@@ -345,6 +349,8 @@ def movil(p, aparato="movil", enchufe=None):
         lista = _pt.filtrar(p, ops, aparato, lambda: menu)        # cada aplicación en su aparato, y «Aplicaciones de tus aparatos» (portatil.py, 1.8.4)
         if aparato != "movil":                                    # las llamadas y lo que llega por teléfono, solo en el móvil
             return lista
+        lista[0:0] = p.sis.movil.opciones_movil(Opcion, lambda: menu.refrescar(False))      # notificaciones, desconocidos, buzón y ajustes (movil_vivo.py)
+        lista[0:0] = p.sis.fiestas_mas.opciones_movil(Opcion, lambda: menu.refrescar(False))      # lo de hoy, que es fiesta (fiestas_mas.py)
         from . import encuentros                                  # te han llamado para invitarte a salir (1.7.7)
         llamada = encuentros.llamada_social(p)
         if llamada and "suena_hasta" in llamada[1]:

@@ -459,7 +459,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir)      # con tus botones y tus teclas
 
     def son(self, nombre, xy=None, **kw):
-        self.mv_al_sonar(nombre, xy)                             # lo que suena estresa o calma, mancha la ropa o hace hablar a una voz (mente.py)
+        nombre = self.mv_al_sonar(nombre, xy, kw) or nombre      # estresa o calma, mancha la ropa, habla una voz o es tu móvil (mente.py)
         if nombre == "comer":
             self.ha_comido()             # comer en cualquier sitio quita el hambre (vida realista)
         elif nombre in ("beber", "trago"):
@@ -1089,8 +1089,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         elif k == pygame.K_m and mayus:
             __import__("juego.portatil", fromlist=["x"]).abrir(self)      # el ordenador portátil (portatil.py, 1.8.4)
         elif k == pygame.K_m:
-            self.app.son("movil")
-            mj.movil(self)
+            self.sis.movil.oir_ultima() if ctrl else (self.app.son("movil"), mj.movil(self))      # Control M: la última notificación
         elif k == pygame.K_l:
             if mayus:
                 self.localizar_vehiculo()

@@ -159,6 +159,55 @@ class EstadoSaludVida(Estado):
               ("pareja_mala", "sv_pareja_mala", 0), ("cuidada", "sv_cuidada", -1))
 
 
+class EstadoMovilVivo(Estado):
+    """j.movil_vivo (movil_vivo.py, 1.8.6, issue 141): las notificaciones, el buzón, las llamadas, el modo, el tono y la batería."""
+    CAMPOS = (("notifs", "mv2_notifs", []),           # [{"t", "tipo", "dia", "hora", "leida"}]
+              ("buzon", "mv2_buzon", []),             # [{"t", "dia", "hora"}]: los recados del buzón de voz
+              ("perdidas", "mv2_perdidas", 0),
+              ("llamada", "mv2_llamada", {}),         # {"tipo", "hasta", "recado"}: el número desconocido que está sonando
+              ("modo", "mv2_modo", "sonido"), ("tono", "mv2_tono", "movil"),
+              ("bateria", "mv2_bateria", 100.0))
+
+
+class EstadoFiestasMas(Estado):
+    """j.fiestas_mas (fiestas_mas.py, 1.8.6, issue 141): lo hecho en cada fiesta y los décimos del sorteo de Navidad."""
+    CAMPOS = (("hecho", "fm_hecho", {}),             # {qué: el día en que lo hiciste}
+              ("decimos", "fm_decimos", []),         # los números de tus décimos
+              ("sorteado", "fm_sorteado", -1))       # el día del último sorteo
+
+
+class EstadoCarnes(Estado):
+    """j.carnes (carnes.py, 1.8.6, issue 141): los carnés y licencias que tienes y el último día que te examinaste de cada uno."""
+    CAMPOS = (("tiene", "ca_tiene", []), ("intento", "ca_intento", {}))
+
+
+class EstadoOficiosJugados(Estado):
+    """j.oficios_jugados (oficios_jugados.py, 1.8.6, issue 141): {oficio: {"jornadas", "bien", "categoria", "ultima"}}."""
+    CAMPOS = (("oficios", "oj_oficios", {}),)
+
+
+class EstadoDeportes(Estado):
+    """j.deportes (deportes.py, 1.8.6, issue 141): la liga del barrio, lo que llevas de surf, las clases y tu caballo."""
+    CAMPOS = (("liga", "dp_liga", {}), ("surf", "dp_surf", 0), ("equitacion", "dp_equitacion", 0), ("caballo", "dp_caballo", {}))
+
+
+class EstadoMetas(Estado):
+    """j.metas (metas.py, 1.8.6, issue 141): tus metas de vida, las cumplidas y los resúmenes de cómo te va."""
+    CAMPOS = (("activas", "mt_activas", []), ("cumplidas", "mt_cumplidas", []), ("resumenes", "mt_resumenes", []),
+              ("semana", "mt_semana", 0), ("foto_semana", "mt_foto_semana", {}), ("estacion", "mt_estacion", ""),
+              ("foto_estacion", "mt_foto_estacion", {}), ("limpio_desde", "mt_limpio_desde", 0))
+
+
+class EstadoAlquiler(Estado):
+    """j.alquiler (alquileres.py, 1.8.6, issue 141): lo que tienes alquilado y desde qué día."""
+    CAMPOS = (("que", "al_que", ""), ("nombre", "al_nombre", ""), ("dia", "al_dia", -1))
+
+
+class EstadoFamiliaProta(Estado):
+    """j.familia_prota (familia_prota.py, 1.8.6, issue 141): el cariño con cada uno de tu familia y lo que te piden."""
+    CAMPOS = (("gente", "fp_gente", {}), ("favor", "fp_favor", {}), ("preocupada", "fp_preocupada", -99))
+
+
 class EstadoNegociosMas(Estado):
     """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}

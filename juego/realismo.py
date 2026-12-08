@@ -240,7 +240,8 @@ class Realismo:
         if not self.normas_activas() or self._exento(v):
             self.t_exceso = 0.0
             return
-        if (self.j.carne_puntos <= 0 and abs(v.vel) > 2 and self.t - getattr(self, "t_sin_carne", -99) > 60 and self._policia_mirando(60)
+        sin_carne = self.j.carne_puntos <= 0 or self.sis.carnes.sin_carne(v)      # y el de moto, si lo pide la opción (carnes.py, 1.8.6)
+        if (sin_carne and abs(v.vel) > 2 and self.t - getattr(self, "t_sin_carne", -99) > 60 and self._policia_mirando(60)
                 and not ventanillas.oculto(self)):                # con las lunas tintadas y las ventanillas subidas, no te ve la cara
             self.t_sin_carne = self.t
             self.delito(2, tr("Un agente te reconoce: conduces sin carné."), siempre=True)

@@ -204,6 +204,15 @@ POR_DEFECTO = {
     "negocios_mundo": True,        # tus negocios notan el tiempo, la estación y las fiestas (1.8.5, apagones.py)
     "apagones": True,              # los apagones de un barrio, con un temporal o alguna vez sin más (apagones.py)
     "sedes_mapa": "mapa",          # las sedes de tu banda: mapa | antes (1.8.5, foro 1013, sedes_banda.py)
+    "llamadas_desconocidos": "si",  # llamadas de desconocidos al móvil: si | pocas | no (movil_vivo.py, 1.8.6, issue 141)
+    "movil_bateria": "avisa",      # la batería del móvil: avisa (nunca se apaga) | apaga | no (movil_vivo.py)
+    "familia_prota": True,         # tu familia: madre, hermanos y primos en los pueblos (familia_prota.py, issue 141)
+    "alquileres": True,            # alquilar coche, bici, scooter o moto de agua (alquileres.py, issue 141)
+    "metas_vida": "semana",        # metas de vida y resumen: semana | estacion | no (metas.py, issue 141)
+    "deportes": True,              # deportes que juegas tú: fútbol, surf y caballo (deportes.py, issue 141)
+    "oficios_jugados": True,       # oficios que se juegan: enfermero, médico, abogado, periodista... (oficios_jugados.py, issue 141)
+    "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
+    "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
     "banda_viva": True,            # una banda viva: charlas, relaciones, peleas, la sede que se oye, llamadas, opiniones y momentos juntos (1.8.6, issue 139)
     "llamadas_banda": "todas",     # los tuyos te llaman: todas | pocas | no (banda_viva.py)
@@ -666,6 +675,10 @@ OPCIONES = {
     "banda_negocios": ["cuenta", "caja", "no"],
     "llamadas_banda": ["todas", "pocas", "no"],
     "enfermedades": ["normales", "suaves", "no"],
+    "llamadas_desconocidos": ["si", "pocas", "no"],
+    "movil_bateria": ["avisa", "apaga", "no"],
+    "carnes": ["realista", "desde_cero", "no"],
+    "metas_vida": ["semana", "estacion", "no"],
     "desarmar": ["normal", "facil", "dificil", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],

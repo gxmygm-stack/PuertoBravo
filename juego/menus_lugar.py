@@ -7,6 +7,7 @@ from . import mundo as M
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
 from .suenos import regalado_a
+from . import oficios_jugados
 from . import tragaperras
 
 
@@ -238,6 +239,7 @@ def menu_agua(p):
 
 def _menu_lugar(p, l, ops, intro=None):
     ops = __import__("juego.golpes_oficios", fromlist=["x"]).con_lugar(p, l, ops)      # uniformes, retos a navaja, sitios, materiales, asignaturas (1.8.3)
+    ops = oficios_jugados.con_lugar(p, l, ops)                   # trabajar de enfermero, abogado, socorrista... (1.8.6, issue 141)
     m = Menu(p.app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(p.j.dinero)), ops, intro=intro)
     p.app.abrir(m)
     return m

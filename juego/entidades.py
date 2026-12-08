@@ -10,7 +10,7 @@ from .estado_votar import EstadoVotar
 from .estado_bano import EstadoBano
 from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
-from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
+from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas)
 from .subsistemas import Estado
 
@@ -48,6 +48,14 @@ class Jugador:
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)
         self.deterioro = EstadoDeterioro()  # el último nivel de deterioro que se te ha dicho (estado_deterioro.py, issue 122)
+        self.familia_prota = EstadoFamiliaProta()     # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
+        self.alquiler = EstadoAlquiler()              # lo que tienes alquilado (alquileres.py, issue 141)
+        self.metas = EstadoMetas()                    # metas de vida y resúmenes (metas.py, issue 141)
+        self.deportes = EstadoDeportes()              # fútbol, surf y tu caballo (deportes.py, issue 141)
+        self.oficios_jugados = EstadoOficiosJugados()   # las jornadas de cada oficio que se juega (oficios_jugados.py, issue 141)
+        self.carnes = EstadoCarnes()                  # el carné de moto, el de coche y la licencia de armas (carnes.py, issue 141)
+        self.fiestas_mas = EstadoFiestasMas()         # Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
+        self.movil_vivo = EstadoMovilVivo()           # notificaciones, buzón, modos, tono y batería del móvil (movil_vivo.py, issue 141)
         self.salud_vida = EstadoSaludVida()           # enfermedades, seguro médico, muletas y cicatrices (salud.py, issue 141)
         self.banda_viva = EstadoBandaViva()           # la vida de tu banda: relaciones, avisos, romance y chófer (issue 139)
         self.banda_negocios = EstadoBandaNegocios()   # los turnos de los tuyos en tus negocios (banda_negocios.py, 1.8.6)

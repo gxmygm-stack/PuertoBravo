@@ -36,6 +36,7 @@ TECLAS = {
         (tr("Control G"), tr("recupera el último destino o desvío que quitaste con Mayúsculas G, sin tener que buscarlo otra vez. Si ahora vas a otro sitio, entra como desvío")),
         ("M", tr("abre el móvil: misiones, lugares, explorador de mapa, marcadores, servicios, habilidades, logros, propiedades y estadísticas. En Vida, reputación y consecuencias "
               "está cómo te ve la ciudad, cómo te ve la calle y qué ganas o pierdes por ello, con tus antecedentes, tu contrato, tus estudios, tus negocios y lo que te van a cobrar")),
+        (tr("Control M"), tr("oír la última notificación del móvil sin abrirlo, con su hora, y cuántas te quedan sin leer. Todas están en el móvil, en Notificaciones")),
         (tr("Mayúsculas M"), tr("abre el ordenador portátil, si tienes uno: las mismas aplicaciones que el móvil, cada una en el aparato que elijas en «Aplicaciones de tus aparatos». "
                              "Gasta batería y se carga en casa o en un sitio con enchufe. Al volante con el vehículo en marcha o corriendo, no; andando, te paras. Se compra en algunas tiendas y bazares")),
         (tr("Intro"), tr("interactuar: entrar en un lugar, empezar una misión, recoger un objeto o hablar")),

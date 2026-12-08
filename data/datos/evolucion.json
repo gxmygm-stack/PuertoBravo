@@ -2299,5 +2299,2444 @@
         }
       ]
     }
+  ],
+  "oficios_jugados": [
+    {
+      "id": "enfermero",
+      "nombre": "enfermero",
+      "nombre_f": "enfermera",
+      "lugares": [
+        "hospital",
+        "clinica",
+        "mf_hospital",
+        "sl_hospital",
+        "vs_consultorio"
+      ],
+      "tipos": [],
+      "requisito_titulos": [
+        "sanitario",
+        "grado_enfermeria"
+      ],
+      "paga": 45,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "latido",
+      "intro": "Te pones el uniforme y repasas la pizarra del turno. En la sala de espera ya se oye el murmullo de siempre.",
+      "casos": [
+        {
+          "texto": "Entran a la vez un señor sudando, con dolor en el pecho que le baja al brazo, y una chica con un corte en el dedo que sangra mucho y grita. ¿A quién atiendes primero?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "Atiendes a la chica porque grita más",
+              "nota": "regular",
+              "r": "El corte queda bien, pero el señor ha esperado diez minutos que podían costarle caro. Esta vez aguantó."
+            },
+            {
+              "t": "Pasas al señor del pecho y das una gasa a la chica para que apriete",
+              "nota": "bien",
+              "r": "El dolor de pecho con sudor frío puede ser un infarto; el médico lo ve a tiempo. La chica, apretando, deja de sangrar."
+            },
+            {
+              "t": "Les pides que esperen su turno por orden de llegada",
+              "nota": "mal",
+              "r": "El triaje existe justo para no hacer eso. El señor empeora en la sala y toca correr."
+            }
+          ]
+        },
+        {
+          "texto": "Vas a poner un antibiótico y la paciente comenta de pasada que una vez le salieron ronchas con un medicamento parecido. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se lo pones, la orden médica es la orden",
+              "nota": "mal",
+              "r": "A los pocos minutos le cuesta respirar. Una alergia avisada era fácil de evitar."
+            },
+            {
+              "t": "Se lo pones muy despacio y te quedas mirando",
+              "nota": "regular",
+              "r": "No pasa nada, pero has jugado a la suerte. Ante una posible alergia, se para y se consulta."
+            },
+            {
+              "t": "Paras, lo anotas en su historia y avisas al médico",
+              "nota": "bien",
+              "r": "El médico cambia el antibiótico por otro de otra familia. La paciente te da las gracias por escucharla."
+            }
+          ]
+        },
+        {
+          "texto": "Un paciente muy nervioso se quiere ir a casa con la vía todavía puesta en el brazo. Tira del esparadrapo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te sientas a su lado, le preguntas qué le preocupa y le explicas qué falta",
+              "nota": "bien",
+              "r": "Resulta que le preocupaba su perro, solo en casa. Llamáis a un vecino y se queda más tranquilo hasta el alta."
+            },
+            {
+              "t": "Le dices que se calle y se tumbe",
+              "nota": "mal",
+              "r": "Se arranca la vía, sangra, y se va dando un portazo. Nadie ha ganado nada."
+            },
+            {
+              "t": "Llamas a seguridad para que lo vigilen",
+              "nota": "regular",
+              "r": "Se queda, pero de morros y sin fiarse de nadie. Hablar primero suele funcionar mejor."
+            }
+          ]
+        },
+        {
+          "texto": "Toca curar una herida de una pierna. Tienes prisa porque hay cola. ¿Cómo empiezas?",
+          "sonido": "curar",
+          "opciones": [
+            {
+              "t": "Te pones guantes sin lavarte las manos",
+              "nota": "regular",
+              "r": "Los guantes ayudan, pero la higiene de manos va antes. La cura sale bien, sin más."
+            },
+            {
+              "t": "Vas directamente a la herida, ya te lavarás luego",
+              "nota": "mal",
+              "r": "Una herida limpia se puede infectar por unas manos sucias. Días después vuelve con fiebre."
+            },
+            {
+              "t": "Te lavas las manos, te pones guantes y preparas el material limpio",
+              "nota": "bien",
+              "r": "Un minuto más, y la herida cierra sin infección. La prisa no se nota en la cura."
+            }
+          ]
+        },
+        {
+          "texto": "Una señora mayor apenas bebe agua y tiene los labios secos y la piel como de papel. Dice que no tiene sed. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le ofreces agua a menudo, anotas lo que bebe y avisas si no mejora",
+              "nota": "bien",
+              "r": "Con sorbos pequeños y paciencia, a la tarde ya habla más despierta. Las personas mayores a veces no sienten la sed."
+            },
+            {
+              "t": "Le dejas una botella en la mesilla",
+              "nota": "regular",
+              "r": "La botella sigue llena al final del turno. Hacía falta algo más de seguimiento."
+            },
+            {
+              "t": "Si no tiene sed, será que no le hace falta",
+              "nota": "mal",
+              "r": "Por la noche está confusa por la deshidratación. Había señales claras."
+            }
+          ]
+        },
+        {
+          "texto": "Suena el teléfono del control. Alguien que dice ser sobrino de un paciente pide saber su diagnóstico. ¿Qué haces?",
+          "sonido": "telefono_taller",
+          "opciones": [
+            {
+              "t": "Le cuentas todo, que parece majo",
+              "nota": "mal",
+              "r": "Luego se sabe que no era familia, sino un vecino cotilla. La intimidad del paciente es sagrada."
+            },
+            {
+              "t": "Le explicas con amabilidad que eso solo se informa en persona y con permiso del paciente",
+              "nota": "bien",
+              "r": "Lo entiende y viene por la tarde. El paciente decide a quién se le cuenta y a quién no."
+            },
+            {
+              "t": "Le dices que está bien, sin dar detalles",
+              "nota": "regular",
+              "r": "No has contado nada grave, pero tampoco te corresponde dar el parte por teléfono a cualquiera."
+            }
+          ]
+        },
+        {
+          "texto": "Al recoger, te pinchas con una aguja que acabas de usar con un paciente. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te lavas bien y sigues trabajando, no ha sido nada",
+              "nota": "regular",
+              "r": "Lavar está bien, pero un pinchazo hay que comunicarlo siempre para hacer el seguimiento."
+            },
+            {
+              "t": "Dejas sangrar la herida, la lavas con agua y jabón y lo comunicas enseguida",
+              "nota": "bien",
+              "r": "Te hacen las pruebas y el seguimiento a tiempo. Todo queda en un susto bien atendido."
+            },
+            {
+              "t": "Te chupas el dedo y no dices nada por vergüenza",
+              "nota": "mal",
+              "r": "Nunca se chupa la herida ni se calla un pinchazo. Pierdes el tiempo en que se podía actuar."
+            }
+          ]
+        },
+        {
+          "texto": "Un niño de seis años llora porque le tienes que poner una vacuna. La madre no sabe qué hacer. ¿Cómo lo haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le explicas qué va a notar, sin mentir, y le pides que te ayude a contar hasta tres",
+              "nota": "bien",
+              "r": "Llora un poquito, pero se siente valiente y se lleva una pegatina. Su próxima vacuna será más fácil."
+            },
+            {
+              "t": "Le dices que no va a doler nada y pinchas de golpe",
+              "nota": "mal",
+              "r": "Le ha dolido y ya no se fía. El engaño se paga en la siguiente visita."
+            },
+            {
+              "t": "Esperas a que deje de llorar del todo",
+              "nota": "regular",
+              "r": "Pasa media hora y la cola crece. Al final se calma, pero hacía falta otra forma de ayudarle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medico",
+      "nombre": "médico",
+      "nombre_f": "médica",
+      "lugares": [
+        "hospital",
+        "clinica",
+        "mf_hospital",
+        "sl_hospital",
+        "vs_consultorio"
+      ],
+      "tipos": [],
+      "requisito_oficio": "enfermero",
+      "requisito_jornadas": 10,
+      "paga": 90,
+      "horas": 8,
+      "casos_jornada": 4,
+      "sonido": "latido",
+      "intro": "Repasas los pacientes que dejó el turno anterior y te cuelgas el fonendo al cuello. Empieza la guardia.",
+      "casos": [
+        {
+          "texto": "Traen a un niño con fiebre alta, la nuca rígida y unas manchas pequeñas en la piel que no se borran al apretarlas con un vaso. ¿Qué haces?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "Le mandas a casa con un antitérmico y mucha agua",
+              "nota": "mal",
+              "r": "Esas manchas con fiebre y nuca rígida son una urgencia de primer orden. Vuelve de madrugada muy grave."
+            },
+            {
+              "t": "Lo tratas como urgencia: antibiótico enseguida, aislamiento y pruebas",
+              "nota": "bien",
+              "r": "Has reconocido la señal de alarma. El niño se recupera en unos días."
+            },
+            {
+              "t": "Pides una analítica y esperas el resultado para decidir",
+              "nota": "regular",
+              "r": "Las pruebas confirman la infección, pero has perdido horas. En esto cada minuto cuenta."
+            }
+          ]
+        },
+        {
+          "texto": "Un hombre con un dolor de cabeza leve desde ayer, sin más síntomas, exige una resonancia y antibióticos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pides la resonancia para que se quede tranquilo",
+              "nota": "regular",
+              "r": "Sale normal, como era de esperar, y otro paciente que la necesitaba espera un día más."
+            },
+            {
+              "t": "Le recetas los antibióticos que pide",
+              "nota": "mal",
+              "r": "Los antibióticos no sirven para un dolor de cabeza y crean bacterias resistentes. Mala idea."
+            },
+            {
+              "t": "Le exploras, le explicas por qué no hace falta y le dices qué señales vigilar",
+              "nota": "bien",
+              "r": "Se va algo refunfuñón pero con las cosas claras. A los dos días te manda recuerdos: ya se le pasó."
+            }
+          ]
+        },
+        {
+          "texto": "Ha muerto un paciente mayor tras una larga enfermedad. Su familia espera en el pasillo. ¿Cómo se lo dices?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Los llevas a una sala tranquila, te sientas y lo dices claro, sin rodeos ni palabras técnicas",
+              "nota": "bien",
+              "r": "Lloran, preguntan y respondes con calma. Al salir, la hija te da las gracias por el trato."
+            },
+            {
+              "t": "Se lo dices en el pasillo, de pie, entre camillas",
+              "nota": "mal",
+              "r": "Una noticia así merece intimidad. La familia recordará ese pasillo para siempre."
+            },
+            {
+              "t": "Les explicas con mucho detalle técnico lo que ha fallado",
+              "nota": "regular",
+              "r": "Lo has dicho, pero entre tanto término nadie ha entendido nada. Lo humano va primero."
+            }
+          ]
+        },
+        {
+          "texto": "Una chica tiene dolor en la parte baja derecha de la tripa, fiebre leve, y el dolor empeora cuando sueltas la mano al palpar. ¿Qué piensas?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das un calmante y la tienes en observación",
+              "nota": "regular",
+              "r": "El calmante tapa los síntomas. Por suerte, una enfermera nota que empeora y avisa."
+            },
+            {
+              "t": "Sospechas apendicitis: ayunas, pruebas y aviso al cirujano",
+              "nota": "bien",
+              "r": "Era apendicitis. La operan esa misma tarde y en tres días está en casa."
+            },
+            {
+              "t": "Gases. Que camine un rato y se le pasará",
+              "nota": "mal",
+              "r": "El apéndice se complica. Lo que era una operación sencilla se vuelve mucho más seria."
+            }
+          ]
+        },
+        {
+          "texto": "Un paciente diabético llega confuso, sudando y temblando. Su acompañante no sabe qué ha comido. ¿Qué haces primero?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pones insulina, que es diabético",
+              "nota": "mal",
+              "r": "Tenía el azúcar bajísimo. La insulina lo empeora todo. Antes de tratar, se mide."
+            },
+            {
+              "t": "Le mides el azúcar en la sangre en el momento",
+              "nota": "bien",
+              "r": "Lo tiene muy bajo. Con glucosa en la vena se despierta en minutos y te pregunta dónde está."
+            },
+            {
+              "t": "Pides un escáner de la cabeza por la confusión",
+              "nota": "regular",
+              "r": "La causa era sencilla y rápida de comprobar. El escáner retrasa lo urgente."
+            }
+          ]
+        },
+        {
+          "texto": "Revisando tratamientos, ves que un compañero ha pautado una dosis diez veces mayor de lo normal. Todavía no se ha dado. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo corriges, avisas a enfermería y lo hablas con tu compañero sin reproches",
+              "nota": "bien",
+              "r": "Era un cero de más al teclear. Tu compañero te lo agradece y revisa sus otras pautas."
+            },
+            {
+              "t": "Lo corriges sin decir nada a nadie",
+              "nota": "regular",
+              "r": "El paciente está a salvo, pero nadie aprende del error y puede repetirse."
+            },
+            {
+              "t": "No es tu paciente, no te metes",
+              "nota": "mal",
+              "r": "La enfermera, confiada, se lo da. El paciente acaba en cuidados intensivos."
+            }
+          ]
+        },
+        {
+          "texto": "Una paciente adulta, consciente y bien informada, rechaza una operación que le recomiendas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que si no se opera, no la atiendes más",
+              "nota": "mal",
+              "r": "Amenazar a un paciente no es medicina. Se va y no vuelve a ningún médico."
+            },
+            {
+              "t": "Insistes cada día hasta que se canse",
+              "nota": "regular",
+              "r": "Acaba firmando por agotamiento, sin estar convencida. Eso no es un consentimiento de verdad."
+            },
+            {
+              "t": "Respetas su decisión, le explicas las alternativas y lo dejas por escrito",
+              "nota": "bien",
+              "r": "Elige un tratamiento con pastillas y revisiones. Sigue confiando en ti y vuelve a las citas."
+            }
+          ]
+        },
+        {
+          "texto": "Llegan tres heridos de un accidente en la carretera de Villaseca: uno grita por su pierna rota, otro está callado y respira con ruidos, el tercero camina. ¿A quién ves primero?",
+          "sonido": "sirena_barco",
+          "opciones": [
+            {
+              "t": "Al que respira con ruidos: la vía aérea va antes que nada",
+              "nota": "bien",
+              "r": "Tenía la vía obstruida. Le abres paso y respira. El de la pierna, que gritaba, podía esperar unos minutos."
+            },
+            {
+              "t": "Al que camina, que es el más rápido de despachar",
+              "nota": "mal",
+              "r": "Mientras, el callado deja de respirar bien. El que menos se queja a veces es el más grave."
+            },
+            {
+              "t": "Al que grita, porque es el que más sufre",
+              "nota": "regular",
+              "r": "Su dolor es real, pero no es el más urgente. Llegas al callado justo a tiempo, de milagro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abogado",
+      "nombre": "abogado",
+      "nombre_f": "abogada",
+      "lugares": [],
+      "tipos": [
+        "comisaria"
+      ],
+      "requisito_titulos": [
+        "grado_derecho"
+      ],
+      "paga": 80,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "puerta_entrar",
+      "intro": "Te llaman del turno de guardia: hay detenidos en comisaría que necesitan abogado. Coges la cartera y el bolígrafo bueno.",
+      "casos": [
+        {
+          "texto": "Tu cliente, detenido por una pelea en el Barrio Viejo, quiere declarar ya mismo para irse a casa. Aún no habéis hablado. ¿Qué haces?",
+          "sonido": "puerta_entrar",
+          "opciones": [
+            {
+              "t": "Le dejas declarar, pero te sientas a su lado",
+              "nota": "regular",
+              "r": "Dice cosas que luego le perjudican. Estar presente ayuda, pero preparar la declaración ayuda más."
+            },
+            {
+              "t": "Pides hablar con él a solas antes y le recuerdas que puede no declarar",
+              "nota": "bien",
+              "r": "Hablando sale que tiene testigos a su favor. Declara después, con calma, y queda en libertad."
+            },
+            {
+              "t": "Le dices que cuente lo que quiera, que tú tienes prisa",
+              "nota": "mal",
+              "r": "Cuenta su versión con mil contradicciones. Tu prisa le sale cara a él."
+            }
+          ]
+        },
+        {
+          "texto": "El agente te propone un trato: si tu cliente reconoce el robo, le piden una pena menor. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se lo explicas a tu cliente con los pros y los contras y decide él",
+              "nota": "bien",
+              "r": "Lo piensa, pregunta y elige con conocimiento. Es su vida y su decisión."
+            },
+            {
+              "t": "Aceptas por él, que el trato es bueno",
+              "nota": "mal",
+              "r": "Tú no decides por tu cliente. Además, él juraba que no había sido y ahora está furioso."
+            },
+            {
+              "t": "Lo rechazas sin consultarle, que tú no pactas",
+              "nota": "regular",
+              "r": "Quizá le convenía. Tu orgullo no debe decidir lo que es mejor para él."
+            }
+          ]
+        },
+        {
+          "texto": "Tu cliente tiene un golpe en la cara y te dice en voz baja que se lo hicieron al detenerlo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que no lo cuente, que se complicará",
+              "nota": "mal",
+              "r": "Callar un posible abuso nunca protege a tu cliente. Y el golpe ya no se puede demostrar."
+            },
+            {
+              "t": "Lo apuntas en tu libreta para otro día",
+              "nota": "regular",
+              "r": "Bien que lo anotes, pero sin un parte médico es tu palabra contra la de otros."
+            },
+            {
+              "t": "Pides que lo vea un médico ahora y que quede por escrito en el atestado",
+              "nota": "bien",
+              "r": "El médico hace el parte. Quede como quede, todo está documentado."
+            }
+          ]
+        },
+        {
+          "texto": "Revisando el atestado ves que registraron la casa de tu cliente sin autorización del juez y sin su permiso. ¿Qué haces?",
+          "sonido": "sello_documentos",
+          "opciones": [
+            {
+              "t": "Pides que conste en el acta y preparas la petición para anular esa prueba",
+              "nota": "bien",
+              "r": "En el juicio, el juez aparta lo encontrado en el registro. Las reglas también protegen a los acusados."
+            },
+            {
+              "t": "Lo comentas con el agente, a ver qué dice",
+              "nota": "regular",
+              "r": "El agente se encoge de hombros. Lo que no consta por escrito, cuesta mucho reclamarlo luego."
+            },
+            {
+              "t": "Lo dejas pasar, total, encontraron lo que encontraron",
+              "nota": "mal",
+              "r": "Una prueba obtenida saltándose las reglas se puede discutir. Has perdido tu mejor baza."
+            }
+          ]
+        },
+        {
+          "texto": "La hermana de tu cliente te pide que le pases un papel doblado: dice que es un mensaje para un amigo suyo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo coges sin leerlo, no es asunto tuyo",
+              "nota": "regular",
+              "r": "Si el papel era para avisar a un cómplice, te has metido en un lío serio. Mejor no hacer de cartero."
+            },
+            {
+              "t": "Lo lees y se lo pasas, que no parece nada",
+              "nota": "mal",
+              "r": "Era una instrucción para esconder pruebas. Ahora te investigan a ti."
+            },
+            {
+              "t": "Le dices con amabilidad que no puedes llevar mensajes de terceros",
+              "nota": "bien",
+              "r": "Lo entiende a medias, pero tu trabajo es defender, no llevar recados. Sigues con la conciencia y la licencia limpias."
+            }
+          ]
+        },
+        {
+          "texto": "A solas, tu cliente te confiesa que sí lo hizo, y te pide que digas al juez que estaba contigo esa noche. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te niegas a mentir, pero le explicas que le defenderás exigiendo que lo prueben",
+              "nota": "bien",
+              "r": "No hace falta mentir para defender bien. Las pruebas tienen huecos y los aprovechas con limpieza."
+            },
+            {
+              "t": "Aceptas, que el cliente siempre manda",
+              "nota": "mal",
+              "r": "Mentir al juez te puede costar la carrera. Y al primer testigo, la coartada se cae."
+            },
+            {
+              "t": "Dejas el caso sin explicarle nada",
+              "nota": "regular",
+              "r": "Tienes derecho a dejarlo, pero así, sin más, lo dejas tirado a mitad de la guardia."
+            }
+          ]
+        },
+        {
+          "texto": "Detienen a un pescador de fuera que apenas habla el idioma de Puerto Bravo. Asiente a todo lo que le dicen. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Asiente, así que entiende. Adelante",
+              "nota": "mal",
+              "r": "Asentía por nervios. Ha firmado una declaración que no entendía."
+            },
+            {
+              "t": "Pides un intérprete antes de cualquier declaración",
+              "nota": "bien",
+              "r": "Con el intérprete se aclara todo: él solo había presenciado la pelea. Sale esa noche."
+            },
+            {
+              "t": "Le explicas tú las cosas despacio y con gestos",
+              "nota": "regular",
+              "r": "Algo entiende, pero en un asunto así no basta con gestos. Hace falta un intérprete."
+            }
+          ]
+        },
+        {
+          "texto": "Te asignan a un chico de dieciséis años detenido por pintar una pared en Las Torres. Está solo y muerto de miedo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le tranquilizas y esperas a ver qué pasa",
+              "nota": "regular",
+              "r": "Bien calmarlo, pero había cosas que pedir enseguida. Un menor no puede quedarse así."
+            },
+            {
+              "t": "Exiges que avisen ya a su familia y que esté presente en todo",
+              "nota": "bien",
+              "r": "Llega su madre. El chico se calma, cuenta lo que pasó y acaba arreglando la pared con un programa del barrio."
+            },
+            {
+              "t": "Le aconsejas que lo admita todo rápido para acabar",
+              "nota": "mal",
+              "r": "Un menor asustado no debe declarar sin su familia ni bien informado. Has empeorado las cosas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "periodista",
+      "nombre": "periodista",
+      "nombre_f": "periodista",
+      "lugares": [
+        "periodico"
+      ],
+      "tipos": [],
+      "paga": 35,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "notificacion",
+      "intro": "Llegas a la redacción de El Muelle. Huele a café y la jefa de sección ya está repartiendo temas.",
+      "casos": [
+        {
+          "texto": "Una fuente anónima te llama: dice que el concejal de obras cobra comisiones por cada contrato. No tiene pruebas a mano. ¿Qué haces?",
+          "sonido": "telefono_taller",
+          "opciones": [
+            {
+              "t": "Lo publicas ya, que es una exclusiva",
+              "nota": "mal",
+              "r": "El concejal demuestra que es falso y El Muelle tiene que pedir perdón en portada."
+            },
+            {
+              "t": "Buscas documentos y otra fuente, y pides la versión del concejal antes de publicar",
+              "nota": "bien",
+              "r": "Tras una semana encuentras dos contratos raros. La noticia sale sólida y nadie la puede desmentir."
+            },
+            {
+              "t": "Lo publicas como rumor, con un “según fuentes”",
+              "nota": "regular",
+              "r": "Te curas en salud a medias. Un rumor sin contrastar sigue siendo un rumor."
+            }
+          ]
+        },
+        {
+          "texto": "Un perro ha mordido a un cartero en San Lucero, sin heridas graves. El jefe quiere titular: “Terror en las calles”. ¿Qué propones?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo aceptas pero suavizas un poco el texto",
+              "nota": "regular",
+              "r": "El titular promete un drama que el texto no cuenta. Los lectores se sienten engañados."
+            },
+            {
+              "t": "Aceptas, que vende",
+              "nota": "mal",
+              "r": "Los vecinos se alarman y el dueño del perro recibe amenazas. Los titulares tienen consecuencias."
+            },
+            {
+              "t": "Propones un titular fiel a lo que pasó, claro y sin exagerar",
+              "nota": "bien",
+              "r": "El jefe gruñe, pero acepta. La noticia se lee igual y nadie se asusta sin motivo."
+            }
+          ]
+        },
+        {
+          "texto": "La mayor inmobiliaria de Playa Dorada amenaza con retirar sus anuncios si sale tu noticia sobre sus obras ilegales. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo hablas con la dirección y defiendes publicar con todas las pruebas",
+              "nota": "bien",
+              "r": "La noticia sale. Pierdes un anunciante, pero el periódico gana lectores que se fían de él."
+            },
+            {
+              "t": "Retrasas la noticia unas semanas a ver si se calma",
+              "nota": "regular",
+              "r": "Mientras esperas, otro medio la publica. Y la presión no desaparece."
+            },
+            {
+              "t": "Borras la noticia sin decir nada",
+              "nota": "mal",
+              "r": "Cuando se sabe, años después, El Muelle pierde lo único que tenía: su credibilidad."
+            }
+          ]
+        },
+        {
+          "texto": "Entrevistas a una mujer que sobrevivió a un naufragio frente a Cala Brava. De repente se echa a llorar. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues preguntando, que esas lágrimas dan buen material",
+              "nota": "mal",
+              "r": "Se levanta y se va. Y tiene toda la razón."
+            },
+            {
+              "t": "Paras, le das tiempo y le preguntas si quiere seguir otro día",
+              "nota": "bien",
+              "r": "Sigue al rato, más tranquila. La entrevista es honesta y ella se siente respetada."
+            },
+            {
+              "t": "Cambias de tema bruscamente a otra cosa",
+              "nota": "regular",
+              "r": "Al menos no insistes, pero el cambio queda raro. Una pausa habría bastado."
+            }
+          ]
+        },
+        {
+          "texto": "Circula por las redes una foto de un gran incendio en Las Torres. Todos la comparten. ¿La usas para la noticia?",
+          "sonido": "notificacion",
+          "opciones": [
+            {
+              "t": "La usas citando “imagen de redes sociales”",
+              "nota": "regular",
+              "r": "Resulta que era de otro incendio, de hace años. La cita no te salva del error."
+            },
+            {
+              "t": "Primero compruebas su origen y contactas con quien la hizo",
+              "nota": "bien",
+              "r": "Era una foto vieja de otro sitio. No la usas y mandas a un fotógrafo. Te ahorras el ridículo."
+            },
+            {
+              "t": "La publicas en portada, que va todo muy rápido",
+              "nota": "mal",
+              "r": "Era un montaje. Medio Puerto Bravo se ríe de El Muelle."
+            }
+          ]
+        },
+        {
+          "texto": "Te das cuenta de que en la noticia de ayer pusiste mal el nombre de un vecino al que acusabas de nada. Se lo confundiste con otro. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Publicas una corrección clara y visible, y llamas al vecino para disculparte",
+              "nota": "bien",
+              "r": "El vecino lo agradece. Reconocer errores también da credibilidad."
+            },
+            {
+              "t": "Callas, nadie se ha dado cuenta",
+              "nota": "mal",
+              "r": "El vecino sí se dio cuenta. Os denuncia y además tiene razón."
+            },
+            {
+              "t": "Corriges el texto en la web sin avisar",
+              "nota": "regular",
+              "r": "Arreglas el error, pero quien lo leyó ayer sigue creyendo lo falso."
+            }
+          ]
+        },
+        {
+          "texto": "Un funcionario del ayuntamiento te cuenta algo jugoso, pero te pide que no lo publiques: es solo para que entiendas el contexto. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo publicas igualmente, con su nombre",
+              "nota": "mal",
+              "r": "Pierde su trabajo y nunca más nadie te cuenta nada. Tu palabra valía más."
+            },
+            {
+              "t": "Lo publicas sin su nombre",
+              "nota": "regular",
+              "r": "Sigue siendo romper el trato. Al menos no lo pierde todo, pero te mira de otra forma."
+            },
+            {
+              "t": "Respetas el trato y buscas confirmarlo por otras vías",
+              "nota": "bien",
+              "r": "Consigues los documentos por otro lado. La noticia sale y tu fuente sigue confiando en ti."
+            }
+          ]
+        },
+        {
+          "texto": "Faltan diez minutos para el cierre y tu noticia está a medias: tienes dos datos confirmados y uno que no. ¿Qué haces?",
+          "sonido": "timbre",
+          "opciones": [
+            {
+              "t": "Pides retrasar el cierre media hora",
+              "nota": "regular",
+              "r": "Te la dan a regañadientes y retrasas a todo el periódico. Funciona, pero no siempre se puede."
+            },
+            {
+              "t": "Publicas solo lo confirmado y dejas lo demás para mañana",
+              "nota": "bien",
+              "r": "Sale una noticia corta pero cierta. Al día siguiente completas la historia con todo atado."
+            },
+            {
+              "t": "Lo publicas todo, ya confirmarás mañana",
+              "nota": "mal",
+              "r": "El dato sin confirmar era falso. Mañana toca rectificar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotografo",
+      "nombre": "fotógrafo",
+      "nombre_f": "fotógrafa",
+      "lugares": [
+        "periodico",
+        "museo",
+        "plaza_mayor"
+      ],
+      "tipos": [],
+      "paga": 30,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "camara_foto",
+      "intro": "Cargas las baterías, limpias el objetivo y revisas la agenda de encargos. Hoy hay de todo.",
+      "casos": [
+        {
+          "texto": "Boda en Playa Dorada a mediodía. El sol pega de lleno y los novios salen con sombras duras en los ojos. ¿Qué haces?",
+          "sonido": "camara_foto",
+          "opciones": [
+            {
+              "t": "Los colocas a la sombra de unas palmeras y rellenas la luz con un reflector",
+              "nota": "bien",
+              "r": "Las caras salen suaves y luminosas. La novia dice que es la mejor foto de su vida."
+            },
+            {
+              "t": "Disparas tal cual, que ya lo arreglarás en el ordenador",
+              "nota": "mal",
+              "r": "Ojos negros como agujeros y frentes quemadas. Hay cosas que no tienen arreglo."
+            },
+            {
+              "t": "Les pides que miren al sol para que no haya sombras",
+              "nota": "regular",
+              "r": "Sin sombras, sí, pero con los ojos entrecerrados y llorando. Pobres."
+            }
+          ]
+        },
+        {
+          "texto": "Te mandan a cubrir un accidente de tráfico en El Centro. Hay heridos en el suelo atendidos por sanitarios. ¿Qué fotografías?",
+          "sonido": "sirena_barco",
+          "opciones": [
+            {
+              "t": "Te acercas a las caras de los heridos, que impactan",
+              "nota": "mal",
+              "r": "Una familia se entera por el periódico del estado de su hijo. Eso no se hace."
+            },
+            {
+              "t": "Disparas de todo y ya elegirá la redacción",
+              "nota": "regular",
+              "r": "Por suerte, la redacción elige bien. Pero la responsabilidad empieza en tu cámara."
+            },
+            {
+              "t": "Cuentas la escena sin mostrar caras ni a nadie reconocible, y sin estorbar a los sanitarios",
+              "nota": "bien",
+              "r": "La foto informa con respeto. Los sanitarios incluso te agradecen que no te metieras en medio."
+            }
+          ]
+        },
+        {
+          "texto": "En el museo te dejan fotografiar una sala, pero está prohibido el flash por las pinturas antiguas. Hay poca luz. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Usas el flash solo un par de veces, rápido",
+              "nota": "regular",
+              "r": "El vigilante te ve y te invita a salir. Las normas del museo están para proteger las obras."
+            },
+            {
+              "t": "Subes la sensibilidad, abres el diafragma y te apoyas en algo firme",
+              "nota": "bien",
+              "r": "Con paciencia y pulso, las fotos salen nítidas. Ni un solo destello."
+            },
+            {
+              "t": "Pones el flash a tope, que la foto lo vale",
+              "nota": "mal",
+              "r": "Te echan, te prohíben volver y el periódico se lleva una queja formal."
+            }
+          ]
+        },
+        {
+          "texto": "Una señora mayor viene al estudio para su primer retrato. Está tan nerviosa que sale tiesa en todas las fotos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Dejas la cámara, charlas con ella de su vida y disparas cuando se ríe",
+              "nota": "bien",
+              "r": "Te cuenta cómo conoció a su marido en el faro. La foto en que se ríe es preciosa."
+            },
+            {
+              "t": "Le dices que sonría, que es fácil",
+              "nota": "regular",
+              "r": "Sonríe como quien va al dentista. Decirlo no basta, hay que crear el momento."
+            },
+            {
+              "t": "Haces cien fotos seguidas a ver si alguna sale",
+              "nota": "mal",
+              "r": "Se pone aún más nerviosa con tanto ruido de obturador. Sale agotada."
+            }
+          ]
+        },
+        {
+          "texto": "Fiesta en la Plaza Mayor. Un niño baila con un gorro de papel y es la foto perfecta para la portada. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "La mandas a la redacción sin más",
+              "nota": "mal",
+              "r": "Los padres no quieren a su hijo en portada y se quejan con razón."
+            },
+            {
+              "t": "Buscas a sus padres, les explicas para qué es y les pides permiso",
+              "nota": "bien",
+              "r": "Les hace ilusión y te dan el nombre. Sale en portada y la familia compra diez ejemplares."
+            },
+            {
+              "t": "La mandas, pero difuminando la cara",
+              "nota": "regular",
+              "r": "Respetas al niño, aunque la foto pierde toda la gracia. Preguntar era más fácil."
+            }
+          ]
+        },
+        {
+          "texto": "En plena boda, en el momento de los anillos, la tarjeta de memoria se llena. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Borras fotos a toda prisa para hacer hueco",
+              "nota": "regular",
+              "r": "Te pierdes los anillos mientras borras. Y quizá alguna foto buena se fue con las malas."
+            },
+            {
+              "t": "Pides a los novios que repitan los anillos luego",
+              "nota": "mal",
+              "r": "Lo hacen, pero no es lo mismo. Ese momento solo pasa una vez."
+            },
+            {
+              "t": "Cambias a la tarjeta de repuesto que siempre llevas en el bolsillo",
+              "nota": "bien",
+              "r": "En dos segundos sigues disparando. Llevar repuestos es parte del oficio."
+            }
+          ]
+        },
+        {
+          "texto": "Un político te pide que retoques la foto de prensa de un acto para que parezca que había más gente. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te niegas: en prensa, las fotos no se alteran",
+              "nota": "bien",
+              "r": "Se enfada, pero tu periódico te respalda. Una foto de prensa es un documento."
+            },
+            {
+              "t": "Clonas a la gente para llenar la plaza",
+              "nota": "mal",
+              "r": "Alguien compara con otras fotos y lo descubre. El escándalo es tuyo."
+            },
+            {
+              "t": "Eliges el ángulo en que parece más lleno y no retocas",
+              "nota": "regular",
+              "r": "No mientes con píxeles, pero sí un poco con el encuadre. En prensa conviene ser fiel."
+            }
+          ]
+        },
+        {
+          "texto": "Te encargan una foto del faro al atardecer para la guía del museo. ¿Cuándo vas?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "Cuando el sol ya se ha puesto",
+              "nota": "mal",
+              "r": "Llegas a la noche cerrada. El faro es una sombra negra."
+            },
+            {
+              "t": "Justo a la hora de la puesta, con prisa",
+              "nota": "regular",
+              "r": "Coges alguna buena, pero corriendo y sin buscar el sitio. Te sobra luz y te falta calma."
+            },
+            {
+              "t": "Una hora antes, para elegir sitio y aprovechar la luz dorada",
+              "nota": "bien",
+              "r": "Tienes tiempo de probar ángulos. Cuando el cielo se pone naranja, estás en tu sitio."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profesor",
+      "nombre": "profesor",
+      "nombre_f": "profesora",
+      "lugares": [
+        "centro_civico",
+        "sl_aulario",
+        "mf_oficios"
+      ],
+      "tipos": [],
+      "requisito_titulos": [
+        "grado_empresa",
+        "grado_ingenieria",
+        "grado_enfermeria",
+        "grado_derecho",
+        "grado_turismo",
+        "administracion",
+        "direccion"
+      ],
+      "paga": 40,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "timbre_clase",
+      "intro": "Suena el timbre y entras en el aula con tus apuntes. Unas veinte personas se acomodan en sus sillas.",
+      "casos": [
+        {
+          "texto": "Un alumno joven lleva toda la clase con el móvil, riéndose por lo bajo. ¿Qué haces?",
+          "sonido": "timbre_clase",
+          "opciones": [
+            {
+              "t": "Le quitas el móvil delante de todos",
+              "nota": "regular",
+              "r": "Lo guarda, pero se pasa la clase enfurruñado. Lo has humillado sin necesidad."
+            },
+            {
+              "t": "Le haces una pregunta que le meta en el tema y luego hablas con él al acabar",
+              "nota": "bien",
+              "r": "Se espabila. Al terminar te cuenta que le cuesta seguir el ritmo; buscáis juntos una solución."
+            },
+            {
+              "t": "Le gritas que se vaya de clase",
+              "nota": "mal",
+              "r": "Se va y no vuelve. Has perdido un alumno en vez de recuperarlo."
+            }
+          ]
+        },
+        {
+          "texto": "Una alumna adulta pone cara de no entender nada, pero no pregunta. Notas que le da vergüenza. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues, que si no pregunta será que lo entiende",
+              "nota": "mal",
+              "r": "Suspende el examen. Estaba perdida desde la tercera clase."
+            },
+            {
+              "t": "Le preguntas delante de todos si lo entiende",
+              "nota": "regular",
+              "r": "Dice que sí, colorada. La has puesto en un aprieto."
+            },
+            {
+              "t": "Explicas el punto de otra manera para todos y te ofreces a resolver dudas al final",
+              "nota": "bien",
+              "r": "Al acabar se acerca y pregunta. Resulta que había otros tres igual que ella."
+            }
+          ]
+        },
+        {
+          "texto": "Durante el examen ves que un alumno tiene una chuleta escondida en la manga. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te acercas con discreción, le retiras la chuleta y aplicas la norma del centro",
+              "nota": "bien",
+              "r": "Lo sabía y lo acepta. El resto ni se entera, y la norma es igual para todos."
+            },
+            {
+              "t": "Haces como que no lo has visto",
+              "nota": "regular",
+              "r": "Saca buena nota sin saber. Los que estudiaron se sienten tontos."
+            },
+            {
+              "t": "Le arrancas el examen y lo lees en voz alta para escarmiento",
+              "nota": "mal",
+              "r": "Un castigo así no enseña nada, solo humilla. Te llega una queja a dirección."
+            }
+          ]
+        },
+        {
+          "texto": "Un alumno te hace una pregunta muy buena y no sabes la respuesta. ¿Qué haces?",
+          "sonido": "tiza_pizarra",
+          "opciones": [
+            {
+              "t": "Te inventas algo que suene bien",
+              "nota": "mal",
+              "r": "Otro alumno lo busca y te corrige. Ahora dudan de todo lo que dices."
+            },
+            {
+              "t": "Reconoces que no lo sabes y te comprometes a traer la respuesta el próximo día",
+              "nota": "bien",
+              "r": "Al día siguiente la traes, con fuentes. Ganas su respeto: también se aprende así."
+            },
+            {
+              "t": "Le dices que eso no entra en el temario",
+              "nota": "regular",
+              "r": "Es verdad, pero la curiosidad se apaga un poco. Podías haberla aprovechado."
+            }
+          ]
+        },
+        {
+          "texto": "Dos alumnos se burlan de otro por su forma de hablar. Toda la clase lo oye. ¿Qué haces?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Les mandas callar y sigues",
+              "nota": "regular",
+              "r": "Callan, pero la burla sigue en el pasillo. Hacía falta algo más."
+            },
+            {
+              "t": "Te ríes un poco, para quitar hierro",
+              "nota": "mal",
+              "r": "El alumno se siente sin nadie que le defienda, ni siquiera tú. Deja de venir."
+            },
+            {
+              "t": "Lo paras en el momento con calma y firmeza, y luego hablas con cada parte",
+              "nota": "bien",
+              "r": "Los que se burlaban piden perdón. El chico ve que en tu clase está a salvo."
+            }
+          ]
+        },
+        {
+          "texto": "Explicas contabilidad y la clase está dormida. Nadie participa. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Planteas un caso práctico: llevar las cuentas de un chiringuito en verano",
+              "nota": "bien",
+              "r": "De repente todos opinan, discuten y calculan. La teoría entra sola."
+            },
+            {
+              "t": "Les dices que si se aburren, es su problema",
+              "nota": "mal",
+              "r": "Es tu clase, y también tu problema. La siguiente semana vienen la mitad."
+            },
+            {
+              "t": "Les pones un vídeo largo para cambiar de ritmo",
+              "nota": "regular",
+              "r": "Algo despiertan, pero acabas sin tiempo para lo importante."
+            }
+          ]
+        },
+        {
+          "texto": "Un padre viene enfadado porque su hija ha suspendido y exige que le subas la nota. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le subes medio punto para que se vaya",
+              "nota": "regular",
+              "r": "Se va contento, pero has sido injusto con los demás. Y volverá."
+            },
+            {
+              "t": "Le enseñas el examen y los criterios, y propones un plan para recuperar",
+              "nota": "bien",
+              "r": "Se calma al ver las cuentas claras. Su hija recupera en la siguiente convocatoria."
+            },
+            {
+              "t": "Le dices que no tienes tiempo y le cierras la puerta",
+              "nota": "mal",
+              "r": "Pone una queja y además tiene derecho a revisar el examen."
+            }
+          ]
+        },
+        {
+          "texto": "Se apunta a tu curso un alumno ciego. Tus clases se apoyan mucho en la pizarra. ¿Qué haces?",
+          "sonido": "tiza_pizarra",
+          "opciones": [
+            {
+              "t": "Le dices que quizá este curso no es para él",
+              "nota": "mal",
+              "r": "Claro que lo era. Has puesto la barrera tú, no su vista."
+            },
+            {
+              "t": "Le pasas las fotos de la pizarra al acabar",
+              "nota": "regular",
+              "r": "Una foto de una pizarra no la lee su lector de pantalla. Intención buena, resultado pobre."
+            },
+            {
+              "t": "Dices en voz alta todo lo que escribes y le pasas los materiales en texto accesible",
+              "nota": "bien",
+              "r": "Sigue la clase como los demás, y además a todos les viene bien que leas en voz alta. Saca un notable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "socorrista",
+      "nombre": "socorrista",
+      "nombre_f": "socorrista",
+      "lugares": [
+        "chiringuito",
+        "cb_chiringuito",
+        "it_chiringuito"
+      ],
+      "tipos": [],
+      "requisito_habilidad": "resistencia",
+      "requisito_nivel": 2,
+      "paga": 35,
+      "horas": 7,
+      "casos_jornada": 4,
+      "sonido": "silbato",
+      "intro": "Subes a la torre, te pones la gorra y miras el mar. El viento trae olor a crema solar y a sal.",
+      "casos": [
+        {
+          "texto": "Sopla viento fuerte desde el mar y las olas rompen altas y seguidas. Hay mucha gente en el agua. ¿Qué bandera pones?",
+          "sonido": "silbato",
+          "opciones": [
+            {
+              "t": "La amarilla, para no fastidiar el día",
+              "nota": "regular",
+              "r": "La amarilla pide precaución, pero con ese mar hacía falta prohibir el baño. Tienes dos sustos esa tarde."
+            },
+            {
+              "t": "Ninguna, que la gente ya ve las olas",
+              "nota": "mal",
+              "r": "Sin bandera, nadie sabe a qué atenerse. Un chaval acaba revolcado contra el fondo."
+            },
+            {
+              "t": "La roja, y avisas con el silbato a quien está dentro",
+              "nota": "bien",
+              "r": "Algunos protestan, pero todos salen. Ese día no hay ni un rescate."
+            }
+          ]
+        },
+        {
+          "texto": "Ves a un bañista que nada con fuerza hacia la orilla pero no avanza: le está arrastrando una corriente mar adentro. ¿Qué haces?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "Avisas a tu compañero y entras con el tubo de rescate, indicándole que nade en paralelo a la orilla",
+              "nota": "bien",
+              "r": "Sale de la corriente nadando de lado y llegas a él enseguida. Lo sacas agotado pero bien."
+            },
+            {
+              "t": "Le gritas desde la orilla que nade más fuerte",
+              "nota": "regular",
+              "r": "Nadar contra la corriente agota. Al final tienes que entrar igual, y más tarde."
+            },
+            {
+              "t": "Te lanzas sin material ni avisar a nadie",
+              "nota": "mal",
+              "r": "Llegas sin nada a que agarrarse y te arrastra a ti también. Por suerte, otro socorrista os ve."
+            }
+          ]
+        },
+        {
+          "texto": "Una niña llora porque le ha picado una medusa en la pierna. Su abuelo quiere echarle agua de la botella. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le frotas la pierna con arena para quitar el escozor",
+              "nota": "mal",
+              "r": "Frotar revienta las células que pican. El dolor se multiplica."
+            },
+            {
+              "t": "Lavas la zona con agua de mar, sin frotar, y aplicas frío envuelto en una bolsa",
+              "nota": "bien",
+              "r": "Le escuece menos en pocos minutos. El abuelo aprende que el agua dulce empeora la picadura."
+            },
+            {
+              "t": "Dejas que le eche el agua de la botella",
+              "nota": "regular",
+              "r": "El agua dulce activa los restos de la medusa. Le duele más, aunque al final se calma."
+            }
+          ]
+        },
+        {
+          "texto": "Una madre llega corriendo: ha perdido a su hijo de cinco años en la playa. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Sales a buscarlo tú corriendo por la arena",
+              "nota": "regular",
+              "r": "Lo buscas a ciegas sin saber cómo es. Y la torre queda sin vigilancia."
+            },
+            {
+              "t": "Le pides una descripción, avisas por megafonía y a tus compañeros, y que ella se quede en un punto fijo",
+              "nota": "bien",
+              "r": "En diez minutos un vendedor lo trae de la mano. Estaba mirando cangrejos en las rocas."
+            },
+            {
+              "t": "Le dices que seguro que aparece solo",
+              "nota": "mal",
+              "r": "Pasa una hora de angustia. Los niños perdidos se buscan desde el primer minuto."
+            }
+          ]
+        },
+        {
+          "texto": "Un señor mayor está tumbado al sol, muy rojo, con la piel caliente y seca, y habla raro. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo llevas a la sombra, le refrescas con agua y paños y pides una ambulancia",
+              "nota": "bien",
+              "r": "Era un golpe de calor. Llega al hospital ya más despejado."
+            },
+            {
+              "t": "Le das una cerveza bien fría",
+              "nota": "mal",
+              "r": "El alcohol deshidrata todavía más. Empeora."
+            },
+            {
+              "t": "Le dices que se dé un baño para refrescarse",
+              "nota": "regular",
+              "r": "Meterlo en el agua así es arriesgado: podría marearse dentro. Mejor sombra y frío poco a poco."
+            }
+          ]
+        },
+        {
+          "texto": "Con bandera roja, un chico se mete en el agua riéndose y te dice que él nada muy bien. ¿Qué haces?",
+          "sonido": "silbato",
+          "opciones": [
+            {
+              "t": "Lo dejas, que ya es mayor",
+              "nota": "regular",
+              "r": "A los cinco minutos tienes que sacarlo. Su chulería te pone en peligro a ti también."
+            },
+            {
+              "t": "Le insultas desde la torre",
+              "nota": "mal",
+              "r": "Se pica y se mete más adentro. Has empeorado la situación."
+            },
+            {
+              "t": "Silbas, le haces salir y le explicas con calma por qué está la roja",
+              "nota": "bien",
+              "r": "Sale refunfuñando. Al ver cómo rompen las olas desde la orilla, se le quitan las ganas."
+            }
+          ]
+        },
+        {
+          "texto": "Sacáis del agua a una mujer inconsciente. No respira. ¿Qué haces?",
+          "sonido": "latido",
+          "opciones": [
+            {
+              "t": "La pones boca abajo para que suelte el agua",
+              "nota": "mal",
+              "r": "Se pierde un tiempo valiosísimo. Lo primero es que le llegue oxígeno."
+            },
+            {
+              "t": "Corres a buscar a un médico entre los bañistas",
+              "nota": "regular",
+              "r": "Uno aparece, pero has perdido un minuto sin hacer nada. La reanimación empieza ya."
+            },
+            {
+              "t": "Pides a alguien que llame a emergencias y empiezas la reanimación con insuflaciones y compresiones",
+              "nota": "bien",
+              "r": "Al tercer ciclo tose y echa agua. Llega la ambulancia y se la lleva respirando sola."
+            }
+          ]
+        },
+        {
+          "texto": "Una moto de agua pasa a toda velocidad junto a la zona de bañistas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "La haces salir con silbato y señales, y avisas a la patrulla marítima con la descripción",
+              "nota": "bien",
+              "r": "La patrulla la para en el puerto. La zona de baño vuelve a ser segura."
+            },
+            {
+              "t": "Le gritas, aunque no te oye",
+              "nota": "regular",
+              "r": "El ruido del motor lo tapa todo. Hace falta avisar a quien pueda pararla."
+            },
+            {
+              "t": "Sales nadando a por ella",
+              "nota": "mal",
+              "r": "Una persona en el agua junto a una moto rápida es justo lo que no hay que hacer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cocinero",
+      "nombre": "cocinero",
+      "nombre_f": "cocinera",
+      "lugares": [
+        "restaurante",
+        "pb_restaurante"
+      ],
+      "tipos": [],
+      "paga": 35,
+      "horas": 6,
+      "casos_jornada": 4,
+      "sonido": "cocina_freir",
+      "intro": "Te atas el delantal, encendéis los fogones y el jefe de sala grita la primera comanda.",
+      "casos": [
+        {
+          "texto": "Entra una comanda: mesa cuatro, arroz caldoso, cliente con alergia grave al marisco. El arroz de hoy lleva caldo de gambas. ¿Qué haces?",
+          "sonido": "cocina_freir",
+          "opciones": [
+            {
+              "t": "Le quitas las gambas que se ven y lo sirves",
+              "nota": "regular",
+              "r": "El caldo lleva marisco igual. El cliente lo nota a tiempo y lo devuelve, menos mal."
+            },
+            {
+              "t": "Avisas a sala, preparas otro plato aparte con utensilios limpios y lo marcas",
+              "nota": "bien",
+              "r": "El cliente come tranquilo un arroz de verduras. Te deja una nota de agradecimiento."
+            },
+            {
+              "t": "Lo sirves tal cual, que un poco de caldo no hace nada",
+              "nota": "mal",
+              "r": "Una alergia grave no entiende de poco. Ambulancia en la puerta del restaurante."
+            }
+          ]
+        },
+        {
+          "texto": "Son las dos y media y se acumulan doce comandas en el pasa. Todo el mundo grita. ¿Qué haces?",
+          "sonido": "timbre",
+          "opciones": [
+            {
+              "t": "Ordenas por mesas y tiempos de cocción, y repartes tareas en voz alta",
+              "nota": "bien",
+              "r": "La cocina coge ritmo. Cada mesa recibe sus platos a la vez y calientes."
+            },
+            {
+              "t": "Haces los platos que más te gustan primero",
+              "nota": "mal",
+              "r": "La mesa uno espera cuarenta minutos y se va sin pagar."
+            },
+            {
+              "t": "Sacas los platos según van saliendo, sin orden",
+              "nota": "regular",
+              "r": "Unos comen mientras sus compañeros miran. Sale todo, pero mal."
+            }
+          ]
+        },
+        {
+          "texto": "Acabas de cortar pollo crudo y tienes que picar la lechuga de la ensalada. Solo tienes una tabla a mano. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Picas la lechuga en la misma tabla, tal cual",
+              "nota": "mal",
+              "r": "La ensalada no se cocina. Mañana hay tres clientes con gastroenteritis."
+            },
+            {
+              "t": "Le pasas un trapo a la tabla y adelante",
+              "nota": "regular",
+              "r": "Un trapo no basta para quitar las bacterias del pollo crudo."
+            },
+            {
+              "t": "Usas otra tabla limpia, que la carne cruda y la verdura van siempre por separado",
+              "nota": "bien",
+              "r": "Un momento más y cero riesgos. Por algo hay tablas de colores."
+            }
+          ]
+        },
+        {
+          "texto": "Un camarero vuelve con un plato: el cliente dice que la carne le ha llegado fría. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo calientas en el microondas y lo vuelves a mandar",
+              "nota": "regular",
+              "r": "Llega caliente, pero la carne está como suela de zapato."
+            },
+            {
+              "t": "Preparas uno nuevo y revisas por qué se enfrió en el pase",
+              "nota": "bien",
+              "r": "Llega perfecto. Descubres que la lámpara de calor estaba fundida y la cambiáis."
+            },
+            {
+              "t": "Le dices al camarero que el cliente es un quejica",
+              "nota": "mal",
+              "r": "Puede que lo sea, pero estaba frío de verdad. Ese cliente no vuelve."
+            }
+          ]
+        },
+        {
+          "texto": "Al abrir la cámara frigorífica notas que no enfría: el termómetro marca bastante más de lo normal. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Mueves lo delicado a otra nevera, apuntas la temperatura y avisas para repararla",
+              "nota": "bien",
+              "r": "Salváis casi todo. Lo que llevaba horas caliente se tira sin dudar."
+            },
+            {
+              "t": "Cierras la puerta y sigues, ya enfriará",
+              "nota": "mal",
+              "r": "La carne se estropea y nadie lo sabe hasta que alguien se pone malo."
+            },
+            {
+              "t": "Lo dejas todo ahí y avisas al jefe",
+              "nota": "regular",
+              "r": "Avisar está bien, pero mientras tanto la comida sigue calentándose. Había que moverla."
+            }
+          ]
+        },
+        {
+          "texto": "Te haces un corte en el dedo pelando patatas. Sangra un poco. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Lo chupas y sigues pelando",
+              "nota": "mal",
+              "r": "Sangre en las patatas y una herida abierta en una cocina. Doble error."
+            },
+            {
+              "t": "Te pones una tirita y sigues",
+              "nota": "regular",
+              "r": "Bien, pero una tirita sola se puede caer en la comida. Falta un guante encima."
+            },
+            {
+              "t": "Lavas la herida, te pones una tirita de color visible y un guante encima",
+              "nota": "bien",
+              "r": "Si se cae, se ve. Sigues cocinando con seguridad."
+            }
+          ]
+        },
+        {
+          "texto": "Encuentras en la despensa unos yogures para el postre que caducaron hace dos días. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Los tiras y anotas que hay que revisar las fechas al recibir el pedido",
+              "nota": "bien",
+              "r": "Nadie se arriesga. Desde entonces, lo viejo se pone delante y lo nuevo detrás."
+            },
+            {
+              "t": "Los hueles y, si están bien, los usas",
+              "nota": "regular",
+              "r": "Puede que estén bien, pero en un restaurante no se juega con eso."
+            },
+            {
+              "t": "Los usas, que son solo dos días",
+              "nota": "mal",
+              "r": "Si un cliente se pone malo, la culpa es entera de la cocina."
+            }
+          ]
+        },
+        {
+          "texto": "Tu compañero de cocina no para de toser y estornudar mientras emplata. Dice que está bien. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das una mascarilla y sigue emplatando",
+              "nota": "regular",
+              "r": "Algo mejora, pero quien está enfermo no debería tocar la comida."
+            },
+            {
+              "t": "No le dices nada, que bastante tiene",
+              "nota": "mal",
+              "r": "Estornuda sobre un plato y el cliente lo ve desde la barra."
+            },
+            {
+              "t": "Hablas con el jefe para que se vaya a casa o haga tareas lejos de la comida",
+              "nota": "bien",
+              "r": "Se va a descansar y vuelve a los dos días ya bien. La cocina sigue limpia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dj",
+      "nombre": "DJ",
+      "nombre_f": "DJ",
+      "lugares": [
+        "club_neon",
+        "sl_discoteca"
+      ],
+      "tipos": [],
+      "paga": 40,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "musica_local",
+      "intro": "Te pones los cascos, compruebas la mesa de mezclas y la pista empieza a llenarse. Es tu noche.",
+      "casos": [
+        {
+          "texto": "Pinchas un tema experimental que a ti te encanta y la pista se vacía en un minuto. ¿Qué haces?",
+          "sonido": "musica_local",
+          "opciones": [
+            {
+              "t": "Pones otro aún más raro, que ya aprenderán",
+              "nota": "mal",
+              "r": "La gente se va a la barra y luego a otro local. El dueño te mira mal."
+            },
+            {
+              "t": "Enlazas con un tema conocido del mismo ritmo y vas subiendo poco a poco",
+              "nota": "bien",
+              "r": "La pista se llena otra vez. Leer a la gente es la mitad del oficio."
+            },
+            {
+              "t": "Lo cortas de golpe y pones un éxito",
+              "nota": "regular",
+              "r": "La gente vuelve, pero el corte ha sonado fatal."
+            }
+          ]
+        },
+        {
+          "texto": "Un cliente insiste cada cinco minutos en que pongas una canción lenta que no encaja con el ambiente. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que sí y no la pones nunca",
+              "nota": "regular",
+              "r": "Vuelve cada cinco minutos, cada vez más enfadado."
+            },
+            {
+              "t": "Le dices con amabilidad que la buscarás para el momento tranquilo del final, y lo cumples",
+              "nota": "bien",
+              "r": "A las cuatro suena su canción. Baila con su pareja y te levanta el pulgar."
+            },
+            {
+              "t": "La pones en mitad del pico de la noche",
+              "nota": "mal",
+              "r": "La pista se desinfla de golpe. Uno contento, doscientos aburridos."
+            }
+          ]
+        },
+        {
+          "texto": "El encargado te avisa de que estás por encima del volumen permitido y hay gente con los oídos pitando. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Bajas al límite y ajustas los graves para que siga sonando con fuerza",
+              "nota": "bien",
+              "r": "Suena bien y nadie se queda sordo. Los vecinos no llaman."
+            },
+            {
+              "t": "Lo subes, que la gente ha venido a eso",
+              "nota": "mal",
+              "r": "Multa para el local y oídos dañados para mucha gente."
+            },
+            {
+              "t": "Lo bajas un poco, pero no del todo",
+              "nota": "regular",
+              "r": "Sigues por encima. El encargado vuelve a la media hora."
+            }
+          ]
+        },
+        {
+          "texto": "Se va la luz de golpe en el local. Todo a oscuras y en silencio, y se oyen gritos. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Esperas en la cabina a que vuelva la luz",
+              "nota": "regular",
+              "r": "No pasa nada grave, pero perdiste un momento clave para calmar a la gente."
+            },
+            {
+              "t": "Gritas que es una broma y que sigáis bailando",
+              "nota": "mal",
+              "r": "La gente se empuja en la oscuridad. Alguien se cae."
+            },
+            {
+              "t": "Con el micro de baterías pides calma y que la gente se quede quieta hasta que se encienda la luz de emergencia",
+              "nota": "bien",
+              "r": "La gente se calma. Seguridad abre las salidas y en diez minutos vuelve todo."
+            }
+          ]
+        },
+        {
+          "texto": "Empieza una pelea en medio de la pista. Dos chicos se empujan y la gente hace corro. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Avisas a seguridad por la radio y bajas la música para que se oiga a los vigilantes",
+              "nota": "bien",
+              "r": "Seguridad separa a los dos en un minuto. La fiesta sigue sin más."
+            },
+            {
+              "t": "Bajas de la cabina a separarlos",
+              "nota": "mal",
+              "r": "Te llevas un golpe y la cabina se queda sola."
+            },
+            {
+              "t": "Subes la música para que no se note",
+              "nota": "regular",
+              "r": "La pelea sigue y se calienta más. La música no apaga los conflictos."
+            }
+          ]
+        },
+        {
+          "texto": "Ves que una chica se desmaya cerca del altavoz. Sus amigos no saben qué hacer. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues pinchando, ya se encargarán sus amigos",
+              "nota": "mal",
+              "r": "Tardan en reaccionar y nadie avisa a seguridad. Mal."
+            },
+            {
+              "t": "Paras la música del todo y lo anuncias por el micro",
+              "nota": "regular",
+              "r": "Sirve para que llegue ayuda, pero el corte total desconcierta a todos."
+            },
+            {
+              "t": "Avisas a seguridad, bajas el volumen y pides que enciendan la luz en esa zona",
+              "nota": "bien",
+              "r": "La atienden enseguida. Era un bajón de tensión y se recupera fuera."
+            }
+          ]
+        },
+        {
+          "texto": "Tienes que pasar de un tema muy lento a uno muy rápido. ¿Cómo lo haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Los pegas sin más, a ver qué pasa",
+              "nota": "regular",
+              "r": "Se nota el salto. La gente se queda descolocada unos segundos."
+            },
+            {
+              "t": "Metes un tema puente de ritmo intermedio y vas subiendo",
+              "nota": "bien",
+              "r": "Nadie nota el cambio. La pista sigue unida."
+            },
+            {
+              "t": "Aceleras el lento al máximo hasta que encaje",
+              "nota": "mal",
+              "r": "Suena como un disco de ardillas. Risas, pero no de las buenas."
+            }
+          ]
+        },
+        {
+          "texto": "Son las seis y el local cierra. Te queda la última canción. ¿Qué haces?",
+          "sonido": "aplausos",
+          "opciones": [
+            {
+              "t": "Pones un tema conocido y emotivo, y das las gracias por el micro",
+              "nota": "bien",
+              "r": "Todo el mundo canta a coro. La gente se va con buen sabor de boca."
+            },
+            {
+              "t": "Apagas la música de golpe y enciendes las luces",
+              "nota": "regular",
+              "r": "Se cumple la hora, pero la noche acaba con un jarro de agua fría."
+            },
+            {
+              "t": "Alargas otra hora porque estás a gusto",
+              "nota": "mal",
+              "r": "El local se pasa del horario y le cae una multa. El dueño no te vuelve a llamar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cartero",
+      "nombre": "cartero",
+      "nombre_f": "cartera",
+      "lugares": [
+        "ayuntamiento"
+      ],
+      "tipos": [],
+      "paga": 25,
+      "horas": 5,
+      "casos_jornada": 4,
+      "sonido": "timbre",
+      "intro": "Recoges la saca en la oficina del ayuntamiento, ordenas las cartas por calles y sales a la ruta.",
+      "casos": [
+        {
+          "texto": "Llevas una carta certificada para el tercero de un bloque de El Centro. Llamas y no abre nadie. El vecino de enfrente se ofrece a firmar. ¿Qué haces?",
+          "sonido": "timbre",
+          "opciones": [
+            {
+              "t": "Dejas que firme el vecino",
+              "nota": "mal",
+              "r": "La carta era una citación importante y el vecino la perdió. El certificado lo tiene que firmar el destinatario o quien tenga permiso."
+            },
+            {
+              "t": "Dejas un aviso en el buzón para que la recoja en la oficina",
+              "nota": "bien",
+              "r": "Al día siguiente la recoge en persona y con su documento. Todo en regla."
+            },
+            {
+              "t": "Vuelves a intentarlo dentro de una hora",
+              "nota": "regular",
+              "r": "No está, y has perdido tiempo de ruta. El aviso era lo indicado."
+            }
+          ]
+        },
+        {
+          "texto": "Una carta va a la calle del Faro número noventa, pero esa calle termina en el cuarenta. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "La dejas en el último buzón, el cuarenta",
+              "nota": "regular",
+              "r": "Se la quedan unos desconocidos. Una carta mal dejada es peor que una devuelta."
+            },
+            {
+              "t": "La tiras, nadie la echará de menos",
+              "nota": "mal",
+              "r": "Tirar correo es lo peor que puede hacer un cartero. Alguien la estaba esperando."
+            },
+            {
+              "t": "Preguntas a algún vecino y, si nadie sabe, la devuelves con la nota de dirección incorrecta",
+              "nota": "bien",
+              "r": "Un vecino te dice que el remitente se confundió de pueblo: es en Villaseca. La reenvías y llega."
+            }
+          ]
+        },
+        {
+          "texto": "Al abrir la verja de una casa de San Lucero, sale un perro grande ladrando hacia ti. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te quedas sin moverte ni mirarle a los ojos, pones la saca delante y retrocedes despacio",
+              "nota": "bien",
+              "r": "El perro olfatea y se calma. Dejas la carta en el buzón de fuera y avisas al dueño de que lo ate."
+            },
+            {
+              "t": "Echas a correr",
+              "nota": "mal",
+              "r": "Correr despierta su instinto de perseguir. Te deja el pantalón hecho jirones."
+            },
+            {
+              "t": "Le gritas para asustarlo",
+              "nota": "regular",
+              "r": "Se para, pero sigue ladrando y tensando. Podía haber salido mal."
+            }
+          ]
+        },
+        {
+          "texto": "Una vecina te pide que le dejes a ella el paquete de su vecino, que está trabajando. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Se lo das, que parece de confianza",
+              "nota": "regular",
+              "r": "Esta vez no pasa nada, pero sin autorización no deberías."
+            },
+            {
+              "t": "Le preguntas si tiene su autorización; si no, dejas aviso al destinatario",
+              "nota": "bien",
+              "r": "No la tiene. Dejas aviso, y el vecino te agradece que no fuera a parar a cualquiera."
+            },
+            {
+              "t": "Le das el paquete y además el del primero, que tampoco estaba",
+              "nota": "mal",
+              "r": "El del primero se pierde. Te toca dar explicaciones a dos personas."
+            }
+          ]
+        },
+        {
+          "texto": "Empieza a llover fuerte en mitad del reparto y la saca no cierra bien. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues como si nada, el papel aguanta",
+              "nota": "mal",
+              "r": "Media docena de cartas llegan como pañuelos mojados."
+            },
+            {
+              "t": "Te refugias en un portal, cubres la saca con su funda de plástico y continúas",
+              "nota": "bien",
+              "r": "Las cartas llegan secas. Por algo esa funda va siempre en el fondo de la saca."
+            },
+            {
+              "t": "Te vuelves a la oficina a esperar que escampe",
+              "nota": "regular",
+              "r": "Las cartas se salvan, pero media ruta se queda sin reparto hoy."
+            }
+          ]
+        },
+        {
+          "texto": "El buzón de un señor mayor de Monteferro está a rebosar. Lleva cinco días sin recoger nada. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues metiendo cartas como puedes",
+              "nota": "regular",
+              "r": "Las cartas se caen al suelo. Y el señor sigue sin dar señales."
+            },
+            {
+              "t": "Llamas a su puerta y, si no contesta, avisas a los vecinos o a la policía local",
+              "nota": "bien",
+              "r": "Lo encuentran en casa tras una caída, sin poder levantarse. Tu atención le ha ayudado mucho."
+            },
+            {
+              "t": "Te llevas las cartas de vuelta, que ya no caben",
+              "nota": "mal",
+              "r": "Las cartas no son el problema. Algo le pasaba al señor."
+            }
+          ]
+        },
+        {
+          "texto": "Vas con retraso y te quedan cuarenta cartas. Es hora de comer. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Echas las que quedan en un contenedor de papel",
+              "nota": "mal",
+              "r": "Te descubren. Pierdes el trabajo y es un delito."
+            },
+            {
+              "t": "Metes varias en el buzón que te pilla más a mano",
+              "nota": "regular",
+              "r": "Los vecinos se pasan la tarde llamando a puertas para repartir lo que tú no hiciste."
+            },
+            {
+              "t": "Avisas a la oficina del retraso y terminas la ruta bien, aunque comas más tarde",
+              "nota": "bien",
+              "r": "Se te hace largo, pero todo llega donde debe. En la oficina lo tienen en cuenta."
+            }
+          ]
+        },
+        {
+          "texto": "Un hombre te pide que le abras el buzón de su exnovia para ver si le ha llegado una carta suya. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices que no, que el correo de cada persona es privado",
+              "nota": "bien",
+              "r": "Insiste un poco y se va. El correo de cada uno es inviolable."
+            },
+            {
+              "t": "Le dices que tú no tienes la llave y te vas",
+              "nota": "regular",
+              "r": "Es verdad, pero no le has dejado claro que tampoco lo harías. Volverá a intentarlo."
+            },
+            {
+              "t": "Le dejas mirar por la ranura",
+              "nota": "mal",
+              "r": "Fisgonear correo ajeno es delito, y tú se lo has facilitado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guia",
+      "nombre": "guía",
+      "nombre_f": "guía",
+      "lugares": [
+        "plaza_mayor",
+        "museo",
+        "faro",
+        "sl_museo",
+        "cb_faro"
+      ],
+      "tipos": [],
+      "paga": 30,
+      "horas": 4,
+      "casos_jornada": 4,
+      "sonido": "murmullo",
+      "intro": "Levantas el paraguas de colores para que el grupo te encuentre. Hoy llevas a veinte turistas con ganas de saberlo todo.",
+      "casos": [
+        {
+          "texto": "Al llegar al faro cuentas al grupo y te faltan dos personas. ¿Qué haces?",
+          "sonido": "murmullo",
+          "opciones": [
+            {
+              "t": "Sigues la visita, ya aparecerán",
+              "nota": "mal",
+              "r": "Aparecen una hora después, enfadados y quemados por el sol. Se quejan con razón."
+            },
+            {
+              "t": "Dejas al grupo en un sitio seguro con alguien a cargo, llamas a los que faltan y desandas el camino",
+              "nota": "bien",
+              "r": "Se habían parado a comprar helados. Los encuentras en cinco minutos y repasas el punto de encuentro con todos."
+            },
+            {
+              "t": "Te vas a buscarlos y dejas al grupo solo",
+              "nota": "regular",
+              "r": "Los encuentras, pero al volver se te han dispersado otros tres."
+            }
+          ]
+        },
+        {
+          "texto": "Un turista pregunta en qué año se construyó la iglesia de la Plaza Mayor. No lo recuerdas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le das un siglo aproximado y cambias de tema",
+              "nota": "regular",
+              "r": "No mientes del todo, pero queda flojo. Al turista le interesaba de verdad."
+            },
+            {
+              "t": "Te inventas un año con mucha seguridad",
+              "nota": "mal",
+              "r": "Lo busca en el móvil y te pilla. Ya no se cree nada de lo que cuentas."
+            },
+            {
+              "t": "Le dices que no lo recuerdas, lo consultas y se lo dices en la siguiente parada",
+              "nota": "bien",
+              "r": "Se lo das con una anécdota de la obra de regalo. Encantado."
+            }
+          ]
+        },
+        {
+          "texto": "Una señora mayor del grupo no puede subir los ciento veinte escalones del faro. Se siente fatal. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le ofreces la sala de abajo, con las maquetas, y bajas luego a contarle lo que se ve desde arriba",
+              "nota": "bien",
+              "r": "Disfruta de las maquetas y de tu relato. Dice que ha sido la mejor parte."
+            },
+            {
+              "t": "Le dices que haga un esfuerzo, que no son tantos",
+              "nota": "mal",
+              "r": "Se marea en el escalón cuarenta. Ha sido un mal trago para todos."
+            },
+            {
+              "t": "Le dices que espere fuera hasta que bajéis",
+              "nota": "regular",
+              "r": "Se queda sola en un banco media hora. Podía haber vivido la visita de otra manera."
+            }
+          ]
+        },
+        {
+          "texto": "El grupo bosteza en el museo. Llevas un rato largo hablando de fechas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Aceleras y te saltas salas",
+              "nota": "regular",
+              "r": "Acabas antes, pero sin contar lo mejor."
+            },
+            {
+              "t": "Cuentas una anécdota: el día que un pulpo se coló en la sala de los barcos durante una inundación",
+              "nota": "bien",
+              "r": "Risas, preguntas, y de repente todos quieren saber más. Las historias enganchan más que las fechas."
+            },
+            {
+              "t": "Les regañas por no prestar atención",
+              "nota": "mal",
+              "r": "Más bostezos, ahora con mala cara. Se escapan a la tienda del museo."
+            }
+          ]
+        },
+        {
+          "texto": "Empieza a llover en mitad de la visita por el Barrio Viejo. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues como si nada, la lluvia es parte del encanto",
+              "nota": "mal",
+              "r": "El grupo acaba empapado y de mal humor."
+            },
+            {
+              "t": "Das la visita por terminada",
+              "nota": "regular",
+              "r": "La gente se siente estafada. Había otras opciones."
+            },
+            {
+              "t": "Cambias el orden y os metes en el mercado cubierto, que también tiene historia",
+              "nota": "bien",
+              "r": "El mercado gusta mucho. Cuando escampa, seguís por las calles."
+            }
+          ]
+        },
+        {
+          "texto": "En el museo, un turista alarga la mano para tocar una vela antigua de barco expuesta. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le pides con amabilidad que no la toque y le explicas que la grasa de las manos estropea las telas",
+              "nota": "bien",
+              "r": "La retira enseguida y te pregunta más cosas de la vela. Lo ha entendido."
+            },
+            {
+              "t": "Le gritas delante de todos",
+              "nota": "mal",
+              "r": "La aparta, pero el ambiente se enfría y él ya no abre la boca en toda la visita."
+            },
+            {
+              "t": "Miras hacia otro lado",
+              "nota": "regular",
+              "r": "Otros le imitan. El vigilante llama la atención a todo el grupo."
+            }
+          ]
+        },
+        {
+          "texto": "En tu grupo viene una persona ciega. ¿Cómo haces la visita?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le ofreces el folleto en letra grande",
+              "nota": "regular",
+              "r": "No le sirve de nada. Buena intención, pero no has preguntado qué necesita."
+            },
+            {
+              "t": "Le preguntas qué le viene bien, describes en voz alta lo que se ve y le ofreces las réplicas que se pueden tocar",
+              "nota": "bien",
+              "r": "Toca la maqueta del puerto y la entiende mejor que nadie. Además, tus descripciones encantan a todo el grupo."
+            },
+            {
+              "t": "La llevas del brazo sin preguntar y vas más deprisa",
+              "nota": "mal",
+              "r": "Se siente arrastrada. Nadie le preguntó cómo prefería ir."
+            }
+          ]
+        },
+        {
+          "texto": "Junto al faro de Cala Brava, una niña te pregunta si es verdad que el farero fantasma enciende la luz las noches de tormenta. ¿Qué respondes?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "Le dices que sí, que lo has visto tú",
+              "nota": "mal",
+              "r": "La niña no duerme en tres noches. Sus padres te escriben una queja."
+            },
+            {
+              "t": "Le cuentas que es una leyenda del pueblo, de dónde viene, y lo que sí se sabe del faro",
+              "nota": "bien",
+              "r": "Le encanta la leyenda y aprende la diferencia entre historia y cuento. Hasta los padres toman nota."
+            },
+            {
+              "t": "Le dices que esas cosas no existen y sigues",
+              "nota": "regular",
+              "r": "Es verdad, pero has perdido la ocasión de contar una buena historia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guardacostas",
+      "nombre": "guardacostas",
+      "nombre_f": "guardacostas",
+      "lugares": [
+        "emb_puerto",
+        "mar_puerto"
+      ],
+      "tipos": [],
+      "requisito_habilidad": "resistencia",
+      "requisito_nivel": 3,
+      "paga": 60,
+      "horas": 8,
+      "casos_jornada": 4,
+      "sonido": "radio_cambio",
+      "intro": "Revisas la lancha, el combustible y los chalecos. La radio crepita: empieza tu guardia en el mar.",
+      "casos": [
+        {
+          "texto": "Un velero con el motor averiado deriva hacia las rocas de la bocana. A bordo hay una familia. ¿Qué haces?",
+          "sonido": "sirena_barco",
+          "opciones": [
+            {
+              "t": "Te acercas por el lado del mar, compruebas que lleven chalecos y les pasas un cabo para remolcarlos",
+              "nota": "bien",
+              "r": "Los sacas de la zona de rocas y los llevas al puerto. Los niños quieren ser guardacostas de mayores."
+            },
+            {
+              "t": "Les dices por radio que echen el ancla y esperen",
+              "nota": "regular",
+              "r": "El ancla agarra a duras penas. Al final tienes que remolcarlos igual, con más riesgo."
+            },
+            {
+              "t": "Te acercas por el lado de las rocas, que es más corto",
+              "nota": "mal",
+              "r": "Casi encallas tú también. Nunca te pongas entre un barco a la deriva y las rocas."
+            }
+          ]
+        },
+        {
+          "texto": "Encuentras un pesquero faenando dentro de la reserva marina con redes de malla muy pequeña. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Les dejas ir, que la pesca está muy mal",
+              "nota": "mal",
+              "r": "La reserva existe para que haya peces mañana. Mañana vuelven, y con más barcos."
+            },
+            {
+              "t": "Les avisas de que no pueden estar ahí y les dejas marchar",
+              "nota": "regular",
+              "r": "Se van, pero sin consecuencias, la semana que viene estarán otra vez."
+            },
+            {
+              "t": "Los inspeccionas, levantas acta, retienes las redes y devuelves al mar los peces vivos",
+              "nota": "bien",
+              "r": "El patrón protesta, pero firma. La reserva sigue siendo reserva."
+            }
+          ]
+        },
+        {
+          "texto": "De madrugada ves una lancha rápida sin luces que se acerca a una cala apartada. Podría ser contrabando. ¿Qué haces?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "La sigues de lejos sin avisar a nadie",
+              "nota": "regular",
+              "r": "La pierdes en la oscuridad. Sin apoyo, poco podías hacer."
+            },
+            {
+              "t": "Comunicas la posición, pides apoyo y la vigilas desde distancia segura",
+              "nota": "bien",
+              "r": "Llegan dos patrulleras y la interceptan en la cala con toda la carga."
+            },
+            {
+              "t": "Vas a abordarla sin apoyo a toda velocidad",
+              "nota": "mal",
+              "r": "Te embisten y huyen. Por suerte, solo hay daños en la lancha."
+            }
+          ]
+        },
+        {
+          "texto": "Se anuncia un temporal fuerte para la tarde. Unos pescadores quieren salir igualmente porque necesitan el dinero. ¿Qué haces?",
+          "sonido": "radio_cambio",
+          "opciones": [
+            {
+              "t": "Les explicas el parte con datos y les recuerdas que el puerto está cerrado a la salida",
+              "nota": "bien",
+              "r": "Refunfuñan, pero se quedan. Por la tarde, las olas pasan por encima del espigón."
+            },
+            {
+              "t": "Les dices que hagan lo que quieran",
+              "nota": "mal",
+              "r": "Uno sale. Toca rescatarlo en mitad del temporal, poniendo en riesgo a tu tripulación."
+            },
+            {
+              "t": "Les dices que salgan pero que vuelvan pronto",
+              "nota": "regular",
+              "r": "Vuelven a tiempo, de milagro. No era un día para salir."
+            }
+          ]
+        },
+        {
+          "texto": "Un marinero cae al agua desde un mercante. Lo ves desaparecer entre las olas. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te tiras al agua a por él sin pensarlo",
+              "nota": "mal",
+              "r": "Ahora hay dos personas en el agua y nadie al timón."
+            },
+            {
+              "t": "Señalas dónde cayó sin quitarle ojo, lanzas un aro salvavidas y maniobras para recogerlo",
+              "nota": "bien",
+              "r": "El aro cae cerca. Lo subes a bordo tiritando pero consciente."
+            },
+            {
+              "t": "Avisas por radio y luego buscas dónde cayó",
+              "nota": "regular",
+              "r": "Al soltar la vista, cuesta mucho volver a verlo. Lo encuentras, pero tarde."
+            }
+          ]
+        },
+        {
+          "texto": "Ves una mancha brillante de gasóleo que sale de un barco amarrado en el puerto. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le dices al dueño que lo arregle cuando pueda",
+              "nota": "regular",
+              "r": "La mancha sigue creciendo mientras tanto."
+            },
+            {
+              "t": "Lo echas al mar con la manguera para que se disuelva",
+              "nota": "mal",
+              "r": "El gasóleo no se disuelve, se extiende. Lo has empeorado."
+            },
+            {
+              "t": "Avisas a capitanía, se coloca una barrera flotante y se localiza la fuga",
+              "nota": "bien",
+              "r": "La mancha queda contenida. El dueño paga la limpieza y la reparación."
+            }
+          ]
+        },
+        {
+          "texto": "Rescatas a un bañista que ha pasado una hora en el agua fría. Tiembla, habla lento y tiene los labios morados. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Le quitas la ropa mojada, lo abrigas con mantas y lo calientas poco a poco",
+              "nota": "bien",
+              "r": "Recupera el color durante el trayecto. En el hospital dicen que lo hiciste muy bien."
+            },
+            {
+              "t": "Le das un trago de licor para que entre en calor",
+              "nota": "mal",
+              "r": "El alcohol da sensación de calor, pero hace perder más. Empeora."
+            },
+            {
+              "t": "Le frotas los brazos y las piernas con fuerza",
+              "nota": "regular",
+              "r": "Frotar a alguien con hipotermia no ayuda y puede ser peligroso. Mejor mantas y calor suave."
+            }
+          ]
+        },
+        {
+          "texto": "Por radio llega una llamada de socorro con muchas interferencias. Se oye: “nos hundimos” y poco más. ¿Qué haces?",
+          "sonido": "radio_cambio",
+          "opciones": [
+            {
+              "t": "Sales a buscarlos por la zona de pesca habitual",
+              "nota": "regular",
+              "r": "Buscas a ciegas. Puede que estén justo al otro lado."
+            },
+            {
+              "t": "Pides con calma posición, número de personas y si llevan chalecos, y lo repites hasta entenderlo",
+              "nota": "bien",
+              "r": "A la tercera te dan la posición. Llegas en veinte minutos. Todos a salvo."
+            },
+            {
+              "t": "Esperas a que vuelvan a llamar con mejor señal",
+              "nota": "mal",
+              "r": "Puede que no tengan otra ocasión. Cada minuto cuenta."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soldado",
+      "nombre": "soldado",
+      "nombre_f": "soldado",
+      "lugares": [
+        "vs_cuartel"
+      ],
+      "tipos": [],
+      "requisito_habilidad": "resistencia",
+      "requisito_nivel": 3,
+      "paga": 50,
+      "horas": 8,
+      "casos_jornada": 4,
+      "sonido": "marcha",
+      "intro": "Toque de diana en el cuartel de Villaseca. Formas con tu sección y el sargento pasa lista.",
+      "casos": [
+        {
+          "texto": "En mitad de una marcha larga, el compañero de al lado cojea: tiene los pies llenos de ampollas y no quiere decir nada. ¿Qué haces?",
+          "sonido": "marcha",
+          "opciones": [
+            {
+              "t": "Avisas al mando para que le curen en la próxima parada",
+              "nota": "bien",
+              "r": "Le curan los pies y termina la marcha. Callar el dolor solo lo habría empeorado."
+            },
+            {
+              "t": "Te burlas de él para que espabile",
+              "nota": "mal",
+              "r": "Acaba con los pies en carne viva y una semana de baja. Y tú, con una sanción."
+            },
+            {
+              "t": "Le llevas la mochila un rato",
+              "nota": "regular",
+              "r": "Es un buen gesto, pero sus pies siguen igual. Hacía falta curarlos."
+            }
+          ]
+        },
+        {
+          "texto": "Haces guardia de madrugada en la puerta del cuartel. Te pesan los párpados. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te sientas un momento en la garita",
+              "nota": "regular",
+              "r": "No pasa nada, pero sentado el sueño gana. Estás a punto de dormirte."
+            },
+            {
+              "t": "Caminas en tu zona, respiras hondo y repasas las consignas en voz baja",
+              "nota": "bien",
+              "r": "Aguantas el turno sin dormirte. Al relevo le pasas el parte sin novedades."
+            },
+            {
+              "t": "Cierras los ojos un minuto, nadie lo verá",
+              "nota": "mal",
+              "r": "El oficial de guardia pasa justo entonces. Sanción y vergüenza."
+            }
+          ]
+        },
+        {
+          "texto": "Llueve sin parar y el río se desborda en Villaseca. Os mandan a evacuar una calle. Una anciana no quiere dejar su casa. ¿Qué haces?",
+          "sonido": "olas_casco",
+          "opciones": [
+            {
+              "t": "La sacas a la fuerza sin explicarle nada",
+              "nota": "mal",
+              "r": "Sale llorando y pataleando. Se puede ayudar sin humillar."
+            },
+            {
+              "t": "Le explicas el peligro con calma, le ayudas a coger sus medicinas y la acompañas",
+              "nota": "bien",
+              "r": "Acepta cuando ve que se lleva lo importante. Esa noche el agua llega al primer piso."
+            },
+            {
+              "t": "La dejas, que es su decisión, y sigues con la calle",
+              "nota": "regular",
+              "r": "Horas después hay que volver a por ella en barca, con mucho más riesgo."
+            }
+          ]
+        },
+        {
+          "texto": "Incendio en los montes de Monteferro. Tu sección abre un cortafuegos. Ves que el viento cambia hacia vosotros. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Sigues cavando más deprisa",
+              "nota": "regular",
+              "r": "Terminas, pero el humo os alcanza. Se sale por poco."
+            },
+            {
+              "t": "Echas a correr monte arriba",
+              "nota": "mal",
+              "r": "Monte arriba es justo hacia donde va el fuego. Te tienen que rescatar."
+            },
+            {
+              "t": "Avisas enseguida al mando y seguís el plan de retirada por la ruta de escape",
+              "nota": "bien",
+              "r": "Os retiráis a tiempo. El fuego pasa por donde estabais diez minutos antes."
+            }
+          ]
+        },
+        {
+          "texto": "Un cabo te da una orden que no entiendes bien: dice “lo del almacén”, pero hay tres almacenes. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Pides que te la aclare antes de hacerla",
+              "nota": "bien",
+              "r": "Era el almacén de material de rescate. Lo haces bien a la primera."
+            },
+            {
+              "t": "Eliges el almacén que te parece más lógico",
+              "nota": "regular",
+              "r": "Te equivocas, y cuando te das cuenta has perdido una hora."
+            },
+            {
+              "t": "No haces nada, que no te ha quedado claro",
+              "nota": "mal",
+              "r": "El cabo vuelve y el almacén sigue sin ordenar. Preguntar era fácil."
+            }
+          ]
+        },
+        {
+          "texto": "Ves que unos veteranos le hacen la vida imposible a un recluta nuevo: le esconden las botas y le humillan. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te unes a las risas para no quedar mal",
+              "nota": "mal",
+              "r": "El acoso no es una tradición, es un abuso. Y ahora tú formas parte."
+            },
+            {
+              "t": "Te pones de su lado y lo comunicas a tus mandos",
+              "nota": "bien",
+              "r": "Se corta en seco. El recluta te lo agradece y la sección es mejor desde ese día."
+            },
+            {
+              "t": "Le ayudas a buscar las botas, pero no dices nada",
+              "nota": "regular",
+              "r": "Él te lo agradece, pero los veteranos siguen. Callar no lo resuelve."
+            }
+          ]
+        },
+        {
+          "texto": "Antes de salir a una emergencia, revisas el equipo. A tu chaleco reflectante le falta una cinta y la linterna parpadea. ¿Qué haces?",
+          "sonido": "",
+          "opciones": [
+            {
+              "t": "Te llevas el chaleco así y la linterna, total, ya verás",
+              "nota": "regular",
+              "r": "La linterna se apaga en el peor momento. Un compañero te presta la suya."
+            },
+            {
+              "t": "Lo comunicas y cambias el material en el almacén antes de salir",
+              "nota": "bien",
+              "r": "Tardas dos minutos y sales con todo en orden. En el barro, se te ve de lejos."
+            },
+            {
+              "t": "Lo dejas todo en la taquilla y sales sin chaleco ni linterna",
+              "nota": "mal",
+              "r": "En plena noche y con lluvia, nadie te ve. Casi te atropella un camión de bomberos."
+            }
+          ]
+        },
+        {
+          "texto": "Repartís mantas y comida en un polideportivo tras la inundación. Un hombre se cuela y quiere llevarse tres raciones. ¿Qué haces?",
+          "sonido": "multitud",
+          "opciones": [
+            {
+              "t": "Le das las tres para evitar follón",
+              "nota": "regular",
+              "r": "Al final de la cola faltan raciones para una familia con niños."
+            },
+            {
+              "t": "Le empujas fuera de la fila",
+              "nota": "mal",
+              "r": "Se arma un lío y la gente se pone nerviosa. Has perdido el control de la fila."
+            },
+            {
+              "t": "Le explicas con respeto que hay una ración por persona y le preguntas si alguien más de su familia la necesita",
+              "nota": "bien",
+              "r": "Resulta que tiene a dos hijos en casa con fiebre. Lo anotáis y se lo llevan unos voluntarios. Orden y justicia."
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
