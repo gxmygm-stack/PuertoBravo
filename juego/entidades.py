@@ -10,7 +10,7 @@ from .estado_votar import EstadoVotar
 from .estado_bano import EstadoBano
 from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
-from .estado_evolucion import (EstadoApagones, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
+from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas)
 from .subsistemas import Estado
 
@@ -48,6 +48,9 @@ class Jugador:
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)
         self.deterioro = EstadoDeterioro()  # el último nivel de deterioro que se te ha dicho (estado_deterioro.py, issue 122)
+        self.salud_vida = EstadoSaludVida()           # enfermedades, seguro médico, muletas y cicatrices (salud.py, issue 141)
+        self.banda_viva = EstadoBandaViva()           # la vida de tu banda: relaciones, avisos, romance y chófer (issue 139)
+        self.banda_negocios = EstadoBandaNegocios()   # los turnos de los tuyos en tus negocios (banda_negocios.py, 1.8.6)
         self.clientela = EstadoClientela()  # clientes, ventas, repartos y avisos de tus negocios (clientela.py, 1.8.6)
         self.negocios_mas = EstadoNegociosMas()  # los negocios nuevos y los botes de las tragaperras (negocios_mas.py, 1.8.6)
         self.ropa = tr("ropa de calle")

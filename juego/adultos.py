@@ -171,7 +171,7 @@ class Adultos:
 
     def mod_punteria(self):
         m = 0.04 if self.j.animo >= 75 else -0.06 if self.j.animo <= 25 else 0.0
-        m += self.mv_mod_punteria()                              # pensamientos, hábitos, manos que tiemblan o sangre fría (mente.py)
+        m += self.mv_mod_punteria() + self.sis.salud.mod_punteria()      # pensamientos, hábitos y estar malo (mente.py, salud.py)
         for e in self.j.efectos:
             m += e.get("punteria", 0.0)
         if self._abstinencia():
@@ -179,7 +179,7 @@ class Adultos:
         return m
 
     def mod_velocidad(self):
-        m = (0.9 if self.j.animo <= 25 else 1.0) * self.vp_factor_velocidad() * self.vs_factor_velocidad()      # y con los años (vida_sigue.py)      # con kilos de más, más lento; en forma, más rápido
+        m = (0.9 if self.j.animo <= 25 else 1.0) * self.vp_factor_velocidad() * self.vs_factor_velocidad() * self.sis.salud.factor_velocidad()      # los años, la forma y estar malo
         for e in self.j.efectos:
             m *= e.get("velocidad", 1.0)
         return m
@@ -218,6 +218,8 @@ class Adultos:
         j.adiccion[ident] = min(100.0, j.adiccion.get(ident, 0.0) + s.get("adiccion", 0))
         j.ultima_dosis[ident] = self.dia
         j.stats["consumos"] = j.stats.get("consumos", 0) + 1
+        if ident == "alcohol":
+            self.sis.salud.al_beber()                            # pasarse con las copas trae resaca (salud.py)
         sonido = {"alcohol": "tomar_copa"}.get(ident, "tomar_" + ident)
         self.son(sonido if sonido in self.mez.sonidos else "comer", cat="interfaz")
         self.decir(tr('Tomas {unidad} de {lower}.').format(unidad=(s['unidad']), lower=(s['nombre'].lower())), True)

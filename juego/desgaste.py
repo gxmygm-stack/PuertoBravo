@@ -167,6 +167,9 @@ class Desgaste(Subsistema):
             return []
 
         def arreglar():
+            if not self.averia_de(l.id):                          # ya arreglado: no se cobra otra vez (foro 1066)
+                p.app.son("menu_borde")
+                return p.app.decir(tr("Ya está arreglado."), True)
             if not p.pagar(AJ.entero("averia_local_precio")):
                 return
             self.j.desgaste.locales.pop(l.id, None)

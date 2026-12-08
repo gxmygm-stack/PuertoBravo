@@ -125,6 +125,40 @@ class EstadoClientela(Estado):
               ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
 
 
+class EstadoBandaNegocios(Estado):
+    """j.banda_negocios (banda_negocios.py, 1.8.6): los turnos de los tuyos en tus negocios y las sisas que esperan."""
+    CAMPOS = (("ultima", "bn_ultima", None),         # el último minuto del juego en que se miraron los turnos
+              ("pillados", "bn_pillados", []),       # [{"id", "n", "local", "euros", "dia"}]: sisas pilladas que esperan tu decisión
+              ("total", "bn_total", 0))              # lo que han dejado los turnos desde siempre
+
+
+class EstadoBandaViva(Estado):
+    """j.banda_viva (banda_viva.py, banda_tareas.py, banda_romance.py y banda_chofer.py, 1.8.6, issue 139): la vida de tu banda."""
+    CAMPOS = (("relaciones", "bv_relaciones", {}),   # {"id1-id2": de -100 a 100}: cómo se llevan dos de los tuyos
+              ("parejas", "bv_parejas", []),         # [[id1, id2]]: los tuyos que son pareja entre ellos
+              ("avisos", "bv_avisos", []),           # lo que espera tu respuesta: [{"tipo", "id", "otro", "texto", "hasta", ...}]
+              ("vigilados", "bv_vigilados", {}),     # {banda: hasta qué día la sigue uno de los tuyos}
+              ("romance", "bv_romance", {}),         # {id: {"afinidad", "pareja": bool, "desde", "citas", "ultima"}}: tú y alguien de tu banda
+              ("llamadas_hoy", "bv_llamadas_hoy", 0),
+              ("momento", "bv_momento", -1),         # el último día en que hicisteis algo juntos
+              ("opiniones", "bv_opiniones", []),     # lo último que han dicho de tus decisiones: [texto]
+              ("chofer", "bv_chofer", {}))           # {"id", "hasta"}: quien conduce por ti hoy
+
+
+class EstadoSaludVida(Estado):
+    """j.salud_vida (salud.py, 1.8.6, issue 141): las enfermedades, el seguro médico, las muletas y las cicatrices."""
+    CAMPOS = (("enferma", "sv_enferma", {}),          # {"id", "hasta", "desde"}: lo que tienes ahora
+              ("receta", "sv_receta", ""),            # la enfermedad para la que el médico te ha recetado algo
+              ("seguro", "sv_seguro", False), ("seguro_dias", "sv_seguro_dias", 0),
+              ("muletas", "sv_muletas", 0),           # hasta qué día vas con muletas
+              ("cicatrices", "sv_cicatrices", []),    # dónde tienes cicatrices
+              ("alergico", "sv_alergico", None),      # si eres alérgico (se decide la primera vez)
+              ("crema", "sv_crema", -1),              # el día en que te diste crema solar
+              ("sol", "sv_sol", 0.0),                 # minutos de sol en la arena
+              ("copas", "sv_copas", 0), ("copas_dia", "sv_copas_dia", -1), ("resaca", "sv_resaca", False),
+              ("pareja_mala", "sv_pareja_mala", 0), ("cuidada", "sv_cuidada", -1))
+
+
 class EstadoNegociosMas(Estado):
     """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}

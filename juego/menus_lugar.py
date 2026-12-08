@@ -274,6 +274,7 @@ def _comprar_comida(p, c, factor=1.0):
             else:
                 p.son("comer", cat="interfaz")
             cafe = cafeina.tomar(p, c)                           # el café, el té o la bebida energética (cafeina.py, 1.8.4)
+            p.sis.salud.al_comer(c, getattr(p, "_local", None))      # lo de un puesto de la calle a veces sienta mal (salud.py)
             p.app.decir(tr('{nombre}. Salud {int}.{hambre}').format(nombre=(c['nombre']), int=(int(j.salud)), hambre=(p.necesidades_txt())) + cafe, True)
     return f
 
@@ -807,7 +808,7 @@ def _salud_intima(p):
 
 
 def _farmacia(p, l):
-    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + armas_en_venta(p, l) + _salud_intima(p))      # y el espray de defensa
+    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + p.sis.salud.opciones_farmacia() + armas_en_venta(p, l) + _salud_intima(p))      # y el espray y lo de cada enfermedad (salud.py)
 
 
 def _agua(p):
@@ -848,13 +849,13 @@ def _hospital(p, l):
         falta = int(j.salud_max - j.salud)
         if falta <= 0:
             p.app.decir(tr("Estás como una rosa. No necesitas nada."), True)
-        elif p.pagar(falta * p.precio("cura_punto", 2)):
+        elif p.pagar(int(falta * p.precio("cura_punto", 2) * p.sis.salud.factor_hospital())):      # con seguro médico, más barato (salud.py)
             j.salud = j.salud_max
             p.son("curar", cat="interfaz")
             p.app.decir(tr("Te curan. Salud al máximo."), True)
-    ops = [Opcion(lambda: tr('Que te curen: {v} euros. Salud actual {int}').format(v=(max(0, int(j.salud_max - j.salud)) * p.precio('cura_punto', 2)), int=(int(j.salud))), curar,
+    ops = [Opcion(lambda: tr('Que te curen: {v} euros. Salud actual {int}').format(v=int(max(0, int(j.salud_max - j.salud)) * p.precio('cura_punto', 2) * p.sis.salud.factor_hospital()), int=(int(j.salud))), curar,
                   ayuda=tr("Te dejan la salud al máximo. Pagas por cada punto que te falta; si no te falta ninguno, no pagas nada.")), _comprar_objeto(p, "botiquin")]
-    ops[1:1] = p.vc_opciones_hospital(Opcion)                    # un hueso roto o una herida de un atropello (vehiculos_calle.py)
+    ops[1:1] = p.vc_opciones_hospital(Opcion) + p.sis.salud.opciones_hospital()      # un hueso roto, el médico de cabecera, el dentista y el seguro
     if p.modo_adulto():
         from . import menus_adultos as ma
         ops.append(Opcion(tr('Desintoxicación: {precio} euros y dos días en la clínica').format(precio=(p.precio('desintoxicacion', 800))), lambda: ma.desintoxicar(p), ayuda=tr("Elimina todas tus dependencias.")))

@@ -263,6 +263,8 @@ def movil(p, aparato="movil", enchufe=None):
                               "Para que te curen, la ambulancia está en Servicios.")),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
+                 *p.sis.banda_negocios.opciones_movil(Opcion),
+                 *p.sis.banda_viva.opciones_movil(Opcion),              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)
                  Opcion(tr("Misiones disponibles"), misiones, ayuda=tr("Las misiones que puedes hacer ahora, con dónde empieza cada una. Intro marca el sitio en el GPS.")),
                  Opcion(tr("Diario: lo que ha pasado y repetir misiones"), diario,
                         ayuda=tr("Un resumen de por dónde vas en la historia y la lista de las misiones que has hecho. Desde ahí puedes repetir cualquiera.")),

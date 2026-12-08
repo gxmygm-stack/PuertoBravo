@@ -204,6 +204,14 @@ POR_DEFECTO = {
     "negocios_mundo": True,        # tus negocios notan el tiempo, la estación y las fiestas (1.8.5, apagones.py)
     "apagones": True,              # los apagones de un barrio, con un temporal o alguna vez sin más (apagones.py)
     "sedes_mapa": "mapa",          # las sedes de tu banda: mapa | antes (1.8.5, foro 1013, sedes_banda.py)
+    "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
+    "banda_viva": True,            # una banda viva: charlas, relaciones, peleas, la sede que se oye, llamadas, opiniones y momentos juntos (1.8.6, issue 139)
+    "llamadas_banda": "todas",     # los tuyos te llaman: todas | pocas | no (banda_viva.py)
+    "banda_tareas_mas": True,      # más tareas para tu banda: robar coches, seguir, cobrar, reclutar, carteles, sacar, venganza, entrenar... (banda_tareas.py)
+    "banda_romance": True,         # romance con alguien de tu banda, con el contenido para adultos (banda_romance.py)
+    "banda_chofer": True,          # que conduzca uno de los tuyos, con órdenes desde el asiento de al lado (banda_chofer.py)
+    "banda_negocios": "cuenta",    # los tuyos llevan tus negocios: cuenta (lo hecho a tu banco) | caja (a la caja de la banda) | no (1.8.6, issue 140)
+    "banda_tope": "sedes",         # el tope de tu banda: sedes (crece con cada sede de más) | fijo | sin (1.8.6, foro 1066, banda_propia.tope)
     "asaltos_sede": "raros",       # asaltos a tus sedes: raros | normales | frecuentes | no (sedes_banda.py)
     "seguridad_privada": True,     # seguridad contratada en casas y negocios, y almacenes que se amplían (1.8.5, seguridad_privada.py)
     "ritmo_experiencia": "normal", # lo deprisa que suben las habilidades: normal | lento | rapido (1.8.5, habilidades_mas.py)
@@ -306,6 +314,7 @@ POR_DEFECTO = {
     "justicia_carcel": False,      # el juicio y la cárcel (1.8.1): fianza, abogado, juicio vivido, la vida en Monteferro, fugas y contactos; con no, la detención de siempre
     "ceder_negocios": True,        # ceder un negocio tuyo y devolverlo a como estaba, con su recompensa (issue 74, 1.8.2, ceder.py)
     "separacion_divorcio": True,   # al romper un matrimonio, separación y divorcio con su reparto; con no, como antes (1.8.2, divorcio.py)
+    "noche_casa_pareja": "nunca",  # con otra persona, la casa que compartes con tu pareja: nunca | riesgo (si está, os encuentra) (1.8.6, foro 1075, noches.py)
     "pareja_se_entera": "realista",  # cómo se entera tu pareja de lo que haces a sus espaldas: realista | al_momento | dificil (1.8.4, foro, pareja_se_entera.py)
     "cafeina": "normal",           # el café y las bebidas energéticas contra el sueño: normal | suave | fuerte | apagado (1.8.4, foro, cafeina.py)
     "venta_casas": "normal",       # vender tus casas: normal | barata | cara | no (1.8.4, foro, venta_casa.py)
@@ -525,6 +534,7 @@ OPCIONES = {
     "aparatos_reparto": ["los_dos", "recomendado"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
+    "noche_casa_pareja": ["nunca", "riesgo"],
     "cafeina": ["normal", "suave", "fuerte", "apagado"],
     "venta_casas": ["normal", "barata", "cara", "no"],
     "inquilinos_trato": ["normal", "tranquilo", "animado", "apagado"],
@@ -652,6 +662,10 @@ OPCIONES = {
     "autoguardado_minutos": ["no", "10", "20", "30"],
     "confirmar_robo": ["preguntar", "no"],
     "asaltos_sede": ["raros", "normales", "frecuentes", "no"],
+    "banda_tope": ["sedes", "fijo", "sin"],
+    "banda_negocios": ["cuenta", "caja", "no"],
+    "llamadas_banda": ["todas", "pocas", "no"],
+    "enfermedades": ["normales", "suaves", "no"],
     "desarmar": ["normal", "facil", "dificil", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],

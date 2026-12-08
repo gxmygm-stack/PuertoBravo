@@ -425,6 +425,8 @@ class VidaProtagonista:
             c = self.vp_complexion()
             if c:
                 partes.append(c)
+        if self.sis.salud.aspecto_txt():
+            partes.append(self.sis.salud.aspecto_txt())          # una cicatriz que se ve (salud.py)
         return ", ".join(partes)
 
     def vp_impresion(self, contexto, descuido=True):

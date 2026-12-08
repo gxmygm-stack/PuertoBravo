@@ -292,6 +292,8 @@ class Combate:
         j = self.j
         if j.t_ataque > 0 or self.transicion:
             return
+        if j.veh is not None and self.arma()["tipo"] == "fuego" and not self.sis.ventanillas.antes_de_disparar():
+            return                                               # con la ventanilla subida, no a través del cristal (1.8.6, foro 1073)
         if self.rendido:
             self._romper_rendicion(tr("Atacas con las manos arriba: se acabó la rendición."))
         self._t_ultimo_ataque = self.t                   # quien te ve, sabe que la acabas de usar (ia.arma_a_la_vista)
@@ -590,6 +592,9 @@ class Combate:
                 self.delito(3 if atropello else 4, tr("atropello") if atropello else tr("homicidio"))
                 caos.peaton_muere(self, p, atropello)            # la fama y la conciencia (caos.py)
                 self.decir(tr("Has atropellado a un peatón.") if atropello else tr('{nombre} cae al suelo.').format(nombre=(p.nombre)))
+                opina = self.sis.banda_viva.al_matar()           # a los tuyos que lo ven, les parece bien o mal (issue 139)
+                if opina:
+                    self.decir(opina)
             elif p.tipo == "policia":
                 de_aliado = getattr(self, "_dano_aliado", None)  # lo ha abatido uno de los tuyos: te cae la parte que toca (foro_183c.py)
                 self.delito(6 * (1.0 if de_aliado is None else de_aliado), tr("atropello de un agente") if atropello else tr("agresión a un agente"), siempre=True)
@@ -1225,6 +1230,7 @@ class Combate:
         j.animo = max(0.0, j.animo - 12)
         j.efectos = []
         j.lesion = {}                                            # en el hospital te curan también lo que te dejó un atropello
+        cicatriz = self.sis.salud.al_caer()                      # a veces queda una cicatriz (salud.py)
         self.perder_mercancia(todo=False)
         self.salir_arena()                                       # te sacan del pabellón: al hospital de la localidad del gimnasio
         h = self._reaparecer("hospital")
@@ -1239,7 +1245,8 @@ class Combate:
             if self.mision and not self.mision_en_escena():
                 self.fallar_mision(tr("Has perdido el conocimiento."))
         self.son("hospital_despertar", cat="interfaz")
-        self.app.abrir(Dialogo(self.app, [(tr("Narrador"), tr('Todo se vuelve negro. Horas después despiertas en {nombre}, {nombre2}, con un vendaje nuevo y {coste} euros menos. Son las {hora_txt}.').format(nombre=(h.nombre), nombre2=(self.mundo.nombre), coste=(coste), hora_txt=(self.hora_txt())))], fin))
+        self.app.abrir(Dialogo(self.app, [(tr("Narrador"), tr('Todo se vuelve negro. Horas después despiertas en {nombre}, {nombre2}, con un vendaje nuevo y {coste} euros menos. Son las {hora_txt}.').format(nombre=(h.nombre), nombre2=(self.mundo.nombre), coste=(coste), hora_txt=(self.hora_txt()))
+                                                          + (" " + cicatriz if cicatriz else ""))], fin))
 
     def _reaparecer_en(self, l):
         self.teletransportar(l.x, l.y)

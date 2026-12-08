@@ -21,7 +21,7 @@ import random
 
 from .ajustes import Ajustes
 from .menus import Menu, Opcion, SALIDAS
-from .suenos import regalado_a
+from .suenos import limpiar_regalados, regalado_a
 
 AJ = Ajustes("tomar_locales", {
     "tributo_pct": 35, "encargado_pct": 22, "empleado_pct": 10, "empleado_rinde": 15, "empleados_max": 3,
@@ -450,6 +450,7 @@ def dia(p, rng=random):
     """A medianoche: lo que dan, lo que se pierde y lo que trama el dueño de antes."""
     if p.en_servidor or not getattr(p.j, "locales", None):
         return
+    limpiar_regalados(p)                                         # lo regalado para un sueño ya no paga tributo (foro 1073)
     j = p.j
     tributo = propio = 0
     for l, e in tomados(p):

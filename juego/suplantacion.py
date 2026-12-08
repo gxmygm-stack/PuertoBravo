@@ -44,6 +44,8 @@ AJ = Ajustes("suplantacion", {
     "caza_minutos_suave": 120, "caza_minutos_normal": 240, "caza_minutos_dura": 480,
     "unidad_cada_normal": 90, "unidad_cada_dura": 50, "control_cada": 60, "caza_puntos": 4,
 }, {
+    "frases_companero": [tr("Un agente se te acerca y te reconoce: «Perdona, {nombre}, no te había reconocido de uniforme. Eres de los nuestros»."),
+                         tr("Una patrulla te ve de uniforme, te saluda con la mano y sigue su ronda: eres de los suyos.")],
     "frases_aparta": [tr("La gente se aparta a tu paso: de lejos, te toman por agente."), tr("Un par de personas se hacen a un lado al ver el uniforme.")],
     "frases_testigo": [tr("Quien lo ha visto te toma por agente y no llama a nadie."), tr("Desde lejos, con ese uniforme, nadie piensa en denunciarte.")],
     "frases_mira": [tr("Un agente de verdad se te queda mirando el uniforme. Aléjate."), tr("Notas los ojos de un agente en la gorra y en la placa de plástico.")],
@@ -146,11 +148,21 @@ class Suplantacion:
             return
         j = self.j
         x, y = self.pos()
+        r = AJ("disfraz_metros")
+        if hasattr(self, "es_agente") and self.es_agente():       # eres agente de verdad: es tu uniforme, no un disfraz (foro 1073)
+            cerca = (any(q.tipo == "policia" and not q.muerto and q.dist(x, y) <= r for q in self.personas)
+                     or any(not v.muerto and self.es_patrulla(v) and v.dist(x, y) <= r for v in self.vehiculos))
+            rt["sospecha"] = 0.0
+            if cerca and not rt.get("reconocido"):
+                rt["reconocido"] = True
+                self.decir(AJ.frase("frases_companero", nombre=self.j.nombre or tr("compañero")))
+            elif not cerca:
+                rt["reconocido"] = False
+            return
         if not j.veh and not self.interior and any(l.tipo == "comisaria" and l.mapa == self.mundo.id and math.hypot(l.x - x, l.y - y) <= AJ("comisaria_metros")
                                                    for l in self.mundo.lugares.values()):
             self.sup_calado(AJ.frase("frases_comisaria"))
             return
-        r = AJ("disfraz_metros")
         agentes = [p for p in self.personas if p.tipo == "policia" and not p.muerto and p.dist(x, y) <= r]
         patrulla = [v for v in self.vehiculos if not v.muerto and self.es_patrulla(v) and v.dist(x, y) <= r]
         s = float(rt["sospecha"])

@@ -27,6 +27,7 @@ import random
 
 from .ajustes import Ajustes
 from .menus import Dialogo, Menu, Opcion
+from .suenos import negocio_propio
 
 DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 
@@ -273,6 +274,9 @@ def base(p, pers):
     if pers is None:
         return None
     l = p.lug(pers.get("lugar"))
+    suyo = negocio_propio(p, pers)
+    if suyo is not None and (l is None or suyo.mapa == l.mapa):
+        l = suyo                                                 # el negocio que le regalaste para su sueño: ahora trabaja allí (foro 1075)
     j = p.j
     if j.convive and j.convive == pers.get("id"):
         casa = p.lug(j.convive_casa)

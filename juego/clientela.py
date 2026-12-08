@@ -144,12 +144,13 @@ class Clientela(Subsistema):
         if isinstance(e, dict) and e.get("modo") == "propio":
             return e.get("precios", "normales"), e.get("horario", "normal"), 50.0, bool(e.get("encargado")) or int(e.get("emp", 0) or 0) > 0
         x = p.hon_emp(l)
-        return x.get("precios", "normales"), x.get("horario", "normal"), float(x.get("rep", 50)), bool(x.get("encargado")) or int(x.get("emp", 0) or 0) > 0
+        plantilla = bool(x.get("encargado")) or int(x.get("emp", 0) or 0) > 0 or p.sis.banda_negocios.lleva(l)      # los tuyos también (issue 140)
+        return x.get("precios", "normales"), x.get("horario", "normal"), float(x.get("rep", 50)), plantilla
 
     def abierto(self, l, hora):
         _, horario, _, _ = self._empresa(l)
         cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
-        return AJ("abre") <= hora < cierra
+        return AJ("abre") <= hora < cierra or self.p.sis.banda_negocios.abierto_noche(l)     # con los tuyos de noche, no cierra (issue 140)
 
     def _hoy(self, l):
         return self.j.clientela.hoy.setdefault(l.id, {"c": 0, "v": 0, "p": 0, "agot": [], "q": 0, "e": 0})
@@ -233,6 +234,8 @@ class Clientela(Subsistema):
         m *= 0.6 + rep / 125.0                                  # lo que piensan de él: de 0,6 a 1,4
         if 12 <= hora < 14 or 18 <= hora < 20:
             m *= 1.5                                           # las horas fuertes
+        if not AJ("abre") <= hora < cierra:
+            m *= self.p.sis.banda_negocios.clientes_noche(l)   # de madrugada, con los tuyos en el turno de noche (issue 140)
         return max(0.0, AJ("clientes_dia") * m / horas)
 
     def _hora(self, hora):
@@ -366,6 +369,9 @@ class Clientela(Subsistema):
     # ------------------------------------------------------------------ las llamadas de tu plantilla
     def _quien(self, l):
         p = self.p
+        f = p.sis.banda_negocios.ahora(l)
+        if f is not None:
+            return f["n"]                                      # quien de los tuyos lleva ahora el turno (issue 140)
         try:
             gente = p.sis.negocios.plantilla(l)
         except (AttributeError, KeyError, TypeError):

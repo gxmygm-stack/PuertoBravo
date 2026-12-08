@@ -266,7 +266,10 @@ def vida_social(p, directo=None):
             if r.get("hoy", {}).get("noche") == p.dia:
                 app.decir(tr("Hoy ya habéis estado juntos."), True)
                 return
-            sitio, donde, coste = noches.sitio_noche(p)          # dónde estáis de verdad: casa, hotel, tu barco o la playa (issue 53)
+            det = noches.sitio_noche_detalle(p, pid)             # dónde estáis de verdad: casa, hotel, tu barco o la playa (issue 53)
+            sitio, donde, coste = det["sitio"], det["donde"], det["coste"]
+            if encuentros.en_persona_activo(p) and not det["aqui"]:
+                return noches.ir_juntos(p, pers, det)            # sin saltos: id juntos al sitio y la noche empieza allí (foro 1075)
             if coste and not p.pagar(coste):
                 return
             p._hecho_hoy(r, "noche")
@@ -287,6 +290,7 @@ def vida_social(p, directo=None):
                 if gusta:
                     p.decir(tr('Era justo lo que le apetecía a {nombre}.').format(nombre=(pers['nombre'])))
                 p.celos(pid, "noche")
+                noches.despues_de_la_noche(p, pid, det)
 
             def fantasia(fid, preguntado):
                 from .menus_familia import antes_de_la_noche
@@ -299,6 +303,7 @@ def vida_social(p, directo=None):
                 p.sumar_afinidad(pid, noches.AJ.entero("afinidad_noche"))
                 p.encuentro(pers["nombre"], f.get("tipo") or "romantico", donde, pid=pid, fantasia=fid, sitio=sitio)
                 p.celos(pid, "noche")
+                noches.despues_de_la_noche(p, pid, det)
 
             def ops_noche():
                 lista = []
@@ -402,6 +407,7 @@ def vida_social(p, directo=None):
                                 ayuda=tr("Cómo va vuestra relación y cuántas citas lleváis. Las charlas, las citas y los regalos os acercan; si pasas días sin dar señales, se resiente.")))
             from .intimidad import GESTOS
             cara = en_persona()
+            lista += p.sis.salud.opciones_pareja(pid)            # si está mala, cuidarla (salud.py, issue 141)
             lista += [Opcion(tr("Charlar un rato") if cara else tr("Llamarle por teléfono"), charlar,
                              ayuda=tr("En persona, charlar os acerca más que una llamada. Una vez al día.")),
                       Opcion(tr("Hablarle con tus palabras"), hablar, ayuda=tr("Le escribes lo que quieras y te contesta, igual que al hablar con la gente de la calle. Si no estáis en el mismo sitio, por teléfono. "

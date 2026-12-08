@@ -280,7 +280,7 @@ def menu_viaje(p):
         return g
 
     def ops():
-        lista = []
+        lista = p.sis.banda_chofer.opciones_viaje(cerrar_y)       # conduce uno de los tuyos: adónde, seguir, perder a la policía... (issue 139)
         pid, nombre = _con_quien(p)
         if pid:
             from . import menus_adultos

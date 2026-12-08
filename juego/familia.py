@@ -686,6 +686,7 @@ class Familia:
         h["ultimo"] = self.dia
         if m["especial"] == "medico":
             h["medico"] = self.dia
+            self.sis.salud.al_medico_hijo(h)                     # si estaba malo, se cura antes (salud.py)
         if m["especial"] == "cumple":
             h["cumple"] = self.fam_anios(h)
             h.pop("cumple_hoy", None)

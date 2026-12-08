@@ -241,10 +241,10 @@ SUELDO = 60
 TOPE_BANDA = 60                  # de serie, si los datos no dicen otra cosa (banda_propia.json, tope)
 
 
-def tope_banda():
-    """Lo más que puede mantener un jefe, tenga lo que tenga (banda_propia.json, tope)."""
+def tope_banda(j=None):
+    """Lo más que puede mantener un jefe (banda_propia.json, tope): con tus sedes, según la opción «El tope de tu banda»."""
     from . import banda_propia
-    return banda_propia.tope()
+    return banda_propia.tope(j)
 
 
 def cupo(j):
@@ -256,8 +256,8 @@ def cupo(j):
 
 def sin_sitio_en_banda(j):
     """Por qué no cabe nadie más en la banda: le faltan barrios, sede o fama, o ya está al completo."""
-    if cupo(j) >= tope_banda():
-        return tr('Tu banda ya está al completo: {tope} es lo más que puede mantener un jefe, tengas lo que tengas.').format(tope=tope_banda())
+    if cupo(j) >= tope_banda(j):
+        return tr('Tu banda ya está al completo: {tope} es lo más que puedes mantener ahora. Cada sede más sube ese tope, según la opción El tope de tu banda.').format(tope=tope_banda(j))
     return tr('Con {len} territorios no puedes mantener a más de {cupo}. Conquista otro barrio, consigue una sede más grande o gana fama en la calle.').format(len=(len(j.territorios)), cupo=(cupo(j)))
 
 
@@ -302,9 +302,9 @@ def llamar(p):
     de_baja = sum(1 for f in fichas if f.get("baja", 0) >= p.dia and f["id"] not in aqui)      # los heridos en un golpe no acuden hasta curarse
     from . import banda_propia as BP
     # acuden primero los que tienen la tarea de acompañarte y los de más rango; los que vigilan, defienden o cobran siguen a lo suyo
-    libres = [f for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] in ("", "acompanar")]
-    libres.sort(key=lambda f: (p.bp_tarea(f)[0] != "acompanar", -BP.rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
-    ocupados = sum(1 for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] not in ("", "acompanar"))
+    libres = [f for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] in ("", "acompanar", "escoltar")]
+    libres.sort(key=lambda f: (p.bp_tarea(f)[0] not in ("acompanar", "escoltar"), -BP.rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
+    ocupados = sum(1 for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] not in ("", "acompanar", "escoltar"))
     hueco = max(0, BP.AJ.entero("acompanan_max") - len(presentes))
     faltan = min(hueco, len(libres))
     if faltan <= 0:
@@ -400,7 +400,7 @@ def menu_banda(p, Menu, Opcion, EntradaTexto):
     m = Menu(app, lambda: tr('Tu banda: {v}. {banda} de {cupo}').format(v=(j.banda_nombre or tr('sin nombre')), banda=(j.banda), cupo=(cupo(j)))
              + (tr('. Tu alias: {alias}').format(alias=(j.alias)) if getattr(j, "alias", "") else ""), [
         Opcion(lambda: tr('Reclutar a alguien: {precio} euros. Tienes {dinero}').format(precio=(p.precio('recluta', PRECIO_RECLUTA)), dinero=(j.dinero)), hacer(reclutar),
-               ayuda=tr('Entra como novato. Cada territorio, tu sede y tu fama te dejan mantener a más gente, hasta {TOPE_BANDA}. Cada miembro cobra cada medianoche lo que diga la paga de la banda y su rango; si no puedes pagar, el menos leal se va y los demás se enfadan.').format(TOPE_BANDA=(tope_banda()))),
+               ayuda=tr('Entra como novato. Cada territorio, tu sede y tu fama te dejan mantener a más gente, hasta {TOPE_BANDA}. Cada miembro cobra cada medianoche lo que diga la paga de la banda y su rango; si no puedes pagar, el menos leal se va y los demás se enfadan.').format(TOPE_BANDA=(tope_banda(j)))),
         Opcion(tr("Llamar a tu banda"), hacer(llamar), ayuda=tr("Acuden a donde estés, te siguen a pie, suben contigo al vehículo y pelean a tu lado. Vienen pocos a la vez: primero los que tienen la tarea de acompañarte.")),
         Opcion(tr("Tu gente, uno por uno: lo que vale cada cual"), lambda: __import__("juego.golpes", fromlist=["x"]).menu_gente(p),
                ayuda=tr("El nombre de cada uno y su puntería, su conducción, sus nervios y su lealtad. Es lo que cuenta cuando preparas un golpe.")),

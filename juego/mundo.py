@@ -234,7 +234,8 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "habilidades_mas", "talentos", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "especialidades_negocio",      # la vida
                        "mundo_abierto", "aperturas", "novatos", "banda_heridos",
                        "ninera", "ropa_hijos", "prendas_hijos", "clientela",
-                       "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras")      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
+                       "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
+                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades")      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
 # los sucesos al llamar a la puerta de una casa tuya alquilada (inquilinos_trato.py)
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
@@ -945,7 +946,8 @@ def configurar_modulos(d):
     from . import mundo_abierto, novatos                       # noqa: F401
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
     from . import banda_heridos, ninera, ropa_hijos            # noqa: F401  (foro 1047 e issue 114, 1.8.5: apuntan sus ajustes al cargarse)
-    from . import clientela, negocios_mas, tragaperras         # noqa: F401  (la clientela, los negocios nuevos y las tragaperras: 1.8.6, issues 134 y 135)
+    from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud      # noqa: F401  (1.8.6: issues 134, 135, 139, 140 y 141)
+    salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     negocios_mas.configurar(d)                                 # los negocios nuevos (1.8.6, issue 135)
     tragaperras.configurar(d)                                  # las tragaperras de cada sitio (1.8.6, issue 135)
     ropa_hijos.configurar(d)                                   # la ropa de los hijos (1.8.5, issue 114)
