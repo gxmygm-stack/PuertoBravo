@@ -33,6 +33,7 @@ from .policia import Policia
 from .ciudad import Ciudad, liga_valida
 from .talleres import Talleres, talleres_validos
 from .social import Social
+from .comunidad import Comunidad
 from .seguridad import Seguridad, ident
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
 
@@ -267,7 +268,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Seguridad, Economia):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -1942,6 +1943,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Segur
         self._misiones_grupo_paso(dt)
         self.talleres_paso()
         self.social_paso(k)                                   # notas, ecos, lonja, boletín y sucesos de temporada (1.8.3)
+        if k % 50 == 0:
+            self.comunidad_paso()                             # las subastas que cierran (comunidad.py, 1.8.6)
         if k % 5 == 0:
             self.liga_paso()
         if k % 60 == 0:
@@ -3309,6 +3312,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Segur
 
         def buscar(nombre):
             return next((j for j in dentro if j.nombre.lower() == nombre.lower()), None)
+        if que not in ("ayuda", "?", "jugadores", "estado"):
+            self.registrar_admin(quien, texto)                # el registro de administración (comunidad.py, 1.8.6)
         if quien != "consola" and que not in ("ayuda", "?", "jugadores", "estado"):
             self.log(tr("%s da la orden %s.") % (quien, que))
         if que not in ("ayuda", "?", "jugadores", "estado"):

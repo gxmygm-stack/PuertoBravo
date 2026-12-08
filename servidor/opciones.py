@@ -381,6 +381,12 @@ OPCIONES = (
        "momento y lo guarda en depósito; otro jugador lo cumple aunque no estén a la vez, y el servidor hace el cambio de una "
        "vez. Lo que no se cumple a tiempo, o se anula, vuelve a quien lo pidió. Con no, no hay lonja; los encargos que ya hay "
        "siguen guardados y vuelven cuando caducan."), SINO, "si"),
+    _o("comunidad_jugadores", "social", tr("Comunidad de jugadores"),
+       tr("Con si, desde el menú En línea los jugadores pueden fundar alianzas, publicar titulares en la prensa de los jugadores, aportar "
+       "a un fondo mutuo que ayuda a quien cae, pedir u ofrecerse de padrino, hacer contratos con depósito y subastar artículos de la "
+       "lonja. Hace falta la versión 1.8.6 del juego o una posterior. Con no, nada de esto."), SINO, "si"),
+    _o("normas_servidor", "social", tr("Normas del servidor"),
+       tr("Las normas de tu servidor, que cada jugador puede leer desde la comunidad. Vacío: no hay."), TEXTO, "", largo=600),
     _o("lonja_tope_hora", "social", tr("Tope de cobro de la lonja por hora"),
        tr("Lo más que puede cobrar un jugador por hora en la lonja, en euros. Lo que pase de ahí no se pierde: lo cobra en la "
        "hora siguiente. Los depósitos que vuelven no cuentan. Con 0, sin tope."), ENTERO, 20000, 0, 100000000),
@@ -389,7 +395,7 @@ OPCIONES = (
        "dependen de lo que venden todos los jugadores, entre los límites de los datos del juego, y cada lunes del juego la radio "
        "lee un boletín con cómo han cambiado. Se ajustan y se lee con la orden mercado. Con no, los precios son los de siempre."), SINO, "si"),
     _o("sucesos_temporada", "social", tr("Sucesos de temporada"),
-       tr("Con si, quien administra puede lanzar un suceso de la lista de los datos del juego (un cerco de la Guardia Civil, un "
+       tr("Con si, quien administra puede lanzar un suceso de la lista de los datos del juego (un cerco de la Guardia Portuaria, un "
        "cargamento que interceptar, una fiesta con prima en los repartos), ya o a una hora, desde el panel o con la orden "
        "temporada. Lo anuncia una radio pirata, tiene efecto de verdad y se anuncia cómo acaba. Con no, no se lanza ninguno y se "
        "acaba el que esté en marcha."), SINO, "si"),

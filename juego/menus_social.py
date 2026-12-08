@@ -3,6 +3,7 @@ nota, la lonja de encargos, el mercado negro con su boletín y el suceso de temp
 y la lonja también desde los Servicios del móvil."""
 from .i18n import tr, tr_servidor
 from .menus import Menu, Opcion
+from . import comunidad_red
 
 
 def _numero(p, titulo, hecho, tope):
@@ -36,6 +37,8 @@ def menu(p):
             out.append(Opcion(lambda: tr("Suceso de temporada: ") + (tr_servidor(str((p.so_info("suceso") or {}).get("nombre", ""))) if p.so_info("suceso") else tr("ninguno")),
                               lambda: temporada(p),
                               ayuda=tr("El suceso que ha lanzado quien lleva el servidor: cuánto queda, cómo va y, si es un cargamento, dónde está.")))
+        out.append(Opcion(tr("Comunidad del servidor"), lambda: comunidad_red.menu(p), callado=True,
+                          ayuda=tr("Alianzas, la prensa de los jugadores, el fondo mutuo, padrinos, contratos con depósito, subastas y las normas del servidor.")))
         if not out:
             out.append(Opcion(tr("Quien lleva este servidor lo ha quitado todo"), ayuda=tr("Ni notas, ni ecos, ni lonja, ni boletín, ni sucesos de temporada.")))
         out.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
