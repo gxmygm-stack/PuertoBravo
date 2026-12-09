@@ -1103,6 +1103,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             elif not self.gps and self.mision and self.gps_mision(hablar=False):
                 self.app.son("notificacion")
                 self.repetir_gps()
+            elif not self.gps and self.trabajo and self.trabajo.get("tipo") == "limpieza" and self.limpieza_volver_gps():
+                self.app.son("notificacion")
             elif not self.gps and self.trabajo and self.trabajo.get("lugar") is not None:      # el destino del trabajo, si se había quitado
                 self.gps_a_lugar(self.trabajo["lugar"], auto=True, callar=True)
                 self.app.son("notificacion")
@@ -1774,6 +1776,10 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         app.abrir(menu)
 
     def gps_a_lugar(self, lugar, auto=False, callar=False, desvio=False):
+        if isinstance(lugar, str):                               # un id en vez del sitio: se busca (foro 1097, la G en la limpieza cerraba el juego)
+            lugar = self.lug(lugar)
+        if lugar is None:
+            return
         if lugar.mapa != self.mundo.id:
             con = self.conexion_hacia(lugar.mapa)
             destino = self.mapas[lugar.mapa].nombre
