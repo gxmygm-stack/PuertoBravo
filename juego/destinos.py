@@ -290,6 +290,19 @@ class Destinos:
         return True
 
     # ------------------------------------------------------------------ quitar y recuperar
+    def trabajo_volver_gps(self):
+        """La G sin GPS y con un trabajo: vuelve a marcar su destino y lo dice. La limpieza del agua lleva a la pieza más
+        cercana o a la zona (limpieza.py). False si el trabajo no tiene a dónde llevarte."""
+        t = self.trabajo
+        if t.get("tipo") == "limpieza":
+            return self.limpieza_volver_gps()
+        if t.get("lugar") is None:
+            return False
+        self.gps_a_lugar(t["lugar"], auto=True, callar=True)
+        self.decir(t.get("texto", ""))
+        self.repetir_gps_suave()
+        return True
+
     def _recordar_cancelado(self, g):
         c = {k: g.get(k) for k in ("dest", "nombre", "sigue", "auto", "radio", "cosa", "final", "mapa")}
         l = self._lugar_del_gps() if g is self.gps else None

@@ -1103,13 +1103,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             elif not self.gps and self.mision and self.gps_mision(hablar=False):
                 self.app.son("notificacion")
                 self.repetir_gps()
-            elif not self.gps and self.trabajo and self.trabajo.get("tipo") == "limpieza" and self.limpieza_volver_gps():
+            elif not self.gps and self.trabajo and self.trabajo_volver_gps():      # el destino del trabajo (o la limpieza), si se había quitado
                 self.app.son("notificacion")
-            elif not self.gps and self.trabajo and self.trabajo.get("lugar") is not None:      # el destino del trabajo, si se había quitado
-                self.gps_a_lugar(self.trabajo["lugar"], auto=True, callar=True)
-                self.app.son("notificacion")
-                self.decir(self.trabajo.get("texto", ""))
-                self.repetir_gps_suave()
             elif not self.gps and not self.trabajo and self.caza_gps(callar=True):      # la zona de quien buscas por una recompensa (1.8.3)
                 self.app.son("notificacion")
                 self.repetir_gps()
@@ -1776,8 +1771,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         app.abrir(menu)
 
     def gps_a_lugar(self, lugar, auto=False, callar=False, desvio=False):
-        if isinstance(lugar, str):                               # un id en vez del sitio: se busca (foro 1097, la G en la limpieza cerraba el juego)
-            lugar = self.lug(lugar)
+        lugar = self.lug(lugar) if isinstance(lugar, str) else lugar      # un id en vez del sitio (foro 1097: la G en la limpieza cerraba el juego)
         if lugar is None:
             return
         if lugar.mapa != self.mundo.id:
