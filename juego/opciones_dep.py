@@ -282,7 +282,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "tareas_en_grupo", "tareas_grupo_orden", "tareas_grupo_confirmar", "antiguo_dueno", "antiguo_dueno_denuncias",
         "agente_especial", "encargos_especiales", "avisos_suben", "duracion_dia", "duracion_dia_minutos",
         "consecuencias", "impuestos_facturas", "antecedentes", "justicia_carcel", "horarios", "cuerpo_cambia", "aspecto_personal",
-        "varios_protagonistas", "pareja_familiar", "noche_casa_pareja", "vida_en_persona", "citas_interactivas", "separacion_divorcio", "mudanza_pareja", "mudanza_normas", "mudanza_gastos", "red_social_movil",
+        "varios_protagonistas", "pareja_familiar", "noche_casa_pareja", "vida_en_persona", "citas_interactivas", "separacion_divorcio", "contrato_boda", "juicio_divorcio", "mudanza_pareja", "mudanza_normas", "mudanza_gastos", "red_social_movil",
         "trabajos_mundo", "vida_talleres", "taller_formas", "taller_domicilio", "taller_chapuzas", "taller_orden", "taller_desgaste", "taller_pista", "mercado_negro", "ceder_negocios", "coches_a_la_vista", "espectaculos", "vida_estadio",
         "vida_universidad", "vida_biblioteca", "vida_museos", "vida_iglesias",
         "bomberos_manguera", "tener_hijos", "boda_iglesia_casados", "hijos_noches", "salidas_hijos", "hijos_adultos", "lecciones_clase", "combates_gimnasio",

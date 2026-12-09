@@ -1205,6 +1205,18 @@ def opciones(app, abrir=True, construir=False):
                   "os separáis y seguís casados. Podéis reconciliaros, o pedir el divorcio con un abogado, de mutuo acuerdo o contencioso, y firmarlo en los juzgados, "
                   "con su coste, el reparto según vuestro régimen económico (gananciales de serie) y, a veces, una pensión. Hasta el divorcio no puedes volver a casarte. "
                   "Con no, una ruptura es como antes, como si no os hubierais casado. En un servidor en línea, como antes."), depende=SENTIMENTAL),
+            lista_p("contrato_boda", tr("Contrato prematrimonial"), {"azar": tr("al azar"), "siempre": tr("siempre"), "no": tr("no")},
+                    tr("Con al azar, que es lo de serie, a veces al prometeros tu pareja (o su familia) pide firmar un contrato antes de la boda: el régimen económico, "
+                       "una cantidad que le pagarías si os divorciáis, si habría pensión y una cláusula por si la separación es por una infidelidad tuya. "
+                       "Lo firmas, lo negocias (mejor si lo revisa un abogado) o te niegas, y entonces, al azar, acepta casarse sin él, no hay boda sin él o rompe el compromiso. "
+                       "También puedes proponerlo tú, y puede aceptarlo, pedirte el suyo o tomárselo mal. Si os divorciáis, el reparto sale según lo firmado. "
+                       "Con siempre, cada boda tiene su contrato que decidir. Con no, nada de esto. Hace falta la separación y el divorcio realistas."),
+                    depende=D("adultos", "pareja_familiar", "separacion_divorcio", cuando=lambda c: (c["adultos"] or c["pareja_familiar"]) and c["separacion_divorcio"], cadena=False)),
+            si_no("juicio_divorcio", tr("Juicio en el divorcio contencioso"),
+                  tr("Con sí, que es lo de serie, un divorcio contencioso sin contrato prematrimonial, o con uno que tu pareja impugna, va a juicio en los juzgados antes de firmarse. "
+                     "Te defiendes por partes: tu declaración, las pruebas y la oferta de última hora de la otra parte, y según lo que elijas y la suerte, tu pareja se lleva más o menos. "
+                     "Si no vas, se dicta sin ti. Con no, se firma sin juicio, como antes. Hace falta la separación y el divorcio realistas."),
+                  depende=D("adultos", "pareja_familiar", "separacion_divorcio", cuando=lambda c: (c["adultos"] or c["pareja_familiar"]) and c["separacion_divorcio"], cadena=False)),
             *salud.opciones(lista_p),                    # enfermedades comunes, médico, farmacia y seguro (issue 141)
             *movil_vivo.opciones(lista_p),               # las llamadas de desconocidos y la batería del móvil (issue 141)
             *carnes.opciones(lista_p),                   # el carné de moto, el de coche y la licencia de armas (issue 141)

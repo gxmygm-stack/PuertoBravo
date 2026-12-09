@@ -9,7 +9,7 @@
 from .i18n import tr
 
 from . import ceder as C
-from . import divorcio as D
+from . import contrato_boda, divorcio as D, menus_contrato
 from .menus import Menu, Opcion, SALIDAS
 
 
@@ -135,7 +135,7 @@ def opciones_casados(p, pers, refrescar):
                   for reg in D.REGIMENES])
         app.abrir(m)
     r = p.relacion(pid)
-    return [Opcion(lambda: tr("Régimen económico: {regimen}").format(regimen=D.regimen(p.relacion(pid).get("regimen") or D.regimen_serie())["nombre"]), menu_regimen,
+    return menus_contrato.opcion_casados(p, pers) + [Opcion(lambda: tr("Régimen económico: {regimen}").format(regimen=D.regimen(p.relacion(pid).get("regimen") or D.regimen_serie())["nombre"]), menu_regimen,
                    ayuda=tr("Cómo se repartiría lo vuestro si un día os divorciáis. Se elige ante notario, con lo que cuesta. "
                             "Si rompéis, no se borra la boda: os separáis y seguís casados hasta que se firme el divorcio, y mientras tanto podéis reconciliaros."))] if r.get("compromiso") == "casados" else []
 
@@ -220,6 +220,10 @@ def opciones_juzgado(p, l):
         return []
     pers = p.persona_social(pid) or {"id": pid, "nombre": tr("tu pareja")}
     s = r["sep"]
+    if s.get("fase") == "firma" and contrato_boda.necesita_juicio(p, r):          # contencioso sin contrato, o impugnado: antes, el juicio (foro 1112)
+        return [Opcion(tr("Ir al juicio de tu divorcio con {n}").format(n=pers["nombre"]), lambda: menus_contrato.juicio(p, pid, pers), callado=True,
+                       ayuda=tr("Una escena por partes: la acusación, tu declaración, las pruebas, la oferta de última hora de la otra parte y la sentencia. "
+                                "Lo que elijas, con algo de suerte, sube o baja lo que se lleva tu pareja. Escape sale antes de la sentencia, y puedes volver mientras dure el plazo."))]
     if s.get("fase") == "firma":
         return [Opcion(tr("Firmar el divorcio con {n}").format(n=pers["nombre"]), lambda: firma(p, pid, pers), callado=True,
                        ayuda=tr("Una escena por partes: el convenio, el reparto y la firma. Escape sale antes de firmar, y puedes volver mientras dure el plazo."))]

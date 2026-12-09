@@ -483,7 +483,8 @@ def vida_social(p, directo=None):
                 elif comp == "prometidos":
                     lista.append(Opcion(tr('Casaros: una boda sencilla, {entero} euros').format(entero=(HON.entero('boda_precio'))), exige(lambda: (p.hon_casarse(pers), mf.refrescar(False)), mision=True),
                                         ayuda=tr('Unos días después de prometeros. Una ceremonia sencilla con la familia y los amigos. Los vecinos lo ven con buenos ojos.')))
-                    from . import menus_iglesia
+                    from . import menus_contrato, menus_iglesia
+                    lista += menus_contrato.opciones_prometidos(p, pers, lambda: mf.refrescar(False))     # el contrato prematrimonial (foro 1112)
                     lista += menus_iglesia.opcion_boda_pareja(p, pers)     # o por la iglesia, con el sacerdote (iglesias.py)
                 else:
                     from . import divorcio, menus_mejoras, menus_iglesia

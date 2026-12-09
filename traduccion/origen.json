@@ -2893,6 +2893,7 @@
 "juego/venta_casa.py"
 ],
 ", y una pensión de {euros} euros, {k} veces": [
+"juego/menus_contrato.py",
 "juego/menus_mejoras.py"
 ],
 ", y va con todo": [
@@ -4666,7 +4667,15 @@
 "A {n} le llega un mensaje de {quien}. Te ha delatado.": [
 "data/datos/vida_cotidiana.json"
 ],
+"A {n} le sentó mal lo del contrato: no quiere oír hablar de boda hasta dentro de {d}.": [
+"juego/contrato_boda.py"
+],
+"A {n} le sienta fatal tanto regateo: «Si no te fías de mí, no hay boda. O firmas el contrato tal como está, o no nos casamos.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "A {n} le tocan {euros} euros": [
+"juego/menus_contrato.py",
 "juego/menus_mejoras.py"
 ],
 "A {n} le va muy bien: le han subido el sueldo y le piden opinión. Habla de su trabajo con orgullo.": [
@@ -4675,6 +4684,10 @@
 "A {n} no le hace gracia el olor. La cita se queda en menos de lo que podía ser.": [
 "juego/necesidades.py",
 "data/datos/vida.json"
+],
+"A {n} se le cambia la cara: «¿De verdad piensas ya en divorciarte?» Se va a dar una vuelta sin ti, y durante unos días no quiere oír hablar de boda.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "A {n} se le escapa la risa antes de que llegues al final. Te contesta con un secreto propio, tan bajito que solo tú vas a enterarte.": [
 "data/datos/escenas_privadas.json"
@@ -5489,6 +5502,9 @@
 "Acepta el chantaje": [
 "editor/esquema_poder.py"
 ],
+"Acepta el contrato que propones": [
+"editor/esquema_mejoras.py"
+],
 "Acepta el dinero": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -5535,6 +5551,9 @@
 ],
 "Aceptar de verdad": [
 "data/mods/new_calder.json"
+],
+"Aceptar el acuerdo": [
+"juego/menus_contrato.py"
 ],
 "Aceptar el dinero del concejal y callar": [
 "data/datos/misiones_extra2.json"
@@ -5700,6 +5719,9 @@
 ],
 "Aceptas. Con un órdago, se enseñan las cartas y se acaba la partida; con un envite, se cuenta al final.": [
 "juego/ocio_mesa.py"
+],
+"Aceptas. Los abogados se dan la mano y el juez lo aprueba.": [
+"juego/menus_contrato.py"
 ],
 "Aceptas: es dinero fácil": [
 "data/datos/evolucion.json"
@@ -6615,6 +6637,9 @@
 "Ahora dibuja el plano o elige uno hecho. Pide: {o}.": [
 "juego/menus_constructor.py"
 ],
+"Ahora dice: {t}.": [
+"juego/contrato_boda.py"
+],
 "Ahora duele de verdad: la aguja pasa por una parte sensible. ¿Qué haces?": [
 "juego/menus_vida_prot.py"
 ],
@@ -6722,6 +6747,9 @@
 "juego/menus_justicia.py",
 "juego/menus_vida_prot.py",
 "juego/reconexion.py"
+],
+"Ahora no es el momento de proponer un contrato.": [
+"juego/contrato_boda.py"
 ],
 "Ahora no hace falta: el dinero negro solo pesa con el nivel de consecuencias y los impuestos activados, en Opciones.": [
 "juego/imperio.py"
@@ -7319,6 +7347,9 @@
 ],
 "Al azar, cosas de la ciudad": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Al azar, y peor cuanto más dura sea tu pareja: acepta casarse sin contrato, no hay boda sin él, o rompe el compromiso (seguís juntos, pero sin boda).": [
+"juego/menus_contrato.py"
 ],
 "Al año siguiente automatizaron el faro y Rosario bajó los ciento doce escalones por última vez. El chico de los Ferrán, ya mayor, la esperaba abajo. Le dio la mano para el último peldaño, como ella se la había dado a él.": [
 "data/datos/estadio_universidad.json"
@@ -10018,6 +10049,12 @@
 "Antes de irte, con herramientas en el suelo": [
 "editor/esquema_mecanico_mas.py"
 ],
+"Antes de la boda hay que decidirlo. Intro abre lo que puedes hacer: firmarlo tal cual, negociarlo, que lo revise un abogado o negarte. Si te niegas, al azar: a veces acepta casarse sin contrato, a veces no hay boda sin él, y a veces rompe el compromiso.": [
+"juego/menus_contrato.py"
+],
+"Antes de la boda, {n} quiere que habléis del contrato prematrimonial: está en su ficha.": [
+"juego/contrato_boda.py"
+],
 "Antes de la comunión, {cura} recuerda: «Quien vaya a comulgar, que lo haga habiéndose confesado si lleva algo grave en la conciencia. Quien no, puede acercarse con los brazos cruzados y recibir la bendición».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -10027,6 +10064,9 @@
 ],
 "Antes de la jornada electoral, desde aquí. El día de las elecciones se vota en persona, en el ayuntamiento, de {a} a {c}.": [
 "juego/votar.py"
+],
+"Antes de la sentencia, el abogado de {n} te ofrece un acuerdo: le tocarían {euros} euros. ¿Lo aceptas?": [
+"juego/menus_contrato.py"
 ],
 "Antes de levantaros os repartís las últimas dos tiritas.": [
 "data/datos/escenas_privadas.json"
@@ -11680,6 +11720,9 @@
 "Arriesgado: puede salir bien o hacerte daño.": [
 "juego/menus_museo.py"
 ],
+"Arriesgado: si sale bien, ganas mucho; si sale mal, pierdes mucho.": [
+"juego/menus_contrato.py"
+],
 "Arriesgado: si sale, a veces acaba en gol.": [
 "juego/deportes.py"
 ],
@@ -12002,6 +12045,9 @@
 "Así lo cuentan donde estás; cada barrio lo cuenta a su manera. Intro: desmentirlo; sale bien {n} de cada 100 veces, según lo bien que te ven los vecinos.": [
 "juego/menus_crimen.py"
 ],
+"Así lo dice vuestro contrato prematrimonial.": [
+"juego/divorcio.py"
+],
 "Así me gusta. De día, [el|la] de la persiana; de noche, [uno|una] de los nuestros. Nadie tiene por qué saberlo.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -12074,6 +12120,9 @@
 ],
 "Atacantes cuando la defiendes tú, como poco": [
 "editor/esquema_evolucion.py"
+],
+"Atacar a {n} y a su abogado": [
+"juego/menus_contrato.py"
 ],
 "Atacar, fijar al enemigo, recargar, cambiar de arma, guardarla, curarte, gritar y atracar.": [
 "juego/teclado.py"
@@ -23122,6 +23171,9 @@
 "Con abogado, tanto por ciento de lo que sube el rumor": [
 "editor/esquema_honrado.py"
 ],
+"Con al azar, que es lo de serie, a veces al prometeros tu pareja (o su familia) pide firmar un contrato antes de la boda: el régimen económico, una cantidad que le pagarías si os divorciáis, si habría pensión y una cláusula por si la separación es por una infidelidad tuya. Lo firmas, lo negocias (mejor si lo revisa un abogado) o te niegas, y entonces, al azar, acepta casarse sin él, no hay boda sin él o rompe el compromiso. También puedes proponerlo tú, y puede aceptarlo, pedirte el suyo o tomárselo mal. Si os divorciáis, el reparto sale según lo firmado. Con siempre, cada boda tiene su contrato que decidir. Con no, nada de esto. Hace falta la separación y el divorcio realistas.": [
+"juego/menus_opciones.py"
+],
 "Con alarma te buscan aunque nadie lo vea.": [
 "editor/esquema_tactica.py"
 ],
@@ -23491,6 +23543,9 @@
 ],
 "Con el contrato de los talleres no se cobra: lo paga la nómina.": [
 "editor/esquema_talleres.py"
+],
+"Con el contrato revisado, negociar sale bastante mejor.": [
+"juego/menus_contrato.py"
 ],
 "Con el copiloto que habla poco, solo estas y las medias vueltas.": [
 "editor/esquema_accesibilidad.py"
@@ -25817,6 +25872,9 @@
 "Con sí, que es lo de serie, un detective privado te pasa casos: tres testigos cuentan el mismo suceso, uno dice la verdad, otro recuerda mal y otro miente. Señalas al culpable. Con no, no hay casos.": [
 "juego/historia_mas.py"
 ],
+"Con sí, que es lo de serie, un divorcio contencioso sin contrato prematrimonial, o con uno que tu pareja impugna, va a juicio en los juzgados antes de firmarse. Te defiendes por partes: tu declaración, las pruebas y la oferta de última hora de la otra parte, y según lo que elijas y la suerte, tu pareja se lleva más o menos. Si no vas, se dicta sin ti. Con no, se firma sin juicio, como antes. Hace falta la separación y el divorcio realistas.": [
+"juego/menus_opciones.py"
+],
 "Con sí, que es lo de serie, un tiro tuyo que falla puede rebotar y dar a quien está cerca del blanco. Con no, se pierde.": [
 "juego/heridas.py"
 ],
@@ -26200,6 +26258,9 @@
 ],
 "Con {piedra} de la casa": [
 "juego/menus_joyeria.py"
+],
+"Con {regimen}. {desc}": [
+"juego/menus_contrato.py"
 ],
 "Con {t}.": [
 "juego/faenas.py"
@@ -27042,6 +27103,9 @@
 "Contar que has tenido un día movido": [
 "data/datos/vida_protagonista.json"
 ],
+"Contar tu versión con calma": [
+"juego/menus_contrato.py"
+],
 "Contar un chiste": [
 "juego/menus_charla.py"
 ],
@@ -27323,6 +27387,21 @@
 ],
 "Contrato fijo del campo": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Contrato prematrimonial": [
+"juego/menus_opciones.py"
+],
+"Contrato prematrimonial firmado: {t}": [
+"juego/menus_contrato.py"
+],
+"Contrato prematrimonial, {quien}: {t}": [
+"juego/menus_contrato.py"
+],
+"Contrato prematrimonial: sin firmarlo, {n} no se casa": [
+"juego/menus_contrato.py"
+],
+"Contrato prematrimonial: {t}": [
+"juego/menus_contrato.py"
 ],
 "Contrato: {quien}": [
 "juego/extras2.py"
@@ -31853,6 +31932,9 @@
 "De ellas, en la cabeza": [
 "editor/esquema_evolucion.py"
 ],
+"De esas, probabilidad de que sea su familia la que insiste": [
+"editor/esquema_mejoras.py"
+],
 "De ese hombre no se habla. Y menos en la calle.": [
 "juego/respuestas_datos1.py"
 ],
@@ -33104,6 +33186,9 @@
 "Dejar que elija el siguiente gesto": [
 "data/datos/escenas_privadas.json"
 ],
+"Dejar que hable tu abogado": [
+"juego/menus_contrato.py"
+],
 "Dejar que lo publique": [
 "juego/honrado.py"
 ],
@@ -33908,6 +33993,9 @@
 ],
 "Depende de cómo estén las cuentas": [
 "data/datos/alcaldia.json"
+],
+"Depende de lo bueno que sea tu abogado.": [
+"juego/menus_contrato.py"
 ],
 "Depende de lo que saque yo.": [
 "juego/respuestas_datos2.py"
@@ -38196,6 +38284,9 @@
 "Días sin faltas para que se olvide de una": [
 "editor/esquema_mudanza.py"
 ],
+"Días sin hablar de boda si se ofende": [
+"editor/esquema_mejoras.py"
+],
 "Días sin hablar desde los que se enfría la confianza": [
 "editor/esquema_social_foro.py"
 ],
@@ -39241,6 +39332,22 @@
 ],
 "El abogado de la acusación": [
 "data/datos/estadio_universidad.json"
+],
+"El abogado de {n} empieza por la infidelidad: dice que la culpa de todo es tuya, y que tiene que pagarse.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"El abogado de {n} ha impugnado vuestro contrato prematrimonial: dice que se firmó con prisas y sin entenderlo. Se decidirá en un juicio, en {juzgado}.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"El abogado de {n} habla de lo que {n} dejó por ti, de los años y del esfuerzo, y pide una compensación.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"El abogado de {n} se levanta: dice que durante el matrimonio te quedaste con lo que era de los dos, y pide más de lo que le toca.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "El abogado del acusado": [
 "data/datos/estadio_universidad.json"
@@ -40977,6 +41084,12 @@
 "juego/golpes.py",
 "juego/tareas_grupo.py"
 ],
+"El contrato prematrimonial y el juicio del divorcio: números y frases": [
+"editor/esquema_mejoras.py"
+],
+"El contrato prematrimonial: {t}": [
+"juego/menus_contrato.py"
+],
 "El control policial": [
 "editor/esquema_ventanillas.py"
 ],
@@ -41439,6 +41552,9 @@
 "data/datos/ciudad.json"
 ],
 "El divorcio está listo para firmar": [
+"editor/esquema_mejoras.py"
+],
+"El divorcio va a juicio": [
 "editor/esquema_mejoras.py"
 ],
 "El doble si el jugador pesa poco.": [
@@ -42755,6 +42871,17 @@
 "El juez de guardia, el juicio, el ingreso, las peleas, las visitas y la fuga. Dentro, F1 dice estas teclas.": [
 "juego/ayuda_teclas.py"
 ],
+"El juez decide: puede salir mejor o peor.": [
+"juego/menus_contrato.py"
+],
+"El juez escucha con atención. Ha salido bien.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"El juez interrumpe y te corta. Ha salido mal.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "El jugador elegido pasa a administrar el servidor: puede dar órdenes desde el chat del juego.": [
 "panel_servidor/ventana.py"
 ],
@@ -42765,7 +42892,11 @@
 "data/datos/noches.json"
 ],
 "El juicio": [
-"editor/esquema_justicia.py"
+"editor/esquema_justicia.py",
+"editor/esquema_mejoras.py"
+],
+"El juicio de tu divorcio con {n}, en {juzgado}": [
+"juego/menus_contrato.py"
 ],
 "El juicio dura tres meses y sale en todos los periódicos. El Caimán no volverá a pisar San Lucero. Nadie te debe nada y tú no le debes nada a nadie: se duerme bien así.": [
 "data/datos/misiones_extra2.json"
@@ -46283,6 +46414,9 @@
 ],
 "Eliges el modelo y cuántas; también todas las que dé el material.": [
 "juego/taller_modelos.py"
+],
+"Eliges el régimen económico y se lo propones, sin cantidades ni pensión. Al azar y según lo unidos que estéis: lo acepta y lo firmáis ante notario, te pide el suyo a cambio, o se lo toma mal y no quiere oír hablar de boda unos días.": [
+"juego/menus_contrato.py"
 ],
 "Eliges el sitio de la lista de lugares, o de otra localidad.": [
 "juego/social_foro.py"
@@ -52367,6 +52501,15 @@
 "juego/menus.py",
 "juego/menus_enlinea.py"
 ],
+"Esa cantidad, como mucho, en por ciento de lo que tienes": [
+"editor/esquema_mejoras.py"
+],
+"Esa cantidad, como poco, en euros": [
+"editor/esquema_mejoras.py"
+],
+"Esa cantidad, como poco, en por ciento de lo que tienes": [
+"editor/esquema_mejoras.py"
+],
 "Esa carga solo se mueve de {desde} a {hasta}. Vuelve a esa hora.": [
 "juego/imperio.py"
 ],
@@ -54129,6 +54272,10 @@
 "Esta vez vamos todos: los Aljibes, la Peña y los Vigías. Tú entras el primero, que para eso tienes la llave.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Esta vez {n} te escucha hasta el final. «Vale. Sin papeles. Pero que no me arrepienta.» Os casaréis sin contrato.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "Esta vida empieza en la misma ciudad, a la misma hora, sin historia y con una casa libre si queda alguna. Sigues con la vida que llevas: cambias a ella cuando quieras. No guarda tu partida.": [
 "juego/menus_vida.py"
 ],
@@ -55732,6 +55879,9 @@
 "Euros de premio por cada punto": [
 "editor/esquema_vehiculos.py"
 ],
+"Euros de que un abogado revise el contrato": [
+"editor/esquema_mejoras.py"
+],
 "Euros de un divorcio contencioso": [
 "editor/esquema_mejoras.py"
 ],
@@ -56174,6 +56324,7 @@
 ],
 "F1 explica cada opción": [
 "juego/comunidad_red.py",
+"juego/menus_contrato.py",
 "juego/menus_enlinea.py",
 "juego/menus_enlinea.py",
 "juego/menus_enlinea.py",
@@ -57547,6 +57698,10 @@
 "Firmar: la fachada limpia y el dinero por detrás": [
 "data/datos/misiones_honrada.json"
 ],
+"Firmarlo tal como está, ante notario: {euros} euros": [
+"juego/menus_contrato.py",
+"juego/menus_contrato.py"
+],
 "Firmarlo tú, como alcalde[|sa]": [
 "juego/menus_constructor.py"
 ],
@@ -57648,6 +57803,13 @@
 ],
 "Firmáis ante notario: desde hoy vuestro régimen es de {regimen}.": [
 "juego/divorcio.py",
+"data/datos/mejoras_foro.json"
+],
+"Firmáis el contrato ante notario": [
+"editor/esquema_mejoras.py"
+],
+"Firmáis el contrato ante notario: una firma, la otra, y dos sellos. Ya está hecho.": [
+"juego/contrato_boda.py",
 "data/datos/mejoras_foro.json"
 ],
 "Firmáis en el ayuntamiento y lo celebráis con una comida larga. {n} lleva el anillo y no deja de mirarlo. Estáis casados.": [
@@ -59811,6 +59973,18 @@
 ],
 "Golpe de hacha": [
 "juego/catalogo_sonidos.py"
+],
+"Golpe de mazo. La sentencia le da la razón a {n}: se llevará más de lo que te tocaba.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"Golpe de mazo. La sentencia queda en lo justo: ni más ni menos de lo que os tocaba.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"Golpe de mazo. La sentencia te da la razón en buena parte: {n} se llevará menos de lo que pedía.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "Golpe en el muelle": [
 "editor/esquema_vehiculos.py"
@@ -65349,6 +65523,7 @@
 "juego/menus_familia.py"
 ],
 "Hoy ya lo has intentado. Mañana será otro día.": [
+"juego/contrato_boda.py",
 "juego/divorcio.py"
 ],
 "Hoy ya lo has llevado tú. Vuelve mañana.": [
@@ -66427,6 +66602,9 @@
 "Impuestos, todos. Servicios, ninguno.": [
 "juego/respuestas_datos1.py"
 ],
+"Impugna el contrato al divorciaros": [
+"editor/esquema_mejoras.py"
+],
 "Inauguración": [
 "juego/catalogo_sonidos.py"
 ],
@@ -66746,6 +66924,9 @@
 ],
 "Intentar la reconciliación": [
 "juego/menus_mejoras.py"
+],
+"Intentar que os caséis sin contrato": [
+"juego/menus_contrato.py"
 ],
 "Intentar sobornar al inspector: {soborno} euros": [
 "juego/honrado.py"
@@ -67755,6 +67936,9 @@
 "Ir al fútbol como plan: te espera en la puerta del estadio": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Ir al juicio de tu divorcio con {n}": [
+"juego/menus_mejoras.py"
+],
 "Ir al momento a cualquier lugar": [
 "data/datos/trucos.json"
 ],
@@ -68454,6 +68638,9 @@
 "juego/familia.py",
 "data/datos/familia.json"
 ],
+"Juicio en el divorcio contencioso": [
+"juego/menus_opciones.py"
+],
 "Juicio pendiente: el {dia} a las {hora}, en {juzgado}.": [
 "juego/justicia.py"
 ],
@@ -69108,8 +69295,14 @@
 "juego/actualizacion_preparada.py",
 "juego/actualizacion_preparada.py"
 ],
+"La acusación en el juicio": [
+"editor/esquema_mejoras.py"
+],
 "La acusación, las pruebas, los testigos, tu abogado, cómo te declaras y la sentencia. Se vive por partes, como la misa.": [
 "juego/menus_justicia.py"
+],
+"La acusación, si os separasteis por una infidelidad tuya": [
+"editor/esquema_mejoras.py"
 ],
 "La administración de lotería de La Colina.": [
 "data/datos/ciudad.json"
@@ -71742,6 +71935,14 @@
 "La jueza está a punto de abrir diligencias.": [
 "juego/alcaldia.py"
 ],
+"La jueza frunce el ceño: eso no te ha ayudado nada.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"La jueza toma nota y asiente: eso ha contado a tu favor.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "La lancha de alquiler se devuelve sola al atracar en cualquier muelle.": [
 "juego/menus_lugares.py"
 ],
@@ -73863,6 +74064,15 @@
 "La semana de los receptadores: patrones": [
 "editor/esquema_crimen_memoria.py"
 ],
+"La sentencia le favorece": [
+"editor/esquema_mejoras.py"
+],
+"La sentencia queda en lo justo": [
+"editor/esquema_mejoras.py"
+],
+"La sentencia te favorece": [
+"editor/esquema_mejoras.py"
+],
 "La separación y el divorcio: números y frases": [
 "editor/esquema_mejoras.py"
 ],
@@ -75367,7 +75577,7 @@
 "Las mejoras de tus negocios no piden prestigio entre los vecinos. Los títulos, el coste y el nivel máximo siguen igual.": [
 "data/datos/trucos.json"
 ],
-"Las mejoras del foro de la 1.8.2: ceder un negocio y devolverlo a como estaba (issue 74, juego/ceder.py), los guardias que reaccionan al robo (juego/robo_guardias.py) y la separación y el divorcio (juego/divorcio.py). Se cambia con el editor de mods.": [
+"Las mejoras del foro de la 1.8.2: ceder un negocio y devolverlo a como estaba (issue 74, juego/ceder.py), los guardias que reaccionan al robo (juego/robo_guardias.py), la separación y el divorcio (juego/divorcio.py) y, desde la 1.8.6, el contrato prematrimonial y el juicio del divorcio (juego/contrato_boda.py). Se cambia con el editor de mods.": [
 "data/datos/mejoras_foro.json"
 ],
 "Las mejoras del taller de tuneo, montadas por ti: pagas solo las piezas.": [
@@ -75648,6 +75858,9 @@
 "Las pruebas que tiene o va a encontrar la policía contra ti se pierden.": [
 "juego/poder.py",
 "data/datos/poder.json"
+],
+"Las pruebas. ¿Qué presentas?": [
+"juego/menus_contrato.py"
 ],
 "Las próximas de {m} irán al armero de tu banda.": [
 "juego/taller_modelos.py"
@@ -76155,6 +76368,9 @@
 ],
 "Le contestas igual de mal. Se arma una buena en el mostrador.": [
 "juego/dependiente.py"
+],
+"Le convences de casaros sin contrato": [
+"editor/esquema_mejoras.py"
 ],
 "Le convences de esperar unos meses y gastar poco a poco": [
 "data/datos/evolucion.json"
@@ -77696,6 +77912,9 @@
 "Le prometiste el siguiente hueco.": [
 "juego/ascensos.py"
 ],
+"Le propusiste un contrato y se lo tomó mal. Pasados esos días podréis casaros, o volver a proponérselo.": [
+"juego/menus_contrato.py"
+],
 "Le quitas al músico la gorra con las monedas": [
 "data/datos/evolucion.json"
 ],
@@ -78999,6 +79218,9 @@
 ],
 "Llamar a un guardaespaldas: {precio} euros": [
 "juego/menus_extra.py"
+],
+"Llamar a un testigo que os conoce": [
+"juego/menus_contrato.py"
 ],
 "Llamar a {n} para echar una partida": [
 "juego/ocio.py",
@@ -81379,6 +81601,9 @@
 "Lo menos que piden, en euros": [
 "editor/esquema_honrado.py"
 ],
+"Lo menos que puede llevarse tu pareja tras el juicio, en por ciento de lo que le tocaba": [
+"editor/esquema_mejoras.py"
+],
 "Lo menos que se cobra por uno": [
 "editor/esquema_mecanico_mas.py"
 ],
@@ -81487,6 +81712,9 @@
 "Lo más que puede cobrar un jugador por hora en la lonja, en euros. Lo que pase de ahí no se pierde: lo cobra en la hora siguiente. Los depósitos que vuelven no cuentan. Con 0, sin tope.": [
 "servidor/opciones.py"
 ],
+"Lo más que puede llevarse tu pareja tras el juicio, en por ciento de lo que le tocaba": [
+"editor/esquema_mejoras.py"
+],
 "Lo más que puede mantener un jefe en su banda": [
 "editor/esquema_banda_propia.py"
 ],
@@ -81529,6 +81757,9 @@
 ],
 "Lo más seguro.": [
 "juego/deportes.py"
+],
+"Lo más seguro: si sale bien o mal, cambia poco.": [
+"juego/menus_contrato.py"
 ],
 "Lo más sucia que se queda una zona si nadie la limpia": [
 "editor/esquema_limpieza.py"
@@ -81803,6 +82034,9 @@
 ],
 "Lo que baja el precio por cada unidad vendida estos días": [
 "editor/esquema_evolucion.py"
+],
+"Lo que baja esa probabilidad si os separasteis por una infidelidad tuya": [
+"editor/esquema_mejoras.py"
 ],
 "Lo que baja la nota cada herramienta fuera de su sitio al acabar": [
 "editor/esquema_mecanico_mas.py"
@@ -82752,6 +82986,9 @@
 "Lo que falta para poder presentarte.": [
 "juego/menus_alcaldia.py"
 ],
+"Lo que firmasteis antes de la boda. Si os divorciáis, el reparto sale según esto; en un divorcio contencioso, tu pareja puede impugnarlo y habrá juicio.": [
+"juego/menus_contrato.py"
+],
 "Lo que frena con la rueda reventada, por ciento": [
 "editor/esquema_policia.py"
 ],
@@ -83436,6 +83673,9 @@
 "Lo que pagas al tomar algo con un conocido": [
 "editor/esquema.py"
 ],
+"Lo que pagas de más por una infidelidad tuya, en por ciento de lo que tienes": [
+"editor/esquema_mejoras.py"
+],
 "Lo que pagues ahora no se devuelve si cambias otra vez": [
 "juego/menus_justicia.py"
 ],
@@ -83614,6 +83854,9 @@
 ],
 "Lo que pide quien llama": [
 "editor/esquema_talleres.py"
+],
+"Lo que pide tu pareja": [
+"editor/esquema_mejoras.py"
 ],
 "Lo que pide, como mucho": [
 "editor/esquema_poder.py"
@@ -84476,6 +84719,9 @@
 "Lo que sube la pena si te declaras inocente y te condenan, por ciento": [
 "editor/esquema_justicia.py"
 ],
+"Lo que sube la probabilidad de negociar con el contrato revisado": [
+"editor/esquema_mejoras.py"
+],
 "Lo que sube la vigilancia de fondo": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -84496,6 +84742,9 @@
 ],
 "Lo que sube o baja el negocio con su nombre, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Lo que sube o baja lo que se lleva tu pareja con cada jugada": [
+"editor/esquema_mejoras.py"
 ],
 "Lo que sube o, en negativo, baja.": [
 "editor/esquema_foro_banda.py",
@@ -85221,6 +85470,9 @@
 ],
 "Lo saca de tu garaje. Cuando despidas al chófer, el vehículo se queda contigo, en la calle.": [
 "juego/misvehiculos.py"
+],
+"Lo seguro: queda a medio camino entre lo de ahora y lo justo.": [
+"juego/menus_contrato.py"
 ],
 "Lo seguían. La policía entra en tu local tras él.": [
 "data/datos/evolucion.json"
@@ -94107,6 +94359,9 @@
 "juego/perros.py",
 "data/datos/vida_protagonista.json"
 ],
+"Muy fuerte, y más si un abogado lo revisó antes de firmarlo.": [
+"juego/menus_contrato.py"
+],
 "Muy tocado": [
 "juego/imperio.py"
 ],
@@ -95438,6 +95693,9 @@
 "Negarte": [
 "juego/menus_poder.py"
 ],
+"Negarte a firmarlo": [
+"juego/menus_contrato.py"
+],
 "Negarte y aguantar": [
 "juego/honrado.py"
 ],
@@ -95531,14 +95789,32 @@
 "Negociar el rescate": [
 "juego/familia_peligro.py"
 ],
+"Negociar, negarse y proponer": [
+"editor/esquema_mejoras.py"
+],
 "Negociar: soltar a los rehenes a cambio de menos condena": [
 "juego/policia_golpes.py"
+],
+"Negociarlo: te quedan {n} intentos": [
+"juego/menus_contrato.py"
+],
+"Negociarlo: ya no quiere negociar más": [
+"juego/menus_contrato.py"
+],
+"Negocias y cede algo": [
+"editor/esquema_mejoras.py"
 ],
 "Negocias y endurecen el plazo": [
 "editor/esquema_familia_peligro.py"
 ],
+"Negocias y no cede": [
+"editor/esquema_mejoras.py"
+],
 "Negocias y rebajan": [
 "editor/esquema_familia_peligro.py"
+],
+"Negocias, pero ya no hay nada más que quitar": [
+"editor/esquema_mejoras.py"
 ],
 "Negocio": [
 "juego/menus_enlinea.py"
@@ -96293,6 +96569,8 @@
 ],
 "No cambia nada.": [
 "juego/menus_banda.py",
+"juego/menus_contrato.py",
+"juego/menus_contrato.py",
 "juego/menus_opciones.py"
 ],
 "No cambia nada. El asistente no vuelve a salir solo: lo tienes en Opciones, al principio.": [
@@ -96401,6 +96679,9 @@
 ],
 "No dice nada": [
 "editor/esquema_golpes.py"
+],
+"No dices nada. El juez pasa a lo siguiente.": [
+"juego/menus_contrato.py"
 ],
 "No dices nada. Te quedas mirando el ataúd un buen rato. A veces el silencio lo dice todo.": [
 "juego/funeraria.py",
@@ -96685,6 +96966,9 @@
 "No había sitio suficiente en el disco. Libera espacio y vuelve a intentarlo.": [
 "juego/actualizador.py"
 ],
+"No hace falta convencer a nadie.": [
+"juego/contrato_boda.py"
+],
 "No hace falta mentir para defender bien. Las pruebas tienen huecos y los aprovechas con limpieza.": [
 "data/datos/evolucion.json"
 ],
@@ -96952,11 +97236,18 @@
 "No hay nada que mover, o el sótano está lleno.": [
 "juego/imperio.py"
 ],
+"No hay nada que negociar.": [
+"juego/contrato_boda.py"
+],
 "No hay nada que perdonar. {nombre} no sabe a qué te refieres.": [
 "juego/encuentros.py"
 ],
 "No hay nada que repartir": [
+"juego/menus_contrato.py",
 "juego/menus_mejoras.py"
+],
+"No hay nada que revisar.": [
+"juego/contrato_boda.py"
 ],
 "No hay nada sembrado que escardar.": [
 "juego/trabajos_mundo.py"
@@ -97116,6 +97407,12 @@
 "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": [
 "juego/locales.py"
 ],
+"No hay ningún contrato que firmar.": [
+"juego/contrato_boda.py"
+],
+"No hay ningún contrato sobre la mesa.": [
+"juego/contrato_boda.py"
+],
 "No hay ningún control con el foco.": [
 "editor/accesibilidad/ayuda.py"
 ],
@@ -97130,6 +97427,9 @@
 ],
 "No hay ningún jugador dentro.": [
 "panel_servidor/ventana.py"
+],
+"No hay ningún juicio pendiente.": [
+"juego/menus_contrato.py"
 ],
 "No hay ningún lugar en esta lista": [
 "juego/menus_juego.py"
@@ -97347,6 +97647,9 @@
 ],
 "No le contestas a tiempo": [
 "editor/esquema_mudanza.py"
+],
+"No le convences": [
+"editor/esquema_mejoras.py"
 ],
 "No le da tiempo a decir más. En la puerta del mercado hay un hombre delgado, con una calavera tatuada en el cuello y un diente de menos.": [
 "data/datos/misiones_honrada.json"
@@ -97846,6 +98149,9 @@
 "No pregunto.": [
 "juego/respuestas_datos1.py",
 "juego/respuestas_datos2.py"
+],
+"No presentar nada": [
+"juego/menus_contrato.py"
 ],
 "No prestarle nada": [
 "juego/contactos_carcel.py"
@@ -106339,6 +106645,9 @@
 "Pides que lo vea un médico ahora y que quede por escrito en el atestado": [
 "data/datos/evolucion.json"
 ],
+"Pides que quite lo que peor te viene: primero la cláusula de la infidelidad, luego la cantidad, la pensión y el régimen. Sale mejor cuanto más unidos estéis y si un abogado lo ha revisado. Si sale mal, a veces se enfada y ya no hay boda sin firmarlo tal cual.": [
+"juego/menus_contrato.py"
+],
 "Pides que te la aclare antes de hacerla": [
 "data/datos/evolucion.json"
 ],
@@ -108086,23 +108395,65 @@
 "Por ciento, si muere.": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Por ciento, una vez al día; sube con la relación.": [
+"editor/esquema_mejoras.py"
+],
 "Por ciento.": [
 "editor/esquema_alcaldia.py",
 "editor/esquema_foro_banda.py",
 "editor/esquema_golpes_oficios.py",
-"editor/esquema_golpes_oficios.py"
+"editor/esquema_golpes_oficios.py",
+"editor/esquema_mejoras.py",
+"editor/esquema_mejoras.py"
 ],
 "Por ciento. Con cero, no se avisa.": [
 "editor/esquema_foro_banda.py"
 ],
+"Por ciento. Enfadada, no hay boda sin firmarlo tal cual.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento. Impugnado, hay juicio.": [
+"editor/esquema_mejoras.py"
+],
 "Por ciento. Se suma a lo que ya resta cada prueba de la causa.": [
 "editor/esquema_crimen_memoria.py"
+],
+"Por ciento. Si no, otro de los regímenes, al azar.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento. Si no, te propone el suyo.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento. Solo cambia lo que se dice.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento; baja con lo dura que sea y sube con la relación.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento; cada opción la sube o la baja.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento; las jugadas arriesgadas, el doble.": [
+"editor/esquema_mejoras.py"
 ],
 "Por ciento; los demás lo cuentan tal cual.": [
 "editor/esquema_crimen_memoria.py"
 ],
 "Por ciento; negativo, baja.": [
 "editor/esquema_inquilinos.py"
+],
+"Por ciento; sube con la relación.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento; sube con lo dura que sea tu pareja.": [
+"editor/esquema_mejoras.py",
+"editor/esquema_mejoras.py"
+],
+"Por ciento; sube con lo dura que sea.": [
+"editor/esquema_mejoras.py"
+],
+"Por ciento; sube con lo dura que sea. Lo que queda, acepta casarse sin contrato.": [
+"editor/esquema_mejoras.py"
 ],
 "Por cierto: el fondo que compró la cooperativa de Villaseca también es cliente nuestro. Allí ya te conocen. Todo queda en casa.": [
 "data/datos/misiones_extra2.json"
@@ -109649,6 +110000,9 @@
 "Presenta a quien llama": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Presentar el contrato prematrimonial firmado": [
+"juego/menus_contrato.py"
+],
 "Presentar la dimisión": [
 "juego/menus_honrado.py"
 ],
@@ -109657,6 +110011,9 @@
 ],
 "Presentar la moción y gobernar tú": [
 "juego/menus_alcaldia.py"
+],
+"Presentar lo que ganabas antes de la boda": [
+"juego/menus_contrato.py"
 ],
 "Presentarle a tu gente de la calle": [
 "data/datos/familia_vida.json"
@@ -110342,6 +110699,12 @@
 "Probabilidad al día de una detención por cada diez de los tuyos, por ciento": [
 "editor/esquema_banda_propia.py"
 ],
+"Probabilidad base de que cada jugada del juicio salga bien": [
+"editor/esquema_mejoras.py"
+],
+"Probabilidad base de que ceda algo al negociar": [
+"editor/esquema_mejoras.py"
+],
 "Probabilidad base de que diga que sí, por ciento": [
 "editor/esquema_social_foro.py",
 "editor/esquema_social_foro.py"
@@ -110450,6 +110813,9 @@
 ],
 "Probabilidad de convencer a los indecisos": [
 "editor/esquema_alcaldia.py"
+],
+"Probabilidad de convencerle de casaros sin contrato": [
+"editor/esquema_mejoras.py"
 ],
 "Probabilidad de cruzártelo en su barrio en cada ocasión": [
 "editor/esquema_caos.py"
@@ -110610,6 +110976,9 @@
 "Probabilidad de que acepte": [
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_crimen_memoria.py"
+],
+"Probabilidad de que acepte el contrato que propones": [
+"editor/esquema_mejoras.py"
 ],
 "Probabilidad de que acepte el dinero": [
 "editor/esquema_crimen_memoria.py"
@@ -110788,6 +111157,9 @@
 "Probabilidad de que huya al quedarse sin arma": [
 "editor/esquema_ventanillas.py"
 ],
+"Probabilidad de que impugne el contrato en un divorcio contencioso": [
+"editor/esquema_mejoras.py"
+],
 "Probabilidad de que la amenaza salga bien, por ciento": [
 "editor/esquema_locales.py"
 ],
@@ -110944,6 +111316,18 @@
 "Probabilidad de que petardee el escape deportivo al soltar, por ciento": [
 "editor/esquema_vehiculos.py"
 ],
+"Probabilidad de que pida el régimen de serie": [
+"editor/esquema_mejoras.py"
+],
+"Probabilidad de que pida la cláusula de infidelidad": [
+"editor/esquema_mejoras.py"
+],
+"Probabilidad de que pida pensión": [
+"editor/esquema_mejoras.py"
+],
+"Probabilidad de que pida una cantidad fija por si os divorciáis": [
+"editor/esquema_mejoras.py"
+],
 "Probabilidad de que pille lo que haces mientras te sigue": [
 "editor/esquema_vida_cotidiana.py"
 ],
@@ -111007,6 +111391,9 @@
 ],
 "Probabilidad de que se diga dónde te dan": [
 "editor/esquema_evolucion.py"
+],
+"Probabilidad de que se enfade si negociar sale mal": [
+"editor/esquema_mejoras.py"
 ],
 "Probabilidad de que se entere la banda del chisme": [
 "editor/esquema_crimen_memoria.py"
@@ -111195,6 +111582,9 @@
 "Probabilidad de que tu pareja enferme cada día de invierno": [
 "editor/esquema_evolucion.py"
 ],
+"Probabilidad de que tu pareja pida un contrato al prometeros, con la opción al azar": [
+"editor/esquema_mejoras.py"
+],
 "Probabilidad de que tu pareja publique hoy": [
 "editor/esquema_vida_185.py"
 ],
@@ -111299,6 +111689,12 @@
 ],
 "Probabilidad de que, de visita, te recuerde algo que hiciste": [
 "editor/esquema_inquilinos.py"
+],
+"Probabilidad de que, si te niegas, no haya boda sin contrato": [
+"editor/esquema_mejoras.py"
+],
+"Probabilidad de que, si te niegas, rompa el compromiso": [
+"editor/esquema_mejoras.py"
 ],
 "Probabilidad de quedarse en el suelo": [
 "editor/esquema_caos.py"
@@ -111797,6 +112193,12 @@
 "Proponerle salir contigo a dar una vuelta": [
 "juego/menus_adultos.py"
 ],
+"Proponerle un contrato prematrimonial": [
+"juego/menus_contrato.py"
+],
+"Proponerle un contrato prematrimonial: elige el régimen": [
+"juego/menus_contrato.py"
+],
 "Proponerle una fantasía": [
 "juego/menus_adultos.py"
 ],
@@ -112085,6 +112487,9 @@
 "Pueblo": [
 "editor/esquema.py"
 ],
+"Puede ayudar mucho o volverse en tu contra.": [
+"juego/menus_contrato.py"
+],
 "Puede frustrar un ataque antes de que empiece, y el barrio se siente cuidado: su lealtad sube cada día.": [
 "juego/menus_banda.py"
 ],
@@ -112196,6 +112601,9 @@
 "Puedes denunciarlo a la policía o buscarlo por tu cuenta: en el móvil, arriba del todo o en Mis vehículos, o en cualquier comisaría.": [
 "juego/robo_vehiculos.py",
 "data/datos/foro_banda.json"
+],
+"Puedes firmarlo tal como está, o intentar una vez al día que acepte casarse sin él. También puedes romper la relación.": [
+"juego/menus_contrato.py"
 ],
 "Puedes fundar la tuya aquí debajo, o esperar a que el jefe o la mano derecha de otra banda te invite.": [
 "juego/menus_enlinea.py"
@@ -112892,6 +113300,10 @@
 "Puntos de nota por cada metro lejos de la marca": [
 "editor/esquema_vehiculos.py"
 ],
+"Puntos de por ciento.": [
+"editor/esquema_mejoras.py",
+"editor/esquema_mejoras.py"
+],
 "Puntos de relación con esa banda": [
 "editor/esquema.py"
 ],
@@ -113177,6 +113589,9 @@
 "Que lo que no cupo en la cueva lo dejó en la cala.": [
 "data/datos/museos.json"
 ],
+"Que lo revise un abogado antes: {euros} euros": [
+"juego/menus_contrato.py"
+],
 "Que lo saque {apodo} en un carro de toallas": [
 "data/datos/justicia.json"
 ],
@@ -113432,6 +113847,12 @@
 "Queda el rastro de {nombre}: {causa}, {hace}.": [
 "data/datos/servidor_social.json"
 ],
+"Queda firmado y ya os podéis casar.": [
+"juego/menus_contrato.py"
+],
+"Queda firmado y ya os podéis casar. Tu pareja lo agradece.": [
+"juego/menus_contrato.py"
+],
 "Queda la carcasa de {vehiculo} ardiendo en mitad de la calle.": [
 "data/datos/vehiculos_calle.json"
 ],
@@ -113572,6 +113993,9 @@
 ],
 "Quedarte el dinero y tirar lo demás": [
 "data/datos/vida.json"
+],
+"Quedarte en silencio": [
+"juego/menus_contrato.py"
 ],
 "Quedarte en tu butaca": [
 "juego/espectaculos.py"
@@ -116582,6 +117006,9 @@
 "Relación con la que entra en tu vida social": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Relación con la que esa probabilidad es la base": [
+"editor/esquema_mejoras.py"
+],
 "Relación con la que la reconciliación sale como dice la probabilidad": [
 "editor/esquema_mejoras.py"
 ],
@@ -116637,6 +117064,9 @@
 "Relación que baja si lo pierdes": [
 "editor/esquema_social_foro.py"
 ],
+"Relación que baja si negociar sale mal": [
+"editor/esquema_mejoras.py"
+],
 "Relación que baja si no le contestas a tiempo": [
 "editor/esquema_mudanza.py"
 ],
@@ -116648,6 +117078,12 @@
 ],
 "Relación que baja si no te llega": [
 "editor/esquema_mudanza.py"
+],
+"Relación que baja si rompe el compromiso": [
+"editor/esquema_mejoras.py"
+],
+"Relación que baja si se ofende": [
+"editor/esquema_mejoras.py"
 ],
 "Relación que baja si te echa": [
 "editor/esquema_mudanza.py"
@@ -116690,6 +117126,9 @@
 ],
 "Relación que sube al decirle que sí": [
 "editor/esquema_mudanza.py"
+],
+"Relación que sube al firmar el contrato que pide": [
+"editor/esquema_mejoras.py"
 ],
 "Relación que sube al ganar": [
 "editor/esquema_golpes_oficios.py"
@@ -121445,6 +121884,9 @@
 "Se encuentran de una en una, en cualquier orden, y no vuelven a salir.": [
 "editor/esquema_vehiculos.py"
 ],
+"Se enfada por el regateo: sin firmarlo no hay boda": [
+"editor/esquema_mejoras.py"
+],
 "Se enfada su rival": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -122083,6 +122525,9 @@
 ],
 "Se ocupa de la gente": [
 "editor/esquema_golpes.py"
+],
+"Se ofende por el contrato que propones": [
+"editor/esquema_mejoras.py"
 ],
 "Se olvida": [
 "data/datos/golpes_oficios.json"
@@ -123116,6 +123561,9 @@
 "Seguir escuchando": [
 "juego/menus_iglesia.py",
 "juego/menus_museo.py"
+],
+"Seguir hasta la sentencia": [
+"juego/menus_contrato.py"
 ],
 "Seguir medio dormid[o|a] en el pupitre": [
 "juego/universidad.py"
@@ -125156,6 +125604,9 @@
 "Si llueve, para; si no llueve, empieza a llover.": [
 "data/datos/trucos.json"
 ],
+"Si lo acepta, lo firmáis ante notario por {euros} euros.": [
+"juego/menus_contrato.py"
+],
 "Si lo atiendes, coge nombre y da más. Si lo abandonas, se muere despacio. Contrata gente cuando puedas, que nadie puede estar en todas partes. Y paga tus impuestos, que el inspector llega cuando menos lo esperas.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -125292,6 +125743,9 @@
 ],
 "Si no llega nada, este servidor no tiene comunidad de jugadores.": [
 "juego/comunidad_red.py"
+],
+"Si no lo acepta, probabilidad de que se ofenda": [
+"editor/esquema_mejoras.py"
 ],
 "Si no lo pagas tú, se cobra solo con las facturas del periodo.": [
 "juego/menus_honrado.py"
@@ -125436,6 +125890,9 @@
 ],
 "Si se acaba el alquiler sin renovarlo, pierdes la parcela con lo que tenga sembrado.": [
 "juego/menus_trabajos_mundo.py"
+],
+"Si se apuntó al casaros, es una prueba fuerte; si no, floja.": [
+"juego/menus_contrato.py"
 ],
 "Si se cae, se ve. Sigues cocinando con seguridad.": [
 "data/datos/evolucion.json"
@@ -125684,6 +126141,9 @@
 ],
 "Si un día no les pagas, uno se va, el menos leal, y los demás pierden esta lealtad": [
 "editor/esquema.py"
+],
+"Si un día os divorciáis, el reparto saldrá según lo firmado. En un divorcio contencioso, tu pareja puede impugnarlo, y se decidirá en un juicio.": [
+"juego/menus_contrato.py"
 ],
 "Si un soborno sale a la luz": [
 "editor/esquema_alcaldia.py"
@@ -126174,6 +126634,9 @@
 ],
 "Sin contraseñas ni correo: la primera vez, el juego crea una llave y la guarda en tu carpeta de datos. Cada servidor te reconoce por ella. Si borras la carpeta de datos o cambias de ordenador, la pierdes, y con ella tus personajes, salvo que la hayas guardado antes.": [
 "juego/menus_enlinea.py"
+],
+"Sin contrato, {n} no se casa": [
+"juego/menus_contrato.py"
 ],
 "Sin cordones, suaves y caros.": [
 "data/datos/vida.json"
@@ -128188,6 +128651,9 @@
 ],
 "Su explicación en la audioguía.": [
 "juego/menus_museo.py"
+],
+"Su familia insiste en un contrato prematrimonial": [
+"editor/esquema_mejoras.py"
 ],
 "Su familia monta un escándalo al día siguiente. El casino revisa la grabación de tu mesa.": [
 "data/datos/evolucion.json"
@@ -132953,11 +133419,17 @@
 "Te niegas a salir hasta que lo arreglen": [
 "data/datos/evolucion.json"
 ],
+"Te niegas y acepta casarse sin contrato": [
+"editor/esquema_mejoras.py"
+],
 "Te niegas y dañan el negocio": [
 "editor/esquema_honrado.py"
 ],
 "Te niegas y no pasa nada": [
 "editor/esquema_honrado.py"
+],
+"Te niegas y rompe el compromiso": [
+"editor/esquema_mejoras.py"
 ],
 "Te niegas y te vas corriendo del casino": [
 "data/datos/evolucion.json"
@@ -132973,6 +133445,9 @@
 ],
 "Te niegas: eso trae problemas de verdad": [
 "data/datos/evolucion.json"
+],
+"Te niegas: sin contrato no hay boda": [
+"editor/esquema_mejoras.py"
 ],
 "Te niegas: un cuadro de un museo es de todos": [
 "data/datos/evolucion.json"
@@ -133384,6 +133859,9 @@
 ],
 "Te prestó {e} euros.": [
 "juego/inquilinos_trato.py"
+],
+"Te propone el suyo a cambio": [
+"editor/esquema_mejoras.py"
 ],
 "Te propongo un trato. El contable de los Varrone sale cada tarde del Caffè Varrone con una cartera. Síguele sin que te vea y dime adónde la lleva.": [
 "data/mods/new_calder.json"
@@ -133933,6 +134411,9 @@
 "Te toca decir unas palabras": [
 "editor/esquema_foro_183.py"
 ],
+"Te toca declarar. ¿Cómo te defiendes?": [
+"juego/menus_contrato.py"
+],
 "Te toca hablar a {l}.": [
 "juego/ocio_mesa.py"
 ],
@@ -134119,6 +134600,9 @@
 ],
 "Te vas sin mirar atrás": [
 "data/datos/evolucion.json"
+],
+"Te vas sin terminar el juicio. Puedes volver mientras dure el plazo; si no, se dictará sin ti.": [
+"juego/menus_contrato.py"
 ],
 "Te vas tú": [
 "editor/esquema_mudanza.py"
@@ -138497,6 +138981,10 @@
 "Tu discoteca ya pone la música de moda": [
 "editor/esquema_imperio.py"
 ],
+"Tu divorcio con {n} va a juicio: os veis en {juzgado} antes de {dias} días. Si no vas a defenderte, se dictará sin ti.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "Tu divorcio con {n}: aún en trámite": [
 "juego/menus_mejoras.py"
 ],
@@ -139013,6 +139501,9 @@
 "editor/esquema.py"
 ],
 "Tu pareja pide el divorcio": [
+"editor/esquema_mejoras.py"
+],
+"Tu pareja pide un contrato prematrimonial": [
 "editor/esquema_mejoras.py"
 ],
 "Tu pareja quiere": [
@@ -140234,6 +140725,9 @@
 ],
 "Un abogado de pago coge el caso": [
 "editor/esquema_foro_183.py"
+],
+"Un abogado revisa el contrato": [
+"editor/esquema_mejoras.py"
 ],
 "Un abogado se hace cargo": [
 "editor/esquema_justicia.py"
@@ -144727,6 +145221,9 @@
 "Una escena por partes: el convenio, el reparto y la firma. Escape sale antes de firmar, y puedes volver mientras dure el plazo.": [
 "juego/menus_mejoras.py"
 ],
+"Una escena por partes: la acusación, tu declaración, las pruebas, la oferta de última hora de la otra parte y la sentencia. Lo que elijas, con algo de suerte, sube o baja lo que se lleva tu pareja. Escape sale antes de la sentencia, y puedes volver mientras dure el plazo.": [
+"juego/menus_mejoras.py"
+],
 "Una escopeta de dos cañones para el jabalí de la sierra. Pesada, con un tiro que retumba en las canteras.": [
 "data/mods/rocaviva.json"
 ],
@@ -145197,6 +145694,12 @@
 "Una jueza tira del hilo en {loc}: {n} lo cuenta todo y cae. La causa es para ti.": [
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
+],
+"Una jugada del juicio sale bien": [
+"editor/esquema_mejoras.py"
+],
+"Una jugada del juicio sale mal": [
+"editor/esquema_mejoras.py"
 ],
 "Una lancha rápida corre más; una barca de pesca, menos.": [
 "editor/esquema_imperio.py"
@@ -147035,6 +147538,9 @@
 "Una sala alta como una iglesia. Del techo cuelga el esqueleto de una ballena de diecinueve metros.": [
 "data/datos/museos.json"
 ],
+"Una sala con bancos de madera y una tarima. {n} ya está en su sitio, con su abogado; a tu lado, {abogado}.": [
+"juego/menus_contrato.py"
+],
 "Una sala en penumbra, con olor a madera vieja: la historia del pirata más famoso del Mar de Poniente.": [
 "data/datos/museos.json"
 ],
@@ -147324,6 +147830,9 @@
 ],
 "Una vez al día. La gente firma por si acaso, y algo se comenta.": [
 "juego/menus_alcaldia.py"
+],
+"Una vez al día. Sale mejor cuanto más unidos estéis.": [
+"juego/menus_contrato.py"
 ],
 "Una vez al día. Se gana para el peculio; si te pillan, baja tu conducta. Con un funcionario comprado, más y con menos riesgo.": [
 "juego/bajos_fondos.py"
@@ -149853,6 +150362,9 @@
 ],
 "Veces que multiplica el ánimo un buen sofá": [
 "editor/esquema_vida_protagonista.py"
+],
+"Veces que puedes negociar un contrato": [
+"editor/esquema_mejoras.py"
 ],
 "Veces que se puede doblar en la escalera": [
 "editor/esquema_evolucion.py"
@@ -155517,6 +156029,7 @@
 "juego/taller_modelos.py"
 ],
 "al azar": [
+"juego/menus_opciones.py",
 "juego/mercado_semana.py",
 "data/datos/crimen_memoria.json"
 ],
@@ -157350,6 +157863,9 @@
 ],
 "con paciencia, a los {s} segundos": [
 "juego/menus_opciones.py"
+],
+"con pensión, si el régimen la permite": [
+"juego/contrato_boda.py"
 ],
 "con permiso de obra": [
 "juego/constructor.py"
@@ -162788,6 +163304,7 @@
 "data/datos/golpes_oficios.json"
 ],
 "la acusación": [
+"juego/menus_contrato.py",
 "juego/menus_justicia.py"
 ],
 "la adopción: esperando la llamada, en unos {d} días": [
@@ -163664,6 +164181,9 @@
 "la novia, Graziella Varrone": [
 "data/mods/new_calder.json"
 ],
+"la oferta": [
+"juego/menus_contrato.py"
+],
 "la oferta de {dueno} para recuperarlo": [
 "juego/ceder.py"
 ],
@@ -163949,6 +164469,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "la sala": [
+"juego/menus_contrato.py",
 "juego/menus_familia.py",
 "juego/menus_justicia.py",
 "juego/menus_mejoras.py",
@@ -164026,6 +164547,7 @@
 "juego/torneos.py"
 ],
 "la sentencia": [
+"juego/menus_contrato.py",
 "juego/menus_justicia.py"
 ],
 "la sequia|el agua|no hay agua|cortan el agua|las cisternas|el grifo|la lluvia que no|sin llover|la desaladora|el cauce": [
@@ -164418,6 +164940,7 @@
 "juego/menus_familia.py"
 ],
 "las pruebas": [
+"juego/menus_contrato.py",
 "juego/menus_justicia.py",
 "juego/menus_justicia.py"
 ],
@@ -164740,6 +165263,12 @@
 ],
 "lo mismo, pero diciendo que es por mantenimiento. Detrás se pueden poner los segundos de aviso": [
 "servidor/nucleo.py"
+],
+"lo pide un {get} por ciento de las veces": [
+"editor/esquema_mejoras.py"
+],
+"lo pide {n}": [
+"juego/menus_contrato.py"
 ],
 "lo planean: la caída es teatro": [
 "data/datos/golpes_oficios.json"
@@ -166081,6 +166610,7 @@
 "juego/menus_extra.py",
 "juego/menus_justicia.py",
 "juego/menus_online.py",
+"juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
@@ -168197,6 +168727,9 @@
 "rápido, la mitad de días": [
 "juego/menus_opciones.py"
 ],
+"régimen de {regimen}": [
+"juego/contrato_boda.py"
+],
 "saben que hablaste con la policía": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
@@ -168548,6 +169081,9 @@
 "si no lo recuperas antes del día {dia}, lo despiezarán": [
 "juego/robo_vehiculos.py"
 ],
+"si os divorciáis, le pagas {euros} euros": [
+"juego/contrato_boda.py"
+],
 "si tienes pareja": [
 "juego/reglas.py"
 ],
@@ -168568,6 +169104,7 @@
 ],
 "siempre": [
 "juego/menus_charla.py",
+"juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
@@ -168718,6 +169255,9 @@
 "sin más datos": [
 "servidor/nucleo.py"
 ],
+"sin ninguna cantidad fija si os divorciáis": [
+"juego/contrato_boda.py"
+],
 "sin nombre": [
 "juego/menus_extra.py",
 "juego/sistemas.py",
@@ -168737,6 +169277,9 @@
 ],
 "sin pares": [
 "juego/mesa_reglas.py"
+],
+"sin pensión": [
+"juego/contrato_boda.py"
 ],
 "sin permiso de obra": [
 "juego/constructor.py"
@@ -168997,6 +169540,9 @@
 "su encargado y sus empleados": [
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
+],
+"su familia lo pide": [
+"juego/menus_contrato.py"
 ],
 "su historia: {m} misiones hechas, sus decisiones y sus contactos": [
 "juego/vida_protagonista.py"
@@ -169985,6 +170531,9 @@
 "tu cumpleanos|mi cumpleanos|es mi cumpleanos|felicidades|feliz|que celebras": [
 "juego/respuestas_datos2.py"
 ],
+"tu declaración": [
+"juego/menus_contrato.py"
+],
 "tu destino, {n}": [
 "juego/orientacion.py"
 ],
@@ -170118,6 +170667,13 @@
 "juego/familia_prota.py"
 ],
 "tu pareja": [
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
+"juego/contrato_boda.py",
 "juego/divorcio.py",
 "juego/divorcio.py",
 "juego/divorcio.py",
@@ -170330,6 +170886,9 @@
 ],
 "un Tormenta 16 para jugar": [
 "data/datos/portatil.json"
+],
+"un abogado": [
+"juego/contrato_boda.py"
 ],
 "un abogado de oficio": [
 "juego/divorcio.py",
@@ -170685,6 +171244,7 @@
 ],
 "un día": [
 "juego/atracos.py",
+"juego/contrato_boda.py",
 "juego/divorcio.py",
 "juego/imperio.py",
 "juego/mudanza.py",
@@ -172434,6 +172994,9 @@
 "y se aleja": [
 "juego/tactica.py"
 ],
+"y si la separación es por una infidelidad tuya, pagas además un {pct} por ciento de lo que tengas": [
+"juego/contrato_boda.py"
+],
 "y si sale, investigación": [
 "juego/menus_alcaldia.py"
 ],
@@ -172796,6 +173359,10 @@
 "{abogado} coge el caso de {n}: «Mañana lo tienes fuera, déjamelo a mí».": [
 "juego/detenidos.py",
 "data/datos/foro_183.json"
+],
+"{abogado} lee el contrato despacio y te marca con lápiz lo que se puede pelear. Ahora negociarás con más argumentos.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{abogado} lee el convenio: lo ganado durante el matrimonio, la casa y la pensión, según vuestro régimen.": [
 "juego/menus_mejoras.py"
@@ -177817,6 +178384,7 @@
 ],
 "{n} días": [
 "juego/atracos.py",
+"juego/contrato_boda.py",
 "juego/divorcio.py",
 "juego/imperio.py",
 "juego/justicia.py",
@@ -178372,6 +178940,14 @@
 "{n} lo entiende, más o menos.": [
 "data/datos/inquilinos.json"
 ],
+"{n} lo lee en silencio y luego sonríe: «Me parece justo.» Lo firmáis ante notario.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
+"{n} lo lee y te lo devuelve: «Lo firmo, pero con mis condiciones.» Te propone el suyo.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "{n} lo piensa un momento: «Ahora me pilla fatal. Lo siento.»": [
 "data/datos/social_foro.json"
 ],
@@ -178474,6 +179050,10 @@
 "{n} niega con la cabeza: «Has tenido suerte, pero bien jugado».": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} niega con la cabeza: «Más ya no puedo ceder.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "{n} niega despacio. «Todavía no. Cuando sea que sí, te lo diré yo.»": [
 "juego/esquiva.py",
 "data/datos/vida_cotidiana.json"
@@ -178481,6 +179061,10 @@
 "{n} niega despacio: Cada uno en su casa. Es como mejor me va.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"{n} no cede: «Ya te lo dije. Sin contrato, no.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{n} no contesta al teléfono. Al pasar por {casa}, ves que falta {que}.": [
 "juego/capo.py",
@@ -178495,6 +179079,10 @@
 ],
 "{n} no deja de sonreír en toda la mañana. Os ha unido mucho más de lo que esperabais.": [
 "data/datos/noches.json"
+],
+"{n} no dice nada durante un rato. Al final suspira: «Está bien. Nos casamos sin contrato.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{n} no dice nada, pero lleva la cuenta: no hiciste lo que te pidió.": [
 "juego/convivencia.py",
@@ -178618,6 +179206,9 @@
 "{n} no se calla: «¿Has visto eso? ¿Lo has visto?».": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} no se casará contigo sin firmar el contrato prematrimonial: está en su ficha.": [
+"juego/contrato_boda.py"
+],
 "{n} no se deja: llama a la policía delante de ti.": [
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
@@ -178638,6 +179229,10 @@
 "{n} no se lo esperaba tan rápido: se ríe, te abraza y te da las llaves.": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
+],
+"{n} no se mueve ni un milímetro: «Esto es lo que hay.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{n} no se quita {cosa} de encima desde que se lo compró: se nota que le hacía ilusión.": [
 "juego/convivencia.py",
@@ -179123,6 +179718,10 @@
 "{n} se cruza de brazos: «La próxima te gano yo».": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} se cruza de brazos: «Sin contrato no hay boda.» Hasta que firmes, no os casáis.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "{n} se cruza de brazos: «Ya soy mayor, [papá|mamá]. Sé lo que hago».": [
 "juego/familia_vida.py",
 "data/datos/familia_vida.json"
@@ -179275,6 +179874,10 @@
 "{n} se lo piensa demasiado: «Mejor no. Lo necesito.»": [
 "data/datos/social_foro.json"
 ],
+"{n} se lo piensa un momento y asiente: «Vale, eso lo quitamos.»": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "{n} se lo piensa un momento y sonríe. «Nunca lo he probado. Vale, pero vamos poco a poco.»": [
 "data/datos/noches.json"
 ],
@@ -179411,6 +180014,10 @@
 "{n} se queja: lleva tiempo haciéndolo bien y sigue de {rango}. Se le está agotando la paciencia.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
+],
+"{n} se quita el anillo despacio y te lo deja en la mano: «Si no puedes firmar esto, es que no estamos en el mismo sitio.» Seguís juntos, pero ya no estáis prometidos.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{n} se quita los zapatos y se sienta muy cerca de ti.": [
 "juego/laboratorio.py"
@@ -179848,6 +180455,10 @@
 "juego/inquilinos_trato.py",
 "data/datos/inquilinos.json"
 ],
+"{n} te coge de la mano y baja la voz: antes de la boda quiere que firméis un contrato prematrimonial. «No es por desconfianza; es por si un día las cosas salen mal.» Está en su ficha.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
+],
 "{n} te coge de la mano: «Me hace ilusión, pero aún no. Cuando estemos todavía mejor, lo hablamos otra vez.»": [
 "juego/familia.py",
 "data/datos/familia.json"
@@ -179948,6 +180559,10 @@
 ],
 "{n} te cuenta una historia de su trabajo que no te esperabas.": [
 "data/datos/adultos.json"
+],
+"{n} te cuenta, con algo de apuro, que en su familia insisten: sin un contrato prematrimonial firmado no ven bien la boda. Está en su ficha.": [
+"juego/contrato_boda.py",
+"data/datos/mejoras_foro.json"
 ],
 "{n} te cuenta, con brillo en los ojos, que ya tiene otro sueño: {sueno}.": [
 "juego/suenos.py",
@@ -180778,6 +181393,9 @@
 "{n} ya no es un bebé: ahora es {hijo} que corre por toda la casa y pregunta por todo.": [
 "juego/familia.py",
 "data/datos/familia.json"
+],
+"{n} ya no quiere negociar más: o lo firmas, o no.": [
+"juego/contrato_boda.py"
 ],
 "{n} ya no se levanta. {perro} vuelve a tu lado, jadeando.": [
 "juego/perros.py",

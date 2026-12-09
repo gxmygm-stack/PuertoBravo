@@ -381,6 +381,8 @@ POR_DEFECTO = {
     "justicia_carcel": False,      # el juicio y la cárcel (1.8.1): fianza, abogado, juicio vivido, la vida en Monteferro, fugas y contactos; con no, la detención de siempre
     "ceder_negocios": True,        # ceder un negocio tuyo y devolverlo a como estaba, con su recompensa (issue 74, 1.8.2, ceder.py)
     "separacion_divorcio": True,   # al romper un matrimonio, separación y divorcio con su reparto; con no, como antes (1.8.2, divorcio.py)
+    "contrato_boda": "azar",       # el contrato prematrimonial: azar (a veces tu pareja lo pide) | siempre | no (1.8.6, foro 1112, contrato_boda.py)
+    "juicio_divorcio": True,       # un divorcio contencioso sin contrato (o impugnado) va a juicio y te defiendes (1.8.6, foro 1112, contrato_boda.py)
     "noche_casa_pareja": "nunca",  # con otra persona, la casa que compartes con tu pareja: nunca | riesgo (si está, os encuentra) (1.8.6, foro 1075, noches.py)
     "pareja_se_entera": "realista",  # cómo se entera tu pareja de lo que haces a sus espaldas: realista | al_momento | dificil (1.8.4, foro, pareja_se_entera.py)
     "cafeina": "normal",           # el café y las bebidas energéticas contra el sueño: normal | suave | fuerte | apagado (1.8.4, foro, cafeina.py)
@@ -740,6 +742,7 @@ OPCIONES = {
     "desarmar": ["normal", "facil", "dificil", "no"],
     "hemorragia": ["normal", "suave", "no"],
     "cuadro_windows": ["f2", "siempre", "no"],
+    "contrato_boda": ["azar", "siempre", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],
     "margen_x": ["amplio", "normal", "estricto"],

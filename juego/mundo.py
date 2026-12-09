@@ -133,7 +133,7 @@ SECCIONES_VIDA_PROT = ("vida_protagonista", "peinados", "barbas", "cuidados", "t
                        "mascotas", "mascotas_perdidas", "perro_adiestrado", "razas_perro")
 # Las mejoras del foro de la 1.8.2 (mejoras_foro.json): ceder un negocio (ceder.py), los guardias que reaccionan al robo
 # (robo_guardias.py) y la separación y el divorcio, con los regímenes del matrimonio y los abogados (divorcio.py)
-SECCIONES_MEJORAS = ("ceder_negocio", "robo_guardias", "separacion", "regimenes_matrimonio", "abogados_divorcio")
+SECCIONES_MEJORAS = ("ceder_negocio", "robo_guardias", "separacion", "regimenes_matrimonio", "abogados_divorcio", "contrato_boda")      # y el contrato prematrimonial (1.8.6)
 # Las mejoras del foro de la 1.8.3 (foro_183.json): sacar a los tuyos detenidos (detenidos.py), el astillero y sus mejoras
 # (astillero.py), el teatro y los conciertos con sus salas y su cartelera (espectaculos.py) y la funeraria (funeraria.py);
 # desde la 1.8.4, también las épocas: lo que llevas al cruzar a otra época, lo que dice la gente y los coleccionistas (epocas.py)
@@ -917,7 +917,7 @@ def configurar_modulos(d):
     from . import tactica                                      # noqa: F401  (apunta sus ajustes al cargarse)
     from . import banda_propia                                 # noqa: F401  (apunta sus ajustes al cargarse)
     from . import vida_protagonista                            # noqa: F401  (apunta sus ajustes al cargarse)
-    from . import ceder, divorcio, robo_guardias               # noqa: F401  (las mejoras del foro de la 1.8.2: apuntan sus ajustes al cargarse)
+    from . import ceder, contrato_boda, divorcio, robo_guardias               # noqa: F401  (las mejoras del foro de la 1.8.2: apuntan sus ajustes al cargarse)
     from . import trucos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import astillero, detenidos, espectaculos, funeraria      # noqa: F401  (las mejoras del foro de la 1.8.3: apuntan sus ajustes al cargarse)
     from . import epocas                                       # noqa: F401  (las épocas, 1.8.4: apunta sus ajustes al cargarse)
