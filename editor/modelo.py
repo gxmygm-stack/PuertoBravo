@@ -597,7 +597,7 @@ def comprobar(mod, cat):
             for k, g in enumerate(p.get("enemigos") or [] if t == "eliminar" else [], 1):
                 if not g.get("clase") and not (g.get("tipo") and g.get("arma")):
                     errores.append(tr('{donde}, paso {n}, grupo de enemigos {k}: elige un tipo de enemigo, o escribe su nombre y su arma.').format(donde=(donde), n=(n), k=(k)))
-            if t in ("ir", "robar", "entregar", "eliminar", "perseguir", "seguir", "escoltar", "sigilo", "vigilar", "carrera") and not p.get("lugar"):
+            if t in ("ir", "robar", "entregar", "eliminar", "perseguir", "seguir", "escoltar", "sigilo", "vigilar", "distraer", "carrera") and not p.get("lugar"):
                 errores.append(tr('{donde}, paso {n}: falta el lugar.').format(donde=(donde), n=(n)))
             if t in ("seguir", "escoltar") and not p.get("destino"):
                 errores.append(tr('{donde}, paso {n}: falta el lugar de destino.').format(donde=(donde), n=(n)))

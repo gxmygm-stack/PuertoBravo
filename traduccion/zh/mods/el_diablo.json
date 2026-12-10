@@ -1,7 +1,7 @@
 {
  "textos": {
   "El Diablo": "魔鬼",
-  "Una agencia de sicarios en la trastienda de un bar del puerto, El Purgatorio, y el hombre que la lleva: El Diablo. Él no avisa ni negocia: solo da nombres. Cuatro misiones de muertes y persecuciones, cinco contratos nuevos en los tablones de encargos y un revólver silenciado, el Cuerno del Diablo.": "一家藏身港口炼狱酒吧后屋的杀手事务所，以及它的掌柜“魔鬼”。他从不提前警告，也不讨价还价，只管报出名字。包含四个暗杀与追逐任务、委托公告板上的五份新合约，以及一把消音左轮“魔鬼之角”。",
+  "Una agencia de sicarios en la trastienda de un bar del puerto, El Purgatorio, y el hombre que la lleva: El Diablo. Él no avisa ni negocia: solo da nombres. Cuatro misiones de muertes y persecuciones, seis contratos nuevos en su tablón (también distraer a la policía cuando da con El Purgatorio) y un revólver silenciado, el Cuerno del Diablo.": "一家藏身港口炼狱酒吧后屋的杀手事务所，以及它的掌柜“魔鬼”。他从不提前警告，也不讨价还价，只管报出名字。包含四个暗杀与追逐任务、吧台公告板上的六份新合约（包括在警察搜出炼狱酒吧时引开警力），以及一把消音左轮“魔鬼之角”。",
   "El Purgatorio, la agencia de El Diablo": "炼狱酒吧——“魔鬼”的杀手事务所",
   "Un bar sin letrero con la persiana a medio bajar. En la trastienda, detrás de una cortina roja, El Diablo reparte nombres. En el tablón de la barra cuelgan sus contratos.": "一间没挂招牌、卷帘门半拉着的酒吧。在红帘子后面的里屋，“魔鬼”负责派发暗杀名单。吧台旁的公告板上挂着他的委托。",
   "El primer nombre": "名字",
@@ -60,6 +60,8 @@
   "El Diablo: el rastro": "魔鬼：踪迹",
   "Nadie sabe dónde duerme {quien}, pero su recadero sale de {lugar}. Síguele, y cuando llegue, termina el trabajo.": "没人知道{quien}睡在哪里，但他的跑腿小弟正从{lugar}出发。盯紧他，等他到地方了就动手解决目标。",
   "El Diablo: el convoy": "魔鬼：车队",
-  "{quien} va a {lugar} con {n} de escolta, y más gente suya llegará en coche en cuanto suene el primer tiro. El Diablo paga por todos.": "{quien} 带着 {n} 名保镖前往 {lugar}，只要枪声一响，还会有更多手下开车赶来增援。“魔鬼”按人头全算钱。"
+  "{quien} va a {lugar} con {n} de escolta, y más gente suya llegará en coche en cuanto suene el primer tiro. El Diablo paga por todos.": "{quien} 带着 {n} 名保镖前往 {lugar}，只要枪声一响，还会有更多手下开车赶来增援。“魔鬼”按人头全算钱。",
+  "El Diablo: redada en El Purgatorio": "魔鬼：炼狱酒吧大搜捕",
+  "La policía ha encontrado El Purgatorio y viene a detener a {persona}. Llévate a las patrullas lejos de la puerta y entretenlas hasta que escape.": "警察搜出了炼狱酒吧，正赶来抓捕 {persona}。把巡逻警车从门口引开，拖住他们直到脱身。"
  }
 }

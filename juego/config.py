@@ -327,6 +327,7 @@ POR_DEFECTO = {
     "perros_policia": True,        # a pie y con búsqueda alta, la policía suelta un perro que te persigue
     "unidades_especiales": True,   # con el nivel más alto: furgones blindados, lanchas en el mar y controles en las salidas de la localidad
     "policia_golpes": "detener",   # en los golpes, la policía intenta detenerte: detener | como_antes (1.8.4, issue 90, policia_golpes.py)
+    "redadas_agencia": "normal",   # redadas sorpresa en agencias clandestinas como El Purgatorio: normal | frecuentes | nunca (contratos.py)
     "golpes_condenas": "normales", # dureza del castigo si te cogen en un golpe: normales | blandas | duras
     "disfraz_policia": "normal",   # el disfraz de policía de las tiendas de ropa: normal | suave | atentos | no (1.8.4, foro, suplantacion.py)
     "placa_policia": "normal",     # coger la placa de un agente muerto y usarla: normal | creible | dudosa | no (1.8.4, foro)
@@ -590,6 +591,7 @@ OPCIONES = {
     "robo_vehiculos": ["moderado", "bajo", "alto", "no"],
     "robo_vehiculos_recuperar": ["mixto", "pacifico", "duro"],
     "policia_golpes": ["detener", "como_antes"],
+    "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "golpes_condenas": ["normales", "blandas", "duras"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],
     "placa_policia": ["normal", "creible", "dudosa", "no"],

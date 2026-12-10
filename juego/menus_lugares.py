@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import epocas, ficha_vehiculo, mundo as M, cruces
+from . import contratos, epocas, ficha_vehiculo, mundo as M, cruces
 from .extras import agua_de
 from .menus import Menu, Opcion, pedir_numero
 
@@ -877,7 +877,6 @@ def taberna(p, l):
             app.son("error")
             app.decir(tr("Termina antes lo que tienes entre manos."), True)
         else:
-            from . import contratos
             contratos.menu_contratos(p, l)
 
     def despedir():
@@ -890,9 +889,9 @@ def taberna(p, l):
            Opcion(lambda: tr('Contratar un guardaespaldas: {int} euros').format(int=(int(p.precio('guardaespaldas_taberna', 300) * p.hon_fama_factor()))), contratar, ayuda=tr("Te sigue a pie, sube contigo a los vehículos y dispara a tus enemigos. Máximo dos.")),
            Opcion(tr("Despedir a los guardaespaldas"), despedir, ayuda=tr("Se van todos los que llevas y dejan de cobrarte cada medianoche.")),
            Opcion(tr("Tablón de encargos: ver los contratos de hoy"), contrato, ayuda=tr("Tres encargos para elegir, cada uno de una manera: quitar de en medio a alguien con sus guardaespaldas, cazar a uno que huye en coche, "
-                  "entrar a buscarle a un local, seguir a su recadero hasta la guarida, dar un escarmiento sin matar, recuperar algo robado o proteger a alguien. Cada contrato cumplido hace los siguientes más difíciles y mejor pagados."))]
+                  "entrar a buscarle a un local, seguir a su recadero hasta la guarida, dar un escarmiento sin matar, recuperar algo robado, proteger a alguien o distraer a la policía en una redada. Cada contrato cumplido hace los siguientes más difíciles y mejor pagados."))]
     from . import loteria as lot
     ops.append(lot.opcion_en_local(p, l))
     from . import espectaculos                                   # los conciertos de la taberna, si los tiene (1.8.3)
-    ops[0:0] = espectaculos.opciones_lugar(p, l, Menu, Opcion, lambda: p.app.cerrar(m))
+    ops[0:0] = contratos.opciones_redada(p, l) + espectaculos.opciones_lugar(p, l, Menu, Opcion, lambda: p.app.cerrar(m))
     m = _menu(p, l, ops)
