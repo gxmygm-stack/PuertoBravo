@@ -188,7 +188,7 @@ class Contratos:
             radio = max(30, int(c.get("radio") or 85))
             texto = (tr("¡La policía ha encontrado {nombre} y viene a detener a {persona}! Aléjate a más de {radio} metros para llevarte a las patrullas detrás y aguanta {segundos} segundos mientras escapa.").format(
                      nombre=dest.nombre, persona=persona, radio=radio, segundos=segundos) if dest is l else
-                     tr("La policía tiene rodead[o|a] a {persona} en {nombre}. Ve allí, aléjate a más de {radio} metros con las patrullas detrás y aguanta {segundos} segundos hasta que escape.").format(
+                     tr("La policía rodea a {persona} en {nombre}. Ve allí, aléjate a más de {radio} metros con las patrullas detrás y aguanta {segundos} segundos hasta que escape.").format(
                      persona=persona, nombre=dest.nombre, radio=radio, segundos=segundos))
             pasos = [{"tipo": "distraer", "lugar": dest.id, "persona": persona, "nivel": nivel, "segundos": segundos, "radio": radio,
                       "texto": texto, "resultado": tr("¡{capitalize} ya ha puesto tierra de por medio! Ahora despista a la policía.").format(capitalize=persona.capitalize())}]

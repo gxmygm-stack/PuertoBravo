@@ -1417,7 +1417,7 @@ class Misiones:
                     self.quitar_gps_auto()
                 self.app.son("llegada")
                 self.poner_busqueda(ds["nivel"])
-                self.decir(tr("¡Las patrullas tienen rodead[o|a] a {persona} en {lugar}! Aléjate a más de {r} metros para llevártelas detrás y aguanta {s} segundos hasta que escape.").format(
+                self.decir(tr("¡Las patrullas rodean a {persona} en {lugar}! Aléjate a más de {r} metros para llevártelas detrás y aguanta {s} segundos hasta que escape.").format(
                     persona=ds["persona"], lugar=l.nombre, r=int(ds["radio"]), s=int(round(ds["total"]))))
             return
         if ds["fase"] == "atraer":
