@@ -658,6 +658,7 @@ Thanks to everyone who has helped make Puerto Bravo better through GitHub. Whene
 - [gmendez7](https://github.com/gmendez7): two crash reports in 1.8.3, one while checking the current mission on the phone.
 - [SavagingSky](https://github.com/SavagingSky): the proposal to organize the code into subsystems, events and states, which is the architecture rule since 1.8.5, and the review of the street replies: a sentence that didn't follow the protagonist's gender and two English weather translations; and a thorough review of the whole project: the security of the server and of the password, damaged files, protocol strings in translations, gameplay bugs, unlogged errors, tests that could not fail, contributor tooling, the architecture and the licence.
 - [anhloc LCBoy](https://github.com/anhlocvu): the report that, on a server, the vehicle upgraded at the workshop came back without its upgrades after leaving and coming back in, and showed up twice.
+- [muhammadumarzai2021-source](https://github.com/muhammadumarzai2021-source): a bug report for 1.8.4 that arrived without its file, which led the GitHub page to say which file to attach and how.
 
 ---
 

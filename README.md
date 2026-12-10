@@ -646,6 +646,7 @@ Gracias a todas las personas que han ayudado a mejorar Puerto Bravo desde GitHub
 - [gmendez7](https://github.com/gmendez7): dos avisos de cierres en la 1.8.3, uno al mirar en el móvil la misión en curso.
 - [SavagingSky](https://github.com/SavagingSky): la propuesta de ordenar el código en subsistemas, eventos y estados, que es la norma de arquitectura desde la 1.8.5, y la revisión de las respuestas de la calle: una frase que no seguía el género del protagonista y dos traducciones inglesas del tiempo; y una revisión a fondo de todo el proyecto: la seguridad del servidor y de la contraseña, los archivos dañados, las traducciones de protocolo, los fallos de la partida, los errores sin registrar, las pruebas que no podían fallar, las herramientas para colaborar, la arquitectura y la licencia.
 - [anhloc LCBoy](https://github.com/anhlocvu): el aviso de que, en un servidor, el vehículo mejorado en el taller volvía sin sus mejoras al salir y volver a entrar, y aparecía repetido.
+- [muhammadumarzai2021-source](https://github.com/muhammadumarzai2021-source): un aviso de fallo de la 1.8.4 que llegó sin su informe, y por el que la página de GitHub ya dice qué archivo adjuntar y cómo.
 
 ---
 

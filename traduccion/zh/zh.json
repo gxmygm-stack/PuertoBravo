@@ -35334,7 +35334,7 @@
 "Qué es, como lo diagnosticas": "故障名称（诊断结论）",
 "Qué es. Cada barrio de las ciudades, que son {en_ciudades}, puede ser tuyo. Un barrio tuyo es un territorio. Los pueblos y las islas no tienen barrios que conquistar. No hace falta para seguir la historia: es otra manera de ganar dinero y de hacerte fuerte.": "玩法简介。大城市里的每个街区（共{en_ciudades}）都可以被你占领。属于你的街区就是你的地盘。小镇和岛屿没有可争夺的街区。推进主线并不强制要求占领地盘，这只是另一种赚钱和壮大势力的途径。",
 "Qué es. Un atraco de los de siempre, a un banco, a un local con caja o a un proveedor, lo puedes preparar antes si tienes a gente de tu banda al lado. No es obligatorio: sin prepararlo, el atraco es el de siempre.": "玩法简介。以前那种直接抢银行、抢店铺收银台或抢供应商的行动，只要身边有帮派手下，现在都可以提前策划筹备。这不是强制的：不策划直接动手，依然按老规矩开抢。",
-"Qué estaba haciendo cuando falló:\n\nQué pasó:\n\nAdjunto el informe del fallo (el archivo ZIP de la carpeta data, informes_fallo).": "崩溃时我在做什么：\n\n发生了什么：\n\n随信附上错误报告（data 文件夹 informes_fallo 里的 ZIP 文件）。",
+"Qué estaba haciendo cuando falló:\n\nQué pasó:\n\nEl informe del fallo hay que adjuntarlo aquí: arrastra a este cuadro el archivo {a}, de la carpeta data, informes_fallo, o pulsa el botón para adjuntar archivos, debajo del cuadro, y pega su ruta, que el juego ya ha copiado. Sin el archivo no se puede saber qué falló.": "崩溃时我在做什么：\n\n发生了什么：\n\n错误报告需要附在这里：把 data 文件夹 informes_fallo 里的文件 {a} 拖到这个框里，或者按框下方的附加文件按钮，粘贴它的路径（游戏已经复制好了）。没有这个文件，就无法知道是哪里出了问题。",
 "Qué estética hace, si no es toda": "它提供哪些美容项目，若不是全套",
 "Qué favor es": "是哪个人情",
 "Qué ha entrado y salido del armero, lo último primero.": "军械库的进出记录，最新的在前。",
