@@ -10,6 +10,7 @@ Los planes nuevos (un paseo, el cine, una cena, una travesía en barco...) son p
 cada uno se cuenta con una escena hablada distinta cada vez. Los planes están en los datos (vida.json, planes_pareja) y
 los números y las frases, en la sección convivencia.
 """
+from . import contenido
 from .i18n import tr
 import random
 import zlib
@@ -102,7 +103,7 @@ class Convivencia:
     """Mixin de Partida."""
 
     def convivencia_activa(self):
-        if self.en_servidor or not self.vida_sentimental():
+        if not contenido.permite(self, "convivencia") or not self.vida_sentimental():
             return False
         return (self.modo_adulto() and bool(self.cfg["pareja_convive"])) or bool(self.hon_estado_pareja())      # prometidos o casados, siempre
 

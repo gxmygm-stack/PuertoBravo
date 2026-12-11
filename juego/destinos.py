@@ -10,6 +10,7 @@
 
 El modelo de destinos del GPS (un destino y, debajo, el que espera) está en `Partida.fijar_gps`.
 """
+from . import contenido
 from .i18n import tr
 import math
 import time
@@ -40,7 +41,7 @@ class Destinos:
 
     # ------------------------------------------------------------------ persecuciones
     def ayuda_persecucion(self):
-        return bool(self.cfg["ayuda_persecucion"]) and not getattr(self, "en_servidor", False)
+        return bool(self.cfg["ayuda_persecucion"]) and contenido.permite(self, "destinos")
 
     def pers(self, k):
         """Un número de las persecuciones: el de la ayuda si está puesta y lo hay, o el de siempre."""

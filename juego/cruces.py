@@ -21,6 +21,7 @@ aire, como antes.
 
 Los números están en los datos (evolucion.json, ajuste_cruces) y en el editor. Solo sin conexión.
 """
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from . import ciudad_mas
@@ -45,7 +46,7 @@ def _cfg(p, k, serie=True):
 
 
 def activo(p):
-    return _cfg(p, "cruces", True) is not False and not getattr(p, "en_servidor", False)
+    return _cfg(p, "cruces", True) is not False and contenido.permite(p, "cruces")
 
 
 # ---------------------------------------------------------------------- el tiempo y los vuelos (menus_lugares.aeropuerto)

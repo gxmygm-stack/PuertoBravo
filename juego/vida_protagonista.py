@@ -1162,6 +1162,8 @@ class VidaProtagonista:
         """Por qué no se puede cambiar de protagonista ahora, o vacío."""
         if getattr(self, "en_servidor", False):
             return tr("En un servidor en línea juegas con un solo personaje, el que lleva el servidor: no se cambia de protagonista.")
+        if self.sis.suenos_noche.sonando():
+            return tr("Estás soñando: despierta antes de cambiar de protagonista.")
         if not self.vp_protas_activo():
             return tr("Los varios protagonistas están apagados en Opciones, Vida, reputación y consecuencias.")
         if self.mision:

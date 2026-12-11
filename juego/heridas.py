@@ -21,6 +21,7 @@ Los números y las frases están en los datos (evolucion.json, ajuste_heridas) y
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -72,7 +73,7 @@ class Heridas(Subsistema):
 
     def si(self, k):
         p = self.p
-        return _cfg(p, k) not in (False, "no") and not getattr(p, "en_servidor", False)
+        return _cfg(p, k) not in (False, "no") and contenido.permite(p, "heridas")
 
     def st(self):
         return self.j.heridas
@@ -83,6 +84,8 @@ class Heridas(Subsistema):
         p, st = self.p, self.st()
         if not origen or dano < 4:
             return 0.0
+        if getattr(p, "en_servidor", False) and (getattr(p, "sv", None) or {}).get("t_agresor") == p.t and not contenido.comun(p, "heridas"):
+            return 0.0                                           # el golpe de otro jugador: sus heridas, solo con las heridas en común
         extra = 0.0
         if self.si("heridas_zonas") and azar.random() * 100 < AJ("zona_pct"):
             r = azar.random() * 100
@@ -94,7 +97,7 @@ class Heridas(Subsistema):
                 st.zonas[zona] = self._ahora()
             p.decir(AJ.frase("frases_zona", rng=azar, zona=ZONAS[zona]))
         modo = _cfg(p, "hemorragia", "normal")
-        if modo != "no" and not getattr(p, "en_servidor", False) and st.sangra <= 0:
+        if modo != "no" and contenido.permite(p, "heridas") and st.sangra <= 0:
             pct = AJ("sangra_suave_pct") if modo == "suave" else AJ("sangra_pct")
             if azar.random() * 100 < pct:
                 st.sangra = AJ("sangra_segundos")
@@ -135,7 +138,7 @@ class Heridas(Subsistema):
     # ------------------------------------------------------------------ cada momento
     def _al_tiempo(self, minutos, dt=0.0):
         p, st, j = self.p, self.st(), self.j
-        if not dt or getattr(p, "en_servidor", False):
+        if not dt or not contenido.permite(p, "heridas"):
             return
         b = int(j.objetos.get("botiquin", 0) or 0)
         if self._botiquines is not None and b < self._botiquines and (st.sangra > 0 or st.zonas):
@@ -166,7 +169,7 @@ class Heridas(Subsistema):
     def al_disparar(self, m, a):
         """combate.atacar, con un arma de fuego: el silenciador se gasta, la munición especial y la pólvora."""
         p, st = self.p, self.st()
-        if getattr(p, "en_servidor", False):
+        if not contenido.permite(p, "heridas"):
             return
         if self.si("polvora_ropa"):
             st.polvora = self._ahora() + AJ("polvora_horas") * 60
@@ -216,7 +219,7 @@ class Heridas(Subsistema):
     def al_fallar(self, o, a, azar=_AZAR):
         """Un tiro tuyo que no da: rebota a veces en quien está cerca y quien está cerca agacha la cabeza."""
         p = self.p
-        if getattr(p, "en_servidor", False) or a.get("tipo") != "fuego" or o is None:
+        if not contenido.permite(p, "heridas") or a.get("tipo") != "fuego" or o is None:
             return
         if self.si("supresion"):
             self._suprimidos[id(o)] = p.t + AJ("supresion_segundos")

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 834 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 843 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 834 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 843 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 834 sounds, «Surround», with 834 sounds, «Realistic», with 834 sounds, «Retro», with 834 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 843 sounds, «Surround», with 843 sounds, «Realistic», with 843 sounds, «Retro», with 843 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Normal and extended packs</h3>
 <p>When you choose a pack in Options, the game says what kind of pack it is. A normal pack brings game sounds with the same names. An extended pack also brings sounds the game only uses if the pack has them:</p>
@@ -150,7 +150,7 @@ li { margin-bottom: .3em; }
 <li>Combat, aim and wounds: 35 sounds.</li>
 <li>Police and emergency services: 37 sounds.</li>
 <li>People on the street and animals: 22 sounds.</li>
-<li>Home, kitchen and food: 26 sounds.</li>
+<li>Home, kitchen and food: 32 sounds.</li>
 <li>Stores, money and items: 14 sounds.</li>
 <li>Menus, phone and game alerts: 34 sounds.</li>
 <li>Missions, work, reputation and mood: 21 sounds.</li>
@@ -172,7 +172,7 @@ li { margin-bottom: .3em; }
 <li>Heists, trades and jobs: 22 sounds.</li>
 <li>Ambience and weather: 43 sounds.</li>
 <li>Relationships, only with adult content: 12 sounds.</li>
-<li>Substances and dealing, only with adult content: 17 sounds.</li>
+<li>Substances and dealing, only with adult content: 20 sounds.</li>
 </ol>
 <h3>Orientation and GPS</h3>
 <p>38 sounds. They are the foundation of the game&#x27;s accessibility. If you change them, keep them short, clear and easy to locate in space. The locators loop from the position of an object or a mission.</p>
@@ -540,10 +540,13 @@ li { margin-bottom: .3em; }
 <li><code>mascota_huye</code>: The pet runs off. Little paws running on the pavement and fading away: it got scared and hid a bit further off. Listen for where it sounds again. It lasts 1.40 seconds.</li>
 </ul>
 <h3>Home, kitchen and food</h3>
-<p>26 sounds. Eating, drinking, cooking at home and someone knocking at the door.</p>
+<p>32 sounds. Eating, drinking, cooking at home and someone knocking at the door.</p>
 <ul>
 <li><code>sueno_cumplido</code>: A dream come true. A little bell and four rising notes that keep ringing: the dream of someone you know has come true. It lasts 2.60 seconds.</li>
 <li><code>olisquear</code>: A guard sniffs. Three short sniffs through the nose: in a stealth section, a guard has smelled you before seeing you. Stay still or move away. It lasts 0.90 seconds.</li>
+<li><code>sueno_giro</code>: An illogical twist in the dream. A swirl of backwards notes that bends and stops: something changes in the dream with no logic at all. It lasts 1.50 seconds.</li>
+<li><code>amb_pesadilla</code>: Background of a nightmare. A low humming that breathes, a distant heartbeat and an occasional metallic scrape: in the background, in a nightmare. It plays in a loop. It lasts 5.70 seconds.</li>
+<li><code>amb_sueno</code>: Background of a pleasant dream. A warm, distant bed of sound with scattered notes floating: in the background, while you dream something pleasant. It plays in a loop. It lasts 7.60 seconds.</li>
 <li><code>calle_frio</code>: Cold or rain on the street. A whistling wind, drops on cardboard and a shiver: the rain or cold won&#x27;t let you sleep well on the street. It lasts 2.60 seconds.</li>
 <li><code>cocina_freir</code>: Cooking, the frying pan. You cook in the frying pan: the oil sizzling. It lasts 2.40 seconds.</li>
 <li><code>cocina_cortar</code>: Cooking, the knife. You start cooking: the knife chopping on the board. It lasts 1.50 seconds.</li>
@@ -567,6 +570,9 @@ li { margin-bottom: .3em; }
 <li><code>calle_acostarse</code>: You lie down to sleep on the street. Cardboard spread on the ground, rustling clothes and a long sigh, with traffic in the distance: you lie down to sleep on the street or in your car. It lasts 3.00 seconds.</li>
 <li><code>mudanza_irse</code>: You move out of their house. A box being lifted, keys left on the table, a door closing slowly and a rolling suitcase moving away: you no longer live at your partner&#x27;s house. It lasts 3.20 seconds.</li>
 <li><code>coche_devuelto</code>: You return their car. A car locking with a beep and keys left in a hand: you return your partner&#x27;s car, or they return yours. It lasts 1.30 seconds.</li>
+<li><code>sueno_entrar</code>: You start dreaming. A soft chord of little bells that descends and fades, with a long breath, like sinking into the pillow: you start dreaming. It lasts 2.60 seconds.</li>
+<li><code>sueno_salir</code>: You wake up calmly. The same chord backwards, rising and brightening, and a deep breath: you wake calmly from a dream. It lasts 2.40 seconds.</li>
+<li><code>sueno_sobresalto</code>: You wake up with a start. A dull bass drum thud, a tug of rope and a sharp intake of breath: you wake with a start from a dream or a nightmare. It lasts 1.30 seconds.</li>
 <li><code>casa_pareja_enfado</code>: Your partner gets angry at their house. A wardrobe door slamming shut, a huff and two falling notes: you&#x27;ve broken one of their house rules. It lasts 1.50 seconds.</li>
 </ul>
 <h3>Stores, money and items</h3>
@@ -1124,7 +1130,7 @@ li { margin-bottom: .3em; }
 <li><code>susurro</code>: Whisper. Your partner whispers in your ear what they&#x27;d like to try, or suggests something for tonight. It lasts 1.10 seconds.</li>
 </ul>
 <h3>Substances and dealing, only with adult content</h3>
-<p>17 sounds. Each substance has its own sound when you take it, so you can recognize it without looking.</p>
+<p>20 sounds. Each substance has its own sound when you take it, so you can recognize it without looking.</p>
 <ul>
 <li><code>precio_ganga</code>: Bargain price. At the supplier, that substance is very cheap today. It lasts 0.51 seconds.</li>
 <li><code>bajon</code>: Crash. The effect of a substance wears off and the crash comes. It lasts 1.60 seconds.</li>
@@ -1143,6 +1149,9 @@ li { margin-bottom: .3em; }
 <li><code>tomar_polvo</code>: Take white powder. You take white powder: a card and a sniff. It lasts 1.00 seconds.</li>
 <li><code>paisano</code>: Undercover cop. The buyer was an undercover cop. It lasts 1.10 seconds.</li>
 <li><code>abstinencia</code>: Withdrawal. Your body craves a substance you depend on: a tremor. It lasts 1.20 seconds.</li>
+<li><code>amb_sin_voluntad</code>: Without will. A muffled background, like hearing from inside a fish tank, with a slow pulse: your body moves on its own and you are not in charge. It plays in a loop. It lasts 3.70 seconds.</li>
+<li><code>voluntad_vuelve</code>: You come to. An intake of breath that surges up and a tone that breaks the surface: you take charge of your body again. It lasts 1.80 seconds.</li>
+<li><code>voluntad_pierde</code>: You lose your will. A tone that chokes and sinks, as if underwater, with a whistle fading away: a substance takes away your will and your body moves on its own. It lasts 2.20 seconds.</li>
 </ul>
 </body>
 </html>

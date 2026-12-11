@@ -19,6 +19,7 @@ En un servidor en línea no hay nada de esto: el dinero lo arbitra el servidor, 
 las frases, los regímenes y los abogados están en los datos (mejoras_foro.json: separacion, regimenes_matrimonio y
 abogados_divorcio).
 """
+from . import contenido
 from .i18n import tr
 import random
 
@@ -100,7 +101,7 @@ def regimen_serie():
 
 
 def activo(p):
-    return bool(p.cfg["separacion_divorcio"]) and not p.en_servidor and p.vida_sentimental()
+    return bool(p.cfg["separacion_divorcio"]) and contenido.permite(p, "divorcio") and p.vida_sentimental()
 
 
 def _dias_txt(n):

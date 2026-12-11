@@ -22,6 +22,7 @@ import random
 
 import pygame
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -77,7 +78,7 @@ class VehiculosMas(Subsistema):
         self._xy = None
 
     def si(self, k):
-        return _cfg(self.p, k) not in (False, "no") and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) not in (False, "no") and contenido.permite(self.p, "vehiculos_mas")
 
     # ------------------------------------------------------------------ el cambio manual
     def manual(self, v):

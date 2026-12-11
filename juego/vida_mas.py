@@ -21,6 +21,7 @@ el estado en j.vida_mas.
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -82,7 +83,7 @@ class VidaMas(Subsistema):
         eventos.escuchar("evento", self._al_evento)
 
     def si(self, k):
-        return _cfg(self.p, k) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) is not False and contenido.permite(self.p, "vida_mas")
 
     def st(self):
         return self.j.vida_mas
@@ -137,6 +138,7 @@ class VidaMas(Subsistema):
         semanas = AJ.entero("credito_semanas")
         total = int(n * (1 + (AJ("credito_interes") + extra) / 100))
         st.deuda, st.cuota, st.impagadas = total, max(1, total // semanas), 0
+        contenido.ingreso(p, "vida", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.j.banco += n
         p.son("dinero", cat="interfaz")
         return AJ.frase("frases_credito", euros=euros(n), cuota=euros(st.cuota), n=semanas)
@@ -173,6 +175,7 @@ class VidaMas(Subsistema):
     def al_robo_coche(self):
         if self.seguro("coche"):
             n = AJ.entero("seguro_coche_paga")
+            contenido.ingreso(self.p, "vida", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             self.p.j.banco += n
             self._aviso(AJ.frase("frases_seguro_coche", euros=euros(n)))
 
@@ -206,6 +209,7 @@ class VidaMas(Subsistema):
         st.hoy_seguidores += nuevos
         don = int(st.seguidores * AJ("directo_donacion") * _AZAR.uniform(0, 1))
         if don > 0:
+            contenido.ingreso(p, "vida", don)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.banco += don
             st.hoy_donado += don
         if cual == "sube_busqueda" and cruces.activo(p) and hasattr(p, "cambiar_reputacion"):
@@ -297,6 +301,7 @@ class VidaMas(Subsistema):
         p, st = self.p, self.st()
         n = int(st.aficiones.get(a, 0)) * AJ.entero("aficion_venta")
         st.aficiones[a] = max(1, int(st.aficiones.get(a, 0)) - 1)
+        contenido.ingreso(p, "vida", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.dar_dinero(n)
         return AJ.frase("frases_aficion_vende", euros=euros(n))
 

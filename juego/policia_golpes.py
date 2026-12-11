@@ -547,6 +547,8 @@ class PoliciaGolpes:
 
     # ------------------------------------------------------------------ caído, no muerto
     def morir(self):
+        if self.sis.suenos_noche.interceptar("muerte"):         # soñando en el mundo: te despiertas (suenos_noche.py)
+            return None
         if not self.transicion:
             pd = self.pd_estado()
             if pd is not None and activo(self):
@@ -570,6 +572,8 @@ class PoliciaGolpes:
 
     # ------------------------------------------------------------------ la detención
     def detener(self, sin_trato=False, rendicion=False):
+        if self.sis.suenos_noche.interceptar("detencion"):      # soñando, las esposas te despiertan
+            return None
         if not self.transicion and self.pd_en_golpe() and activo(self) and not self.truco_no_detienen():
             pd = self.pd_estado()
             if rendicion and "entrega" not in pd["atenuantes"]:

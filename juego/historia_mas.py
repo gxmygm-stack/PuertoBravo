@@ -21,6 +21,7 @@ estado en j.historia_mas.
 import random
 import re
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -91,7 +92,7 @@ class HistoriaMas(Subsistema):
         eventos.escuchar("dia_nuevo", self._al_dia)
 
     def si(self, k):
-        return _cfg(self.p, k) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) is not False and contenido.permite(self.p, "historia_mas")
 
     def st(self):
         return self.j.historia_mas
@@ -103,6 +104,7 @@ class HistoriaMas(Subsistema):
             return tr("Ya elegiste tu origen.")
         st.origen = o["id"]
         if o["que"] == "dinero":
+            contenido.ingreso(p, "historias", int(float(o["valor"])))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.dinero += int(float(o["valor"]))
         elif o["que"] == "fama" and hasattr(p, "cambiar_reputacion"):
             p.cambiar_reputacion(float(o["valor"]))
@@ -210,6 +212,7 @@ class HistoriaMas(Subsistema):
         st.caso = {}
         if i == c["culpable"]:
             n = AJ.entero("caso_paga")
+            contenido.ingreso(p, "historias", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.dar_dinero(n)
             if hasattr(p, "cambiar_reputacion"):
                 p.cambiar_reputacion(AJ("caso_fama"))
@@ -250,6 +253,7 @@ class HistoriaMas(Subsistema):
             n = AJ.entero("cadena_paga")
             st.cadena = {}
             st.cadenas += 1
+            contenido.ingreso(p, "historias", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.dar_dinero(n)
             p.decir(AJ.frase("frases_cadena_fin", euros=euros(n)), True)
         else:
@@ -273,7 +277,7 @@ class HistoriaMas(Subsistema):
     # ------------------------------------------------------------------ el móvil
     def opciones_movil(self, Opcion_):
         p = self.p
-        if getattr(p, "en_servidor", False):
+        if not contenido.permite(p, "historia_mas"):
             return []
         return [Opcion_(tr("Tu historia y tu gente"), self.menu,
                         ayuda=tr("Tu origen, tus relaciones en cinco ejes, tu árbol de familia y el heredero, los casos del detective y las historias en curso."))]

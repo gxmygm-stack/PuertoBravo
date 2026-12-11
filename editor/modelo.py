@@ -398,7 +398,7 @@ def _recorrer(nombre_esq, d, cat, mod, donde, errores, avisos):
             continue
         if v in VACIOS:
             continue
-        if t in ("entero", "decimal"):
+        if t in ("entero", "decimal", "kmh"):
             if not isinstance(v, (int, float)) or isinstance(v, bool):
                 errores.append(tr('{donde}: «{e}» tiene que ser un número.').format(donde=(donde), e=(cp['e'])))
             else:

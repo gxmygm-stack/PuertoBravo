@@ -25,6 +25,7 @@ negocio tuyo, en j.negocios_mas (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -190,7 +191,7 @@ class NegociosMas(Subsistema):
 
     def activa(self):
         try:
-            return bool(self.p.cfg["negocios_mas"]) and not self.p.en_servidor
+            return bool(self.p.cfg["negocios_mas"]) and contenido.permite(self.p, "negocios_mas")
         except (KeyError, TypeError, AttributeError):
             return True
 
@@ -266,12 +267,14 @@ class NegociosMas(Subsistema):
                 else:
                     n = int(_n(prod, "por_noche"))
                     p.hon_negro(n)
+                    contenido.ingreso(p, "negocios", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
                     p.j.dinero += n
                     p.j.stats["dinero_ganado"] += n
                     p.decir(AJ.frase("frases_produccion", local=l.nombre, euros=euros(n)))
             if t.get("sucesos") and random.random() * 100 < AJ("suceso_pct"):
                 s = random.choice(t["sucesos"])
                 n = int(_n(s, "ingreso"))
+                contenido.ingreso(p, "negocios", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
                 p.j.banco += n
                 if s.get("prestigio"):
                     p.cambiar_ciudadania(_n(s, "prestigio"))

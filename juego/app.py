@@ -349,6 +349,8 @@ class App:
             mod2 = teclado.modificadores(self.cfg, mod, self.teclas | {k})
             if k != ev.key or mod2 != mod:
                 ev = EventoFalso(k, mod2, getattr(ev, "unicode", ""))
+        if self.partida is not None and self.partida.sis.voluntad.bloquea(ev):
+            return                                               # una sustancia te ha quitado la voluntad (voluntad.py)
         self.teclas.add(ev.key)
         if registro.activo():
             from .menus import EntradaTexto

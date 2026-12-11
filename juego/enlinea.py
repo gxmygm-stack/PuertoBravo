@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import ed25519, red, registro, rutas
+from . import contenido, contenido_techos, ed25519, red, registro, rutas
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -37,7 +37,9 @@ SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         # 1.8.1: el oficio de mecánico entre jugadores: reparar el coche de otro, los avisos de avería y trabajar juntos
         "talleres",
         # 1.8.3: la calle entre jugadores: notas y ecos, la lonja de encargos, el boletín económico y los sucesos de temporada
-        "social")
+        "social",
+        # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155)
+        "contenido")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200
@@ -156,6 +158,7 @@ def _mundo_servidor():
     social = social_red.para_servidor(datos)
     if social:
         out["social"] = social
+    out["techos"] = contenido_techos.para_servidor(datos)      # lo más que da cada fuente de lo privado (contenido en línea)
     return out
 
 
@@ -306,6 +309,8 @@ class ClienteServidor(red.Cliente):
         self.cifrado = False
         self.huella_cert = ""
         self.protocolo = VERSION_RED             # la versión del protocolo acordada con el servidor
+        self.cn = None                           # lo que se dice al saludar del contenido en línea (contenido.techo_saludo)
+        self.reto = ""                           # el reto de la entrada: firma también las liquidaciones (contenido_red.py)
 
     @staticmethod
     def _respuesta(lineas, esperados, tope=12):
@@ -373,7 +378,8 @@ class ClienteServidor(red.Cliente):
                 # La contraseña de entrada no viaja nunca sin cifrar (issue 118, A7a). Cifrada, va como respuesta al reto (lo que
                 # comprueba un servidor de la 1.8.5) y, para uno anterior, su huella en el saludo, como siempre.
                 red._enviar(s, self.lock, {"t": "hola", "v": VERSION_RED, "vmin": PROTOCOLO_MIN, "nombre": nombre, "pub": pub, "huella": huella, "juego": VERSION,
-                                           "firmado": bool(firmado), "clave": red.huella(clave) if clave and tls else "", "invitacion": invitacion, "sabe": list(SABE)})
+                                           "firmado": bool(firmado), "clave": red.huella(clave) if clave and tls else "", "invitacion": invitacion, "sabe": list(SABE),
+                                           **({"cn": self.cn} if self.cn else {})})
                 r = self._respuesta(lineas, ("reto", "rechazo", "ok"), tope=3)
                 if not tls and huella_cert and r and r.get("t") in ("reto", "rechazo", "ok"):
                     s.close()
@@ -388,6 +394,7 @@ class ClienteServidor(red.Cliente):
                         s.close()
                         return False, Motivo(tr("Este servidor necesita una versión más nueva del juego. Actualiza el juego para entrar."), "version")
                     s.settimeout(timeout)
+                    self.reto = str(r.get("n", ""))
                     f = ed25519.firmar(semilla, ("puertobravo-entrada|" + str(r.get("n", ""))).encode("ascii"))
                     firma = {"t": "firma", "f": binascii.hexlify(f).decode("ascii")}
                     if clave and tls:
@@ -458,6 +465,7 @@ def conectar(app, servidor, clave="", invitacion=""):
     nombre = (app.cfg["red_nombre"] or "").strip()[:24]          # sin nombre, el servidor no deja entrar por primera vez
     registro.ocultar(nombre)
     cli = ClienteServidor()
+    cli.cn = contenido.techo_saludo(app.cfg)
     semilla = getattr(app, "semilla_identidad", None)        # las pruebas automáticas traen la suya y no tocan la del jugador
     if semilla is None:
         semilla = hashlib.sha256(b"identidad de pruebas").digest() if app.pruebas else identidad()
@@ -472,6 +480,7 @@ def conectar(app, servidor, clave="", invitacion=""):
         return None, r
     servidor["cert"] = cli.huella_cert
     servidor["nombre"] = str((r.get("servidor") or {}).get("nombre") or servidor.get("nombre") or tr("Servidor"))[:60]
+    servidor["contenido"] = contenido.resumen((r.get("servidor") or {}).get("contenido"))      # para decirlo en la lista
     return Enlace(cli, r, servidor), ""
 
 
@@ -600,7 +609,7 @@ class EnLinea:
                    + (tr('Están: {quienes}. ').format(quienes=(quienes)) if quienes else tr("De momento no hay nadie más. "))
                    + (tr("La conexión va cifrada. ") if self.sv["cifrado"] else tr("Este servidor no cifra la conexión. "))
                    + (tr("Hay combate entre jugadores") + (tr(", con zonas seguras en hospitales, comisarías y casas. ") if info.get("seguras") else ". ") if info.get("pvp") else tr("Aquí no hay combate entre jugadores. "))
-                   + self.sv_aviso_version()
+                   + self.sv_aviso_version() + contenido.bienvenida(self)
                    + tr("Abre el móvil con M y entra en En línea para verlo todo."))
         self.sv_guardar()
 
@@ -802,8 +811,9 @@ class EnLinea:
                     self.red.enviar({"t": "grupo_invitar", "a": r.id, "mision": self.mision["def"]["titulo"] if self.mision else ""})
 
     def mapa_jugable(self, mapa_id):
-        """¿Se puede ir a esa localidad? No, si estás en un servidor y viene de un mod que solo se juega sin conexión."""
-        return not (self.en_servidor and mapa_id in M.solo_sin_conexion(self.datos, "mapas"))
+        """¿Se puede ir a esa localidad? No, si estás en un servidor y viene de un mod que solo se juega sin conexión (salvo
+        que el mod diga sus capacidades y el servidor las tenga: contenido.permite_ids)."""
+        return not (self.en_servidor and mapa_id in M.solo_sin_conexion(self.datos, "mapas") and not contenido.permite_ids(self, mapa_id))
 
     def aviso_sin_conexion(self, mapa_id):
         """Lo que se dice al intentar ir en línea a una localidad que solo se juega sin conexión."""
@@ -868,6 +878,7 @@ class EnLinea:
             if v is not None and getattr(v, "red_mio", False):
                 self.red.enviar({"t": "veh_dejar", "id": v.id_red, "x": round(v.x, 1), "y": round(v.y, 1), "r": round(v.rumbo), "salud": round(v.salud, 1),
                                  "mejoras": dict(getattr(v, "mejoras", {}) or {})})
+            self.sis.contenido.al_salir()            # la última liquidación de lo privado (contenido_red.py)
             self.sv_guardar(ya=True)
             time.sleep(0.15)
         self.en_servidor = False
@@ -1132,6 +1143,9 @@ class EnLinea:
             registro.excepcion("red", "Un mensaje del servidor no tiene la forma que este juego espera", tipo=str(m.get("t"))[:30])
         return True
 
+    def _svm_cn(self, m):                        # lo del contenido en línea: contenido_red.py
+        self.sis.contenido.mensaje(m)
+
     def _svm_aviso(self, m):
         if m.get("son") and m["son"] in self.mez.sonidos:
             self.son(m["son"], cat="interfaz", vol=0.6)
@@ -1343,7 +1357,7 @@ class EnLinea:
 
     def sv_delito(self, puntos):
         if self.sv_policia_comun() and puntos > 0:
-            self.red.enviar({"t": "delito", "n": round(float(puntos), 2)})
+            self.red.enviar({"t": "delito", "n": round(float(puntos), 2), **self.sis.contenido.delito_de()})
 
     def sv_busqueda(self, nivel, fin=False):
         """Tu juego pone un nivel de búsqueda, o la da por terminada: pintar el coche, pagar la multa, acabar en comisaría."""

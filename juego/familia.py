@@ -21,6 +21,7 @@ parejas de cualquier sexo:
 En un servidor en línea no hay hijos. Todo el contenido (números, frases, nombres, etapas, momentos y gastos) está en
 data/datos/familia.json (secciones familia, etapas_familia y momentos_familia), que un mod puede cambiar.
 """
+from . import contenido
 from .i18n import tr
 from . import presente_pausa
 import random
@@ -210,7 +211,7 @@ def momento(ident):
 
 def activo(p):
     """¿Hay hijos en esta partida? La opción, una vida sentimental y sin conexión."""
-    return bool(p.cfg["tener_hijos"]) and not p.en_servidor and p.vida_sentimental()
+    return bool(p.cfg["tener_hijos"]) and contenido.permite(p, "familia") and p.vida_sentimental()
 
 
 def huecos(texto, h=None, **kw):
@@ -348,7 +349,7 @@ class Familia:
     # ------------------------------------------------------------------ buscar un hijo en la noche (mensaje 802 del foro)
     def fam_por_noches(self):
         """¿Buscar un bebé se decide en cada noche juntos? Con el contenido para adultos y la opción (de serie)."""
-        return activo(self) and not self.en_servidor and self.modo_adulto() and self.cfg["hijos_noches"] == "noches"
+        return activo(self) and contenido.permite(self, "familia") and self.modo_adulto() and self.cfg["hijos_noches"] == "noches"
 
     def fam_noche_caso(self, pers):
         """Antes de una noche con esta persona: «plan» si ya buscáis un bebé con ella, «proponer» si se puede hablar de

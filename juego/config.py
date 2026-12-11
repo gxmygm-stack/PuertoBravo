@@ -225,7 +225,21 @@ POR_DEFECTO = {
     "polvora_ropa": True,          # pólvora en la ropa (heridas.py)
     "cruces": True,                # los sistemas se cruzan: tiempo y vuelos, heridas y trabajo, antecedentes y banco... (cruces.py, issues 147 y 148)
     "ciudad_adultos": True,        # la ciudad para adultos, con el contenido para adultos (adultos_ciudad.py, issue 141)
-    "origen": True,         # historia_mas.py (1.8.6, issue 145)
+    "suenos_noche": "normal",      # sueños al dormir: normal | pocas | muchas | cada_noche | no (suenos_noche.py)
+    "suenos_modo": "jugar",        # cómo se viven: jugar | solo | preguntar
+    "suenos_mundo": True,          # algunos se juegan en el mundo, en una partida aparte (suenos_noche_mundo.py)
+    "suenos_pesadillas": "normal", # normal | pocas | muchas | no
+    "suenos_sin_logica": True,     # giros sin lógica en mitad del sueño
+    "suenos_cortes": "normal",     # sueños que se cortan de golpe: normal | pocos | muchos | no
+    "suenos_ruidos": True,         # ruidos de donde duermes que te despiertan
+    "suenos_huella": "nada",       # al despertar, el sueño se nota: nada | animo
+    "suenos_diario": True,         # el diario de sueños, en el móvil
+    "suenos_eroticos": "a_veces",  # con el contenido para adultos: a_veces | a_menudo | no (nunca explícitos)
+    "suenos_humedos": True,        # algunos eróticos acaban en sueño húmedo
+    "drogas_voluntad": "suave",    # sustancias que quitan la voluntad un rato: suave | completa | no (voluntad.py)
+    "reloj_sistema": True,         # con el día de tiempo real, el reloj del juego va con la hora del ordenador (tiempo_real.py)
+    "viajes_reales": False,        # con el día de tiempo real, los viajes duran lo de verdad (tiempo_real.py)
+    "origen": True,        # historia_mas.py (1.8.6, issue 145)
     "relaciones": True,     # historia_mas.py (1.8.6, issue 145)
     "casos_investigacion": True,# historia_mas.py (1.8.6, issue 145)
     "historias_generadas": True,# historia_mas.py (1.8.6, issue 145)
@@ -548,6 +562,9 @@ POR_DEFECTO = {
     "notas_jugadores": "todas",    # en un servidor, oír las notas que dejan otros jugadores: todas, valoradas o nunca (1.8.3, social_red.py)
     "ecos_caidas": True,           # en un servidor, oír el eco de quien ha caído cerca hace poco (1.8.3, social_red.py)
     "radio_pirata": "completa",    # en un servidor, la radio pirata (boletín y sucesos de temporada): completa, corta o nunca (1.8.3)
+    "contenido_en_linea": "todo",  # en un servidor, lo de sin conexión que quieres jugar: todo lo que el servidor tenga | basico | a_medida (contenido.py)
+    **{"en_linea_" + _c: True for _c in ("vida", "oficios", "negocios", "clientela", "pesca", "delitos", "historias", "azar", "ciudad", "fiestas",
+                                          "reglas", "banda", "epocas", "vehiculos", "heridas")},      # con a_medida, cada capacidad (menus_contenido.py)
     "red_nombre": "",              # cómo te ven tus amigos; vacío = el nombre de tu personaje
     "red_puerto": 47810,
     "red_ultima": "",              # última dirección a la que te uniste
@@ -719,7 +736,7 @@ OPCIONES = {
     "antiguo_dueno_denuncias": ["normal", "pocas", "muchas", "nunca"],
     "encargos_especiales": ["normal", "pocos", "muchos"],
     "avisos_suben": ["normal", "suave", "no"],
-    "duracion_dia": ["normal", "corto", "largo", "muy_largo", "a_tu_gusto"],
+    "duracion_dia": ["normal", "corto", "largo", "muy_largo", "a_tu_gusto", "tiempo_real"],
     "ia_servicio": ["auto", "local", "gemini", "otro", "openai", "anthropic"],
     "pack_cambio": ["al_pararse", "al_momento"],
     "ia_local_arranque": ["normal", "siempre", "al_usar"],
@@ -772,6 +789,14 @@ OPCIONES = {
     "carretera_largo": ["normal", "larga", "muy_larga"],
     "carretera_trafico": ["normal", "poco", "mucho", "sin"],
     "trailer_peso": ["realista", "suave", "no"],
+    "contenido_en_linea": ["todo", "basico", "a_medida"],
+    "suenos_noche": ["normal", "pocas", "muchas", "cada_noche", "no"],      # los sueños al dormir (suenos_noche.py)
+    "suenos_modo": ["jugar", "solo", "preguntar"],
+    "suenos_pesadillas": ["normal", "pocas", "muchas", "no"],
+    "suenos_cortes": ["normal", "pocos", "muchos", "no"],
+    "suenos_huella": ["nada", "animo"],
+    "suenos_eroticos": ["a_veces", "a_menudo", "no"],
+    "drogas_voluntad": ["suave", "completa", "no"],      # las sustancias que quitan la voluntad (voluntad.py)
 }
 
 

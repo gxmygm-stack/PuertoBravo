@@ -14,6 +14,7 @@ Subsistema p.sis.deportes; el estado en j.deportes (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -72,7 +73,7 @@ class Deportes(Subsistema):
         eventos.escuchar("dia_nuevo", self._al_dia)
 
     def activo(self):
-        return _cfg(self.p, "deportes", True) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, "deportes", True) is not False and contenido.permite(self.p, "deportes")
 
     def st(self):
         return self.j.deportes
@@ -253,6 +254,7 @@ class Deportes(Subsistema):
         if lg and lg.get("estacion") != ocio.estacion(p, dia)[0]:      # acaba la estación: se cierra la liga
             jugados, puntos = int(lg.get("jugados", 0)), int(lg.get("puntos", 0))
             if jugados >= 2 and puntos >= 2 * jugados:
+                contenido.ingreso(p, "deportes", AJ.entero("liga_premio"))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
                 p.j.banco += AJ.entero("liga_premio")
                 p.j.stats["ligas_ganadas"] = p.j.stats.get("ligas_ganadas", 0) + 1
                 p.son("aplausos", cat="interfaz")

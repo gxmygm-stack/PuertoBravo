@@ -1,5 +1,8 @@
 {
  "solo_sin_conexion": true,
+ "capacidades": [
+  "historias"
+ ],
  "capitulos": {
   "18": "Historias de la ciudad"
  },

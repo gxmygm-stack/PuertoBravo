@@ -1360,6 +1360,43 @@ r("bascula_camion", [drum("kick", gain=0.9), drum("kick", at=0.45, gain=0.8), dr
 r("grava_ruedas", [sfx("tire_roll", dur=1.8, speed=0.3, seed=235, fx=[lp(800)]),
                    rep(sfx("noise", dur=0.04, color="white", gain=0.3, fx=[bp(3000, 1.5)]), 20, 0.075)], dur=1.52, loop=0.3)
 
+# ================================================================== los sueños y la voluntad perdida
+# Entrar y salir del sueño son la imagen uno del otro: el acorde baja y se cierra al dormirte, sube y se abre al despertar.
+SWEEP_CIERRA = {"type": "sweep", "kind": "lowpass", "start": 7000, "end": 900, "q": 0.8}
+SWEEP_ABRE = {"type": "sweep", "kind": "lowpass", "start": 900, "end": 7000, "q": 0.8}
+r("sueno_entrar", [seq("celesta", "G6:0.18 E6:0.18 C6:0.18 A5:0.18 G5:1.2", vel=0.5, gain=0.7),
+                   drum("windchimes", dur=1.2, density=5.0, tune=1200, seed=241, gain=0.35),
+                   nota("warm_pad", "C4 E4 G4", 2.3, vel=0.4, gain=0.45),
+                   sfx("breath", kind="out", dur=1.7, seed=242, at=0.6, gain=0.6)], fx=[SWEEP_CIERRA, rev(0.3, 0.75)], dur=2.5)
+r("sueno_salir", [seq("celesta", "G5:0.18 A5:0.18 C6:0.18 E6:0.18 G6:1.1", vel=0.5, gain=0.7),
+                  drum("windchimes", dur=1.2, density=5.0, tune=1500, seed=243, at=0.4, gain=0.35),
+                  nota("warm_pad", "E4 G4 C5", 2.2, vel=0.4, gain=0.45),
+                  sfx("breath", kind="in", dur=0.8, seed=244, at=0.9, gain=0.6), sfx("breath", kind="out", dur=0.7, seed=245, at=1.7, gain=0.5)],
+  fx=[SWEEP_ABRE, rev(0.25, 0.6)], dur=2.4)
+r("sueno_sobresalto", [drum("kick", tune=42, decay=0.6, gain=1.0, fx=[lp(220)]), nota("double_bass", "E1", 0.5, at=0.04, vel=1.0, gain=0.8),
+                       sfx("breath", kind="in", dur=0.35, seed=246, at=0.22, gain=1.0)], fx=[rev(0.15, 0.4)], dur=1.3)
+r("sueno_giro", [seq("music_box", "C6:0.08 E6:0.08 G#6:0.08 C7:0.08 D6:0.08 F#6:0.08 A#6:0.08 D7:0.3", vel=0.6, fx=[{"type": "reverse"}, vib(7.0, 0.6)]),
+                 sfx("whoosh", dur=0.8, low=400, high=3000, direction="down", at=0.4, gain=0.35),
+                 sfx("sweep_down", start=900, end=110, dur=0.45, at=0.95, gain=0.3)], fx=[rev(0.25, 0.6)], dur=1.5)
+r("amb_sueno", [nota("warm_pad", "F3 A3 C4 E4", 8.6, vel=0.4, fx=[trem(0.25, 0.3)]),
+                sfx("magic", dur=8.3, density=3, freq="C6", gain=0.25),
+                nota("kalimba", "A5", 0.8, at=1.3, vel=0.35, gain=0.4), nota("kalimba", "E6", 0.8, at=4.1, vel=0.3, gain=0.35),
+                nota("kalimba", "C6", 0.8, at=6.2, vel=0.3, gain=0.35)], fx=[lp(3000), rev(0.4, 0.9)], dur=7.9, loop=0.3)
+r("amb_pesadilla", [sfx("tone", freq=55, dur=6.6, wave="saw", gain=0.45, fx=[lp(260), trem(1 / 3, 0.6)]),
+                    sfx("heartbeat", rate=1.0, dur=6.6, gain=0.4, fx=[lp(200)]),
+                    sfx("creak", dur=0.8, pitch=1.6, seed=248, at=3.4, gain=0.22, fx=[{"type": "ringmod", "freq": 330, "mix": 0.6}])],
+  fx=[rev(0.35, 0.8)], dur=6.0, loop=0.3)
+r("voluntad_pierde", [sfx("sweep_down", start=600, end=90, dur=1.8, wave="sine", fx=[{"type": "underwater", "amount": 0.8}]),
+                      sfx("tone", freq=3200, dur=2.0, wave="sine", gain=0.15, fx=[fade(0.05, 1.6), {"type": "sweep", "kind": "lowpass", "start": 8000, "end": 600}]),
+                      sfx("bubble", freq=320, at=0.3, gain=0.3), sfx("bubble", freq=260, at=0.7, gain=0.25)], fx=[rev(0.3, 0.7)], dur=2.2)
+r("amb_sin_voluntad", [sfx("tone", freq=0, dur=4.6, wave="brown", seed=249, gain=0.5, fx=[{"type": "underwater", "amount": 0.9}]),
+                       nota("warm_pad", "A2 E3", 4.6, vel=0.3, fx=[{"type": "underwater", "amount": 0.9}]),
+                       sfx("heartbeat", rate=0.5, dur=4.6, gain=0.5, fx=[lp(150)])], dur=4.0, loop=0.3)
+r("voluntad_vuelve", [sfx("breath", kind="in", dur=0.6, seed=250, gain=1.0),
+                      sfx("sweep_up", start=120, end=700, dur=1.0, at=0.2, gain=0.6, fx=[{"type": "sweep", "kind": "lowpass", "start": 300, "end": 6000}]),
+                      nota("glass_pad", "C5 E5 G5", 0.9, at=0.9, vel=0.5, gain=0.5), sfx("breath", kind="out", dur=0.6, seed=251, at=1.2, gain=0.5)],
+  fx=[rev(0.2, 0.5)], dur=1.8)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

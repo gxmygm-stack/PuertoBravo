@@ -19,6 +19,7 @@ estado en j.bajos_fondos (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -76,7 +77,7 @@ class BajosFondos(Subsistema):
 
     def activo(self, parte):
         p = self.p
-        return _cfg(p, parte) is not False and not getattr(p, "en_servidor", False)
+        return _cfg(p, parte) is not False and contenido.permite(p, "bajos_fondos")
 
     def st(self):
         return self.j.bajos_fondos
@@ -148,6 +149,7 @@ class BajosFondos(Subsistema):
         if not o:
             return ""
         st.oferta = {}
+        contenido.ingreso(p, "bajos_fondos", int(o["euros"]))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         j.dinero += int(o["euros"])
         if hasattr(p, "hon_antecedente"):
             p.hon_antecedente(2, tr("Condena cumplida por otra persona"))
@@ -339,7 +341,7 @@ class BajosFondos(Subsistema):
     # ------------------------------------------------------------------ el móvil
     def opciones_movil(self, Opcion_):
         p = self.p
-        if getattr(p, "en_servidor", False):
+        if not contenido.permite(p, "bajos_fondos"):
             return []
         partes = [k for k in ("cara_nueva", "condena_por_otro", "infiltrados") if self.activo(k)]
         if not partes:

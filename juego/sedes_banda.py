@@ -25,6 +25,7 @@ Con «como antes», la sede es un nombre, como antes de la 1.8.5. Subsistema p.s
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -109,7 +110,7 @@ class Sedes(Subsistema):
 
     def activo(self):
         p = self.p
-        return mapa_activo(p) and not p.en_servidor and hasattr(p, "bp_activa") and p.bp_activa()
+        return mapa_activo(p) and contenido.permite(p, "sedes_banda") and hasattr(p, "bp_activa") and p.bp_activa()
 
     # ------------------------------------------------------------------ tus sedes
     def lista(self):

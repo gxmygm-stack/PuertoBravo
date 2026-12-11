@@ -19,6 +19,7 @@
 Igual para protagonistas hombres y mujeres. En un servidor en línea no hay voces, estrés ni diario. Todo el contenido
 está en data/datos/mente_vida.json (secciones mente, voces_interiores, pensamientos, estres, afrontar_estres y diario).
 """
+from . import contenido
 from .i18n import tr
 import random
 import time
@@ -146,15 +147,15 @@ def afrontar(ident):
 
 
 def voces_activas(p):
-    return p.cfg["voces_interiores"] != "no" and not p.en_servidor
+    return p.cfg["voces_interiores"] != "no" and contenido.permite(p, "mente")
 
 
 def estres_activo(p):
-    return p.cfg["estres"] != "no" and not p.en_servidor
+    return p.cfg["estres"] != "no" and contenido.permite(p, "mente")
 
 
 def diario_activo(p):
-    return bool(p.cfg["diario_personal"]) and not p.en_servidor
+    return bool(p.cfg["diario_personal"]) and contenido.permite(p, "mente")
 
 
 def _persona(f):

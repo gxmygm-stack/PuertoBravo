@@ -17,6 +17,7 @@ p.sis.mundo_vida; el estado en j.mundo_vida.
 import random
 import re
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -82,7 +83,7 @@ class MundoVida(Subsistema):
         eventos.escuchar("dia_nuevo", self._al_dia)
 
     def si(self, k):
-        return _cfg(self.p, k) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) is not False and contenido.permite(self.p, "mundo_vida")
 
     def st(self):
         return self.j.mundo_vida
@@ -109,6 +110,7 @@ class MundoVida(Subsistema):
             if st.sindicato:
                 p.j.banco -= AJ.entero("sindicato_cuota") if p.dia % 7 == 0 else 0
         if st.granja and self.si("granja"):
+            contenido.ingreso(p, "vida", AJ.entero("granja_dia"))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.banco += AJ.entero("granja_dia")
         if self.si("catastrofes"):
             self._catastrofe_dia(azar)
@@ -163,6 +165,7 @@ class MundoVida(Subsistema):
         if hasattr(p, "pasar_horas"):
             p.pasar_horas(6)
         n = AJ.entero("reconstruccion_paga")
+        contenido.ingreso(p, "vida", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.dar_dinero(n)
         return AJ.frase("frases_trabajo_obra", euros=euros(n))
 
@@ -207,6 +210,7 @@ class MundoVida(Subsistema):
         if hasattr(p, "pasar_horas"):
             p.pasar_horas(AJ("faena_horas"))
         p.son("vaca", vol=0.6)
+        contenido.ingreso(p, "vida", AJ.entero("faena_extra"))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.j.banco += AJ.entero("faena_extra")
         return AJ.frase("frases_faena")
 
@@ -256,7 +260,7 @@ class MundoVida(Subsistema):
     # ------------------------------------------------------------------ menús
     def opciones_lugar(self, l):
         p = self.p
-        if l is None or getattr(p, "en_servidor", False):
+        if l is None or not contenido.permite(p, "mundo_vida"):
             return []
         decir = (lambda fn: (lambda: p.app.decir(fn() or "", True)))
         out = []
@@ -266,7 +270,7 @@ class MundoVida(Subsistema):
 
     def opciones_movil(self, Opcion_):
         p, st = self.p, self.st()
-        if getattr(p, "en_servidor", False):
+        if not contenido.permite(p, "mundo_vida"):
             return []
         partes = [k for k in ("viajes", "granja", "salidas", "sociedad", "catastrofes") if self.si(k)]
         if not partes:

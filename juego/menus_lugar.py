@@ -1,6 +1,7 @@
 """Entrar en un lugar: casas, tiendas, armerías, surtidores, comida, hospital, comisaría, talleres, desguaces, negocios, bares y casino.
 
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
+from . import contenido
 from .i18n import tr
 import random
 from . import mundo as M
@@ -1100,8 +1101,10 @@ def _negocio(p, l):
     j = p.j
     precio = int(l.get("precio", 0))
     ingresos = int(l.get("ingresos", 0))
-    if l.get("solo_sin_conexion") and p.en_servidor:          # los negocios nuevos de la 1.8.6 no existen en el mundo común
-        _menu_lugar(p, l, [Opcion(tr("Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común."), ayuda=l.desc)])
+    if l.get("solo_sin_conexion") and not contenido.permite(p, "negocios_mas"):          # los negocios nuevos de la 1.8.6 no existen en el mundo común
+        p.sis.contenido.avisar("negocios_mas")                   # por qué, una vez por sesión
+        _menu_lugar(p, l, [Opcion(tr("Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común."),
+                                  ayuda=contenido.motivo(p, "negocios_mas") + " " + str(l.desc or ""))])
         return
     if l.id in j.propiedades:
         mm = _menu_lugar(p, l, lambda: [

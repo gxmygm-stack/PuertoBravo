@@ -20,6 +20,7 @@ cortas) o no. Solo sin conexión. Subsistema p.sis.salud; el estado en j.salud_v
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -126,7 +127,7 @@ class Salud(Subsistema):
         return v if v in ("normales", "suaves", "no") else "normales"
 
     def activo(self):
-        return self.modo() != "no" and not getattr(self.p, "en_servidor", False)
+        return self.modo() != "no" and contenido.permite(self.p, "salud")
 
     def st(self):
         return self.j.salud_vida

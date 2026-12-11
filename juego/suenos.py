@@ -20,6 +20,7 @@ un servidor en línea no hay vida social, así que tampoco esto.
 """
 import random
 
+from . import contenido
 from .ajustes import Ajustes
 from .i18n import tr
 
@@ -85,7 +86,7 @@ def configurar(datos):
 
 def activo(p):
     from .mudanza import en_otra_epoca
-    return bool(p.cfg["suenos_gente"]) and not p.en_servidor and p.vida_sentimental() and not en_otra_epoca(p)
+    return bool(p.cfg["suenos_gente"]) and contenido.permite(p, "suenos") and p.vida_sentimental() and not en_otra_epoca(p)
 
 
 def regalado_a(p, l):

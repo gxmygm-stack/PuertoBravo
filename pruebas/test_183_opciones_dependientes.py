@@ -141,7 +141,8 @@ def test_el_contenido_para_adultos_y_la_vida_sentimental(robot):
     robot.tecla(pygame.K_RETURN)
     assert cfg["adultos"] and app.pila[-1] is m
     assert _hay(m, "La noche con alguien") and _hay(m, "El laboratorio") and _hay(m, "Vida en pareja")
-    assert "Aparecen 5 opciones más en esta sección" in " | ".join(app.voz.registro[-3:])
+    assert _hay(m, "Sueños eróticos") and _hay(m, "Sueños húmedos") and _hay(m, "Sustancias que te quitan la voluntad")      # los sueños y la voluntad
+    assert "Aparecen 8 opciones más en esta sección" in " | ".join(app.voz.registro[-3:])
     robot.app.cerrar(m)
     vida = _seccion(robot, "Vida, reputación")
     assert not _hay(vida, "Vida sentimental apta para todos")         # con el contenido para adultos ya hay relaciones

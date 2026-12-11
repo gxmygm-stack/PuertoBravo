@@ -15,6 +15,7 @@ pesca de verdad» (Opciones, Vida, reputación y consecuencias). Solo sin conexi
 import random
 import re
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -69,7 +70,7 @@ class PescaMas(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "pesca_real") is not False and not getattr(p, "en_servidor", False)
+        return _cfg(p, "pesca_real") is not False and contenido.permite(p, "pesca_mas")
 
     def st(self):
         return self.j.pesca_mas
@@ -111,7 +112,7 @@ class PescaMas(Subsistema):
 
     def precio_hoy(self):
         r = random.Random("lonja:{d}".format(d=self.p.dia))
-        return round(r.uniform(AJ("precio_min"), AJ("precio_max")), 2)
+        return round(r.uniform(AJ("precio_min"), AJ("precio_max")) * contenido.agregado(self.p, "pesca"), 2)      # con la pesca en común, lo que venden todos
 
     def subastar(self, azar=_AZAR):
         p, j = self.p, self.j
@@ -130,6 +131,7 @@ class PescaMas(Subsistema):
             p.app.cerrar(m)
             n = estado["puja"]
             j.pescado = []
+            contenido.ingreso(p, "pesca", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.dar_dinero(n)
             p.son("dinero", cat="interfaz")
             p.app.decir(AJ.frase("frases_vendido", euros=euros(n)), True)
@@ -184,6 +186,7 @@ class PescaMas(Subsistema):
         if azar.random() * 100 < AJ("temporal_pct"):
             n = int(n * AJ("temporal_resta"))
             p.decir(AJ.frase("frases_temporal", rng=azar))
+        contenido.ingreso(p, "pesca", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.j.banco += n
 
     # ------------------------------------------------------------------ los turistas, desde el embarcadero
@@ -197,6 +200,7 @@ class PescaMas(Subsistema):
             if hasattr(p, "pasar_horas"):
                 p.pasar_horas(AJ("turistas_horas"))
             n = AJ.entero("turistas_paga")
+            contenido.ingreso(p, "pesca", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.dar_dinero(n)
             if hasattr(p, "cambiar_ciudadania"):
                 p.cambiar_ciudadania(AJ("turistas_fama"))

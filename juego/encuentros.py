@@ -20,6 +20,7 @@
 Los números, las frases, los horarios de los locales y las escenas de cada plan están en los datos (vida.json,
 secciones encuentros y horarios_locales; adultos.json, las actividades).
 """
+from . import contenido
 from .i18n import tr
 from . import presente_pausa
 import math
@@ -552,7 +553,7 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
         extra = {"al_confirmar": al_confirmar} if al_confirmar else {}
         if ocio.cita_con_juego(p, pers, act, lugar, lambda: vivir_cita(p, pers, act, lugar, **extra)):
             return True
-    if not p.cfg["citas_interactivas"] or p.en_servidor:
+    if not p.cfg["citas_interactivas"] or not contenido.permite(p, "encuentros"):
         if p.cfg["citas_interactivas"]:
             p.decir(tr("En un servidor en línea las citas son las de siempre, sin elegir."))
         if al_confirmar is None:
@@ -701,7 +702,7 @@ def invitacion_valida(p, r):
 
 def invitacion_diaria(p, rng=random):
     """Cada día, a lo mejor, alguien te invita a salir. Solo una invitación a la vez y ninguna si ya has quedado."""
-    if p.en_servidor or not p.vida_sentimental():
+    if not contenido.permite(p, "encuentros") or not p.vida_sentimental():
         return None
     relaciones = p.j.relaciones
     pendientes = [r for r in relaciones.values() if invitacion_valida(p, r)]
@@ -778,7 +779,7 @@ def _dia_invitacion(r):
 
 def llamada_social(p):
     """(persona, invitación) de la invitación que se puede contestar ahora, o None."""
-    if p.en_servidor or not p.vida_sentimental():
+    if not contenido.permite(p, "encuentros") or not p.vida_sentimental():
         return None
     for pid, r in p.j.relaciones.items():
         if pid in p.j.ocultos_social or not sale_en_vida_social(p, pid):

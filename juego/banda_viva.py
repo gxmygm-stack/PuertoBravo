@@ -20,6 +20,7 @@ Solo sin conexión. Subsistema p.sis.banda_viva; el estado en j.banda_viva (esta
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -131,7 +132,7 @@ class BandaViva(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "banda_viva", True) is not False and not getattr(p, "en_servidor", False) and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return _cfg(p, "banda_viva", True) is not False and contenido.permite(p, "banda_viva") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
 
     def fichas(self):
         return [f for f in self.p.banda_fichas()]

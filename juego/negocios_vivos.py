@@ -19,6 +19,7 @@ j.negocios_vivos (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -73,7 +74,7 @@ class NegociosVivos(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "negocios_vivos") is not False and not getattr(p, "en_servidor", False)
+        return _cfg(p, "negocios_vivos") is not False and contenido.permite(p, "negocios_vivos")
 
     def st(self):
         return self.j.negocios_vivos
@@ -106,7 +107,7 @@ class NegociosVivos(Subsistema):
                 precios = "normales"
             if precios == "baratos":                             # le plantas cara: el rival no se lleva a nadie
                 f /= max(0.1, 1 - clientela.AJ("rival_resta") / 100.0)
-        return f
+        return f * contenido.agregado(p, "negocios")             # en un servidor que la lleva en común: la demanda de todos
 
     def pesos_sonido(self, l, pesos):
         """clientela._sonar: con buena nota, más clientes contentos; sucio o con mala nota, quejas."""

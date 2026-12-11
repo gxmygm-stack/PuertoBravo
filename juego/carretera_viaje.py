@@ -15,7 +15,7 @@ import random
 
 import pygame
 
-from . import carretera as C, combustible, mundo as M
+from . import carretera as C, combustible, mundo as M, tiempo_real
 from .carretera import AJ
 from .formato import euros
 from .i18n import tr
@@ -34,6 +34,7 @@ def empezar(p, salida, dest, mapa):
 class Viaje:
     """La carretera, kilómetro a kilómetro. Se lleva sola con el piloto automático; tú puedes conducirla entera."""
     pausa_mundo = True
+    admite_sueno = True                 # al dormir en un área de descanso, el sueño se cuenta encima (suenos_noche.py)
 
     def __init__(self, p, v, salida, dest, mapa, km, azar=None):
         self.p, self.app, self.v = p, p.app, v
@@ -248,7 +249,7 @@ class Viaje:
         if self.auto:
             sube, frena = self._piloto(t)
         factor = AJ("acelerado") if self.rapido and self.auto and not self._algo_pasa() else 1.0
-        sdt = dt * AJ("compresion") * factor
+        sdt = dt * tiempo_real.compresion(self.app.cfg, AJ("compresion")) * factor      # con los viajes reales, a escala real
         self.t_mundo += sdt
         # ---- la velocidad: el motor, los frenos, la cuesta y lo que pesa
         fp = p.sis.carretera.factor_peso(v)

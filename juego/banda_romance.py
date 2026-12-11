@@ -16,6 +16,7 @@ lo suyo, en j.banda_viva.romance.
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -64,7 +65,7 @@ class BandaRomance(Subsistema):
             adultos = p.modo_adulto() and p.vida_sentimental()
         except (AttributeError, TypeError):
             adultos = False
-        return adultos and _cfg(p, "banda_romance", True) is not False and not getattr(p, "en_servidor", False) and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return adultos and _cfg(p, "banda_romance", True) is not False and contenido.permite(p, "banda_romance") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
 
     def pid(self, f):
         return PREFIJO + str(f.get("id"))
@@ -152,7 +153,7 @@ class BandaRomance(Subsistema):
 
     def _al_dia(self, dia, azar=_AZAR):
         p, st = self.p, self.j.banda_viva
-        if getattr(p, "en_servidor", False) or not hasattr(p, "banda_fichas"):
+        if not contenido.permite(p, "banda_romance") or not hasattr(p, "banda_fichas"):
             return
         avisos = []
         vivos = {str(f.get("id")): f for f in p.banda_fichas()}

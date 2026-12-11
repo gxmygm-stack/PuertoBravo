@@ -19,6 +19,7 @@ Subsistema p.sis.robo_casas; el estado en j.robo_casas (estado_evolucion.py).
 import math
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -94,7 +95,7 @@ class RoboCasas(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "robo_casas", True) is not False and not getattr(p, "en_servidor", False) and getattr(p.mundo, "tipo", "") not in ("mar", "recinto")
+        return _cfg(p, "robo_casas", True) is not False and contenido.permite(p, "robo_casas") and getattr(p.mundo, "tipo", "") not in ("mar", "recinto")
 
     def st(self):
         return self.j.robo_casas
@@ -184,6 +185,7 @@ class RoboCasas(Subsistema):
         else:
             p.son("caza_crujido", vol=0.6)
         c["dentro"] = {"ruido": ruido, "botin": 0, "cosas": [], "hechas": [], "alarma": c["alarma"], "ladrado": False}
+        p.sis.contenido.instancia_abrir("robo_casa", c.get("barrio", ""), self._grupo())      # en un servidor, una escena privada
         p.decir(AJ.frase("frases_entras"))
         if c["alarma"]:
             p.son("alarma", vol=0.5)
@@ -300,8 +302,14 @@ class RoboCasas(Subsistema):
         c = st.casa
         d = c.get("dentro") or {}
         botin = int(d.get("botin", 0))
+        delito = AJ.entero("pillado_busqueda") if visto else 0
         if botin > 0:
             neto = int(botin * AJ("perista_pct") / 100.0)
+            parte = p.sis.contenido.instancia_cerrar(neto, delito)  # en un servidor: su escena privada, a partes con tu grupo
+            if parte is None:
+                contenido.ingreso(p, "robo_casas", neto)          # o, sin escena, un ingreso que se justifica
+            else:
+                neto = parte
             p.j.dinero += neto
             if hasattr(p, "hon_negro"):
                 p.hon_negro(neto)
@@ -311,6 +319,7 @@ class RoboCasas(Subsistema):
             p.son("dinero", cat="interfaz", vol=0.5)
             p.decir(AJ.frase("frases_sales", botin=", ".join(d.get("cosas", [])) or euros(botin)) + " " + tr("El perista te da {e}.").format(e=euros(neto)))
         else:
+            p.sis.contenido.instancia_cerrar(0, delito, "nada")
             p.decir(AJ.frase("frases_nada"))
         try:
             p.cm_suceso("robo_casa", c.get("x"), c.get("y"))              # la casa lo cuenta: pruebas, rumores y vigilancia (crimen_memoria.py)
@@ -321,6 +330,16 @@ class RoboCasas(Subsistema):
         st.casa = {}
         if hasattr(p, "cancelar_gps"):
             p.cancelar_gps()
+
+    def _grupo(self):
+        """En un servidor, los de tu grupo que están contigo entran en la escena privada (contenido_red.py)."""
+        p = self.p
+        sv = getattr(p, "sv", None) or {}
+        if not getattr(p, "en_servidor", False) or sv.get("grupo") is None:
+            return []
+        x, y = p.pos()
+        return [m["id"] for m in p.sv.get("miembros") or [] if m.get("id") != p.sv.get("id") and m.get("id") in p.remotos
+                and p.remotos[m["id"]].dist(x, y) < 25]
 
     def marcar(self):
         c = self.st().casa

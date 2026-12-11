@@ -26,6 +26,7 @@ data/datos/policia_golpes.json, sección suplantacion, editables con el editor d
 import math
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes, quien_es
 from . import golpes_comun as C
@@ -94,11 +95,11 @@ def _cfg(p, k, serie):
 
 
 def disfraz_activo(p):
-    return _cfg(p, "disfraz_policia", "normal") != "no" and _cfg(p, "disfraces", "normal") != "no" and not getattr(p, "en_servidor", False)
+    return _cfg(p, "disfraz_policia", "normal") != "no" and _cfg(p, "disfraces", "normal") != "no" and contenido.permite(p, "suplantacion")
 
 
 def placa_activa(p):
-    return _cfg(p, "placa_policia", "normal") != "no" and not getattr(p, "en_servidor", False) and not _cfg(p, "sin_policia", False)
+    return _cfg(p, "placa_policia", "normal") != "no" and contenido.permite(p, "suplantacion") and not _cfg(p, "sin_policia", False)
 
 
 def _huecos(texto, g, **kw):
@@ -136,7 +137,7 @@ class Suplantacion:
         return AJ("suave") if g == "suave" else AJ("atentos") if g == "atentos" else 1.0
 
     def actualizar_suplantacion(self, dt):
-        if getattr(self, "en_servidor", False) or getattr(self, "transicion", False):
+        if not contenido.permite(self, "suplantacion") or getattr(self, "transicion", False):
             return
         self._sup_disfraz(dt)
         self._sup_placa(dt)

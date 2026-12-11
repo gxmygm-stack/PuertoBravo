@@ -1798,6 +1798,10 @@ from . import esquema_inquilinos  # noqa: E402  (1.8.4, foro: el trato con tus i
 esquema_inquilinos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_carretera  # noqa: E402  (issue 156: las carreteras, los tráileres, sus cargas y el parque de rampas)
 esquema_carretera.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_suenos_noche  # noqa: E402  (los sueños al dormir, las sustancias que quitan la voluntad y el tiempo real; vel_max en km/h)
+esquema_suenos_noche.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_contenido  # noqa: E402  (issues 154 y 155: lo que se juega en línea, lo que nunca, y las capacidades de un mod)
+esquema_contenido.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_alcaldia  # noqa: E402  (1.8.4, issue 87: ser alcalde o alcaldesa: localidades, grupos, promesas, presupuesto, ordenanzas, obras, crisis, asuntos, corrupción y prensa)
 esquema_alcaldia.aplicar(ESQUEMAS, SECCIONES)
 

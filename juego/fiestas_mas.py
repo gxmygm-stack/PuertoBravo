@@ -15,6 +15,7 @@ del calendario. Subsistema p.sis.fiestas_mas; el estado en j.fiestas_mas (estado
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -183,6 +184,7 @@ class FiestasMas(Subsistema):
         st.decimos = []
         if not total:
             return AJ.frase("frases_sorteo_nada")
+        contenido.ingreso(p, "fiestas", total)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.j.banco += total
         p.j.stats["loteria_navidad"] = p.j.stats.get("loteria_navidad", 0) + total
         p.son("dinero", cat="interfaz")

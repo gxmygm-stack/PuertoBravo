@@ -15,6 +15,7 @@ Las reglas están en evolucion.json (sección reglas) y en los mods, y se editan
 """
 import random
 
+from . import contenido, contenido_techos
 from .i18n import tr
 from .subsistemas import Subsistema, registrar
 from . import ocio
@@ -164,8 +165,10 @@ class Reglas(Subsistema):
                 p.son("movil", cat="interfaz", vol=0.6)
                 p.decir(texto)
             elif que == "dinero":
+                contenido.ingreso(p, "reglas", n)                 # en un servidor con las reglas en privado, se justifica
                 j.dinero = max(0, int(j.dinero + n))
             elif que == "banco":
+                contenido.ingreso(p, "reglas", n)
                 j.banco = int(j.banco + n)
             elif que == "animo" and hasattr(p, "cambiar_animo"):
                 p.cambiar_animo(n)
@@ -197,13 +200,19 @@ class Reglas(Subsistema):
 
     # ------------------------------------------------------------------ cuándo
     def _al_evento(self, cual, datos=None, azar=_AZAR):
-        if not self.activo() or getattr(self.p, "en_servidor", False):
+        if not self.activo() or not contenido.permite(self.p, "reglas"):
             return
         p, st = self.p, self.st()
+        servidor = getattr(p, "en_servidor", False)
+        comunes = contenido_techos.anunciables(reglas()) if contenido.comun(p, "reglas") else ()
         for r in reglas():
             if r.get("cuando") != cual:
                 continue
             rid = str(r["id"])
+            if rid in comunes:                                   # la anuncia el servidor a todos a la vez (contenido en línea)
+                continue
+            if servidor:                                         # en un servidor, el azar de cada regla sale de la semilla de todos
+                azar = random.Random("%s:%s:%s:%s" % (p.j.semilla, p.dia, rid, int(p.reloj // 60)))
             if r.get("una_vez") and st.veces.get(rid):
                 continue
             espera = int(_num(r.get("espera_dias"), 0))

@@ -27,6 +27,7 @@ Calder, 1929), durante una misión o en la cárcel; nunca dos a la vez y con dí
 Todo el contenido (números, frases, motivos, avisos, sitios de entrega y escondites) está en
 data/datos/familia_peligro.json (secciones familia_peligro y avisos_familia), que un mod puede cambiar con el editor.
 """
+from . import contenido
 from .i18n import tr
 import math
 import random
@@ -194,7 +195,7 @@ def configurar(datos):
 
 def nivel(p):
     n = p.cfg["familia_peligro"]
-    return "nunca" if getattr(p, "en_servidor", False) or n not in NIVELES else n
+    return "nunca" if not contenido.permite(p, "familia_peligro") or n not in NIVELES else n
 
 
 def activo(p):

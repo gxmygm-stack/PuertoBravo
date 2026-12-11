@@ -16,6 +16,7 @@ el estado en j.ciudad_mas.
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -64,7 +65,7 @@ class CiudadMas(Subsistema):
         eventos.escuchar("tiempo", self._al_tiempo)
 
     def si(self, k):
-        return _cfg(self.p, k) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) is not False and contenido.permite(self.p, "ciudad_mas")
 
     def st(self):
         return self.j.ciudad_mas
@@ -159,6 +160,7 @@ class CiudadMas(Subsistema):
             return AJ.frase("frases_robado_pillan", rng=azar, cosa=nombre)
         precio = int(p.moc_precio(x) * AJ("mercadillo_robado_pct") / 100) if hasattr(p, "moc_precio") else 20
         p.j.mochila.remove(x)
+        contenido.ingreso(p, "ciudad", precio)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.dar_dinero(precio)
         return AJ.frase("frases_robado_vendes", rng=azar, cosa=nombre, euros=euros(precio))
 
@@ -187,6 +189,7 @@ class CiudadMas(Subsistema):
         if x in st.robados:
             st.robados.remove(x)
         n = int(x["precio"] * AJ("reclamar_pct") / 100)
+        contenido.ingreso(p, "ciudad", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         p.j.banco += n
         return AJ.frase("frases_reclamado", euros=euros(n))
 

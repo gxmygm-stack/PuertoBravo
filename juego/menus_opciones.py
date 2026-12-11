@@ -6,7 +6,8 @@ from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, parque_rampas, piloto_vehiculos      # carreteras, tráileres, piloto en todo y parque de rampas (issue 156)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
-from . import agente_servicio, reserva_policia
+from . import agente_servicio, menus_contenido, reserva_policia
+from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1133,6 +1134,7 @@ def opciones(app, abrir=True, construir=False):
             *mundo_vida.opciones(si_no),                 # viajes, granja, salidas, sociedad y catástrofes (1.8.6, issue 144)
             *vida_mas.opciones(si_no),                   # sueño, crédito, seguros, directo, crónicas, casa y aficiones (1.8.6, issue 144)
             *ciudad_mas.opciones(si_no),                 # cruceros, ferias, barrio de moda, mercadillo, aire e internet (1.8.6, issue 144)
+            *suenos_noche.opciones(lista_p, si_no, D),   # los sueños al dormir
             *pesca_mas.opciones(si_no),                  # mareas, vedas, subasta, vivero y turistas (1.8.6, issue 144)
             *cruces.opciones(si_no),                     # los sistemas se cruzan (1.8.6, issues 147 y 148)
             *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)
@@ -1721,15 +1723,16 @@ def opciones(app, abrir=True, construir=False):
             lista_p("duracion_dia", tr("Duración del día"),
                     {"normal": tr("normal, {n} minutos").format(n=DIA.entero("normal")), "corto": tr("corto, {n} minutos").format(n=DIA.entero("corto")),
                      "largo": tr("largo, {n} minutos").format(n=DIA.entero("largo")), "muy_largo": tr("muy largo, {n} minutos").format(n=DIA.entero("muy_largo")),
-                     "a_tu_gusto": tr("a tu gusto")},
+                     "a_tu_gusto": tr("a tu gusto"), "tiempo_real": tr("tiempo real, un día de verdad")},
                     tr("Cuántos minutos reales dura un día entero del juego. Normal, que es lo de serie, {n} minutos; corto, {c}; largo, {l}; muy largo, {m}; o a tu gusto, con los minutos que ").format(
                         n=DIA.entero("normal"), c=DIA.entero("corto"), l=DIA.entero("largo"), m=DIA.entero("muy_largo")) + tr(
                        "elijas debajo. Con el día más largo las horas pasan más despacio: tienes más tiempo para todo, pero el hambre, el sueño, las tiendas y los encargos siguen las horas "
-                       "del juego. En un servidor en línea manda el reloj del servidor, igual para todos, y esta opción no cuenta.")),
+                       "del juego. En un servidor en línea manda el reloj del servidor, igual para todos, y esta opción no cuenta.") + tiempo_real.ayuda_duracion()),
             numero("duracion_dia_minutos", tr("Minutos que dura el día a tu gusto"), 20, 240, 4,
                    tr("Con la duración del día a tu gusto, cuántos minutos reales dura un día del juego: de 20 a 240, de 4 en 4. De serie, 60. Cámbialo con las flechas izquierda y derecha. "
                       "En un servidor en línea manda el reloj del servidor."),
                    depende=D("duracion_dia", cuando=lambda c: c["duracion_dia"] == "a_tu_gusto")),
+            *tiempo_real.opciones(si_no, D),      # la hora del ordenador y los viajes reales, con el día de tiempo real
             lista_p("tiempo_variado", tr("Tiempo variado"),
                     {"como_hoy": tr("como siempre, solo lluvia"), "variado": tr("variado"), "muy_variado": tr("muy variado")},
                     tr("Con como siempre, que es lo de serie, solo llueve o no, como hasta ahora. Con variado, cada hora puede cambiar el tiempo según la estación: lluvia; niebla, en la que "
@@ -1798,6 +1801,7 @@ def opciones(app, abrir=True, construir=False):
                    ayuda=tr("Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.")),
                        "adultos", tr("Contenido para mayores de 18 años")),
             *adultos_ciudad.opciones(si_no, D("adultos", cuando=lambda c: c["adultos"])),      # despedidas, noches y oficios de la noche (1.8.6, issue 141)
+            *suenos_noche.opciones_adultos(lista_p, si_no, D), *voluntad.opciones(lista_p, D),      # sueños eróticos y sustancias que quitan la voluntad
             lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. "
                                                    "Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; "
                                                    "con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. "
@@ -1851,7 +1855,14 @@ def opciones(app, abrir=True, construir=False):
                     tr("La radio pirata del servidor lee cada lunes del juego el boletín económico, con cómo cambian los precios del mercado negro, y anuncia los sucesos de temporada "
                        "que lanza quien lleva el servidor, y cómo acaban. Con completa, que es lo de serie, se oye entera, con su sintonía; con corta, solo lo que cambia, en una frase; "
                        "con callada, no se oye, aunque el boletín y el suceso en marcha se pueden repasar en el menú En línea, La calle. Los sucesos tienen efecto igual.")),
-        ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, y lo que se oye de la calle entre jugadores.")),
+            lista_p("contenido_en_linea", tr("En un servidor, lo de sin conexión que juegas"),
+                    {"todo": tr("todo lo que tenga el servidor"), "basico": tr("lo básico, como siempre"), "a_medida": tr("a tu medida")},
+                    tr("Un servidor puede dejar jugar en línea lo que el juego tiene sin conexión: tus negocios, la vida diaria, los oficios, los robos, las historias, "
+                       "las fiestas y más, cada cosa con el dinero que justifica él. Con todo, que es lo de serie, juegas todo lo que tenga encendido el servidor; con "
+                       "lo básico, en cualquier servidor juegas como siempre; con a tu medida, eliges cada cosa en la opción de debajo. Sin conexión no cambia nada.")),
+            Opcion(tr("Lo que juegas en línea, a tu medida"), lambda: menus_contenido.menu(app),
+                   ayuda=tr("Un sí o no para cada cosa de lo que hay sin conexión que se puede jugar en un servidor. Solo cuenta con la opción de arriba en a tu medida.")),
+        ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores y lo que juegas en un servidor de lo que hay sin conexión.")),
         Opcion(tr("Actualizaciones"), lambda: menus_actualizar.opciones(app),
                ayuda=tr("Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.")),
         Opcion(tr("Registro para informar de fallos"), lambda: menus_registro.opciones(app),

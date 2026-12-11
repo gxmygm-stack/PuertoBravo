@@ -10,6 +10,7 @@
 Los números y las frases están en los datos (evolucion.json, ajuste_combate_mas) y en el editor. Cada parte con su
 opción (Opciones, Combate y dificultad). Solo sin conexión. Subsistema p.sis.combate_mas.
 """
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -42,7 +43,7 @@ class CombateMas(Subsistema):
         self._desde = 0.0
 
     def si(self, k):
-        return _cfg(self.p, k) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, k) is not False and contenido.permite(self.p, "combate_mas")
 
     # ------------------------------------------------------------------ rehenes
     def intro(self):

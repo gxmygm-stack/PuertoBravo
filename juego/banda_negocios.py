@@ -22,6 +22,7 @@ serie; a la caja de la banda; o no. Solo sin conexión. Subsistema p.sis.banda_n
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -104,7 +105,7 @@ class BandaNegocios(Subsistema):
 
     def activo(self):
         p = self.p
-        return self.modo() != "no" and not getattr(p, "en_servidor", False) and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return self.modo() != "no" and contenido.permite(p, "banda_negocios") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
 
     def negocios(self):
         """Los negocios tuyos que los tuyos pueden llevar."""
@@ -277,6 +278,7 @@ class BandaNegocios(Subsistema):
             p.bp()["caja"] += n
             p.son("banda_caja", cat="interfaz", vol=0.5)
             return
+        contenido.ingreso(p, "banda", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
         j.banco += n
         j.stats["dinero_ganado"] = j.stats.get("dinero_ganado", 0) + n
         try:
@@ -334,7 +336,7 @@ class BandaNegocios(Subsistema):
     def _al_dia(self, dia):
         """Quien llevaba un negocio que ya no es tuyo se queda sin tarea."""
         p = self.p
-        if getattr(p, "en_servidor", False) or not hasattr(p, "banda_fichas"):
+        if not contenido.permite(p, "banda_negocios") or not hasattr(p, "banda_fichas"):
             return
         mios = {l.id for l in self.negocios()}
         for f in p.banda_fichas():

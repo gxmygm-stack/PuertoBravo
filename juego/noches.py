@@ -18,6 +18,7 @@ Los números y las frases están en la sección ajustes_noches; lo de aquí es s
 """
 import random
 
+from . import contenido
 from .ajustes import Ajustes, hueco
 from .i18n import tr
 from . import pareja_se_entera as PSE, sistemas
@@ -109,7 +110,7 @@ def ambientes(p):
 
 def activo(p):
     """Las fantasías, los ambientes y los gustos: solo con el contenido para adultos y nunca en un servidor en línea."""
-    return p.modo_adulto() and not p.en_servidor
+    return p.modo_adulto() and contenido.permite(p, "noches")
 
 
 def aviso_servidor(p):

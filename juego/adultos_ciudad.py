@@ -17,6 +17,7 @@ Subsistema p.sis.adultos_ciudad; el estado en j.adultos_ciudad.
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -48,7 +49,7 @@ def _cfg(p, k, serie=True):
 
 
 def activo(p):
-    return _cfg(p, "adultos", False) is True and _cfg(p, "ciudad_adultos", True) is not False and not getattr(p, "en_servidor", False)
+    return _cfg(p, "adultos", False) is True and _cfg(p, "ciudad_adultos", True) is not False and contenido.permite(p, "adultos_ciudad")
 
 
 @registrar

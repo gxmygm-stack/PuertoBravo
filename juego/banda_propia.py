@@ -23,6 +23,7 @@ los golpes preparados de golpes.py). Esto añade:
 Solo sin conexión: en un servidor la banda es de jugadores y la lleva el servidor. Los números, las frases, los rangos y
 las sedes están en los datos (data/datos/banda_propia.json) y en el editor de mods.
 """
+from . import contenido
 from .i18n import tr
 import random
 
@@ -258,7 +259,7 @@ class BandaPropia:
         return estado(self.j)
 
     def bp_activa(self):
-        return not getattr(self, "en_servidor", False)
+        return contenido.permite(self, "banda_propia")
 
     # ------------------------------------------------------------------ rangos y mando
     def bp_rangos_cuenta(self):

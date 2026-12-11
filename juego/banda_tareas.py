@@ -21,6 +21,7 @@ Subsistema p.sis.banda_tareas; lo que guarda, en j.banda_viva (estado_evolucion.
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -106,7 +107,7 @@ class BandaTareas(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "banda_tareas_mas", True) is not False and not getattr(p, "en_servidor", False) and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return _cfg(p, "banda_tareas_mas", True) is not False and contenido.permite(p, "banda_tareas") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
 
     @staticmethod
     def leer(f):

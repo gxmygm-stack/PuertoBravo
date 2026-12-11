@@ -15,6 +15,7 @@ j.carnes (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -64,7 +65,7 @@ class Carnes(Subsistema):
         return v if v in ("realista", "desde_cero", "no") else "realista"
 
     def activo(self):
-        return self.modo() != "no" and not getattr(self.p, "en_servidor", False)
+        return self.modo() != "no" and contenido.permite(self.p, "carnes")
 
     def st(self):
         return self.j.carnes

@@ -18,6 +18,7 @@ sección maquinas_tragaperras, y los números en tragaperras) y en el editor. El
 """
 import random
 
+from . import azar_comun, contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
@@ -153,6 +154,8 @@ class Jugada:
         self.premio = 0                  # escalera: lo que llevas para doblar o cobrar
         self.carta = 0
         self.gratis = 0                  # líneas: giros gratis que quedan
+        self.az = None                   # en un servidor que lleva el azar: [sid, número de tirada, decisiones] (azar_comun.py)
+        self.de_gratis = False
 
     def son(self, nombre, vol=0.6):
         self.p.son(nombre, cat="interfaz", vol=vol)
@@ -167,6 +170,7 @@ class Jugada:
             coste = 0
         elif not p.pagar(coste):
             return ""
+        self._semilla(coste)
         if m["modo"] == "bote":
             b = self._botes()
             b[m["id"]] = float(b.get(m["id"], AJ.entero("bote_inicial"))) + coste * AJ("bote_pct") / 100.0
@@ -174,8 +178,23 @@ class Jugada:
         texto = getattr(self, "_t_" + m["modo"])()
         return texto + " " + tr("Tienes {euros}.").format(euros=euros(p.j.dinero))
 
+    def _semilla(self, coste):
+        """En un servidor que lleva el azar, la tirada sale de su semilla y de su número: así él la puede repetir."""
+        sis = getattr(getattr(self.p, "sis", None), "contenido", None)
+        s = sis.azar_tirada(self.m["id"]) if sis is not None and getattr(self.p, "en_servidor", False) else None
+        self.az, self.de_gratis = None, coste == 0
+        if s is not None:
+            self.az = [s[0], s[2], None]
+            self.rng = azar_comun.Generador(s[1], s[2])
+        if sis is not None and coste and self.m["modo"] == "bote":
+            sis.apuesta_bote(self.m["id"], coste)
+
     def _ganar(self, g):
         if g > 0:
+            mas = {"m": self.m["id"], "a": self.apuesta, "l": self.lineas, "gratis": int(self.de_gratis)}
+            if self.az is not None:
+                mas["az"] = list(self.az)
+            contenido.ingreso(self.p, "tragaperras", g, **mas)       # en un servidor, el premio se comprueba antes de reconocerlo
             self.p.dar_dinero(g)
             self.son("tragaperras_premio", vol=0.7)
 
@@ -204,6 +223,8 @@ class Jugada:
         if not self.puede_retener:
             return tr("Ahora no hay nada que volver a tirar.")
         self.puede_retener = False
+        if self.az is not None:
+            self.az[2] = sorted(self.retenidos)
         r = [self.ultima[i] if i in self.retenidos else _tirar(self.m, self.rng) for i in range(3)]
         self.ultima = r
         self.son("tragaperras_giro", vol=0.5)
@@ -214,8 +235,7 @@ class Jugada:
     def _t_lineas(self):
         filas = [[_tirar(self.m, self.rng) for _ in range(5)] for _ in range(3)]
         self.ultima = filas
-        dibujos = ([1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [2, 2, 2, 2, 2], [0, 1, 2, 1, 0], [2, 1, 0, 1, 2],
-                   [0, 0, 1, 2, 2], [2, 2, 1, 0, 0], [1, 0, 0, 0, 1], [1, 2, 2, 2, 1], [0, 1, 0, 1, 0])
+        dibujos = azar_comun.DIBUJOS
         total, con_premio = 0, 0
         for d in dibujos[:self.lineas]:
             simbolos = [filas[d[c]][c] for c in range(5)]
@@ -270,6 +290,8 @@ class Jugada:
         while nueva == self.carta:
             nueva = self.rng.randint(1, 14)
         self.son("mesa_carta", vol=0.6)
+        if self.az is not None:
+            self.az[2] = (self.az[2] or []) + [bool(alto)]
         acierto = nueva > self.carta if alto else nueva < self.carta
         if acierto:
             self.premio *= 2
@@ -291,6 +313,9 @@ class Jugada:
         return self.p.j.negocios_mas.botes
 
     def bote(self):
+        sis = getattr(getattr(self.p, "sis", None), "contenido", None)
+        if sis is not None and self.m["id"] in sis.botes and contenido.comun(self.p, "tragaperras"):
+            return int(sis.botes[self.m["id"]])                  # el bote de todos, que lleva el servidor
         return int(self._botes().get(self.m["id"], AJ.entero("bote_inicial")))
 
     def _t_bote(self):
@@ -299,6 +324,7 @@ class Jugada:
         if all(s.get("bote") for s in r):
             g = self.bote()
             self._botes()[self.m["id"]] = AJ.entero("bote_inicial")
+            contenido.ingreso(self.p, "tragaperras", g, m=self.m["id"], a=self.apuesta, l=self.lineas, gratis=int(self.de_gratis), **({"az": list(self.az)} if self.az else {}))
             self.p.dar_dinero(g)
             self.son("tragaperras_bote", vol=0.8)
             return _nombres(r) + ". " + tr("¡¡EL GRAN BOTE!! Te llevas {euros}.").format(euros=euros(g))

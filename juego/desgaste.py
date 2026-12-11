@@ -15,6 +15,7 @@ Subsistema p.sis.desgaste; el estado en j.desgaste (estado_evolucion.py). Los n√
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -63,7 +64,7 @@ class Desgaste(Subsistema):
         p = self.p
         m = self.modo_armas()
         d = p.armas_d.get(ident) or {}
-        if m == "no" or p.en_servidor or d.get("tipo") != "fuego":
+        if m == "no" or not contenido.permite(p, "desgaste") or d.get("tipo") != "fuego":
             return 0.0
         st = self.j.desgaste
         antes = float(st.armas.get(ident, 100.0))
@@ -144,7 +145,7 @@ class Desgaste(Subsistema):
 
     def _al_dia(self, dia):
         p, st = self.p, self.j.desgaste
-        if not _cfg(p, "averias_locales", True) or p.en_servidor:
+        if not _cfg(p, "averias_locales", True) or not contenido.permite(p, "desgaste"):
             return
         for lid in [k for k in st.locales if k not in p.j.propiedades]:
             st.locales.pop(lid)

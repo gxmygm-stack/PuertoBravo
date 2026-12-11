@@ -11,6 +11,7 @@
 
 Los números salen de los datos del juego (data/datos/vida.json, sección realismo), que un mod puede cambiar.
 """
+from . import contenido
 from .i18n import tr
 import random
 
@@ -45,7 +46,7 @@ class Realismo:
 
     # ------------------------------------------------------------------ averías
     def averias_activas(self):
-        return bool(self.cfg["averias"]) and not getattr(self, "en_servidor", False)
+        return bool(self.cfg["averias"]) and contenido.permite(self, "realismo")
 
     def _con_averias(self, v):
         from .combustible import deposito

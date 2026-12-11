@@ -19,6 +19,7 @@ Subsistema p.sis.banda_chofer; quién conduce hoy, en j.banda_viva.chofer.
 import math
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -65,7 +66,7 @@ class BandaChofer(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "banda_chofer", True) is not False and not getattr(p, "en_servidor", False) and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return _cfg(p, "banda_chofer", True) is not False and contenido.permite(p, "banda_chofer") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
 
     def ficha(self):
         """La ficha de quien conduce por ti, si es de tu banda y es el chófer de ahora."""

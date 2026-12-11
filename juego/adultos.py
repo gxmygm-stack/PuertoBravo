@@ -220,7 +220,7 @@ class Adultos:
         j.stats["consumos"] = j.stats.get("consumos", 0) + 1
         if ident == "alcohol":
             self.sis.salud.al_beber()                            # pasarse con las copas trae resaca (salud.py)
-        sonido = {"alcohol": "tomar_copa"}.get(ident, "tomar_" + ident)
+        sonido = s.get("sonido") or {"alcohol": "tomar_copa"}.get(ident, "tomar_" + ident)      # la que dice su sonido (la Niebla, voluntad.py)
         self.son(sonido if sonido in self.mez.sonidos else "comer", cat="interfaz")
         self.decir(tr('Tomas {unidad} de {lower}.').format(unidad=(s['unidad']), lower=(s['nombre'].lower())), True)
         self.cambiar_animo(s.get("animo", 0))
@@ -241,7 +241,7 @@ class Adultos:
             self.decir(tr('Empiezas a necesitar {lower}. Si pasas un día sin tomar, lo notarás: peor puntería, peor ánimo y más daño. En un hospital pueden desintoxicarte.').format(lower=(s['nombre'].lower())))
 
     def sobredosis(self, s):
-        if self.transicion:
+        if self.transicion or self.sis.suenos_noche.interceptar("sobredosis"):
             return
         from .menus import Dialogo
         j = self.j

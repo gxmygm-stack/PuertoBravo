@@ -12,6 +12,7 @@ cada uno, en j.familia_prota (estado_evolucion.py).
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -75,7 +76,7 @@ class FamiliaProta(Subsistema):
         eventos.escuchar("dia_nuevo", self._al_dia)
 
     def activo(self):
-        return _cfg(self.p, "familia_prota", True) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, "familia_prota", True) is not False and contenido.permite(self.p, "familia_prota")
 
     def st(self):
         return self.j.familia_prota

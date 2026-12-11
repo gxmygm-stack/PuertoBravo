@@ -25,6 +25,7 @@ Los números, las frases y las empresas de reparto, en los datos (evolucion.json
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -116,7 +117,7 @@ class Clientela(Subsistema):
         return v if v in MODOS else "viva"
 
     def activa(self):
-        return self.modo() != "no" and not getattr(self.p, "en_servidor", False)
+        return self.modo() != "no" and contenido.permite(self.p, "clientela")
 
     def negocios(self):
         """Tus negocios con mostrador, abiertos al público: [(lugar, estado con su género)]."""
@@ -417,10 +418,12 @@ class Clientela(Subsistema):
         p, st = self.p, self.j.clientela
         if tipo == "record":
             n = AJ.entero("record_bono")
+            contenido.ingreso(p, "clientela", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.banco += n
             return AJ.frase("frases_record", euros=euros(n))
         if tipo == "pedido":
             n = AJ.entero("pedido_bono")
+            contenido.ingreso(p, "clientela", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.banco += n
             return AJ.frase("frases_pedido", euros=euros(n))
         if tipo == "famoso":

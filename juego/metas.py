@@ -11,6 +11,7 @@
 Opción «Metas de vida y resumen» (Opciones, Vida, reputación y consecuencias): con resumen semanal, solo el de cada
 estación, o no. Subsistema p.sis.metas; el estado en j.metas (estado_evolucion.py).
 """
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -79,7 +80,7 @@ class Metas(Subsistema):
         return v if v in ("semana", "estacion", "no") else "semana"
 
     def activo(self):
-        return self.modo() != "no" and not getattr(self.p, "en_servidor", False)
+        return self.modo() != "no" and contenido.permite(self.p, "metas")
 
     def st(self):
         return self.j.metas

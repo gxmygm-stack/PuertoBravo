@@ -6,6 +6,7 @@ queda donde esté. Se reposta en las gasolineras (tiendas con surtidor), con un 
 asistencia en carretera desde el móvil. Viene desactivada. No cuenta en los barcos, en lo que vuela, en las bicicletas,
 en los vehículos de las misiones ni jugando en un servidor.
 """
+from . import contenido
 from .i18n import tr
 import random
 
@@ -73,7 +74,7 @@ class Combustible:
     """Mixin de Partida."""
 
     def combustible_activo(self):
-        return bool(self.cfg["combustible"]) and not getattr(self, "en_servidor", False)
+        return bool(self.cfg["combustible"]) and contenido.permite(self, "combustible")
 
     def litros(self, v):
         """Los litros que lleva. Un vehículo que no se había mirado aún aparece con el depósito a medias, como en la vida."""

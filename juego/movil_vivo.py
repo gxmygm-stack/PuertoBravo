@@ -17,6 +17,7 @@ avisa, se apaga o no). Subsistema p.sis.movil; el estado en j.movil_vivo (estado
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -90,7 +91,7 @@ class Movil(Subsistema):
             voz.al_hablar = al_hablar
 
     def activo(self):
-        return not getattr(self.p, "en_servidor", False)
+        return contenido.permite(self.p, "movil_vivo")
 
     def st(self):
         return self.j.movil_vivo

@@ -11,6 +11,7 @@ bajes) y te devuelve la fianza; si lo has destrozado, la fianza se la quedan.
 Opción «Alquileres» (Opciones, Vida, reputación y consecuencias): sí o no. Subsistema p.sis.alquileres; el estado en
 j.alquiler (estado_evolucion.py).
 """
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -47,7 +48,7 @@ class Alquileres(Subsistema):
         self._v = None
 
     def activo(self):
-        return _cfg(self.p, "alquileres", True) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, "alquileres", True) is not False and contenido.permite(self.p, "alquileres")
 
     def st(self):
         return self.j.alquiler
@@ -107,6 +108,7 @@ class Alquileres(Subsistema):
         if destrozado and v is not None and getattr(v, "muerto", False):
             p.decir(AJ.frase("frases_destrozado", que=st.nombre.capitalize()))
         else:
+            contenido.ingreso(p, "alquileres", AJ.entero("fianza"))      # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.j.banco += AJ.entero("fianza")
             p.decir(AJ.frase("frases_recogen", que=st.nombre, fianza=euros(AJ.entero("fianza"))))
         self._v = None

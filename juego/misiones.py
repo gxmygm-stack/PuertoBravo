@@ -12,6 +12,7 @@ from . import destinos as D
 from .entidades import Objeto, Persona
 from .menus import Dialogo, Menu, Opcion
 from . import registro
+from . import contenido
 
 
 def paso_seguro(pasos, k):
@@ -68,7 +69,7 @@ class Misiones:
                 if m["id"] not in hechas and (self.cfg["adultos"] or not m.get("adultos")) and all(r in hechas for r in m.get("requiere", []))
                 and all(any(r in hechas for r in grupo) for grupo in grupos_alguna(m.get("requiere_alguna")))
                 and m.get("lugar") in self.lugares and self.cumple_decision(m) and self.cumple_vida(m)
-                and not (self.en_servidor and m["id"] in M.solo_sin_conexion(self.datos, "misiones"))]
+                and not (self.en_servidor and m["id"] in M.solo_sin_conexion(self.datos, "misiones") and not contenido.permite_ids(self, m["id"]))]
 
     def cumple_decision(self, cosa):
         """¿Vale esta misión o este paso con lo que has decidido? Sin condición, siempre.
@@ -136,6 +137,8 @@ class Misiones:
     def objetivo_txt(self, sugerir=False):
         """Lo que toca hacer ahora. Con ``sugerir``, sin misión en curso, la siguiente se dice como consejo («Deberías
         pasarte por...»), que es como lo dice la gente del juego."""
+        if self.sis.suenos_noche.objetivo_txt():                 # soñando en el mundo (suenos_noche.py)
+            return self.sis.suenos_noche.objetivo_txt()
         if self.guerra:
             return self.guerra_txt()
         if not self.mision and self.rec_asalto_txt():            # te están asaltando un barrio: es lo urgente
@@ -215,6 +218,8 @@ class Misiones:
         self.cancelar_gps()
         from . import vozgen
         vozgen.al_jugar(self, m.get("id"))                       # con un personaje propio: las voces de esta misión, lo primero
+        if self.en_servidor and contenido.permite_ids(self, m.get("id")):      # una de las historias, en un servidor: su escena privada
+            self.sis.contenido.instancia_abrir("historia", str(m.get("id")))
         self.mision = {"def": m, "paso": -1, "veh": None, "enemigos": [], "objeto": None, "limite": None,
                        "copia": copy.deepcopy(self.j.a_dict()), "reloj": self.reloj, "dia": self.dia,
                        "generado": False, "recogido": False, "restos": None, "avisos": set(), "quedan": None, "repeticion": bool(repeticion)}
@@ -1770,6 +1775,9 @@ class Misiones:
         txt = f"{tr('Encargo cumplido') if m.get('repetible') else tr('Misión completada')}: {m['titulo']}."
         if r.get("dinero"):
             paga = int(r["dinero"] * (0.5 if self.cfg["mod_dinero"] else 1.0))
+            if m["id"] in M.solo_sin_conexion(self.datos, "misiones"):      # una historia que en un servidor se juega en privado
+                self.sis.contenido.instancia_cerrar(0)
+                contenido.ingreso(self, "historias", paga, mision=str(m["id"])[:40])
             self.j.dinero += paga
             self.j.stats["dinero_ganado"] += paga
             txt += tr(' Recompensa: {paga} euros.').format(paga=(paga))
@@ -1836,6 +1844,8 @@ class Misiones:
             garajes.pop(pid, None)
 
     def fallar_mision(self, motivo):
+        if self.sis.suenos_noche.interceptar("mision_fallida", motivo):
+            return
         ms = self.mision
         if not ms:
             return

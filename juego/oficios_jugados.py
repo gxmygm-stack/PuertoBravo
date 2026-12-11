@@ -13,6 +13,7 @@ o no. Solo sin conexión. Subsistema p.sis.oficios; lo de cada oficio, en j.ofic
 """
 import random
 
+from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -63,7 +64,7 @@ class OficiosJugados(Subsistema):
         pass
 
     def activo(self):
-        return _cfg(self.p, "oficios_jugados", True) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, "oficios_jugados", True) is not False and contenido.permite(self.p, "oficios_jugados")
 
     def st(self):
         return self.j.oficios_jugados
@@ -80,7 +81,7 @@ class OficiosJugados(Subsistema):
 
     # ------------------------------------------------------------------ dónde y quién
     def turbios_activos(self):
-        return _cfg(self.p, "trabajos_turbios", True) is not False and not getattr(self.p, "en_servidor", False)
+        return _cfg(self.p, "trabajos_turbios", True) is not False and contenido.permite(self.p, "trabajos_turbios")
 
     def vale(self, o):
         """Si este oficio sale con las opciones de ahora: los turbios, con su opción."""
@@ -147,6 +148,8 @@ class OficiosJugados(Subsistema):
         if reg["ultima"] == p.dia:
             return p.app.decir(AJ.frase("frases_hoy", oficio=self.nombre_de(o)), True)
         reg["ultima"] = p.dia
+        if o.get("turbio"):
+            p.sis.contenido.instancia_abrir("turbio", str(o.get("id", "")))      # en un servidor, una escena privada (contenido_red.py)
         casos = list(o.get("casos") or [])
         azar.shuffle(casos)
         casos = casos[:max(1, int(o.get("casos_jornada", 4)))]
@@ -191,11 +194,17 @@ class OficiosJugados(Subsistema):
         n = int(self.paga(o, cuenta) * cruces.factor_paga(p))      # con una herida o malo, rindes menos (cruces.py)
         p.pasar_horas(int(o.get("horas", 6)))
         if n and o.get("turbio"):
+            parte = p.sis.contenido.instancia_cerrar(n)          # en un servidor: su escena privada, o un ingreso que se justifica
+            if parte is None:
+                contenido.ingreso(p, "trabajos_turbios", n)
+            else:
+                n = parte
             p.j.dinero += n                                      # en negro, sin factura (honrado.py)
             if hasattr(p, "hon_negro"):
                 p.hon_negro(n)
             p.son("dinero", cat="interfaz", vol=0.5)
         elif n:
+            contenido.ingreso(p, "oficios", n)                   # en un servidor que lo tiene en privado, se justifica (contenido.py)
             p.dar_dinero(n, tr("Tu jornada de {oficio}").format(oficio=self.nombre_de(o)))
         reg["jornadas"] += 1
         buena = cuenta["bien"] > cuenta["mal"]
