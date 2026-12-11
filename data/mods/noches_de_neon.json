@@ -518,6 +518,7 @@
    "id": "nn_porra",
    "nombre": "Porra extensible",
    "tipo": "cuerpo",
+   "noquea": true,
    "dano": 24,
    "alcance": 2.3,
    "cadencia": 0.45,

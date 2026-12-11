@@ -86217,6 +86217,7 @@
 "juego/respuestas_datos2.py"
 ],
 "Lo que juegas en línea, a tu medida": [
+"juego/asistente.py",
 "juego/menus_contenido.py",
 "juego/menus_opciones.py"
 ],
