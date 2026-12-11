@@ -7,6 +7,7 @@ import pygame
 
 from . import gente as G
 from . import mundo as M
+from . import piloto_vehiculos
 from .entidades import Persona, Vehiculo
 
 
@@ -380,9 +381,10 @@ class Conduccion:
                              "canal": self.son("ganzua", bucle=True, vol=0.7)}
             self.decir(tr('Fuerzas la cerradura de {nombre}').format(nombre=(v.nombre)) + (tr(" con la ganzúa.") if con_ganzua else tr(". No te muevas.")), True)
             return
-        if v.ia == "aparcado" and not getattr(v, "propio", False) and not getattr(v, "en_marcha", False):
+        prestado = getattr(v, "prestado", False)                 # el de una misión que te lo dejan: con la llave puesta y sin contarlo como robado (foro 1123)
+        if v.ia == "aparcado" and not getattr(v, "propio", False) and not getattr(v, "en_marcha", False) and not prestado:
             v.puente = True                                      # aparcado y sin cerrar, pero la llave no está puesta: también hay que hacerle el puente
-        self._subir(v, v.ia == "policia" or not getattr(v, "propio", False))
+        self._subir(v, v.ia == "policia" or (not getattr(v, "propio", False) and not prestado))
 
     def _tuyo_para_subir(self, v):
         """Con varios vehículos pegados, la F prefiere el tuyo, o al que te lleva el GPS, al de un desconocido."""
@@ -738,6 +740,8 @@ class Conduccion:
             self.cfg["piloto_gps"] = not self.cfg["piloto_gps"]
             if not self.cfg["piloto_gps"]:
                 self.decir(tr("Piloto del GPS desactivado."), True)
+            elif (v.modelo.get("barco") or v.modelo.get("vuela") or self.mundo.tipo == "mar") and piloto_vehiculos.activo(self):
+                self.decir(piloto_vehiculos.aviso_y(self, v), True)              # también en el agua y en el aire (issue 156)
             elif v.modelo.get("barco") or self.mundo.tipo == "mar":
                 self.decir(tr("Piloto del GPS activado, pero en el agua no conduce: solo en tierra."), True)
             elif v.modelo.get("vuela"):

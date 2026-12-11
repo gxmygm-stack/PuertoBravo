@@ -4,7 +4,7 @@ modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un asc
 banco (banco_intereses.py)."""
 from juego.i18n import tr
 from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
-                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos)
+                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia)
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -466,12 +466,18 @@ _LISTAS = {
     "noticias": tr("Lo que te cuentan por teléfono, una por línea."),
     "jugadas": tr("Las jugadas de un partido, una por línea."), "rivales_liga": tr("Los equipos rivales de la liga, uno por línea."),
     "preguntas_conducir": tr("Las preguntas del examen teórico, una por línea, como pregunta|respuesta buena|mala|mala."),
+    "frases_acecha": tr("Una por línea; se dice una al azar al salir. {nombre} es quien te esperaba junto a la puerta."),
 }
-_MODULOS = {"joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
+_NUMEROS["calle_ausencia"] = {"horas_min": (tr("Horas que tienen que pasar para que se vayan los que te atacaban"), "", 1, 24),
+                              "acecho_min": (tr("Metros de la puerta a los que te espera quien te buscaba, como poco"), "", 1, 50),
+                              "acecho_max": (tr("Y como mucho"), "", 1, 80),
+                              "acecho_espera": (tr("Segundos que te da al salir antes de atacar"), "", 0, 30)}
+_MODULOS = {"calle_ausencia": calle_ausencia, "joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
             "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
-_TITULOS = {"joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
+_TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién se va y quién te espera"),
+            "joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
             "intereses_banco": tr("Los intereses del banco"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
             "apagones": tr("Los apagones y tus negocios con el mundo"), "sedes_mapa": tr("Las sedes de tu banda en el mapa"),
@@ -722,7 +728,8 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("familia_prota_aj", _TITULOS["familia_prota_aj"], "ajuste_familia_prota_aj"), ("familia_protagonista", tr("Tu familia: cada miembro"), "miembro_familia"),
              ("reglas", tr("Reglas del mundo: cuándo, si, qué pasa"), "regla"),
              ("robo_casas", _TITULOS["robo_casas"], "ajuste_robo_casas"), ("bajos_fondos", _TITULOS["bajos_fondos"], "ajuste_bajos_fondos"), ("heridas", _TITULOS["heridas"], "ajuste_heridas"), ("combate_mas", _TITULOS["combate_mas"], "ajuste_combate_mas"), ("vehiculos_mas", _TITULOS["vehiculos_mas"], "ajuste_vehiculos_mas"), ("negocios_vivos", _TITULOS["negocios_vivos"], "ajuste_negocios_vivos"), ("pesca_mas", _TITULOS["pesca_mas"], "ajuste_pesca_mas"), ("ciudad_mas", _TITULOS["ciudad_mas"], "ajuste_ciudad_mas"), ("vida_mas", _TITULOS["vida_mas"], "ajuste_vida_mas"), ("mundo_vida", _TITULOS["mundo_vida"], "ajuste_mundo_vida"), ("sonido_mas", _TITULOS["sonido_mas"], "ajuste_sonido_mas"), ("historia_mas", _TITULOS["historia_mas"], "ajuste_historia_mas"), ("adultos_ciudad", _TITULOS["adultos_ciudad"], "ajuste_adultos_ciudad"), ("cruces", _TITULOS["cruces"], "ajuste_cruces"), ("perfiles_casa", tr("Robar en casas: quién vive en cada una"), "perfil_casa"), ("enfermedades", tr("Las enfermedades"), "enfermedad"),
-             ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras")]
+             ("tragaperras", _TITULOS["tragaperras"], "ajuste_tragaperras"), ("maquinas_tragaperras", tr("Las tragaperras: cada máquina"), "maquina_tragaperras"),
+             ("calle_ausencia", _TITULOS["calle_ausencia"], "ajuste_calle_ausencia")]
 
 
 def aplicar(esquemas, secciones):

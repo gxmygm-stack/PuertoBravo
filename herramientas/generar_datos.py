@@ -278,6 +278,10 @@ def html_teclas(nivel=3):
     if cabina:
         partes.append(f"<{h}>" + tr("En la cabina de un tren o de un tranvía") + f"</{h}>")
         partes.append(_lista(cabina))
+    carretera = getattr(ayuda, "TECLAS_CARRETERA", None)
+    if carretera:
+        partes.append(f"<{h}>" + tr("Conduciendo la carretera entre localidades") + f"</{h}>")
+        partes.append(_lista(carretera))
     ocio = getattr(ayuda, "TECLAS_OCIO", None)
     if ocio:
         for clave, lista in ocio.items():

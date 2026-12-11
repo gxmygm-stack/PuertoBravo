@@ -13,6 +13,7 @@ import math
 import random
 
 from .trucos import AJ, ARMAS, _num
+from . import piloto_vehiculos
 
 
 # ====================================================================== noticias
@@ -263,12 +264,12 @@ def _ruta_agua(mundo, desde, hasta, paso=6.0, tope=4000):
 
 
 def pilotar(p, v, dt, teclas):
-    """El piloto del GPS para barcos y aviones (truco). True si este fotograma conduce él."""
+    """El piloto del GPS para barcos y aviones (con su truco, o con la opción piloto_todos). True si este fotograma conduce él."""
     import pygame
     aire = bool(v.modelo.get("vuela"))
     agua = not aire and (v.modelo.get("barco") or p.mundo.tipo == "mar")
     truco = "piloto_aviones" if aire else "piloto_barcos" if agua else None
-    if truco is None or not p.truco(truco) or not p.piloto_puesto() or not p.gps:
+    if truco is None or not (p.truco(truco) or piloto_vehiculos.activo(p)) or not p.piloto_puesto() or not p.gps:
         if getattr(v, "_truco_pilota", False):
             v._truco_pilota = False
             v.vel = 0.0

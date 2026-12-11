@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import contratos, epocas, ficha_vehiculo, mundo as M, cruces
+from . import contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje
 from .extras import agua_de
 from .menus import Menu, Opcion, pedir_numero
 
@@ -76,7 +76,14 @@ def salida(p, l):
         p.son("lugar_salida", cat="interfaz")
         p.cambiar_mapa(mapa.id, x, y, d * 90.0,
                        tr('Tras {get} kilómetros de carretera llegas a {nombre}. Son las {hora_txt}. Vas hacia el {v} por {describir}.').format(get=(l.get('km', 20)), nombre=(mapa.nombre), hora_txt=(p.hora_txt()), v=(M.NOMBRE_DIR[d]), describir=(mapa.describir(x, y))))
-    m = _menu(p, l, [Opcion(tr('Tomar la carretera hasta {nombre}, {get} kilómetros').format(nombre=(mapa.nombre), get=(l.get('km', 20))), ir, ayuda=p.desc_localidad(mapa))])
+    ops = [Opcion(tr('Tomar la carretera hasta {nombre}, {get} kilómetros').format(nombre=(mapa.nombre), get=(l.get('km', 20))), ir, ayuda=p.desc_localidad(mapa))]
+    if carretera.conducible(p, j.veh):                            # conducirla de verdad, kilómetro a kilómetro (issue 156)
+        km = int(round(float(l.get("km", 20) or 20) * carretera.factor_largo(p)))
+        conducir = Opcion(tr('Conducir la carretera hasta {nombre}: {km} kilómetros al volante').format(nombre=mapa.nombre, km=km),
+                          lambda: (app.cerrar(m), carretera_viaje.empezar(p, l, dest, mapa)),
+                          ayuda=tr("Con sus carriles, sus cuestas, el tráfico y las paradas por el camino. El Tabulador pone el piloto automático y F1 lo explica todo."))
+        ops = [conducir] if p.cfg["carretera_conducir"] == "siempre" else ops + [conducir]
+    m = _menu(p, l, ops)
 
 
 def _salida_a_pie(p, l, dest, mapa, horas):

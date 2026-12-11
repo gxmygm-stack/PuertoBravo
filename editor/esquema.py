@@ -1567,7 +1567,40 @@ ESQUEMAS = {
         c("frases_abatido", tr("Ha caído"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_escapa", tr("Se escapa"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_pelea_calma", tr("La pelea se acaba por las buenas"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
-        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos"))]},
+        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
+        c("refuerzos_max", tr("Veces que se pueden pedir refuerzos en un aviso"), "entero", tr("Con la opción «De servicio, pedir refuerzos por la emisora»."), minimo=1, maximo=10, defecto=2, grupo=tr("Refuerzos")),
+        c("refuerzos_llegada", tr("Segundos que tardan en llegar los refuerzos"), "entero", minimo=1, maximo=120, defecto=10, grupo=tr("Refuerzos")),
+        c("refuerzos_agentes", tr("Agentes que se bajan de cada patrulla de refuerzo"), "entero", minimo=1, maximo=6, defecto=2, grupo=tr("Refuerzos")),
+        c("refuerzos_vel", tr("Velocidad de los agentes de refuerzo, en metros por segundo"), "decimal", tr("Quien huye corre a unos 4,6."), minimo=1, maximo=15, defecto=6.2, grupo=tr("Refuerzos")),
+        c("refuerzos_alcance", tr("Metros a los que un agente de refuerzo alcanza y esposa a un sospechoso"), "decimal", minimo=0.5, maximo=10, defecto=1.8, grupo=tr("Refuerzos")),
+        c("refuerzos_descuento", tr("Tanto por ciento menos de paga del aviso por cada petición"), "entero", minimo=0, maximo=100, defecto=10, grupo=tr("Refuerzos")),
+        c("refuerzos_perder_mult", tr("Con refuerzos, cuántas veces más lejos se pierde a quien huye"), "decimal", minimo=1, maximo=10, defecto=2.5, grupo=tr("Refuerzos")),
+        c("frases_refuerzos_pedidos", tr("La central manda refuerzos"), "textos", tr("Una por línea, con {segundos}."), grupo=tr("Refuerzos")),
+        c("frases_refuerzos_no", tr("Ya no quedan refuerzos para el aviso"), "textos", tr("Una por línea, con {n}, las veces que se pueden pedir."), grupo=tr("Refuerzos")),
+        c("frases_refuerzos_llegan", tr("Llegan los refuerzos"), "textos", tr("Una por línea, con {n}, los agentes, y {situar}, dónde están."), grupo=tr("Refuerzos")),
+        c("frases_refuerzos_detienen", tr("Un agente de refuerzo detiene a un sospechoso"), "textos", tr("Una por línea, con {agente} y {nombre}."), grupo=tr("Refuerzos")),
+        c("aturdido_rinde", tr("De cada cien sospechosos rociados o aturdidos, cuántos se rinden"), "entero", tr("De servicio, con el espray o la pistola aturdidora."), minimo=0, maximo=100, defecto=90, grupo=tr("Avisos")),
+        c("frases_aturdido_rinde", tr("Un sospechoso aturdido se rinde"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Frases con sospechosos")),
+        c("traslado_plazas", tr("Detenidos que caben en el asiento de atrás"), "entero", tr("Con la opción «De agente, los detenidos: los llevas tú»."), minimo=1, maximo=8, defecto=3, grupo=tr("Traslado de los detenidos")),
+        c("traslado_plazo", tr("Segundos para entregar a un detenido en comisaría"), "entero", minimo=30, maximo=3600, defecto=300, grupo=tr("Traslado de los detenidos")),
+        c("traslado_extra", tr("Euros de más por cada detenido entregado"), "entero", tr("Con el extra de tu rango."), minimo=0, defecto=50, grupo=tr("Traslado de los detenidos")),
+        c("entrega_metros", tr("Metros de la comisaría a los que se entrega al parar"), "entero", minimo=5, maximo=200, defecto=30, grupo=tr("Traslado de los detenidos")),
+        c("custodia_metros", tr("Metros del coche patrulla a los que Intro mete detrás al detenido"), "entero", minimo=2, maximo=40, defecto=8, grupo=tr("Traslado de los detenidos")),
+        c("frases_esposado_tuyo", tr("Le esposas y se queda a tu lado"), "textos", tr("Una por línea."), grupo=tr("Traslado de los detenidos")),
+        c("frases_subir_detenido", tr("Le metes en el asiento de atrás"), "textos", tr("Una por línea, con {nombre}, {n} y {plazas}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_lleno", tr("Atrás no cabe nadie más"), "textos", tr("Una por línea, con {plazas}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_traslado_gps", tr("La central te manda a la comisaría"), "textos", tr("Una por línea, con {lugar}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_entrega", tr("Entregas a los detenidos"), "textos", tr("Una por línea, con {lugar} y {nombres}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_traslado_tarde", tr("Tardas demasiado con él en el coche"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_custodia_escapa", tr("Se te escapa esposado"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_patrulla_perdida", tr("Te destrozan la patrulla con él dentro"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Traslado de los detenidos")),
+        c("frases_fin_custodia", tr("Al acabar el turno, una unidad recoge a los que llevabas"), "textos", tr("Una por línea."), grupo=tr("Traslado de los detenidos")),
+        c("uniforme_paga", tr("Tanto por ciento más por aviso yendo de uniforme"), "entero", tr("Con la opción «De agente, tu taquilla»."), minimo=0, maximo=100, defecto=5, grupo=tr("La taquilla")),
+        c("uniforme_alto", tr("Y cuántas veces más de cada cien obedecen al alto"), "entero", minimo=0, maximo=100, defecto=10, grupo=tr("La taquilla")),
+        c("frases_taquilla_uniforme", tr("Te pones el uniforme"), "textos", tr("Una por línea."), grupo=tr("La taquilla")),
+        c("frases_taquilla_quitar", tr("Te quitas el uniforme"), "textos", tr("Una por línea."), grupo=tr("La taquilla")),
+        c("frases_taquilla_dotacion", tr("Recoges la dotación del turno"), "textos", tr("Una por línea, con {lista}."), grupo=tr("La taquilla")),
+        c("frases_dotacion_devuelta", tr("Devuelves la dotación al acabar el turno"), "textos", tr("Una por línea, con {lista}."), grupo=tr("La taquilla"))]},
     "aviso_policia": {"titulo": tr("Aviso de la emisora de la policía"), "resumen": lambda d: tr('{get} ({get2}): {get3} euros').format(get=(d.get('nombre', '?')), get2=(d.get('tipo', '?')), get3=(d.get('paga', '?'))), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Si coincide con uno del juego, lo cambia; si es nuevo, la emisora puede pasarlo.")),
         c("nombre", tr("Nombre"), req=True),
@@ -1753,6 +1786,8 @@ from . import esquema_vida_cotidiana  # noqa: E402  (1.8.4, foro: cómo se enter
 esquema_vida_cotidiana.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ventanillas  # noqa: E402  (1.8.5, foro 976: las ventanillas del vehículo y desarmar con los puños)
 esquema_ventanillas.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_noqueo  # noqa: E402  (noquear con los puños, reducir a quien te ataca y lo que contesta el 112; el campo «noquea» de las armas)
+esquema_noqueo.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_185  # noqa: E402  (1.8.5: votar y la mesa, ir al baño, lo que publican los tuyos)
 esquema_vida_185.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_esquiva  # noqa: E402  (1.8.5, foro 999 a 1001: la persona que no se deja conquistar)
@@ -1761,6 +1796,8 @@ from . import esquema_evolucion  # noqa: E402  (1.8.5, foro 1012 y 1013: joyas p
 esquema_evolucion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_inquilinos  # noqa: E402  (1.8.4, foro: el trato con tus inquilinos: confianza, favores, formas de ser, perfiles y sucesos al llamar)
 esquema_inquilinos.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_carretera  # noqa: E402  (issue 156: las carreteras, los tráileres, sus cargas y el parque de rampas)
+esquema_carretera.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_alcaldia  # noqa: E402  (1.8.4, issue 87: ser alcalde o alcaldesa: localidades, grupos, promesas, presupuesto, ordenanzas, obras, crisis, asuntos, corrupción y prensa)
 esquema_alcaldia.aplicar(ESQUEMAS, SECCIONES)
 

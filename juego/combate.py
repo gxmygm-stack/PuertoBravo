@@ -400,7 +400,11 @@ class Combate:
             if not fuego:
                 self.son(a["sonido"], xy=(o.x, o.y), ref=6)
             self.ganar_xp("punteria", 4)
-            self.danar_persona(o, a["dano"] * (self.vp_fuerza() * self.sis.combate_mas.remate(o) if not fuego else self.sis.heridas.factor_persona(a)))      # cuerpo a cuerpo pega más quien está en forma
+            self.sis.noqueo.golpe = None if fuego else a         # con los puños o el bate, el golpe que tumba deja KO (noqueo.py)
+            try:
+                self.danar_persona(o, a["dano"] * (self.vp_fuerza() * self.sis.combate_mas.remate(o) if not fuego else self.sis.heridas.factor_persona(a)))      # cuerpo a cuerpo pega más quien está en forma
+            finally:
+                self.sis.noqueo.golpe = None
 
     def _lanzar_explosivo(self, a, x, y):
         j = self.j
@@ -579,7 +583,9 @@ class Combate:
         dano = self.truco_golpe(p, dano, atropello)              # crecer, el Espíritu y los atropellos de los trucos (trucos.py)
         if self.se_rinde_con(p, dano):                           # uno al que hay que asustar o detener: se rinde en vez de caer
             return
-        p.activo = True                                          # quien recibe un disparo deja de esperar: va a por ti
+        if self.sis.noqueo.al_golpe(p, dano, atropello):         # queda KO en vez de caer, o ya lo estaba (noqueo.py)
+            return
+        p.activo = True                                         # quien recibe un disparo deja de esperar: va a por ti
         p.salud -= dano
         if p.salud <= 0:
             p.muerto = True
@@ -762,6 +768,8 @@ class Combate:
             return
         if (self.mision and self.mision["def"].get("operacion_policial") and texto in (tr("disparos en la vía pública"), tr("matar a quien no te atacaba"))):
             return                                               # de agente, en una operación contra una banda o en su emboscada (policia_bandas.py, 1.8.4)
+        if self.res_cubierto() and texto in (tr("daños a un vehículo"), tr("destrozos graves en un vehículo"), tr("daños a un coche patrulla")):
+            return                                               # en un encargo especial, la comisaría responde por la persecución (reserva_policia.py)
         bruto = puntos
         if self.fuerza_justificada(texto):                       # de servicio, contra quien hay que parar o quien te ataca: no es delito (agente.py)
             return
@@ -983,6 +991,8 @@ class Combate:
                 self.actualizar_perro(p, dt)
                 continue
             if p.tipo == "perro_policia":                        # lo mueve persecucion.py
+                continue
+            if getattr(p, "ko", 0) > 0 or getattr(p, "reducido", False):      # KO o reducido en el suelo: ni ataca ni se va (noqueo.py)
                 continue
             if getattr(p, "acecha", False) or getattr(p, "t_gas", 0) > 0 or getattr(p, "rehen", False):     # el rehén va contigo (combate_mas.py); quien te sigue lo mueve el suceso; con el gas en la cara, nadie ataca ni persigue (defensa.py)
                 continue

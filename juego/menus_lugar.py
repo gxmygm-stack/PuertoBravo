@@ -9,6 +9,7 @@ from .menus import Menu, Opcion
 from .suenos import regalado_a
 from . import oficios_jugados
 from . import tragaperras
+from . import menus_carretera
 
 
 # ========================================================================= lugares
@@ -105,6 +106,8 @@ def lugar(p, l):
     if f is None and joyeria.es_suyo(p, l):                      # una joyería: tasar, vender, comprar, encargar, tallar y el taller (joyeria.py, 1.8.4)
         from . import menus_joyeria
         f = menus_joyeria.menu_lugar
+    if f is None and menus_carretera.es_suyo(p, l):             # la central de cargas y el parque de rampas (issue 156)
+        f = menus_carretera.menu_lugar
     if f is None and not en_coche and p.alc_es_despacho(l):      # el ayuntamiento: el registro, tu despacho, y lo que ya había (alcaldia.py, 1.8.4, issue 87)
         from . import menus_alcaldia
         f = menus_alcaldia.menu_lugar

@@ -123,7 +123,7 @@ def factor_aceleracion(v):
 
 
 def factor_frenada(v):
-    return 1.0 + efecto(v, "frenos")
+    return (1.0 + efecto(v, "frenos")) * getattr(v, "freno_carga", 1.0)     # un tráiler cargado frena peor (carretera.py)
 
 
 def factor_tono(v):

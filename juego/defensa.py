@@ -23,6 +23,7 @@ import random
 
 from . import gente as G
 from . import mundo as M
+from . import noqueo
 from .ajustes import Ajustes
 from .entidades import Persona
 
@@ -236,6 +237,7 @@ class Defensa:
         legitimo = self.gas_legitimo(p)
         if dio:
             self.gasear(p, a)
+            self.agente_al_aturdir(p)                        # de servicio, el sospechoso rociado o aturdido se rinde (agente.py)
         else:
             self.decir(frase(a, "frases_falla", nombre=p.nombre))
         self._gas_ley(p, legitimo)
@@ -351,6 +353,7 @@ class Defensa:
             self._t_112 -= dt
             if self._t_112 <= 0:
                 self._llega_patrulla()
+        self.sis.noqueo.paso(dt)                                 # quien está KO vuelve en sí; a quien tienes reducido no le sueltas
 
     def _se_le_pasa(self, p, x, y):
         cerca = p.dist(x, y) < 40
@@ -372,8 +375,9 @@ class Defensa:
 
     # ------------------------------------------------------------------ el 112
     def llamar_112(self):
-        """La llamada a emergencias, desde el móvil: con alguien que te sigue, viene una patrulla; si te atacan, avisan a la
-        más cercana; si ya ha pasado, lo cuentas."""
+        """La llamada a emergencias, desde el móvil: con alguien que te sigue, viene una patrulla; si te atacan o tienes a
+        alguien reducido, va la más cercana o sale una, y se dice cuánto tardará o por qué no viene nadie (noqueo.py); si ya
+        ha pasado, lo cuentas."""
         self.son("notificacion", cat="interfaz")
         ev = self.evento if getattr(self, "evento", None) and self.evento.get("clase") == "acoso" else None
         if ev is not None:
@@ -386,9 +390,9 @@ class Defensa:
             self.decir(AJ.frase("frases_112"), True)
             return
         x, y = self.pos()
-        if any(not p.muerto and p.hostil and p.tipo not in ("policia", "aliado", "perro") and p.dist(x, y) < 60 for p in self.personas):
-            self.decir(AJ.frase("frases_112_auxilio"), True)
-            self.pedir_auxilio()
+        if any(not p.muerto and p.hostil and p.tipo not in ("policia", "aliado", "perro") and p.dist(x, y) < 60 for p in self.personas) \
+                or self.sis.noqueo.hay_que_llevar(x, y):
+            self.decir(self.sis.noqueo.llamar(), True)
             return
         if self.t - getattr(self, "_t_acoso_fin", -1e9) < 600:
             self._t_acoso_fin = -1e9
@@ -450,7 +454,7 @@ class Defensa:
         x, y = self.pos()
         d = q.dist(x, y)
         fase = ev.get("fase")
-        if q.muerto:
+        if q.muerto or noqueo.fuera_de_combate(q):              # abatido, KO o reducido: se acabó (KO o reducido, se queda ahí)
             self._fin_acoso(str(s.get("gracias") or ""), premio=True)
             return
         if self.gaseado(q):                                      # le has rociado: no ve, tose, no puede seguirte

@@ -1342,6 +1342,24 @@ r("vaca", [sfx("moo", dur=1.6, pitch=1.0, seed=211)], dur=2.0)
 r("movil_vibra", [rep(sfx("tone", freq=165, dur=0.32, wave="saw", gain=0.6, fx=[lp(900), trem(30.0, 0.5), fade(0.02, 0.03)]), 2, 0.5),
                     rep(sfx("noise", dur=0.32, color="pink", gain=0.2, fx=[bp(1800, 2.0), trem(41.0, 0.9, "square"), fade(0.02, 0.03)]), 2, 0.5)], dur=0.95)
 
+# ================================================================== alguien cae KO (noqueo.py): el cuerpo, un quejido ahogado y la respiración que sigue
+r("noqueado", [drum("kick", gain=0.6), sfx("punch", dur=0.25, gain=0.5, fx=[lp(500)]), sfx("cloth", dur=0.3, weight=0.9, seed=219, at=0.05, gain=0.3),
+               sfx("grunt", voice="male", kind="pain", seed=217, at=0.3, gain=1.0, fx=[lp(1100)])]
+  + [sfx("breath", kind=k, dur=d, seed=220 + i, at=t, gain=g) for i, (k, d, t, g) in enumerate((("in", 0.18, 0.85, 0.45), ("out", 0.26, 1.04, 0.7),
+                                                                                                   ("in", 0.18, 1.33, 0.4), ("out", 0.26, 1.52, 0.6),
+                                                                                                   ("in", 0.16, 1.78, 0.35)))], dur=2.05)
+
+# ================================================================== las carreteras y el tráiler (issue 156)
+r("motor_trailer", [sfx("car_engine", rpm=380, cylinders=6, load=0.9, rough=0.7, pipe=0.014, body=1.2, dur=1.4, seed=231, fx=[lp(750)]),
+                    sfx("tone", freq=2900, dur=1.4, wave="sine", gain=0.025)], dur=1.0, loop=0.3)
+r("freno_aire", [sfx("air_brake", dur=0.9, seed=232)])
+r("marcha_atras", [sfx("beep", freq=1150, dur=0.3, wave="square", fx=[lp(4000)])])
+r("bascula_camion", [drum("kick", gain=0.9), drum("kick", at=0.45, gain=0.8), drum("kick", at=0.8, gain=0.7), sfx("creak", dur=0.9, pitch=0.6, seed=233, at=1.1, gain=0.4),
+                     sfx("beep", freq=1600, dur=0.1, at=2.05, gain=0.5), sfx("beep", freq=2100, dur=0.1, at=2.2, gain=0.5),
+                     sfx("receipt_printer", dur=0.6, seed=234, at=2.45, gain=0.5)], dur=3.2)
+r("grava_ruedas", [sfx("tire_roll", dur=1.8, speed=0.3, seed=235, fx=[lp(800)]),
+                   rep(sfx("noise", dur=0.04, color="white", gain=0.3, fx=[bp(3000, 1.5)]), 20, 0.075)], dur=1.52, loop=0.3)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

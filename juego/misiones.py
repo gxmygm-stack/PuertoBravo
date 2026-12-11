@@ -219,7 +219,11 @@ class Misiones:
                        "copia": copy.deepcopy(self.j.a_dict()), "reloj": self.reloj, "dia": self.dia,
                        "generado": False, "recogido": False, "restos": None, "avisos": set(), "quedan": None, "repeticion": bool(repeticion)}
         self.app.son("notificacion")
-        self.decir(tr('Misión: {titulo}.').format(titulo=(m['titulo'])) + (tr(" La repites: no cuenta ni da recompensa.") if repeticion else ""), True)
+        if repeticion and m.get("id") in self.saltadas:           # te la saltaste sin cobrar: al hacerla de verdad, la recompensa (foro 1121)
+            aviso = tr(" Te la saltaste: si la acabas, cobras la recompensa que quedó pendiente; la historia no cambia.")
+        else:
+            aviso = tr(" La repites: no cuenta ni da recompensa.") if repeticion else ""
+        self.decir(tr('Misión: {titulo}.').format(titulo=(m['titulo'])) + aviso, True)
         self._llevar_al_tutorial(m)
         self.entrar_arena(m)                                     # un combate del gimnasio: al pabellón (extras2.py)
         if m.get("golpe"):                                       # un golpe preparado con la banda: cada uno a su puesto (golpes.py)
@@ -695,6 +699,7 @@ class Misiones:
             v = self.crear_vehiculo(p["modelo"], x, y, d, "aparcado", p.get("nombre"), "mision")
             v.cerrado = not p.get("abierto", False)
             v.con_alarma = bool(p.get("busqueda"))
+            v.prestado = bool(p.get("abierto")) and not p.get("busqueda")     # te lo dejan (el de prácticas, el de un encargo): no es robarlo (foro 1123)
             v.sirena = self.son("loc_vehiculo", bucle=True, xy=(x, y), ref=5, maxd=70)
             ms["veh"] = v
             self.fijar_gps(x, y, v.nombre, auto=True, radio=4)
@@ -1712,6 +1717,22 @@ class Misiones:
         self.salir_arena(m)
         if self.gps and not self.trabajo:      # si sigues trabajando (el tutorial de los trabajos), el destino es el del trabajo
             self.quitar_gps_auto(fin=True)
+        if ms.get("repeticion") and m["id"] in self.saltadas:   # la que te saltaste, hecha al fin: se cobra lo que quedó pendiente (foro 1121)
+            self.saltadas.remove(m["id"])
+            self.fallos.pop(m["id"], None)
+            r = m.get("recompensa") or {}
+            self.app.son("mision_ok")
+            txt = tr('Misión completada: {titulo}. Ya no cuenta como saltada.').format(titulo=m['titulo'])
+            if r.get("dinero"):
+                paga = int(r["dinero"] * (0.5 if self.cfg["mod_dinero"] else 1.0))
+                self.j.dinero += paga
+                self.j.stats["dinero_ganado"] += paga
+                txt += tr(' Recompensa: {paga} euros.').format(paga=paga)
+            self.decir(txt)
+            if r.get("arma"):
+                self.dar_arma(r["arma"], r.get("balas", 0))
+            self.cambiar_animo(8)
+            return
         if ms.get("repeticion"):                               # repetir una misión ya hecha es por gusto: no cambia nada
             self.app.son("mision_ok")
             self.decir(tr('Has repetido {titulo}.').format(titulo=(m['titulo'])))
@@ -1835,7 +1856,7 @@ class Misiones:
                         [Opcion(tr("No, volver al menú anterior"), lambda: self.app.cerrar(conf),
                                 ayuda=tr("Vuelves al menú de la misión fallida sin saltarte nada.")),
                          Opcion(tr("Sí, saltarme la misión"), lambda: (self.app.cerrar(conf), saltar_ya()),
-                                ayuda=tr("La misión cuenta como hecha y la historia sigue, sin recompensa. Luego puedes repetirla desde el diario del móvil."))])
+                                ayuda=tr("La misión cuenta como hecha y la historia sigue, sin recompensa. Luego puedes hacerla desde el diario del móvil, y entonces sí la cobras."))])
             conf.margen_espacio = menu.margen_espacio
             self.app.abrir(conf)
 
@@ -1846,7 +1867,7 @@ class Misiones:
             self.saltadas.append(m["id"])
             self.fallos.pop(m["id"], None)
             self.app.son("notificacion")
-            self.decir(tr('Te saltas {titulo}. Cuenta como hecha, sin recompensa. Puedes repetirla cuando quieras desde el diario del móvil.').format(titulo=(m['titulo'])))
+            self.decir(tr('Te saltas {titulo}. Cuenta como hecha, sin recompensa. Puedes hacerla cuando quieras desde el diario del móvil, y entonces sí la cobras.').format(titulo=(m['titulo'])))
             for x in [x for x in self.misiones_disponibles() if x["id"] not in antes][:3]:
                 self.decir(tr('Nueva misión disponible: {titulo}, en {nombre_lugar}.').format(titulo=(x['titulo']), nombre_lugar=(self.nombre_lugar(self.lugares[x['lugar']]))))
             from . import menus_juego

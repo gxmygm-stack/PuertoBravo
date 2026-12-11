@@ -190,6 +190,8 @@ class Convivencia:
             return False
         if getattr(self, "fp_fuera", None) and self.fp_fuera():   # se fue fuera unos días (familia_peligro.py)
             return False
+        if self.fp_retenido("pareja", pers["id"]):               # se la han llevado: sigue secuestrada (familia_peligro.py)
+            return False
         from . import encuentros
         q = encuentros.quedada_en_curso(self, pers["id"])
         if q is not None:
@@ -208,6 +210,9 @@ class Convivencia:
         if pers is None or casa.id != j.convive_casa:
             return ""
         n = pers["nombre"]
+        s = self.fp_retenido("pareja", pers["id"])
+        if s:
+            return self.fp_casa_vacia_txt(s)                     # nadie te recibe: sigue secuestrada
         if not self.pareja_en_casa() and getattr(self, "_llegais_juntos", None) != j.convive:
             from . import encuentros
             l = encuentros.base(self, pers)
@@ -446,8 +451,8 @@ class Convivencia:
         if not j.convive:
             return
         pers = self.persona_social(j.convive)
-        if pers is None or not self.vida_sentimental():
-            return
+        if pers is None or not self.vida_sentimental() or self.fp_retenido("pareja", pers["id"]):
+            return                                               # secuestrada, no te echa en falta ni te pide nada
         n = pers["nombre"]
         if j.pareja != j.convive:                                # lo habéis dejado: no se queda
             self.fin_convivencia("sola")
@@ -519,6 +524,9 @@ def opciones_casa(p, casa, Menu, Opcion):
         return []
     app = p.app
     n = pers["nombre"]
+    s = p.fp_retenido("pareja", pers["id"])
+    if s:                                                        # secuestrada: solo lo que queda de plazo y cómo traerla
+        return [Opcion(lambda: p.fp_retenido_txt(), ayuda=tr("Mientras no vuelva, ni está en casa ni coge el móvil. Lo que puedes hacer está en el móvil, en La calle y la policía, Los tuyos en peligro."))]
     if not p.pareja_en_casa():
         from . import encuentros
         l = encuentros.base(p, pers)

@@ -1161,10 +1161,10 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         elif k == pygame.K_p and not (mayus and self.sis.ventanillas.tecla()):     # Mayúsculas P, las ventanillas (ventanillas.py)
             if self.mundo.tipo == "mar":
                 self.empezar_pesca()
-            elif j.veh and j.veh.modelo.get("sirena"):
+            elif j.veh and (j.veh.modelo.get("sirena") or (self.res_cubierto() and not j.veh.modelo.get("vuela") and not j.veh.modelo.get("barco"))):
                 self.alternar_sirena()
             else:
-                self.decir(tr("La tecla P pesca cuando estás en el mar y enciende la sirena en los vehículos de emergencias."), True)
+                self.decir(tr("La tecla P pesca cuando estás en el mar y enciende la sirena en los vehículos de emergencias, y en tu coche durante un encargo especial de la reserva."), True)
         elif k == pygame.K_i and mayus and not j.veh:
             self.mirar_ventanilla()                              # mirar por la ventanilla del coche aparcado de al lado (tactica.py)
         elif k == pygame.K_i:
@@ -2696,6 +2696,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.reloj -= 1440
             self.dia_nuevo(self.dia + 1)
         self.rec_pasar_horas(horas)
+        self.eventos.emitir("pasar_horas", horas=horas, dormir=dormir)     # la calle mientras no estabas (calle_ausencia.py)
 
     def _avisos(self, dt):
         j = self.j

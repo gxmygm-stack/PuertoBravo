@@ -213,8 +213,8 @@ class Extras:
             self.sirena_propia = None
             self.decir(tr("Sirena apagada."), True)
         else:
-            self.sirena_propia = self.son(self.j.veh.modelo.get("sirena"), bucle=True, vol=0.35)
-            self.decir(tr("Sirena encendida."), True)
+            self.sirena_propia = self.son(self.j.veh.modelo.get("sirena") or "sirena", bucle=True, vol=0.35)
+            self.decir(tr("Sirena encendida.") if self.j.veh.modelo.get("sirena") else tr("Luz y sirena en el techo, encendidas."), True)
 
     def cobrar_banco(self):
         j = self.j

@@ -253,6 +253,14 @@ POR_DEFECTO = {
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
     "cambio_manual": False,        # conducir con marchas: Mayúsculas flechas (vehiculos_mas.py, issue 143)
+    "carretera_conducir": "preguntar",   # las carreteras entre localidades se conducen: preguntar | siempre | nunca (carretera.py)
+    "carretera_largo": "larga",    # lo largas que son al conducirlas: normal | larga | muy_larga
+    "carretera_trafico": "normal", # el tráfico al conducirlas: normal | poco | mucho | sin
+    "trailers": True,              # tráileres y encargos de carga en las centrales de cargas
+    "trailer_peso": "realista",    # lo que carga el tráiler se nota en los frenos y las cuestas: realista | suave | no
+    "basculas": True,              # las básculas abiertas multan el sobrepeso, y los controles a quien se las salta
+    "piloto_todos": True,          # el piloto del GPS lleva también barcos y aeronaves (piloto_vehiculos.py)
+    "parque_rampas": True,         # el parque de rampas de La Colina (parque_rampas.py)
     "peso_carga": True,            # lo que llevas hace que acelere menos (vehiculos_mas.py)
     "firme": True,                 # por tierra, arena o hierba se va más despacio (vehiculos_mas.py)
     "suciedad_coche": True,        # la suciedad del vehículo y el lavado (vehiculos_mas.py)
@@ -305,6 +313,10 @@ POR_DEFECTO = {
     "ritmo_necesidades": "suave",  # lo deprisa que suben el hambre, la sed y el sueño: suave | muy_suave | realista (necesidades.py)
     "ventanillas_amortiguar": "normal",   # con ellas subidas, la calle se oye: no | poco | normal | mucho
     "desarmar": "normal",          # con los puños, la E le quita el arma a quien te ataca: normal | facil | dificil | no (desarme.py)
+    "noquear": "agresores",        # con los puños, el golpe que tumba deja KO: agresores | todos | no (noqueo.py)
+    "noqueo_duracion": "normal",   # cuánto dura el KO: normal | corto | largo (noqueo.py)
+    "calle_ausencia": "acecho",    # al pasar horas dentro, quien te atacaba se va: acecho | retirar | no (calle_ausencia.py)
+    "reducir_agresores": True,     # Intro junto a quien te ha atacado y está KO, cegado o rendido le reduce y llama al 112 (noqueo.py)
     "atracos_noche": "a_veces",    # de noche, los atracadores llevan a veces armas pesadas: no | a_veces | a_menudo (defensa.py)
     "detector_aviso": "todo",      # el detector de radares del taller: todo | pitido | voz | no (1.8.4, foro, tuneo.py)
     "atascos_salida": "normal",    # salir de un atasco: normal | rapido | paciente | no (1.8.4, foro, atascos.py)
@@ -507,11 +519,15 @@ POR_DEFECTO = {
     "policia_guia": True,          # de servicio: avisos de distancia, pitido del rastro y recordatorios al parar a un conductor (1.8.3, agente.py)
     "agente_especial": True,       # agente especial de reserva: encargos por el móvil con paga y placas (1.8.3, reserva_policia.py)
     "encargos_especiales": "normal",  # cuántos encargos: normal | pocos | muchos
+    "reserva_cubre": True,         # en un encargo especial, ni multas ni denuncias por la persecución, y luz con sirena (foro 1145)
     "avisos_suben": "normal",      # los avisos de servicio suben de dificultad y de paga: normal | suave | no
     "policia_tope": "suspension",  # al llegar al tope de apercibimientos: expulsion | suspension | curso (1.8.3, foro, agente.py)
     "policia_suspension_dias": 3,  # días de suspensión de empleo y sueldo (con curso, la mitad)
     "policia_caducan": "normal",   # los apercibimientos caducan: nunca | lento | normal | rapido (vida.json, policia_oficio)
     "policia_rigor": "normal",     # el rigor de asuntos internos: normal | estricto | tolerante (1.8.4, foro, agente.py)
+    "policia_refuerzos": True,     # de servicio, pedir refuerzos por la emisora (agente_servicio.py)
+    "policia_traslado": "unidad",  # los detenidos: unidad (se los lleva una unidad) | tu (los llevas tú a comisaría)
+    "policia_taquilla": True,      # la taquilla de la comisaría: uniforme y dotación del turno
     "policia_bandas": True,        # de agente, operaciones contra las bandas: infiltrarte, redadas y cabecillas (1.8.4, foro, policia_bandas.py)
     "policia_sobornos": "normal",  # de agente, sobornos de las bandas y el compañero corrupto: normal | pocos | muchos | nunca
     "policia_represalias": "normal",  # de agente, represalias contra ti y los tuyos: normal | pocas | muchas | nunca
@@ -586,12 +602,14 @@ OPCIONES = {
     "policia_suspension_dias": [1, 2, 3, 5, 7, 14],
     "policia_caducan": ["nunca", "lento", "normal", "rapido"],
     "policia_rigor": ["normal", "estricto", "tolerante"],
+    "policia_traslado": ["unidad", "tu"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],
     "policia_represalias": ["normal", "pocas", "muchas", "nunca"],
     "robo_vehiculos": ["moderado", "bajo", "alto", "no"],
     "robo_vehiculos_recuperar": ["mixto", "pacifico", "duro"],
     "policia_golpes": ["detener", "como_antes"],
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
+    "calle_ausencia": ["acecho", "retirar", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],
     "placa_policia": ["normal", "creible", "dudosa", "no"],
@@ -742,12 +760,18 @@ OPCIONES = {
     "carnes": ["realista", "desde_cero", "no"],
     "metas_vida": ["semana", "estacion", "no"],
     "desarmar": ["normal", "facil", "dificil", "no"],
+    "noquear": ["agresores", "todos", "no"],
+    "noqueo_duracion": ["normal", "corto", "largo"],
     "hemorragia": ["normal", "suave", "no"],
     "cuadro_windows": ["f2", "siempre", "no"],
     "contrato_boda": ["azar", "siempre", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],
     "margen_x": ["amplio", "normal", "estricto"],
+    "carretera_conducir": ["preguntar", "siempre", "nunca"],
+    "carretera_largo": ["normal", "larga", "muy_larga"],
+    "carretera_trafico": ["normal", "poco", "mucho", "sin"],
+    "trailer_peso": ["realista", "suave", "no"],
 }
 
 

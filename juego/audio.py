@@ -92,6 +92,7 @@ class Canal:
         self.grupo = ""
         self.historial_filtro = None
         self.eco = False        # que le afecte el eco del lugar aunque no sea un efecto del mundo
+        self.callar_dentro = False  # un bucle de la calle (una sirena) que se calla en un interior con el mundo en pausa
 
     def mover(self, x, y):
         self.xy = (x, y)
@@ -338,7 +339,7 @@ class Mezclador:
             c.fin = True
             return c
         registro.sonido(nombre)
-        from .acustica import grupo_sonoro, protegido
+        from .acustica import grupo_sonoro, protegido, callar_dentro
         c.senal = nombre.startswith(SENALES)
         c.protegido = c.senal or protegido(nombre)
         c.reflejo = reflejo
@@ -382,6 +383,7 @@ class Mezclador:
                 c.apag = self._variante(muestra, bucle, True)
         c.rate = c.rate_obj = max(0.05, float(tono))
         c.bucle = bucle
+        c.callar_dentro = bucle and callar_dentro(nombre)
         c.vol = vol
         c.cat = cat
         c.xy = xy
@@ -470,7 +472,9 @@ class Mezclador:
 
     def pausar_canal(self, c):
         if self.puerta_interior and c.xy and c.grupo == "vehiculos":
-            return False
+            # La calle se oye desde dentro, amortiguada, aunque el mundo esté en pausa; pero entonces nada se mueve, y una
+            # sirena que pasaba se quedaría sonando fija en la puerta: esa calla hasta que el mundo vuelve a correr.
+            return self.mundo_pausado and c.callar_dentro
         return self.mundo_pausado and c.cat in ("efectos", "ambiente")
 
     def _calcular(self, c):

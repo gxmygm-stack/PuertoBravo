@@ -291,8 +291,16 @@ def sin_otro_sitio(p, pers):
     return l is not None and p.j.convive == pers.get("id") and l.id == p.j.convive_casa
 
 
+def retenida(p, pers):
+    """¿Se la han llevado y sigue secuestrada (familia_peligro.py)? Entonces no está en su sitio, ni en casa, ni contigo,
+    ni coge el móvil."""
+    return pers is not None and p.fp_retenido("pareja", pers.get("id")) is not None
+
+
 def misma_localidad(p, pers):
     """¿Está en tu localidad? Su sitio de cada día, o vuestra casa si vive contigo y está en ella."""
+    if retenida(p, pers):
+        return False
     l = base(p, pers)
     if l is not None and l.mapa == p.mundo.id:
         return True
@@ -314,7 +322,9 @@ def horario_persona(p, pers):
 
 
 def presente(p, pers):
-    """¿Está ahora en su sitio? Con los horarios apagados, siempre, como antes."""
+    """¿Está ahora en su sitio? Con los horarios apagados, siempre, como antes. Secuestrada, nunca."""
+    if retenida(p, pers):
+        return False
     if modo(p) == "apagado":
         return True
     if quedada_en_curso(p, pers["id"]) is not None:
@@ -325,6 +335,8 @@ def presente(p, pers):
 
 def donde_txt(p, pers):
     """Dónde anda ahora, dicho para la ficha."""
+    if retenida(p, pers):
+        return p.fp_retenido_txt()
     l = base(p, pers)
     nom = p.nombre_lugar(l) if l is not None else tr("su sitio")
     if sin_otro_sitio(p, pers):                                  # se ha mudado contigo desde otra localidad (foro 907)
@@ -346,6 +358,8 @@ def donde_txt(p, pers):
 def cara_a_cara(p, pers):
     """¿Estáis juntos ahora mismo? En su sitio y a su hora, en vuestra casa si vivís juntos y está, mientras va contigo, o en vuestra cita.
     Sin la opción de hacer las cosas en persona, siempre sí: todo se puede hacer desde el móvil."""
+    if retenida(p, pers):
+        return False                                             # ni en persona ni por el móvil
     if not en_persona_activo(p):
         return True
     return juntos(p, pers)
@@ -355,6 +369,8 @@ def juntos(p, pers):
     """¿Estáis juntos de verdad, tenga o no la opción de hacer las cosas en persona? Para que lo que se narra cuadre: desde
     lejos es una transferencia o un mensaje, no un abrazo (1.8.4, issue 85)."""
     pid = pers["id"]
+    if retenida(p, pers):
+        return False
     if p.acompanante and p.acompanante.get("pid") == pid:
         return True
     from . import recogida
@@ -375,6 +391,8 @@ def juntos(p, pers):
 
 
 def lejos_txt(p, pers):
+    if retenida(p, pers):
+        return p.fp_no_contesta_txt()
     return (tr('Eso se hace en persona, y {nombre} no está contigo. ').format(nombre=(pers['nombre'])) + donde_txt(p, pers) +
             tr(" Desde el móvil puedes llamarle, escribirle, quedar o mandarle un regalo."))
 
@@ -711,7 +729,7 @@ def invitacion_diaria(p, rng=random):
         if not AJ.entero("invitacion_dias_min") <= dias <= AJ.entero("invitacion_dias_max"):
             continue
         pers = p.persona_social(pid)
-        sitio_base = base(p, pers) if pers else None
+        sitio_base = base(p, pers) if pers and not retenida(p, pers) else None      # secuestrada no te invita a nada
         if sitio_base is None:
             continue
         suyos = [a for a in planes(p) if a["id"] in pers.get("gustos", ())]

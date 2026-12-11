@@ -62,7 +62,8 @@
     {"id": "monteferro_tranvia_7", "nombre": "Parada de tranvía de Calle de la Estación, en La Ladera", "tipo": "tranvia", "bloque": [3, 3], "lado": "S", "pos": 62, "desc": "Una marquesina con un banco y el cartel de la línea. El tranvía recorre Monteferro parando en todos los barrios.", "orden": 4},
     {"id": "monteferro_tranvia_8", "nombre": "Parada de tranvía de Carretera de Fuentefría, en La Ladera", "tipo": "tranvia", "bloque": [5, 4], "lado": "N", "pos": 62, "desc": "Una marquesina con un banco y el cartel de la línea. El tranvía recorre Monteferro parando en todos los barrios.", "orden": 5},
     {"id": "monteferro_tren", "nombre": "Estación de tren de Monteferro", "tipo": "tren", "bloque": [3, 2], "lado": "N", "pos": 62, "desc": "Un andén, una taquilla y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra."},
-    {"id": "monteferro_aeropuerto", "cajero": true, "nombre": "Aeropuerto de Monteferro", "tipo": "aeropuerto", "bloque": [0, 4], "lado": "N", "pos": 45, "precio": 180, "desc": "En las afueras: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros."}
+    {"id": "monteferro_aeropuerto", "cajero": true, "nombre": "Aeropuerto de Monteferro", "tipo": "aeropuerto", "bloque": [0, 4], "lado": "N", "pos": 45, "precio": 180, "desc": "En las afueras: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros."},
+    {"id": "mf_cargas", "nombre": "Central de cargas de La Fundición", "tipo": "monumento", "especial": "central_cargas", "bloque": [1, 1], "lado": "N", "pos": 36, "sonido": "lugar_estacion", "solo_sin_conexion": true, "desc": "La explanada de carga junto a la fundición: tráileres de mineral, palés y el pitido de las carretillas. Tráileres y encargos de carga."}
   ],
   "tren_eje": "H",
   "tren_n": 3,

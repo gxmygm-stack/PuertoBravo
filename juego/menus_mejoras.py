@@ -66,9 +66,11 @@ def opcion_ceder(p, l, al_ceder=None):
                            "los coches de tu taller) no lo impide: se cancela al momento al cederlo. Antes de confirmar se dice todo, también qué se cancela."))
 
 
-def _insertar(menu, extra):
-    """Añade opciones a un menú de lugar antes de la de salir, y que se queden aunque el menú se vuelva a leer."""
-    if not extra:
+def _insertar(menu, extra, cambiantes=None):
+    """Añade opciones a un menú de lugar antes de la de salir, y que se queden aunque el menú se vuelva a leer.
+    cambiantes, si se da, es una función que da otras opciones que se vuelven a calcular cada vez que se lee el menú (las
+    del juzgado: tras firmar el divorcio la de firmar ya no está, foro 1111)."""
+    if not extra and cambiantes is None:
         return
     fuente = menu._fuente
 
@@ -76,8 +78,9 @@ def _insertar(menu, extra):
         lista = list(fuente() if callable(fuente) else fuente)
         if any(o in lista for o in extra):
             return lista
+        mas = list(extra) + (list(cambiantes()) if cambiantes else [])
         pos = len(lista) - 1 if lista and lista[-1].texto.startswith(SALIDAS) else len(lista)
-        return lista[:pos] + extra + lista[pos:]
+        return lista[:pos] + mas + lista[pos:]
     menu._fuente = ops
     menu.refrescar(False)
 
@@ -93,9 +96,7 @@ def opciones_lugar(p, l, menu):
     saludo = p.ced_saludo(l)
     if saludo:
         p.decir(saludo)
-    if p.sep_es_juzgado(l):
-        extra += opciones_juzgado(p, l)
-    _insertar(menu, extra)
+    _insertar(menu, extra, (lambda: opciones_juzgado(p, l)) if p.sep_es_juzgado(l) else None)
 
 
 def tiene_menu(p, l):
@@ -239,6 +240,9 @@ def firma(p, pid, pers):
     app = p.app
     nombre_z, _ = p.sep_juzgado()
     r = p.relacion(pid)
+    if (r.get("sep") or {}).get("fase") != "firma":                     # ya firmado: no hay otro reparto que anunciar (foro 1111)
+        app.decir(tr("Ya no tienes ningún divorcio pendiente de firmar."), True)
+        return
     ab = D.abogado((r.get("sep") or {}).get("abogado"))
     parte, comp, pension, semanas = p.sep_reparto(r)
     hecho = {"texto": ""}

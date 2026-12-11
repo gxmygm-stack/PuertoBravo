@@ -389,11 +389,15 @@ def vida_social(p, directo=None):
             lista = [Opcion(tr('{nombre}, {edad} años. {desc} ').format(nombre=(pers['nombre']), edad=(pers['edad']), desc=(pers['desc'])) + encuentros.donde_txt(p, pers)
                             + (" " + vestuario.estilo_sabido(p, pers) if vestuario.estilo_sabido(p, pers) else ""),
                             ayuda=tr("Quién es, dónde suele estar y, si ya lo sabes, el estilo de ropa que le gusta. Ir vestido a su gusto se nota en las citas."))]
+            if encuentros.retenida(p, pers):                     # secuestrada: ni en persona ni por el móvil (familia_peligro.py)
+                return lista + [Opcion(tr("Volver"), lambda: app.cerrar())]
             if r is None:
                 return lista + [Opcion(tr("Aún no os conocéis. Ve a ese lugar y preséntate desde este mismo menú"),
                                        ayuda=tr("Cuando estés en el sitio donde suele estar, abre su ficha desde Vida social y os presentáis. Hasta entonces no podéis hacer nada juntos.")),
                                 Opcion(tr("Volver"), lambda: app.cerrar())]
             estado = {"pareja": tr("Sois pareja"), "ex": tr("Lo dejasteis")}.get(r["estado"], tr("Os estáis conociendo"))
+            if r.get("de_antes") and r["estado"] == "conocida":      # la conocía quien murió: a ti te trata por eso (foro 1142)
+                estado += tr(". Conocía a {difunto}, y a ti te trata por ser de su familia").format(difunto=r["de_antes"])
             if p.hielo_ex(r):
                 d = p.hielo_ex(r)
                 estado += tr(", y aún no quiere saber nada de ti: se le pasará en un día") if d == 1 else tr(', y aún no quiere saber nada de ti: se le pasará en unos {d} días').format(d=(d))

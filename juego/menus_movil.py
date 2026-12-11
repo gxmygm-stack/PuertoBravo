@@ -239,7 +239,9 @@ def movil(p, aparato="movil", enchufe=None):
                         app.cerrar(app.pila[-1])
                     p.llevarte_a(l.mapa, l.x, l.y)                 # tu vehículo va contigo y queda aparcado a tu lado
                     p.iniciar_mision(m, repeticion=True)
-                app.abrir(Menu(app, tr('¿Repetir {titulo}? Te lleva al lugar donde empieza. No cuenta ni da recompensa').format(titulo=(m['titulo'])),
+                saltada = m["id"] in p.saltadas                    # te la saltaste: hacerla ahora sí paga lo pendiente (foro 1121)
+                app.abrir(Menu(app, (tr('¿Hacer {titulo}, que te saltaste? Te lleva al lugar donde empieza. Si la acabas, cobras la recompensa pendiente') if saltada
+                                     else tr('¿Repetir {titulo}? Te lleva al lugar donde empieza. No cuenta ni da recompensa')).format(titulo=(m['titulo'])),
                                [Opcion(tr("Sí, repetirla"), si, ayuda=tr("Te lleva al sitio donde empieza la misión, con tu vehículo al lado, y empieza al momento. No da recompensa ni cambia la historia.")),
                                 Opcion(tr("No"), lambda: app.cerrar())]))
             return f
@@ -256,7 +258,9 @@ def movil(p, aparato="movil", enchufe=None):
             hechas, otras = _ep.filtrar_misiones(p, hechas)          # solo las de tu época, con la opción (1.8.4)
             for m in hechas:
                 nota = tr(", saltada") if m["id"] in p.saltadas else ""
-                lista.append(Opcion(f"{m['titulo']}{nota}. {p.txt(m.get('resumen', ''))}", repetir(m), ayuda=tr("Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.")))
+                lista.append(Opcion(f"{m['titulo']}{nota}. {p.txt(m.get('resumen', ''))}", repetir(m),
+                                    ayuda=tr("Intro para jugar esta misión que te saltaste. Si la acabas, cobras la recompensa que quedó pendiente; la historia no cambia.") if nota
+                                    else tr("Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.")))
             if otras:
                 lista.append(Opcion(_ep.otras_epocas_txt(p, otras), ayuda=tr("Las misiones de otra época se ven cuando estás en ella. Se cambia en Opciones, Las épocas.")))
             return lista

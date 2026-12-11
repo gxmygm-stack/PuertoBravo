@@ -127,7 +127,7 @@ class VehiculosMas(Subsistema):
                     self.p.decir(AJ.frase("frases_ahoga"))
         if self.si("peso_carga"):
             f *= self.factor_carga()
-        return f
+        return f * self.p.sis.carretera.factor_peso(v)          # la carga del tráiler (carretera.py)
 
     def factor_carga(self):
         p = self.p

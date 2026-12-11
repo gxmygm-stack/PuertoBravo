@@ -46,10 +46,12 @@ class CombateMas(Subsistema):
 
     # ------------------------------------------------------------------ rehenes
     def intro(self):
-        """partida.interactuar: agarrar o soltar a un rehén. Devuelve True si ha hecho algo."""
+        """partida.interactuar: agarrar o soltar a un rehén, o reducir a quien te ha atacado. Devuelve True si ha hecho algo."""
         p, j = self.p, self.j
         if self.rehen is not None:
             self.soltar()
+            return True
+        if p.sis.noqueo.intro():                                 # reducir a quien te ha atacado, o soltarle (noqueo.py)
             return True
         if not self.si("rehenes") or j.veh is not None or j.estrellas <= 0 or (p.arma() or {}).get("tipo") != "fuego":
             return False

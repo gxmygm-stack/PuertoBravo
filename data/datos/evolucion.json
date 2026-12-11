@@ -9260,5 +9260,18 @@
         }
       ]
     }
+  ],
+  "calle_ausencia": [
+    {
+      "id": "general",
+      "horas_min": 1,
+      "acecho_min": 6,
+      "acecho_max": 12,
+      "acecho_espera": 3,
+      "frases_acecha": [
+        "{nombre} no se ha cansado de esperar: estaba junto a la puerta y, en cuanto sales, viene a por ti.",
+        "Al salir, alguien se despega de la pared junto a la puerta: {nombre} te estaba esperando."
+      ]
+    }
   ]
 }

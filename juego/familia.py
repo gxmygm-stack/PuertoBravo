@@ -603,6 +603,8 @@ class Familia:
             return False
         if getattr(self, "fp_fuera", None) and self.fp_fuera(h):   # la mandaste fuera unos días (familia_peligro.py)
             return False
+        if self.fp_retenido("hijo", h.get("id")):                # se lo han llevado: sigue secuestrado (familia_peligro.py)
+            return False
         c = self.fam_custodia(h)
         if c in ("comun", "tuya"):
             return True

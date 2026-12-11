@@ -8,6 +8,8 @@ Los eventos que emite la partida (añade aquí los nuevos, con lo que llevan):
     tiempo       cada vuelta del reloj del juego, con minutos= (los minutos del juego que han pasado) y dt= (los
                  segundos de verdad, para lo que va al ritmo del jugador: las ventanillas, el desarme...).
     dia_nuevo    al pasar la medianoche, también durmiendo y en un servidor, con dia= (el día que empieza).
+    pasar_horas  al pasar horas de golpe sin jugar (dormir, esperar, comer, el hospital...), con horas= y dormir=; solo
+                 sin conexión, porque en un servidor el reloj es de todos (Partida.pasar_horas).
     epoca_cambia al cruzar de una época a otra (epocas.al_cambiar_mapa), con antes= y despues= (el año, o None para hoy) y
                  textos= (la lista de lo que dirá la voz al llegar, a la que se puede añadir una frase).
     evento       cada evento público del vigía (vigia.py, 1.8.6), con cual= (su nombre: hora, llueve, entra_lugar, detenido...,
