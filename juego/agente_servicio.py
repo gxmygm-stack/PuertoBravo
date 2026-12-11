@@ -183,7 +183,8 @@ class PoliciaServicio(Subsistema):
         vel = AJ("refuerzos_vel")
         alcance = AJ("refuerzos_alcance")
         for ag in r["agentes"]:
-            objetivos = self.activos(a)
+            # primero quien huye o se resiste; sin nadie así, se llevan también a quien se ha rendido y sigue esperando
+            objetivos = self.activos(a) or [s for s in a.get("sospechosos", []) if not s.muerto]
             if not objetivos:
                 return
             s = min(objetivos, key=lambda q: q.dist(ag.x, ag.y))
