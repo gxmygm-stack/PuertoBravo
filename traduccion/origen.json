@@ -195645,5 +195645,98 @@
 "órdago": [
 "juego/ocio_mesa.py",
 "juego/ocio_mesa.py"
+],
+"médico": [
+"data/datos/evolucion.json"
+],
+"médica": [
+"data/datos/evolucion.json"
+],
+"abogado": [
+"data/datos/evolucion.json"
+],
+"periodista": [
+"data/datos/evolucion.json"
+],
+"fotógrafo": [
+"data/datos/evolucion.json"
+],
+"DJ": [
+"data/datos/evolucion.json"
+],
+"cartero": [
+"data/datos/evolucion.json"
+],
+"guía": [
+"data/datos/evolucion.json"
+],
+"guardacostas": [
+"data/datos/evolucion.json"
+],
+"carterista": [
+"data/datos/evolucion.json"
+],
+"secuestrador": [
+"data/datos/evolucion.json"
+],
+"secuestradora": [
+"data/datos/evolucion.json"
+],
+"falsificador": [
+"data/datos/evolucion.json"
+],
+"falsificadora": [
+"data/datos/evolucion.json"
+],
+"chantajista": [
+"data/datos/evolucion.json"
+],
+"tahúr": [
+"data/datos/evolucion.json"
+],
+"contrabandista": [
+"data/datos/evolucion.json"
+],
+"perista": [
+"data/datos/evolucion.json"
+],
+"receptación": [
+"data/datos/evolucion.json"
+],
+"falsificación": [
+"data/datos/evolucion.json"
+],
+"estafa": [
+"data/datos/evolucion.json"
+],
+"hurto": [
+"data/datos/evolucion.json"
+],
+"secuestro": [
+"data/datos/evolucion.json"
+],
+"extorsión": [
+"data/datos/evolucion.json"
+],
+"fraude": [
+"data/datos/evolucion.json"
+],
+"soborno": [
+"data/datos/evolucion.json"
+],
+"sabotaje": [
+"data/datos/evolucion.json"
+],
+"contrabando": [
+"data/datos/evolucion.json"
+],
+"amenazas": [
+"data/datos/evolucion.json"
+],
+"lesiones": [
+"data/datos/evolucion.json"
+],
+"riña": [
+"data/datos/evolucion.json"
 ]
 }

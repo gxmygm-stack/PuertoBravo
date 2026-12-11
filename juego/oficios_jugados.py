@@ -70,7 +70,14 @@ class OficiosJugados(Subsistema):
         return self.j.oficios_jugados
 
     def nombre_de(self, o):
-        return o.get("nombre_f") or o["nombre"] if self.p.j.genero == "m" else o["nombre"]
+        # El nombre corriente es el masculino y nombre_f el femenino. En el juego, «m» es mujer y «h», hombre.
+        # «cartera» es también el monedero: en el oficio femenino se usa el masculino, que no es ambiguo.
+        if self.p.j.genero == "m":
+            nombre = o.get("nombre_f") or o["nombre"]
+            if nombre == "cartera":
+                nombre = "cartero"
+            return tr(nombre)
+        return tr(o["nombre"])
 
     def registro(self, o):
         return self.st().oficios.setdefault(o["id"], {"jornadas": 0, "bien": 0, "categoria": 1, "ultima": -1})
