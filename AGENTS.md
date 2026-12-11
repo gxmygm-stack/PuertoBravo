@@ -113,7 +113,8 @@ El flujo está en el README («Traducir el juego»). Las instrucciones para quie
 
 - textos del juego al inglés: `traduccion/en/INSTRUCCIONES.md`;
 - las guías HTML al inglés: `traduccion/en/docs/INSTRUCCIONES_DOCS.md`;
-- la ayuda de F1 de cada opción de menú: `traduccion/INSTRUCCIONES_AYUDA_F1.md`.
+- la ayuda de F1 de cada opción de menú: `traduccion/INSTRUCCIONES_AYUDA_F1.md`;
+- la revisión del chino simplificado: `docs/traduccion_zh.md`.
 
 ## Al terminar un cambio
 

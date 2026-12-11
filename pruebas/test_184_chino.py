@@ -1,10 +1,9 @@
 """Idiomas (1.8.4): el chino simplificado (PR 95), que llega como componente para la 1.8.3 y viene de serie desde la 1.8.4.
 
 Lo mismo que el ruso y el polaco: el catálogo entero y sin textos que ya no existen, los mismos huecos que el español,
-la clave de delante del «=» intacta, las marcas de género con dos formas, «Dani» en latino y con algo que no sea letra a
-cada lado (el juego lo busca con \\bDani\\b, y para Python un carácter chino también es letra), las letras de las teclas
-en latino, ninguna orden de Windows traducida, el .bat del instalador igual que en español, los mods en chino y las
-guías con las mismas etiquetas que las inglesas.
+la clave de delante del «=» intacta, las marcas de género con dos formas, el protagonista como «丹尼» (la variante
+china que sustituye a «Dani» en el texto), las letras de las teclas en latino, ninguna orden de Windows traducida,
+el .bat del instalador igual que en español, los mods en chino y las guías con las mismas etiquetas que las inglesas.
 """
 from html.parser import HTMLParser
 import json
@@ -77,11 +76,11 @@ def test_cada_traduccion_china_vale_en_el_juego():
             malos.append(("clave", k))
         if any("|" in b and not MARCA.fullmatch(b) for b in re.findall(r"\[[^\[\]]*\]", v)):
             malos.append(("género", k))
-        if re.search(r"\bDani\b", k) and (not re.search(r"\bDani\b", v) or len(re.findall(r"\bDani\b", v)) != v.count("Dani")):
+        if re.search(r"\bDani\b", k) and (re.search(r"\bDani\b", v) or "丹尼" not in v):
             malos.append(("Dani", k))
         if "达尼" in v and "达尼亚" not in v:
             malos.append(("Dani transcrito", k))
-        if "Dani Roca" in k and "Dani Roca" not in v:
+        if "Dani Roca" in k and "丹尼·罗卡" not in v:
             malos.append(("Dani Roca", k))
     assert not malos, malos[:10]
 
@@ -140,7 +139,7 @@ def test_el_juego_arranca_en_chino_y_abre_sus_guias():
         "print(i18n.doc('novedades').endswith('novedades_zh.html'))\n"
         "from juego import menus_juego\n"
         "print('zh' in i18n.disponibles())\n"
-    ) == ["zh", "选项", "Dani", "True", "True", "True"]
+    ) == ["zh", "选项", "丹尼", "True", "True", "True"]
 
 
 def test_las_novedades_en_chino_estan_y_al_dia():
@@ -219,7 +218,7 @@ def test_los_mods_estan_en_chino():
         assert list(zh) == [k for k in en if k in zh] and not [k for k in en if k in hecho and k not in zh]
         for es, v in zh.items():
             assert v.strip() and not (_huecos(v) - _huecos(es) - {"h", "p"}), es
-            assert not re.search(r"\bDani\b", es) or len(re.findall(r"\bDani\b", v)) == v.count("Dani") >= 1, es
+            assert not re.search(r"\bDani\b", es) or ("丹尼" in v and not re.search(r"\bDani\b", v)), es
     for pack in ("sonidos_genny", "sonidos_modelado_fisico", "sonidos_alquimia"):
         spec = _leer("componentes_extra", pack, "componente.json")
         assert spec["nombres"].get("zh") and spec["descripciones"].get("zh")

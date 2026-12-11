@@ -33,6 +33,15 @@ def limpiar_nombre(texto):
     return t[:1].upper() + t[1:] if t else ""
 
 
+def nombre_completo(nombre, apellido):
+    """El nombre y el apellido como se escriben en el idioma: con punto medio si hay caracteres chinos."""
+    if not apellido:
+        return nombre
+    if re.search(r"[\u4e00-\u9fff]", nombre + apellido):
+        return f"{nombre}·{apellido}"
+    return f"{nombre} {apellido}".strip()
+
+
 def personaje_propio(nombre, apellido="", gen="h", niveles=None, ventaja="ninguna", voz="dani", dicho=""):
     """El diccionario de un personaje hecho por el jugador, ya saneado: es lo que recibe aplicar_personaje."""
     pj = {"id": PROPIO, "nombre": limpiar_nombre(nombre) or tr("Dani"), "apellido": limpiar_nombre(apellido), "genero": gen if gen in genero.GENEROS else "h",
@@ -116,10 +125,12 @@ class Vida:
     def txt(self, texto):
         """Pone el nombre del personaje elegido en los textos de la historia, escritos para Dani Roca."""
         j = self.j
-        if not isinstance(texto, str) or (j.nombre == "Dani" and j.apellido == "Roca") or "Dani" not in texto:
+        if not isinstance(texto, str) or not (re.search(r"(?<![A-Za-z])Dani(?![A-Za-z])", texto) or "丹尼" in texto):
             return texto
-        texto = texto.replace("Dani Roca", f"{j.nombre} {j.apellido}".strip())
-        return re.sub(r"\bDani\b", j.nombre, texto)
+        completo = nombre_completo(j.nombre, j.apellido)
+        texto = texto.replace("Dani Roca", completo).replace("丹尼·罗卡", completo)
+        texto = re.sub(r"(?<![A-Za-z])Dani(?![A-Za-z])", j.nombre, texto)
+        return re.sub(r"丹尼(?!尔)", j.nombre, texto)
 
     # ------------------------------------------------------ prestigio ciudadano
     def ciudadania_txt(self):

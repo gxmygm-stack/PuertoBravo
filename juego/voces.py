@@ -244,7 +244,7 @@ def buscar(mision, paso, frase, forma=""):
 #   @alex_m       depende de las dos cosas, o la dice el propio protagonista con su voz
 PROTA = tr("Dani")                                           # con este nombre figuran en los datos las frases del protagonista
 PERSONAJES = ("dani", "alex", "sam", "cris")         # los que tienen sus frases grabadas
-_DANI = re.compile(r"\bDani\b")
+_DANI = re.compile(r"(?<![A-Za-z])Dani(?![A-Za-z])|丹尼(?!尔)")
 
 
 def depende(quien, texto):

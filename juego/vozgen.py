@@ -37,7 +37,7 @@ from .rutas_audio import sistema as _ruta_fs, abrir as _abrir_audio
 PROTA = tr("Dani")                                       # con este nombre figuran en los datos las frases del protagonista
 VOCES_PROTA = ("dani", "alex", "sam", "cris")    # las voces de protagonista que hay, una por personaje de la lista y género
 NOMBRE_VOZ = {"dani": tr("la de Dani"), "alex": tr("la de Álex"), "sam": tr("la de Sam"), "cris": tr("la de Cris")}
-_DANI = re.compile(r"\bDani\b")
+_DANI = re.compile(r"(?<![A-Za-z])Dani(?![A-Za-z])|丹尼(?!尔)")
 _estado = {"ok": None, "motivo": ""}
 VERSION = 1                                      # cambia si cambia la manera de generar: lo ya generado se rehace
 
@@ -507,7 +507,9 @@ class Personaje:
         """La frase tal como hay que decirla: con su nombre, en su género."""
         t = genero.resolver(t, self.genero)
         nombre = self.dicho or self.nombre
-        t = t.replace("Dani Roca", f"{nombre} {self.apellido}".strip())
+        completo = nombre if not self.apellido else (f"{nombre}·{self.apellido}" if re.search(r"[\u4e00-\u9fff]", nombre + self.apellido)
+                                                       else f"{nombre} {self.apellido}".strip())
+        t = t.replace("Dani Roca", completo).replace("丹尼·罗卡", completo)
         return _DANI.sub(nombre, t)
 
 
