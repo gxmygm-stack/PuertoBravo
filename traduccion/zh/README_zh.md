@@ -8,8 +8,8 @@
 |---|---|---:|
 | `data/idiomas/zh/textos.json` | 主语言目录，键为西班牙语原文，值为简体中文 | 59,871 |
 | `data/idiomas/zh/palabras.json` | 编辑器与词表用词 | 779 |
-| `data/idiomas/zh/mando_teclas.json` | 手柄游玩时中文按键名的读法 | 1 |
-| `data/idiomas/zh/idioma.json` | 语言代码、名称与 `zh-CN` 变体 | 1 |
+| `data/idiomas/zh/mando_teclas.json` | 手柄游玩时中文按键名的读法 | 31 |
+| `data/idiomas/zh/idioma.json` | 语言代码、名称与 `zh-CN` 变体 | 3 |
 | `traduccion/zh/mods/el_diablo.json` | “魔鬼”组件译文 | 63 |
 | `traduccion/zh/mods/new_calder.json` | “新卡尔德，1929”组件译文 | 1,072 |
 | `traduccion/zh/mods/rocaviva.json` | “罗卡维瓦：血债”组件译文 | 743 |
