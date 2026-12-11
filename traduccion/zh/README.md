@@ -22,9 +22,9 @@ Copy `data` into the game root, preserving paths, then select **简体中文** i
 ## Validation
 
 - Key-for-key parity with the English catalog: 59,871 / 59,871; 0 missing, 0 extra, 0 empty values.
-- The 1.8.5 reviewed package (52,851 entries) is the sole baseline: all 52,806 shared keys inherit its wording; only 4 entries are intentionally changed to unify the character `La Fundi` as “熔炉姐”; the other 45 keys were removed in 1.8.6, and 7,065 entries are new.
+- The 1.8.5 reviewed package (52,851 entries) is the sole baseline: of the 52,806 shared keys, 52,188 are byte-identical, 550 differ only in boundary whitespace, and 68 are intentionally changed — 64 restore the engine-recognizable Latin token `Dani`, and 4 unify the character `La Fundi` as “熔炉姐”; the other 45 keys were removed in 1.8.6, and 7,065 entries are new.
 - Content placeholders preserved; Spanish gender/number markers are intentionally omitted where Chinese grammar does not require them.
-- The player-name text is localized as **“丹尼”**. No Latin player-name remains in Chinese values or Chinese docs; the unrelated surname `萨尔达尼亚` is preserved.
-- SHA-256 of `textos.json`: `2BF67C86E428403DFC1DFDC0BD5EC3E792DAFFCEE031318D8CEE596C58EDB529`.
+- The player name is kept as **`Dani`** (and `Dani Roca`), not transliterated. The game substitutes custom player names with `\bDani\b`; translating the token breaks that replacement. Chinese guides use the same form for consistency.
+- SHA-256 of `textos.json`: `CAE63163F1CF9FC97DFFFDF940168376C296827981FDD2CFCA36C6DC6A871601`.
 - Key terminology follows 1.8.6: `La urna` = 《票箱》, `La Fundi` = 熔炉姐, `Cala Brava` = 布拉瓦湾, `La Colina` = 山丘区, `Ensanche` = 新城区, `expansiva` = 空尖弹.
 - No game code, save files, sound packs, or custom mods are included.
