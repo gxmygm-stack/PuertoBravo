@@ -553,6 +553,9 @@ class TrabajosMundo:
         if not self.pagar(int(_num(c, "semilla", 20))):
             return None
         pa.update(cultivo=c["id"], siembra=self.dia, salud=100.0 + (AJ("parcela_labrada") if pa.get("labrada") else 0.0), agua=max(50.0, float(pa.get("agua", 50))), hierba=0.0, lista_dicha=False)
+        sc = getattr(getattr(self, "sis", None), "sanidad_cultivos", None)
+        if sc is not None:
+            sc.al_sembrar(c)
         pa["salud"] = min(100.0 + AJ("parcela_labrada"), pa["salud"])
         self.pasar_horas(1)
         self.son("hojas_rama", cat="interfaz", vol=0.5)
