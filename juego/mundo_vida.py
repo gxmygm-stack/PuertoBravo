@@ -310,6 +310,9 @@ class MundoVida(Subsistema):
                                         ayuda=tr("Da algo cada día, y más si vas a hacer las faenas.")))
                 else:
                     lista.append(Opcion(tr("Hacer las faenas de la granja"), decir(self.faena), ayuda=tr("Un par de horas: ordeñar, recoger huevos y regar. Da más.")))
+                    sis = getattr(getattr(p, "sis", None), "huerto", None)
+                    if sis is not None:
+                        lista += sis.opciones_menu()
             if self.si("salidas"):
                 lista.append(Opcion(tr("Una salida"), submenu(tr("¿Adónde vas?"), [
                     Opcion(tr("{s}: {euros}").format(s=s, euros=euros(AJ.entero("salida_precio"))), (lambda s=s, k=k: (p.app.cerrar(p.app.pila[-1]), p.app.decir(self.salir(s, k) or "", True))),

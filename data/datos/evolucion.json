@@ -12256,5 +12256,79 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "huerto": [
+    {
+      "id": "general",
+      "huerto_max_camas": 2,
+      "huerto_invernadero_precio": 6000,
+      "huerto_max_arboles": 4,
+      "huerto_riego_horas": 1.0,
+      "huerto_sembrar_horas": 1.0,
+      "huerto_cosechar_horas": 1.5,
+      "huerto_plantar_horas": 1.0,
+      "huerto_agua_dia": 30.0,
+      "huerto_agua_invernadero": 12.0,
+      "huerto_lluvia": 40.0,
+      "huerto_agua_min": 25.0,
+      "huerto_dano_seca": 12.0,
+      "huerto_pasada_dias": 3,
+      "huerto_dano_pasada": 15.0,
+      "huerto_precio_var": 15.0,
+      "frases_sin_granja": [
+        "Primero necesitas una granja en Villaseca para cuidar un huerto."
+      ],
+      "frases_compra_invernadero": [
+        "Montas un invernadero en la granja: ahora tienes {camas} bancales y puedes sembrar en cualquier estación."
+      ],
+      "frases_ya_invernadero": [
+        "Ya tienes un invernadero en la granja."
+      ],
+      "frases_sembrar": [
+        "Siembras {cultivo} en el huerto. Estará listo en unos {dias} días si lo riegas."
+      ],
+      "frases_sembrar_inv": [
+        "Siembras {cultivo} bajo el invernadero. Estará listo en unos {dias} días."
+      ],
+      "frases_fuera_estacion": [
+        "No es estación de {cultivo} al aire libre; con el invernadero sí se podría sembrar."
+      ],
+      "frases_camas_llenas": [
+        "No queda ningún bancal libre en el huerto."
+      ],
+      "frases_regar": [
+        "Riegas el huerto. La tierra bebe con ganas."
+      ],
+      "frases_nada_que_regar": [
+        "No hay nada sembrado en el huerto que regar."
+      ],
+      "frases_cosecha": [
+        "Recoges la cosecha del huerto: {detalle}."
+      ],
+      "frases_nada_listo": [
+        "Todavía no hay nada listo para cosechar en el huerto."
+      ],
+      "frases_plantar_arbol": [
+        "Plantas un {arbol} en el huerto de la granja. Dará fruto en unos {dias} días."
+      ],
+      "frases_arboles_llenos": [
+        "El huerto ya tiene todos los árboles frutales que caben."
+      ],
+      "frases_cosecha_arboles": [
+        "Recoges la fruta de los árboles: {detalle}."
+      ],
+      "frases_arboles_nada": [
+        "Ningún árbol tiene fruta lista para recoger ahora."
+      ],
+      "frases_venta": [
+        "Vendes la cosecha del huerto: {detalle}. Te pagan {euros}."
+      ],
+      "frases_sin_cosecha": [
+        "No tienes cosecha del huerto para vender."
+      ],
+      "frases_huerto_perdida": [
+        "Se te ha secado un bancal del huerto y se ha perdido lo que tenía."
+      ]
+    }
   ]
 }
