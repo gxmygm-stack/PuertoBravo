@@ -300,6 +300,7 @@ POR_DEFECTO = {
     "perdida_oido": False,         # la pérdida de oído (sonido_mas.py)
     "viajes": True,         # mundo_vida.py (1.8.6, issue 144)
     "granja": True,         # mundo_vida.py (1.8.6, issue 144)
+    "agroindustria": True,  # agroindustria.py: obrador de elaborados y puesto de mercado
     "salidas": True,        # mundo_vida.py (1.8.6, issue 144)
     "sociedad": True,       # mundo_vida.py (1.8.6, issue 144)
     "catastrofes": True,    # mundo_vida.py (1.8.6, issue 144)

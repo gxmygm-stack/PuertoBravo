@@ -25,7 +25,7 @@ CON_COMUN = ("negocios", "pesca", "reglas", "fiestas", "azar", "heridas", "delit
 # Cada puerta del juego (lo que antes era «not en_servidor») y su capacidad.
 SISTEMAS = {
     # negocios propios
-    "negocios_mas": "negocios", "negocios_vivos": "negocios", "negocios_vida": "negocios", "mercado_vivo": "negocios", "astillero": "negocios",
+    "negocios_mas": "negocios", "agroindustria": "negocios", "negocios_vivos": "negocios", "negocios_vida": "negocios", "mercado_vivo": "negocios", "astillero": "negocios",
     "antiguo_dueno": "negocios", "inquilinos_trato": "negocios", "llamar_encargado": "negocios",
     "clientela": "clientela",
     # tu banda de personajes
