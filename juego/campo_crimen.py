@@ -37,6 +37,9 @@ RIVAL = {
     "tierra": 2.6,
 }
 
+COSTE_QUIMICO = 60
+COSTE_SOBORNO = 200
+
 
 @registrar
 class CampoCrimen(Subsistema):
@@ -245,7 +248,7 @@ class CampoCrimen(Subsistema):
             return tr("No tienes cosecha tuya en la parcela para tratarla con químico prohibido.")
         if not self._listo("quimico"):
             return tr("La cosecha ya lleva su dosis; espera un par de días antes de volver a fumigar.")
-        if not p.pagar(60):
+        if not p.pagar(COSTE_QUIMICO):
             return ""
         self._horas(2)
         self._marcar("quimico")
@@ -299,7 +302,7 @@ class CampoCrimen(Subsistema):
             return ""
         if not self._listo("soborno"):
             return tr("Al inspector ya le has pagado hoy; no se puede sobornar dos veces el mismo día.")
-        if not self.p.pagar(200):
+        if not self.p.pagar(COSTE_SOBORNO):
             return ""
         self._horas(1)
         self._marcar("soborno")
