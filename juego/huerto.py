@@ -9,6 +9,7 @@
 import random
 
 from . import contenido
+from . import trabajos_mundo
 from .ajustes import Ajustes
 from .formato import euros
 from .i18n import tr
@@ -92,12 +93,7 @@ class Huerto(Subsistema):
         return bool(getattr(mv, "granja", False))
 
     def _est(self):
-        from . import trabajos_mundo as TM
-        return TM.estacion(self.p)
-
-    def _est_txt(self):
-        from . import trabajos_mundo as TM
-        return TM.en_estacion(self._est())
+        return trabajos_mundo.estacion(self.p)
 
     def _aviso(self, texto):
         try:
