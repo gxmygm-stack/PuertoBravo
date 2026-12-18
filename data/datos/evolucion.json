@@ -12256,5 +12256,37 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "luchas_ring": [
+    {
+      "id": "callejera",
+      "nombre": "una pelea callejera",
+      "coste": 10,
+      "premio": 60,
+      "dificultad": 20,
+      "horas": 1.0,
+      "salud_min": 25,
+      "sonido": "campana_ring"
+    },
+    {
+      "id": "jaula",
+      "nombre": "la jaula del almacén",
+      "coste": 50,
+      "premio": 280,
+      "dificultad": 40,
+      "horas": 2.0,
+      "salud_min": 35,
+      "sonido": "campana_ring"
+    },
+    {
+      "id": "campeonato",
+      "nombre": "el campeonato del puerto",
+      "coste": 150,
+      "premio": 900,
+      "dificultad": 65,
+      "horas": 3.0,
+      "salud_min": 50,
+      "sonido": "campana_ring"
+    }
   ]
 }
