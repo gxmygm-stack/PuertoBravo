@@ -448,7 +448,8 @@
    "capacidad": "delitos",
    "contrato": "instancia",
    "sistemas": [
-    "trabajos_turbios"
+    "trabajos_turbios",
+    "furtivismo"
    ],
    "estado": "private",
    "version_cambio": "",
