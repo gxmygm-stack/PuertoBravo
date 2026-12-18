@@ -96,3 +96,11 @@ def test_el_editor_los_datos_y_el_menu_del_cementerio(robot):
     assert len(ops) == 1 and ops[0] is not None
     movil = p.sis.criptas.opciones_movil(lambda *a, **k: (a, k))
     assert len(movil) == 1
+
+
+def test_sin_permiso_de_delitos_no_aparece(monkeypatch):
+    class _P:
+        cfg = {"criptas": True}
+    monkeypatch.setattr(criptas.contenido, "permite", lambda p, s: False)
+    c = criptas.Criptas(_P())
+    assert not c.si() and c.explorar("capilla_vieja") == "" and c.opciones_lugar() == []
