@@ -840,6 +840,7 @@ def menu_cementerio(p, l):
         from . import funeraria
         lista += funeraria.opciones_cementerio(p, l, Menu, Opcion)       # despedir a los tuyos que han caído (1.8.3)
         lista += p.sis.sepulturero.opciones_cementerio(l)                  # el turno de sepulturero (sepulturero.py)
+        lista += p.sis.criptas.opciones_lugar()                           # las catacumbas y los hallazgos (criptas.py)
         return lista
     intro = CEM.frase("frases_entrar") if p.mus_una_vez("cementerio", d) else None
     mc = Menu(app, l.nombre, ops, intro=intro)

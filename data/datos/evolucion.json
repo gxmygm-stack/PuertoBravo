@@ -12256,5 +12256,52 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "sitios_cripta": [
+    {
+      "id": "capilla_vieja",
+      "nombre": "la capilla vieja",
+      "coste": 25,
+      "horas": 2.0,
+      "riesgo_pct": 18,
+      "hallazgo_pct": 55,
+      "valor_min": 40,
+      "valor_max": 160,
+      "piezas": [
+        "una moneda de plata",
+        "una lucerna de bronce",
+        "un anillo de latón"
+      ]
+    },
+    {
+      "id": "panteon_noble",
+      "nombre": "el panteón noble",
+      "coste": 60,
+      "horas": 3.0,
+      "riesgo_pct": 30,
+      "hallazgo_pct": 50,
+      "valor_min": 90,
+      "valor_max": 380,
+      "piezas": [
+        "un broche de azabache",
+        "una estatuilla de terracota",
+        "un anillo de sello"
+      ]
+    },
+    {
+      "id": "catacumbas",
+      "nombre": "las catacumbas del puerto",
+      "coste": 120,
+      "horas": 4.0,
+      "riesgo_pct": 42,
+      "hallazgo_pct": 60,
+      "valor_min": 180,
+      "valor_max": 750,
+      "piezas": [
+        "un cáliz de estaño",
+        "una máscara funeraria",
+        "un relicario de hueso"
+      ]
+    }
   ]
 }
