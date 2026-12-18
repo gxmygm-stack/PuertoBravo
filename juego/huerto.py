@@ -32,6 +32,10 @@ AJ = Ajustes("huerto", {
     "huerto_pasada_dias": 3,
     "huerto_dano_pasada": 15.0,
     "huerto_precio_var": 15.0,
+    "huerto_bancal_precio": 1200, "huerto_bancales_max": 2,
+    "huerto_maquinaria_precio": 2500, "huerto_maquinaria_max": 3,
+    "huerto_maquinaria_agua": 12.0, "huerto_maquinaria_horas": 15.0,
+    "huerto_jornal_dia": 25,
 }, {
     "frases_sin_granja": [tr("Primero necesitas una granja en Villaseca para cuidar un huerto.")],
     "frases_compra_invernadero": [tr("Montas un invernadero en la granja: ahora tienes {camas} bancales y puedes sembrar en cualquier estación.")],
@@ -51,6 +55,13 @@ AJ = Ajustes("huerto", {
     "frases_venta": [tr("Vendes la cosecha del huerto: {detalle}. Te pagan {euros}.")],
     "frases_sin_cosecha": [tr("No tienes cosecha del huerto para vender.")],
     "frases_huerto_perdida": [tr("Se te ha secado un bancal del huerto y se ha perdido lo que tenía.")],
+    "frases_bancal": [tr("Compras un bancal más para el huerto: ahora tienes {n}.")],
+    "frases_bancal_tope": [tr("No cabe otro bancal: el huerto ya tiene los que caben.")],
+    "frases_maquinaria": [tr("Instalas la mejora {n} de la maquinaria del huerto por {euros}: menos agua y menos horas de labor.")],
+    "frases_maquinaria_tope": [tr("La maquinaria del huerto ya está al máximo.")],
+    "frases_jornalero": [tr("Contratas un jornalero por {euros} al día: riega el huerto cada mañana y adelanta la cosecha.")],
+    "frases_jornalero_no": [tr("Despides al jornalero del huerto.")],
+    "frases_jornal_impagado": [tr("No has podido pagar al jornalero: deja el huerto y se va.")],
 }, cero=("huerto_agua_dia", "huerto_agua_invernadero", "huerto_lluvia", "huerto_precio_var"))
 
 HORTALIZAS = (
@@ -142,7 +153,7 @@ class Huerto(Subsistema):
         st = self.st()
         if not isinstance(st.camas, list):
             st.camas = []
-        tope = AJ.entero("huerto_max_camas") if st.invernadero else 1
+        tope = (AJ.entero("huerto_max_camas") if st.invernadero else 1) + max(0, int(st.bancales or 0))
         while len(st.camas) < tope:
             st.camas.append({"cultivo": None})
         if len(st.camas) > tope:
@@ -169,6 +180,46 @@ class Huerto(Subsistema):
         camas = self._camas()
         p.son("llaves_local", cat="interfaz")
         return AJ.frase("frases_compra_invernadero", camas=len(camas))
+
+    def comprar_bancal(self):
+        p, st = self.p, self.st()
+        if not self.si():
+            return ""
+        if not self._tiene_granja():
+            return AJ.frase("frases_sin_granja")
+        if int(st.bancales or 0) >= AJ.entero("huerto_bancales_max"):
+            return AJ.frase("frases_bancal_tope")
+        if not p.pagar(AJ.entero("huerto_bancal_precio")):
+            return ""
+        st.bancales = int(st.bancales or 0) + 1
+        p.son("llaves_local", cat="interfaz")
+        return AJ.frase("frases_bancal", n=len(self._camas()))
+
+    def comprar_maquinaria(self):
+        p, st = self.p, self.st()
+        if not self.si():
+            return ""
+        if not self._tiene_granja():
+            return AJ.frase("frases_sin_granja")
+        nivel = max(0, int(st.maquinaria or 0))
+        if nivel >= AJ.entero("huerto_maquinaria_max"):
+            return AJ.frase("frases_maquinaria_tope")
+        coste = AJ.entero("huerto_maquinaria_precio") * (nivel + 1)
+        if not p.pagar(coste):
+            return ""
+        st.maquinaria = nivel + 1
+        p.son("llaves_local", cat="interfaz")
+        return AJ.frase("frases_maquinaria", n=st.maquinaria, euros=euros(coste))
+
+    def jornalero(self):
+        p, st = self.p, self.st()
+        if not self.si():
+            return ""
+        if not self._tiene_granja():
+            return AJ.frase("frases_sin_granja")
+        st.jornalero = not bool(st.jornalero)
+        return AJ.frase("frases_jornalero" if st.jornalero else "frases_jornalero_no",
+                        euros=euros(AJ.entero("huerto_jornal_dia")))
 
     def sembrar(self, ident):
         p, st = self.p, self.st()
@@ -211,6 +262,10 @@ class Huerto(Subsistema):
         p.son("riego", cat="interfaz")
         return AJ.frase("frases_regar")
 
+    def _horas_cosecha(self):
+        nivel = max(0, int(self.st().maquinaria or 0))
+        return max(0.25, AJ("huerto_cosechar_horas") * (1.0 - AJ("huerto_maquinaria_horas") * nivel / 100.0))
+
     def cama_lista(self, cama):
         if not cama or not cama.get("cultivo"):
             return False
@@ -245,7 +300,7 @@ class Huerto(Subsistema):
         stats["cosechas"] += 1
         stats["kilos"] += total
         if hasattr(p, "pasar_horas"):
-            p.pasar_horas(AJ("huerto_cosechar_horas"))
+            p.pasar_horas(self._horas_cosecha())
         p.son("saco_cargar", cat="interfaz")
         return AJ.frase("frases_cosecha", detalle=self._detalle(recogido))
 
@@ -312,7 +367,7 @@ class Huerto(Subsistema):
         stats["cosechas"] += 1
         stats["kilos"] += total
         if hasattr(p, "pasar_horas"):
-            p.pasar_horas(AJ("huerto_cosechar_horas"))
+            p.pasar_horas(self._horas_cosecha())
         p.son("saco_cargar", cat="interfaz")
         return AJ.frase("frases_cosecha_arboles", detalle=self._detalle(recogido))
 
@@ -360,6 +415,15 @@ class Huerto(Subsistema):
         p, st = self.p, self.st()
         if not self.si() or not self._tiene_granja():
             return
+        if st.jornalero:
+            if p.pagar(AJ.entero("huerto_jornal_dia")):
+                for cama in self._camas():
+                    if cama.get("cultivo"):
+                        cama["agua"] = 100.0
+            else:
+                st.jornalero = False
+                self._aviso(AJ.frase("frases_jornal_impagado"))
+        gasto = max(0.1, 1.0 - AJ("huerto_maquinaria_agua") * max(0, int(st.maquinaria or 0)) / 100.0)
         perdidas = 0
         for cama in self._camas():
             if not cama.get("cultivo"):
@@ -370,11 +434,11 @@ class Huerto(Subsistema):
                 cama["cultivo"] = None
                 continue
             if st.invernadero:
-                cama["agua"] = max(0.0, float(cama.get("agua", 0)) - AJ("huerto_agua_invernadero"))
+                cama["agua"] = max(0.0, float(cama.get("agua", 0)) - AJ("huerto_agua_invernadero") * gasto)
             elif p.lluvia:
                 cama["agua"] = min(100.0, float(cama.get("agua", 0)) + AJ("huerto_lluvia"))
             else:
-                cama["agua"] = max(0.0, float(cama.get("agua", 0)) - AJ("huerto_agua_dia"))
+                cama["agua"] = max(0.0, float(cama.get("agua", 0)) - AJ("huerto_agua_dia") * gasto)
             salud = float(cama.get("salud", 100.0))
             if float(cama.get("agua", 0)) < AJ("huerto_agua_min"):
                 salud -= AJ("huerto_dano_seca")
@@ -394,8 +458,10 @@ class Huerto(Subsistema):
         st = self.st()
         camas = self._camas()
         inv = tr("sí") if st.invernadero else tr("no")
-        return tr("Huerto: {camas} bancales, {arboles} árboles frutales, invernadero {inv}. Cosecha guardada: {cosecha}.").format(
-            camas=len(camas), arboles=len(st.arboles or []), inv=inv, cosecha=self._detalle(st.cosecha or {}))
+        jor = tr("sí") if st.jornalero else tr("no")
+        return tr("Huerto: {camas} bancales, {arboles} árboles frutales, invernadero {inv}, maquinaria {nivel}, jornalero {jor}. Cosecha guardada: {cosecha}.").format(
+            camas=len(camas), arboles=len(st.arboles or []), inv=inv, nivel=max(0, int(st.maquinaria or 0)),
+            jor=jor, cosecha=self._detalle(st.cosecha or {}))
 
     def opciones_menu(self):
         if not self.si() or not self._tiene_granja():
@@ -475,6 +541,20 @@ class Huerto(Subsistema):
                 lista.append(Opcion(tr("Montar el invernadero: {e}").format(e=euros(AJ.entero("huerto_invernadero_precio"))),
                                     decir(self.comprar_invernadero),
                                     ayuda=tr("Añade un bancal, permite sembrar fuera de estación y gasta menos agua.")))
+            if int(st.bancales or 0) < AJ.entero("huerto_bancales_max"):
+                lista.append(Opcion(tr("Comprar un bancal más: {e}").format(e=euros(AJ.entero("huerto_bancal_precio"))),
+                                    decir(self.comprar_bancal),
+                                    ayuda=tr("Cada bancal extra deja sembrar una hortaliza más a la vez.")))
+            if int(st.maquinaria or 0) < AJ.entero("huerto_maquinaria_max"):
+                coste = AJ.entero("huerto_maquinaria_precio") * (int(st.maquinaria or 0) + 1)
+                lista.append(Opcion(tr("Mejorar la maquinaria del huerto: {e}").format(e=euros(coste)),
+                                    decir(self.comprar_maquinaria),
+                                    ayuda=tr("Cada mejora gasta menos agua y reduce las horas de cosecha.")))
+            lista.append(Opcion(
+                tr("Despedir al jornalero") if st.jornalero else
+                tr("Contratar un jornalero: {e} al día").format(e=euros(AJ.entero("huerto_jornal_dia"))),
+                decir(self.jornalero),
+                ayuda=tr("El jornalero riega el huerto cada mañana; si no le pagas el jornal, se va.")))
             if st.cosecha:
                 lista.append(Opcion(lambda: tr("Vender la cosecha del huerto: {detalle}").format(detalle=self._detalle(st.cosecha)),
                                     decir(self.vender_cosecha), ayuda=tr("El precio cambia un poco cada día.")))
@@ -492,4 +572,4 @@ def _no(p, texto):
 
 def opciones(si_no):
     return [si_no("huerto", tr("Huerto, árboles frutales e invernadero"),
-                  tr("Con sí, que es lo de serie, en tu granja de Villaseca puedes sembrar y regar hortalizas, plantar árboles frutales de cosecha periódica, montar un invernadero y vender la cosecha. Con no, la opción desaparece del menú de la granja."))]
+                  tr("Con sí, que es lo de serie, en tu granja de Villaseca puedes sembrar y regar hortalizas, plantar árboles frutales de cosecha periódica, montar un invernadero, comprar bancales y maquinaria, contratar un jornalero y vender la cosecha. Con no, la opción desaparece del menú de la granja."))]

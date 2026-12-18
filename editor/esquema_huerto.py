@@ -25,6 +25,13 @@ _NUM = {
     "huerto_pasada_dias": (tr("Días de retraso antes de dañar la cosecha"), "", 0, 30),
     "huerto_dano_pasada": (tr("Daño a la salud por cosecha pasada"), tr("Puntos de salud al día."), 0, 100),
     "huerto_precio_var": (tr("Variación diaria del precio de venta"), tr("Por ciento."), 0, 100),
+    "huerto_bancal_precio": (tr("Precio de un bancal extra"), tr("En euros."), 0, 100000),
+    "huerto_bancales_max": (tr("Bancales extra que se pueden comprar"), "", 0, 10),
+    "huerto_maquinaria_precio": (tr("Precio de la primera mejora de maquinaria"), tr("Cada nivel cuesta el precio por el nivel."), 0, 100000),
+    "huerto_maquinaria_max": (tr("Nivel máximo de la maquinaria"), "", 0, 5),
+    "huerto_maquinaria_agua": (tr("Agua que ahorra cada nivel de maquinaria"), tr("Por ciento."), 0, 100),
+    "huerto_maquinaria_horas": (tr("Horas de cosecha que ahorra cada nivel de maquinaria"), tr("Por ciento."), 0, 100),
+    "huerto_jornal_dia": (tr("Jornal diario del jornalero"), tr("En euros."), 0, 10000),
 }
 _FRASES = {
     "frases_sin_granja": (tr("Aviso de que hace falta una granja"), ""),
@@ -45,6 +52,13 @@ _FRASES = {
     "frases_venta": (tr("Aviso de venta de la cosecha del huerto"), "{detalle} y {euros}"),
     "frases_sin_cosecha": (tr("Aviso de que no hay cosecha que vender"), ""),
     "frases_huerto_perdida": (tr("Aviso de bancal perdido por sequía"), ""),
+    "frases_bancal": (tr("Aviso de bancal comprado"), "{n}"),
+    "frases_bancal_tope": (tr("Aviso de que no caben más bancales"), ""),
+    "frases_maquinaria": (tr("Aviso de mejora de maquinaria"), "{n} y {euros}"),
+    "frases_maquinaria_tope": (tr("Aviso de maquinaria al máximo"), ""),
+    "frases_jornalero": (tr("Aviso de jornalero contratado"), "{euros}"),
+    "frases_jornalero_no": (tr("Aviso de jornalero despedido"), ""),
+    "frases_jornal_impagado": (tr("Aviso de jornalero que se va sin cobrar"), ""),
 }
 
 

@@ -12275,6 +12275,13 @@
       "huerto_pasada_dias": 3,
       "huerto_dano_pasada": 15.0,
       "huerto_precio_var": 15.0,
+      "huerto_bancal_precio": 1200,
+      "huerto_bancales_max": 2,
+      "huerto_maquinaria_precio": 2500,
+      "huerto_maquinaria_max": 3,
+      "huerto_maquinaria_agua": 12.0,
+      "huerto_maquinaria_horas": 15.0,
+      "huerto_jornal_dia": 25,
       "frases_sin_granja": [
         "Primero necesitas una granja en Villaseca para cuidar un huerto."
       ],
@@ -12328,6 +12335,27 @@
       ],
       "frases_huerto_perdida": [
         "Se te ha secado un bancal del huerto y se ha perdido lo que tenía."
+      ],
+      "frases_bancal": [
+        "Compras un bancal más para el huerto: ahora tienes {n}."
+      ],
+      "frases_bancal_tope": [
+        "No cabe otro bancal: el huerto ya tiene los que caben."
+      ],
+      "frases_maquinaria": [
+        "Instalas la mejora {n} de la maquinaria del huerto por {euros}: menos agua y menos horas de labor."
+      ],
+      "frases_maquinaria_tope": [
+        "La maquinaria del huerto ya está al máximo."
+      ],
+      "frases_jornalero": [
+        "Contratas un jornalero por {euros} al día: riega el huerto cada mañana y adelanta la cosecha."
+      ],
+      "frases_jornalero_no": [
+        "Despides al jornalero del huerto."
+      ],
+      "frases_jornal_impagado": [
+        "No has podido pagar al jornalero: deja el huerto y se va."
       ]
     }
   ]
