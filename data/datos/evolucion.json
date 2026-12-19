@@ -13411,5 +13411,52 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "salud_rural": [
+    {
+      "id": "general",
+      "precio_tratamiento": 35,
+      "precio_vacuna": 45,
+      "vacuna_duracion_dias": 90,
+      "pago_ronda_sanitaria": 60,
+      "pago_campana_salud": 40,
+      "retirada_vet_defecto": 7,
+      "dano_riesgo": 12,
+      "horas_ronda": 2,
+      "horas_campana": 1.5,
+      "frases_riesgo": [
+        "Sufres un episodio de {riesgo} trabajando en el campo. Conviene tratarse en la clínica."
+      ],
+      "frases_tratado": [
+        "Recibes atención para {riesgo} y te recuperas. Pagas {euros}."
+      ],
+      "frases_sin_riesgo": [
+        "No tienes ningún riesgo laboral rural activo ahora mismo."
+      ],
+      "frases_vacuna": [
+        "Te vacunas frente a {riesgo}: protección durante {dias} días. Pagas {euros}."
+      ],
+      "frases_ronda": [
+        "Completas la ronda sanitaria rural y atiendes a varios vecinos. Cobras {euros}."
+      ],
+      "frases_campana": [
+        "Realizas una charla de prevención rural y salud pública. Cobras {euros}."
+      ],
+      "frases_interaccion_ok": [
+        "No se detectan interacciones ni fármacos caducados."
+      ],
+      "frases_interaccion_mal": [
+        "Alerta sanitaria: combinación incompatible o fármaco caducado detectado."
+      ],
+      "frases_retirada_ok": [
+        "Los lotes ganaderos cumplen el periodo de retirada veterinaria."
+      ],
+      "frases_retirada_mal": [
+        "Atención: quedan {dias} días de retirada veterinaria. No se debe vender leche ni carne aún."
+      ],
+      "frases_fraude_vet": [
+        "Incidente sanitario fuera de línea ({tipo}): pierdes reputación y sube la vigilancia."
+      ]
+    }
   ]
 }
