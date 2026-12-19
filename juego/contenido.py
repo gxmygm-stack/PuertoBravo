@@ -46,7 +46,7 @@ SISTEMAS = {
     "muelle_gente": "vida", "encargos_caza": "vida", "rastreo_caza": "vida", "caza_mayor": "vida",
     "oficios_jugados": "oficios", "rituales": "oficios", "grabaciones": "oficios", "seguridad_privada": "oficios",
     # la ciudad
-    "ciudad_mas": "ciudad", "cruces": "ciudad", "adultos_ciudad": "ciudad", "noches": "ciudad", "apagones": "ciudad", "cronica": "ciudad",
+    "ciudad_mas": "ciudad", "acciones_mod": "ciudad", "cruces": "ciudad", "adultos_ciudad": "ciudad", "noches": "ciudad", "apagones": "ciudad", "cronica": "ciudad",
     "periodico": "ciudad", "votar": "ciudad", "avisos_juego": "ciudad",
     "pesca_mas": "pesca", "acuicultura": "pesca", "conservera": "pesca", "bosque": "vida", "reglas": "reglas", "fiestas": "fiestas", "nochevieja": "fiestas", "iglesias": "fiestas",
     "historia_mas": "historias", "historias": "historias",

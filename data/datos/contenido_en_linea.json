@@ -438,7 +438,8 @@
     "ciudad_mas",
     "cruces",
     "apagones",
-    "avisos_juego"
+    "avisos_juego",
+    "acciones_mod"
    ],
    "estado": "online",
    "version_cambio": "",
