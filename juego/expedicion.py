@@ -222,16 +222,17 @@ def menu_expedicion(p):
     while True:
         est = _est(p)
         if not est.sitio_actual:
-            m = Menu(tr("Exploración subterránea"), [
-                Opcion("1", tr("Entrar en Cámara subterránea norte")),
-                Opcion("2", tr("Reiniciar progreso de la instancia")),
-                Opcion("0", tr("Volver")),
-            ])
-            el = p.elegir(m)
-            if el == "1":
-                entrar_sitio(p, "camara_norte")
-            elif el == "2":
-                reiniciar_sitio(p, "camara_norte")
+            sitios = sitios_disponibles()
+            ops = [Opcion(f"entrar:{sid}", tr("Entrar en {n}").format(n=tr(sc.get("nombre", sid))))
+                   for sid, sc in sitios.items()]
+            ops.extend([Opcion(f"reset:{sid}", tr("Reiniciar {n}").format(n=tr(sc.get("nombre", sid))))
+                        for sid, sc in sitios.items()])
+            ops.append(Opcion("0", tr("Volver")))
+            el = p.elegir(Menu(tr("Exploración subterránea"), ops))
+            if isinstance(el, str) and el.startswith("entrar:"):
+                entrar_sitio(p, el[7:])
+            elif isinstance(el, str) and el.startswith("reset:"):
+                reiniciar_sitio(p, el[6:])
             else:
                 break
         else:
