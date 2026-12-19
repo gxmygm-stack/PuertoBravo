@@ -43,6 +43,8 @@ def ejecutar_accion(p, accion_id):
     coste = int(a.get("coste_dinero", 0) or 0)
     dinero = int(getattr(p.j, "dinero", 0))
     if coste > 0 and dinero < coste:
+        if hasattr(p, "decir"):
+            p.decir(tr("No tienes suficiente dinero ({euros}).").format(euros=f"{coste} €"))
         return False
     if coste > 0:
         p.j.dinero = dinero - coste
