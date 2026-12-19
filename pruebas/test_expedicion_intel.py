@@ -35,3 +35,10 @@ def test_rumores_mapas_permiso_rival_y_serie():
     assert res["capitulo"] == 2
     assert res["faccion_dominante"] == "coleccionistas"
     assert contenido.SISTEMAS.get("expedicion_intel") == "delitos"
+
+
+def test_faccion_arbitraria_definida_por_mod():
+    p, _ = _partida_falsa()
+    assert expedicion_intel.ajustar_faccion(p, "gremio_personalizado_mod", 40) is True
+    res = expedicion_intel.gancho_capitulo(p, False)
+    assert res["faccion_dominante"] == "gremio_personalizado_mod"

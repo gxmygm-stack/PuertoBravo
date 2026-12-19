@@ -83,9 +83,11 @@ def avanzar_rival(p):
 
 
 def ajustar_faccion(p, faccion, delta):
-    """Actualiza la reputación con una de las cuatro facciones genéricas."""
-    if faccion not in FACCIONES:
+    """Actualiza la reputación con cualquier facción definida por datos o mods (sin lista cerrada)."""
+    fac = str(faccion or "").strip()
+    if not fac:
         return False
+    faccion = fac
     est = _est(p)
     rep = dict(est.reputacion_facciones)
     rep[faccion] = int(rep.get(faccion, 0)) + int(delta)
