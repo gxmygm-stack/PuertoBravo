@@ -35,3 +35,9 @@ def test_jefe_fases_debilidad_botin_y_retirada():
     assert expedicion_guardias.retirarse_encuentro(p) is True
     assert p.j.salud < 100
     assert contenido.SISTEMAS.get("expedicion_guardias") == "delitos"
+
+
+def test_perfil_guardia_personalizado_por_mod():
+    expedicion_guardias.registrar_perfiles([{"id": "centinela_mod", "nombre": "centinela de prueba", "debilidad": "agua", "botin": ["pieza_mod"]}])
+    p, _ = _partida_falsa()
+    assert expedicion_guardias.iniciar_encuentro(p, "centinela_mod", 1) is True

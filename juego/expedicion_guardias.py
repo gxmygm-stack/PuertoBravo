@@ -36,9 +36,25 @@ def _est(p):
     return p.j.expedicion_guardias
 
 
+_PERFILES_MOD = {}
+
+
+def registrar_perfiles(lista):
+    """Permite añadir o sustituir perfiles de guardián desde datos o mods."""
+    for it in (lista or []):
+        if isinstance(it, dict) and it.get("id"):
+            _PERFILES_MOD[str(it["id"])] = it
+
+
+def _perfil_cfg(perfil):
+    if perfil in _PERFILES_MOD:
+        return _PERFILES_MOD[perfil]
+    return PERFILES.get(perfil)
+
+
 def iniciar_encuentro(p, perfil="guardian", profundidad=1):
     """Abre un encuentro escalado por profundidad."""
-    if perfil not in PERFILES:
+    if _perfil_cfg(perfil) is None:
         return False
     est = _est(p)
     prof = max(1, int(profundidad))
@@ -46,7 +62,7 @@ def iniciar_encuentro(p, perfil="guardian", profundidad=1):
     est.encuentro_activo = perfil
     est.jefe_vida = vida
     est.jefe_fase = 1
-    p.decir(tr(AJ.frase("frases_encuentro", prof=prof, tipo=tr(PERFILES[perfil]["nombre"]), vida=vida)))
+    p.decir(tr(AJ.frase("frases_encuentro", prof=prof, tipo=tr(_perfil_cfg(perfil)["nombre"]), vida=vida)))
     return True
 
 
@@ -55,7 +71,7 @@ def atacar_encuentro(p, usando=""):
     est = _est(p)
     if not est.encuentro_activo:
         return []
-    perfil = PERFILES[est.encuentro_activo]
+    perfil = _perfil_cfg(est.encuentro_activo)
     dano = AJ.entero("dano_ataque")
     if usando and usando == perfil["debilidad"]:
         dano += AJ.entero("bonus_debilidad")
