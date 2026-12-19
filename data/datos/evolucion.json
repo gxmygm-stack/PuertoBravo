@@ -13411,5 +13411,19 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "mundo_eventos_facciones": [
+    {
+      "id": "general",
+      "propagacion_aliado_pct": 50,
+      "propagacion_rival_pct": 50,
+      "fases_defecto": [
+        "indicio",
+        "brote",
+        "respuesta",
+        "reconstruccion",
+        "cierre"
+      ]
+    }
   ]
 }

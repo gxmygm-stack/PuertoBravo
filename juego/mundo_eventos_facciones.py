@@ -1,0 +1,91 @@
+"""Planificador de eventos globales multifase y bus abierto de reputación entre facciones.
+
+- Eventos multifase: cualquier mod puede definir una lista libre de fases (por ejemplo:
+  indicio -> brote -> respuesta -> reconstruccion -> cierre) y avanzarlas de forma persistente.
+- Bus de facciones: grafo abierto sin lista fija; modificar la reputación de una facción propaga
+  automáticamente efectos a aliados y rivales configurados.
+"""
+from . import contenido
+from .ajustes import Ajustes
+from .subsistemas import Subsistema, registrar
+
+AJ = Ajustes("mundo_eventos_facciones", {
+    "propagacion_aliado_pct": 50,
+    "propagacion_rival_pct": 50,
+}, {
+    "fases_defecto": ["indicio", "brote", "respuesta", "reconstruccion", "cierre"],
+})
+
+_RELACIONES = {}  # faccion -> {"aliados": [...], "rivales": [...]}
+
+
+def configurar_relaciones_facciones(mapa):
+    """Permite a datos o mods registrar relaciones de alianza/rivalidad entre facciones."""
+    if not isinstance(mapa, dict):
+        return
+    for fac, rel in mapa.items():
+        if isinstance(rel, dict):
+            _RELACIONES[str(fac)] = {
+                "aliados": [str(x) for x in rel.get("aliados", [])],
+                "rivales": [str(x) for x in rel.get("rivales", [])],
+            }
+
+
+def iniciar_evento(p, evento_id, fases=None):
+    """Inicia un evento global en su primera fase."""
+    ident = str(evento_id or "").strip()
+    if not ident:
+        return False
+    lista = list(fases) if fases else list(AJ.lista("fases_defecto"))
+    evs = dict(p.j.mundo_eventos_facciones.eventos_activos)
+    evs[ident] = {"fases": lista, "indice": 0, "fase": lista[0], "cerrado": False}
+    p.j.mundo_eventos_facciones.eventos_activos = evs
+    return True
+
+
+def avanzar_evento(p, evento_id):
+    """Avanza un evento activo a la siguiente fase; si llega al final lo marca cerrado."""
+    ident = str(evento_id or "").strip()
+    evs = dict(p.j.mundo_eventos_facciones.eventos_activos)
+    ev = dict(evs.get(ident) or {})
+    if not ev or ev.get("cerrado"):
+        return ""
+    fases = list(ev.get("fases") or [])
+    idx = int(ev.get("indice", 0)) + 1
+    if idx >= len(fases):
+        ev["cerrado"] = True
+        ev["indice"] = max(0, len(fases) - 1)
+    else:
+        ev["indice"] = idx
+        ev["fase"] = fases[idx]
+    evs[ident] = ev
+    p.j.mundo_eventos_facciones.eventos_activos = evs
+    return ev["fase"]
+
+
+def ajustar_reputacion(p, faccion, delta, propagar=True):
+    """Actualiza la reputación de una facción arbitraria y propaga a aliados/rivales."""
+    fac = str(faccion or "").strip()
+    if not fac:
+        return 0
+    rep = dict(p.j.mundo_eventos_facciones.reputacion)
+    d = int(delta)
+    rep[fac] = int(rep.get(fac, 0)) + d
+    if propagar and fac in _RELACIONES:
+        rel = _RELACIONES[fac]
+        da = int(round(d * AJ("propagacion_aliado_pct") / 100.0))
+        dr = -int(round(d * AJ("propagacion_rival_pct") / 100.0))
+        for ali in rel.get("aliados", []):
+            rep[ali] = int(rep.get(ali, 0)) + da
+        for riv in rel.get("rivales", []):
+            rep[riv] = int(rep.get(riv, 0)) + dr
+    p.j.mundo_eventos_facciones.reputacion = rep
+    return rep[fac]
+
+
+@registrar
+class MundoEventosFacciones(Subsistema):
+    nombre = "mundo_eventos_facciones"
+
+    def activo(self, p):
+        return bool(contenido.disponible(p, "mundo_eventos_facciones")) and bool(getattr(p.cfg, "mundo_eventos_facciones", True))
