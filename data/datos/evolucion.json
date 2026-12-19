@@ -13411,5 +13411,45 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "expedicion": [
+    {
+      "id": "general",
+      "turnos_base": 12,
+      "horas_sala": 0.5,
+      "horas_registro": 0.5,
+      "calor_extraccion": 4,
+      "valor_pieza_base": 65,
+      "frases_entrar": [
+        "Entras en {sitio} y llegas a {sala} (nivel {piso}). Turnos de exploración: {turnos}."
+      ],
+      "frases_mover": [
+        "Avanzas hacia {sala} (nivel {piso}). Turnos restantes: {turnos}."
+      ],
+      "frases_sin_conexion": [
+        "No puedes ir directamente a {destino} desde {sala}."
+      ],
+      "frases_derrumbada": [
+        "El paso hacia {sala} está derrumbado."
+      ],
+      "frases_registrar": [
+        "Registras {sala} y encuentras: {botin}."
+      ],
+      "frases_vacia": [
+        "Ya no queda nada útil en {sala}."
+      ],
+      "frases_atajo": [
+        "Desbloqueas un atajo de salida directa desde {sala}."
+      ],
+      "frases_extraer": [
+        "Sales a la superficie con {n} piezas y las liquidas por {euros}."
+      ],
+      "frases_tiempo": [
+        "Se agota el tiempo de exploración: debes evacuar hacia la salida."
+      ],
+      "frases_reset": [
+        "Reinicias la instancia de {sitio}: las salas vuelven a su estado inicial."
+      ]
+    }
   ]
 }

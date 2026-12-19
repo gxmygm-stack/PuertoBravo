@@ -20,7 +20,8 @@ from . import registro
 JUEGO = ""                       # la fuente de lo que viene con el juego
 # Las cosas del juego que un mod sustituye entera al poner el mismo identificador: de eso se avisa.
 CONTENIDO = frozenset(("misiones", "armas", "objetos", "vehiculos", "carreras", "comidas", "personajes", "capitulos", "lugares",
-                       "personas", "actividades", "regalos", "sustancias"))
+                       "personas", "actividades", "regalos", "sustancias",
+                       "sitios_expedicion", "reliquias", "trampas", "tablas_botin", "equipos_expedicion"))
 ADULTOS = ("personas", "actividades", "regalos", "sustancias")
 MAX_DICHAS = 8                   # cuántas se nombran en una frase; del resto se dice cuántas más hay
 
