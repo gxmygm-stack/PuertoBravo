@@ -200,3 +200,18 @@ class SaludRural(Subsistema):
 
     def activo(self, p):
         return bool(contenido.disponible(p, "salud_rural")) and bool(getattr(p.cfg, "salud_rural", True))
+
+    def opciones_lugar(self, l):
+        p = getattr(self, "p", None)
+        if p is None or not self.activo(p) or l is None or not getattr(l, "id", None):
+            return []
+        tipo = str(getattr(l, "tipo", "") or "").lower()
+        if tipo not in ("salud", "hospital", "farmacia", "clinica"):
+            try:
+                from . import trabajos_mundo as TM
+                if TM.campo_de(l) is None:
+                    return []
+            except (ImportError, AttributeError):
+                return []
+        return [Opcion(tr("Salud rural y control veterinario"), lambda: menu_salud_rural(p),
+                       ayuda=tr("Riesgos laborales del campo, vacunación, interacciones y periodo de retirada veterinaria."))]

@@ -10,7 +10,8 @@
    "capacidad": "vida",
    "contrato": "estado",
    "sistemas": [
-    "salud"
+    "salud",
+    "salud_rural"
    ],
    "estado": "online",
    "version_cambio": "",
