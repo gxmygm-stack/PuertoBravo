@@ -21,6 +21,7 @@ from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_ganaderia import EstadoGanaderia
+from .estado_registro_productos import EstadoRegistroProductos
 from .estado_campo_vida import EstadoCampoVida
 from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
@@ -95,6 +96,7 @@ class Jugador:
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
         self.bosque = EstadoBosque()                  # la parcela forestal, sus árboles y la madera (bosque.py)
+        self.registro_productos = EstadoRegistroProductos()  # el registro unificado de productos del campo (registro_productos.py)
         self.criptas = EstadoCriptas()                # las bajadas a las criptas del cementerio (criptas.py)
         self.ring_calle = EstadoRingCalle()           # los rings clandestinos que conoces y los que has denunciado (ring_calle.py)
         self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)
