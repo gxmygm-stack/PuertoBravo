@@ -13411,5 +13411,30 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "expedicion_guardias": [
+    {
+      "id": "general",
+      "vida_base_jefe": 80,
+      "escala_profundidad": 20,
+      "dano_ataque": 20,
+      "bonus_debilidad": 15,
+      "dano_retirada": 8,
+      "frases_encuentro": [
+        "Encuentro en profundidad {prof}: aparece «{tipo}» (vida {vida})."
+      ],
+      "frases_golpe": [
+        "Atacas a «{tipo}» e infliges {dano} de daño. Vida restante: {vida}."
+      ],
+      "frases_fase": [
+        "El jefe cambia a la fase {fase}: sus ataques se vuelven más rápidos."
+      ],
+      "frases_victoria": [
+        "Derrotas a «{tipo}» y aseguras el botín de la cámara."
+      ],
+      "frases_retirada": [
+        "Te retiras del encuentro sufriendo {dano} de daño leve."
+      ]
+    }
   ]
 }
