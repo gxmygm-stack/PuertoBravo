@@ -311,6 +311,7 @@ POR_DEFECTO = {
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
     "campo_crimen": "normal",      # los delitos del campo: normal | suave | realista | no (campo_crimen.py)
+    "crimen_rural": "normal",      # los delitos sucios del campo: normal | no (crimen_rural.py)
     "salidas": True,        # mundo_vida.py (1.8.6, issue 144)
     "sociedad": True,       # mundo_vida.py (1.8.6, issue 144)
     "catastrofes": True,    # mundo_vida.py (1.8.6, issue 144)
@@ -846,6 +847,7 @@ OPCIONES = {
     "casa_rural": ["normal", "tranquila", "no"],
     "campo_conflictos": ["normal", "pocos", "no"],
     "campo_crimen": ["normal", "suave", "realista", "no"],
+    "crimen_rural": ["normal", "no"],
     "embarazo_imprevisto": ["normal", "poco", "mucho", "no"],
     "tope_ingresos": ["normal", "alto", "muy_alto", "sin_tope"],
     "noche_casa_pareja": ["nunca", "riesgo"],
