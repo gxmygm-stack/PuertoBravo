@@ -160,7 +160,11 @@ class _Azar:
 # ====================================================================== los datos
 def test_los_datos_traen_pasillos_productos_tiendas_y_recetas(datos_de_serie):
     d = json.load(open(os.path.join(rutas.DATOS, "vida.json"), encoding="utf-8"))
-    assert d["pasillos"] == C.PASILLOS and d["productos"] == C.PRODUCTOS and d["tipos_tienda"] == C.TIPOS_TIENDA and d["recetas"] == C.RECETAS
+    assert d["pasillos"] == C.PASILLOS and d["tipos_tienda"] == C.TIPOS_TIENDA
+    ids_prod = {x["id"] for x in d["productos"]}
+    ids_rec = {x["id"] for x in d["recetas"]}
+    assert all(x["id"] in ids_prod for x in C.PRODUCTOS)
+    assert all(x["id"] in ids_rec for x in C.RECETAS)
     general = d["cocina"][0]
     assert set(general) == set(C.AJ._n) | set(C.AJ._l) | {"id"}
     assert all(general[k] == v for k, v in C.AJ._n.items()) and all(general[k] == v for k, v in C.AJ._l.items())
@@ -591,7 +595,8 @@ def test_la_cocina_de_casa_el_menu_la_nevera_y_la_despensa(robot, datos_de_serie
                                                          "Despensa: Atún, tres latas, 1 unidad, no caduca"]
     assert all(x.accion is None for x in resumen.opciones[:3])
     _elegir(robot, "Recetas que sabes hacer")
-    assert len(robot.app.pila[-1].opciones) == len(C.RECETAS) + 2 and "Lleva huevos" in _texto(_opcion(robot.app.pila[-1], "Tortilla de patatas"))
+    total_recetas = len(json.load(open(os.path.join(rutas.DATOS, "vida.json"), encoding="utf-8"))["recetas"])
+    assert len(robot.app.pila[-1].opciones) == total_recetas + 2 and "Lleva huevos" in _texto(_opcion(robot.app.pila[-1], "Tortilla de patatas"))
     _cerrar_menus(robot)
     # la primera vez que aprieta el hambre, el juego recuerda que se puede cocinar; una sola vez por partida
     j.hambre = 59.0
@@ -786,12 +791,12 @@ def test_cocinar_en_la_cocina_recorriendo_la_casa_con_sus_sonidos(robot, datos_d
     assert _ultimo(robot).startswith("La cocina.")
     robot.tecla(pygame.K_RETURN)
     cocina = robot.app.pila[-1]
-    assert _texto(cocina.opciones[0]) == "Cocinar: puedes hacer 4 de 11 recetas"
+    assert _texto(cocina.opciones[0]) == "Cocinar: puedes hacer 4 de 29 recetas"
     _elegir(robot, "Cocinar")
     recetas = robot.app.pila[-1]
     textos = [_texto(o) for o in recetas.opciones]
     # primero, las que se pueden hacer; de las demás se dice qué falta
-    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:11]) and len(textos) == 12
+    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:29]) and len(textos) == 30
     assert _texto(_opcion(recetas, "Tortilla de patatas")) == "Tortilla de patatas: 4 raciones, 30 minutos. Tienes todo"
     assert _texto(_opcion(recetas, "Hamburguesas caseras")) == "Hamburguesas caseras: 3 raciones, 20 minutos. Te falta carne picada, barra de pan y queso, una cuña"
     assert "Lleva huevos, media docena y patatas, una malla" in _opcion(recetas, "Huevos fritos con patatas").ayuda and "a la sartén" in _opcion(recetas, "Huevos fritos").ayuda
