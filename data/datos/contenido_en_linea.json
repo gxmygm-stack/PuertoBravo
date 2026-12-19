@@ -1128,7 +1128,8 @@
    "capacidad": "vida",
    "contrato": "liquidacion",
    "sistemas": [
-    "bosque"
+    "bosque",
+    "inventario_comun"
    ],
    "estado": "online",
    "version_cambio": "",

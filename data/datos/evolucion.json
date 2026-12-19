@@ -13411,5 +13411,20 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "inventario_comun": [
+    {
+      "id": "general",
+      "peso_max_defecto": 50,
+      "frases_guardar": [
+        "Guardas {n} × {item} en «{cont}»."
+      ],
+      "frases_transferir": [
+        "Mueves {n} × {item} de «{orig}» a «{dest}»."
+      ],
+      "frases_usar": [
+        "Usas {item} y aplicas sus efectos."
+      ]
+    }
   ]
 }
