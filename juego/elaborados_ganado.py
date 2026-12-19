@@ -79,7 +79,7 @@ class ElaboradosGanado(Subsistema):
             return 0.0
         try:
             return float(sub.existencias(r["entrada"]) or 0)
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             return 0.0
 
     def _gastar(self, r, cantidad):
