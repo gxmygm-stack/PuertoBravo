@@ -21,3 +21,11 @@ def test_contenedores_transferencia_y_efectos():
     assert inventario_comun.cantidad_en(p, "maletero", "botiquin_mod") == 2
     assert inventario_comun.usar(p, "maletero", "botiquin_mod") is True
     assert j.salud == 85
+
+
+def test_cantidades_invalidas_y_peso():
+    j = SimpleNamespace(inventario_comun=EstadoInventarioComun(), salud=70)
+    p = SimpleNamespace(j=j, cfg=SimpleNamespace(inventario_comun=True), decir=lambda m: None)
+    assert inventario_comun.anadir(p, "bolsa", "x", -3) is False
+    assert inventario_comun.anadir(p, "bolsa", "x", 2, {"peso": 1.5}) is True
+    assert inventario_comun.peso_en(p, "bolsa") == 3.0

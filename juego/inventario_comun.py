@@ -39,8 +39,11 @@ def anadir(p, contenedor, item_id, cantidad=1, meta=None):
     """Añade unidades de un artículo a un contenedor arbitrario."""
     cont = str(contenedor or "bolsa").strip()
     ident = str(item_id or "").strip()
-    cant = max(1, int(cantidad))
-    if not ident:
+    try:
+        cant = int(cantidad)
+    except (TypeError, ValueError):
+        return False
+    if not ident or cant <= 0:
         return False
     conts = _contenedores(p)
     c = dict(conts.get(cont, {}))
@@ -62,8 +65,11 @@ def cantidad_en(p, contenedor, item_id):
 
 def transferir(p, origen, destino, item_id, cantidad=1):
     """Mueve unidades entre dos contenedores cualesquiera."""
-    cant = max(1, int(cantidad))
-    if cantidad_en(p, origen, item_id) < cant:
+    try:
+        cant = int(cantidad)
+    except (TypeError, ValueError):
+        return False
+    if cant <= 0 or cantidad_en(p, origen, item_id) < cant:
         return False
     conts = _contenedores(p)
     c_orig = dict(conts[str(origen)])
@@ -111,3 +117,14 @@ class InventarioComun(Subsistema):
 
     def activo(self, p):
         return bool(contenido.disponible(p, "inventario_comun")) and bool(getattr(p.cfg, "inventario_comun", True))
+
+
+def peso_en(p, contenedor):
+    """Calcula el peso total de los artículos almacenados en un contenedor."""
+    total = 0.0
+    for ident, ent in (_contenedores(p).get(str(contenedor), {}) or {}).items():
+        definicion = _EFECTOS_DEF.get(ident, {})
+        meta = ent.get("meta") or {}
+        peso_u = float(meta.get("peso", definicion.get("peso", 0)) or 0)
+        total += peso_u * int(ent.get("cantidad", 0))
+    return round(total, 2)
