@@ -44,8 +44,8 @@ def capacidad_carga(p):
 
 
 def reclutar_miembro(p, nombre, rol="reconocimiento", parte_pct=10):
-    """Añade un miembro genérico con rol, moral inicial y porcentaje de reparto."""
-    if rol not in ROLES:
+    """Añade un miembro con cualquier rol (de serie o definido por un mod)."""
+    if not str(rol or "").strip():
         return False
     coste = AJ.entero("salario_base")
     dinero = int(getattr(p.j, "dinero", 0))
@@ -61,8 +61,8 @@ def reclutar_miembro(p, nombre, rol="reconocimiento", parte_pct=10):
 
 
 def dar_orden(p, orden="escoltar"):
-    """Fija la orden táctica vigente para todo el equipo."""
-    if orden not in ORDENES:
+    """Fija la orden táctica vigente (de serie o definida por un mod)."""
+    if not str(orden or "").strip():
         return False
     _est(p).orden_actual = orden
     p.decir(tr(AJ.frase("frases_orden", orden=tr(orden))))

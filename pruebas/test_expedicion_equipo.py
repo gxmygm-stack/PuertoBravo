@@ -34,3 +34,9 @@ def test_reclutamiento_carga_ordenes_y_raciones():
     assert expedicion_equipo.consumir_racion(p) is False
     assert p.j.expedicion_equipo.moral_media == 70
     assert contenido.SISTEMAS.get("expedicion_equipo") == "delitos"
+
+
+def test_rol_y_orden_personalizados_por_mod():
+    p, _ = _partida_falsa()
+    assert expedicion_equipo.reclutar_miembro(p, "Sora", "cartografia_mod", 5) is True
+    assert expedicion_equipo.dar_orden(p, "vigilar_mod") is True
