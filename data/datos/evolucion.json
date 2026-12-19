@@ -13411,5 +13411,49 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "agua_desastres": [
+    {
+      "id": "general",
+      "precio_derecho_agua": 180,
+      "extra_agua": 50,
+      "precio_goteo": 240,
+      "precio_malla_granizo": 220,
+      "precio_helada": 160,
+      "precio_seguro": 120,
+      "indemnizacion_base": 260,
+      "gasto_riego_normal": 25,
+      "gasto_riego_goteo": 12,
+      "frases_derecho": [
+        "Amplías tu concesión de agua en {n} m³ por {euros}."
+      ],
+      "frases_riego": [
+        "Riegas tus parcelas gastando {n} m³. Quedan {q} m³ disponibles."
+      ],
+      "frases_sin_agua": [
+        "No te queda agua de riego suficiente. Amplía tu derecho o espera a las lluvias."
+      ],
+      "frases_goteo": [
+        "Instalas riego por goteo: ahorras más de la mitad del agua en cada riego."
+      ],
+      "frases_malla": [
+        "Colocas mallas antigranizo sobre la finca para proteger la cosecha."
+      ],
+      "frases_helada": [
+        "Instalas sistemas de protección contra heladas."
+      ],
+      "frases_seguro": [
+        "Contratas el seguro agrario de temporada por {euros}."
+      ],
+      "frases_desastre": [
+        "Alerta meteorológica: {tipo} en la comarca. Daño estimado en la cosecha: {pct}%."
+      ],
+      "frases_indemnizacion": [
+        "El seguro agrario te indemniza por {tipo} con {euros}."
+      ],
+      "frases_sin_reclamo": [
+        "No hay ningún desastre asegurado pendiente de indemnización."
+      ]
+    }
   ]
 }
