@@ -95,7 +95,7 @@ class FarmaciaClinica(Subsistema):
         try:
             stv = self.p.sis.salud.st()
             return stv.receta == m.get("enfermedad") and int(self.p.dia) - int(getattr(stv, "receta_dia", self.p.dia) or self.p.dia) <= AJ.entero("receta_dias")
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             return self.p.sis.salud.st().receta == m.get("enfermedad")
 
     def comprar(self, ident, n=1):
@@ -158,7 +158,7 @@ class FarmaciaClinica(Subsistema):
             return False
         try:
             e = p.sis.salud.actual()
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             e = None
         if e is None or e.get("id") != m.get("enfermedad"):
             nombre_enf = str((e or {}).get("nombre", m.get("enfermedad", "")))
@@ -173,7 +173,7 @@ class FarmaciaClinica(Subsistema):
             stv = p.sis.salud.st()
             if stv.enferma and stv.enferma.get("id") == e["id"]:
                 stv.enferma["hasta"] = min(int(stv.enferma["hasta"]), int(p.dia) + 1)
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
         efecto = self.efecto_de(m)
         hasta = int(p.dia) + 1
@@ -184,7 +184,7 @@ class FarmaciaClinica(Subsistema):
             p.decir(AJ.frase("frases_interaccion", otro=str(inter.get("nombre", "otro")), nombre=str(m["nombre"])), True)
             try:
                 p.j.salud = max(10, int(getattr(p.j, "salud", 100)) - 5)
-            except Exception:
+            except (AttributeError, TypeError, ValueError):
                 pass
         if efecto:
             if not isinstance(st.efectos, list):
