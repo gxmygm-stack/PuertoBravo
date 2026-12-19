@@ -10,4 +10,5 @@ class EstadoHerbolaria(Estado):
               ("frescas", "hb_frescas", {}),          # {planta: kilos recién cosechados}
               ("secas", "hb_secas", {}),              # {planta: kilos de hierba seca}
               ("productos", "hb_productos", {}),      # {receta: unidades listas para vender}
+              ("caduca", "hb_caduca", {}),            # {receta: día en que caduca la tanda}
               ("stats", "hb_stats", {}))              # lo sembrado, secado, elaborado y vendido

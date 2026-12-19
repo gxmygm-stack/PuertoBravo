@@ -13425,7 +13425,10 @@
       "secar_horas": 1.0,
       "precio_var": 8,
       "parcelas_max": 6,
-      "secar_ratio": 2.0
+      "secar_ratio": 2.0,
+      "caduca_dias": 180,
+      "farmacia_extra_pct": 20,
+      "farmacia_horas": 0.5
     }
   ],
   "plantas_medicinales": [
@@ -13759,5 +13762,4 @@
       "precio": 5
     }
   ]
-
 }

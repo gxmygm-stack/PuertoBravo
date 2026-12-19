@@ -9,6 +9,9 @@ _NUM_HERBOLARIA = {
     "precio_var": (tr("Lo que sube o baja cada día el precio de los preparados"), _PCT, 0, 100),
     "parcelas_max": (tr("Bancales del jardín medicinal"), tr("Cuántas plantas caben a la vez."), 1, 100),
     "secar_ratio": (tr("Kilos frescos por cada kilo de hierba seca"), tr("Con 2, dos kilos frescos dan uno seco."), 1, 10),
+    "caduca_dias": (tr("Días que aguanta un preparado antes de caducar"), tr("Con 0 no caduca."), 0, 3650),
+    "farmacia_extra_pct": (tr("Porcentaje extra que paga la farmacia por los preparados"), _PCT, 0, 300),
+    "farmacia_horas": (tr("Horas que lleva vender los preparados a la farmacia"), _HORAS, 0, 24),
 }
 
 _PLANTA = [

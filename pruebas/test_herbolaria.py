@@ -145,3 +145,56 @@ def test_la_herboristeria_amplia_plantas_y_preparados(robot):
     antes = p.j.dinero
     assert h.vender() > 0 and p.j.dinero > antes
 
+
+
+def test_los_preparados_caducan_y_desaparecen(robot):
+    p = _granja(robot)
+    h, st = p.sis.herbolaria, p.j.herbolaria
+    st.secas = {"tomillo": 3.0}
+    assert h.elaborar(H.receta("jarabe_tos")) == 3
+    assert st.caduca["jarabe_tos"] == p.dia + H.AJ.entero("caduca_dias")
+    p.dia += H.AJ.entero("caduca_dias") + 1
+    h._al_dia(dia=p.dia)
+    assert st.productos == {} and st.caduca == {}
+    assert st.stats["caducado"] == 3 and "caducado" in robot.dicho()
+
+
+def test_tomar_un_preparado_natural_acorta_la_enfermedad(robot):
+    p = _granja(robot)
+    h, st = p.sis.herbolaria, p.j.herbolaria
+    st.secas = {"tomillo": 3.0, "calendula": 2.0}
+    h.elaborar(H.receta("jarabe_tos"))
+    h.elaborar(H.receta("pomada_calendula"))
+    dosis_antes = st.productos["jarabe_tos"]
+    assert dosis_antes > 0
+    assert p.sis.salud.enfermar("resfriado", hablar=False)
+    hasta = p.j.salud_vida.enferma["hasta"]
+    assert not h.tratar_enfermedad("pomada_calendula")
+    assert st.productos["jarabe_tos"] == dosis_antes
+    assert h.tratar_enfermedad("jarabe_tos")
+    assert st.productos["jarabe_tos"] == dosis_antes - 1
+    assert p.j.salud_vida.enferma["hasta"] <= min(hasta, p.dia + 1)
+    assert st.stats["curado"] == 1 and "Tomas" in robot.dicho()
+
+
+def test_la_farmacia_compra_los_preparados_y_ofrece_el_remedio(robot):
+    p = _granja(robot, dinero=1000)
+    h, st = p.sis.herbolaria, p.j.herbolaria
+    st.secas = {"tomillo": 3.0, "manzanilla": 2.0}
+    h.elaborar(H.receta("jarabe_tos"))
+    h.elaborar(H.receta("infusion"))
+    assert p.sis.salud.enfermar("resfriado", hablar=False)
+    ops = h.opciones_farmacia()
+    assert any("Tomar" in texto(o) and "jarabe" in texto(o).lower() for o in ops)
+    assert any("Vender preparados naturales" in texto(o) for o in ops)
+    base = h.valor()
+    dinero = p.j.dinero
+    importe = h.vender_farmacia()
+    assert importe == max(1, int(round(base * (1 + H.AJ("farmacia_extra_pct") / 100.0))))
+    assert p.j.dinero == dinero + importe and st.productos == {} and st.caduca == {}
+    assert h.opciones_farmacia() == []
+    l = _ir(robot, p, "farmacia")
+    menus_juego.lugar(p, l)
+    robot.frames(2)
+    # ya no quedan existencias, pero el menú de la farmacia sigue abierto
+    assert robot.app.pila

@@ -25,7 +25,14 @@ AJ = Ajustes("herbolaria", {
     "precio_var": 8,              # cuánto cambia el precio de un día a otro, por ciento
     "parcelas_max": 6,            # bancales del jardín medicinal
     "secar_ratio": 2.0,           # kilos frescos por cada kilo seco
+    "caduca_dias": 180, "farmacia_extra_pct": 20, "farmacia_horas": 0.5,
 }, {
+    "frases_caducado": ["Se han caducado {n} preparados de {nombre}. Ya no sirven."],
+    "frases_sin_enfermedad": ["Ahora mismo no tienes nada que tratar."],
+    "frases_no_sirve": ["{remedio} no sirve para {enfermedad}."],
+    "frases_sin_unidades": ["No te queda {remedio} en el almacén."],
+    "frases_tratar": ["Tomas {remedio}. Te encuentras algo mejor: {enfermedad} se irá antes."],
+    "frases_farmacia": ["La farmacia se lleva tus preparados naturales: {lista}. Te paga {euros}."],
     "frases_sembrar": ["Siembras {planta} en el jardín medicinal: tarda {dias} días."],
     "frases_sin_parcela": ["No quedan bancales libres en el jardín medicinal."],
     "frases_sin_dinero": ["No te llega para la semilla de {planta}."],
@@ -41,6 +48,13 @@ AJ = Ajustes("herbolaria", {
     "frases_ganado_sano": ["No hay animales enfermos que tratar."],
     "frases_remedio_ganado": ["Les das el remedio veterinario a tus animales: {resultado} Quedan unos días en periodo de retirada."],
 })
+
+REMEDIOS_NATURALES = {
+    "resfriado": ["jarabe_tos", "infusion_salvia"],
+    "quemadura": ["pomada_calendula", "gel_aloe"],
+    "resaca": ["infusion_valeriana", "infusion"],
+    "intoxicacion": ["jarabe_hinojo", "infusion"],
+}
 
 PLANTAS = []       # las de los datos, en orden
 RECETAS = []       # las de los datos, en orden
@@ -94,6 +108,26 @@ class Herbolaria(Subsistema):
         for parcela in st.parcelas:
             if isinstance(parcela, dict):
                 parcela["dias"] = max(0, int(parcela.get("dias", 0) or 0) - 1)
+        self._caducar(int(self.p.dia if dia is None else dia))
+
+    def _caducar(self, dia):
+        st = self.st()
+        if not isinstance(st.caduca, dict):
+            st.caduca = {}
+        if not isinstance(st.productos, dict):
+            st.productos = {}
+        dias = int(AJ("caduca_dias") or 0)
+        if dias <= 0:
+            return
+        for rid, hasta in list(st.caduca.items()):
+            if dia <= int(hasta or 0):
+                continue
+            n = int(st.productos.pop(rid, 0) or 0)
+            st.caduca.pop(rid, None)
+            if n > 0:
+                self._stat("caducado", n)
+                r = receta(rid) or {}
+                self.p.decir(AJ.frase("frases_caducado", n=n, nombre=str(r.get("nombre", rid))), True)
 
     # ------------------------------------------------------------------ el jardín
     def libres(self):
@@ -204,6 +238,10 @@ class Herbolaria(Subsistema):
         if not isinstance(st.productos, dict):
             st.productos = {}
         st.productos[r["id"]] = int(st.productos.get(r["id"], 0) or 0) + sale
+        if not isinstance(st.caduca, dict):
+            st.caduca = {}
+        if int(AJ("caduca_dias") or 0) > 0:
+            st.caduca[r["id"]] = int(p.dia) + int(AJ.entero("caduca_dias"))
         horas = float(r.get("horas", 0) or 0)
         if horas > 0:
             p.pasar_horas(horas)
@@ -242,6 +280,7 @@ class Herbolaria(Subsistema):
             return 0
         st = self.st()
         st.productos = {k: v for k, v in (st.productos or {}).items() if receta(k) is None}
+        st.caduca = {k: v for k, v in (st.caduca or {}).items() if k in (st.productos or {})}
         importe = max(1, int(round(total)))
         p.pasar_horas(1)
         contenido.ingreso(p, "vida", importe)
@@ -250,6 +289,95 @@ class Herbolaria(Subsistema):
         self._stat("euros", importe)
         p.decir(AJ.frase("frases_venta", lista=", ".join(piezas), euros=euros(importe)), True)
         return importe
+
+    # ------------------------------------------------------------------ farmacia y salud
+    def _gastar_uno(self, rid):
+        st = self.st()
+        n = int((st.productos or {}).get(rid, 0) or 0)
+        if n <= 0:
+            return False
+        if n - 1 <= 0:
+            st.productos.pop(rid, None)
+            if isinstance(st.caduca, dict):
+                st.caduca.pop(rid, None)
+        else:
+            st.productos[rid] = n - 1
+        return True
+
+    def remedios_para(self, ident):
+        return [receta(rid) for rid in REMEDIOS_NATURALES.get(str(ident), []) if receta(rid) is not None and self.existencias(rid) > 0]
+
+    def tratar_enfermedad(self, rid):
+        p = self.p
+        salud = p.sis.salud
+        e = salud.actual() if salud.activo() else None
+        if e is None:
+            p.decir(AJ.frase("frases_sin_enfermedad"), True)
+            return False
+        r = receta(rid)
+        if r is None or rid not in REMEDIOS_NATURALES.get(e["id"], []):
+            p.decir(AJ.frase("frases_no_sirve", remedio=str(r.get("nombre", rid)) if r else rid, enfermedad=e["nombre"]), True)
+            return False
+        if not self._gastar_uno(rid):
+            p.decir(AJ.frase("frases_sin_unidades", remedio=str(r.get("nombre", rid))), True)
+            return False
+        stv = salud.st()
+        if stv.enferma and stv.enferma.get("id") == e["id"]:
+            stv.enferma["hasta"] = min(int(stv.enferma["hasta"]), int(p.dia) + 1)
+        p.son("tomar_pastillas", cat="interfaz")
+        self._stat("curado")
+        p.decir(AJ.frase("frases_tratar", remedio=str(r.get("nombre", rid)).lower(), enfermedad=e["nombre"]), True)
+        return True
+
+    def vender_farmacia(self):
+        p = self.p
+        if not self.si():
+            return 0
+        piezas, base = [], 0.0
+        for r in RECETAS:
+            n = self.existencias(r["id"])
+            if n <= 0:
+                continue
+            base += self._precio(r, n)
+            piezas.append(f"{n} × {str(r.get('nombre', r['id']))}")
+        if not piezas:
+            p.decir(AJ.frase("frases_nada_vender"), True)
+            return 0
+        st = self.st()
+        st.productos = {}
+        st.caduca = {}
+        importe = max(1, int(round(base * (1 + AJ("farmacia_extra_pct") / 100.0))))
+        horas = float(AJ("farmacia_horas") or 0)
+        if horas > 0:
+            p.pasar_horas(horas)
+        contenido.ingreso(p, "vida", importe)
+        p.dar_dinero(importe)
+        self._stat("vendido_farmacia", len(piezas))
+        p.decir(AJ.frase("frases_farmacia", lista=", ".join(piezas), euros=euros(importe)), True)
+        return importe
+
+    def opciones_farmacia(self):
+        """En la farmacia (menus_lugar.py): usar o vender preparados naturales."""
+        p = self.p
+        if not self.si():
+            return []
+        out = []
+        salud = p.sis.salud
+        e = salud.actual() if salud.activo() else None
+        if e is not None:
+            for r in self.remedios_para(e["id"]):
+                n = self.existencias(r["id"])
+                out.append(Opcion(tr("Tomar {remedio} para {enfermedad} (tienes {n})").format(
+                    remedio=str(r.get("nombre", r["id"])).lower(), enfermedad=e["nombre"], n=n),
+                    lambda rid=r["id"]: self.tratar_enfermedad(rid),
+                    ayuda=tr("Preparado natural de tu herboristería: acorta la enfermedad sin pagar la farmacia.")))
+        if self.total() > 0:
+            base = self.valor()
+            extra = int(round(base * (1 + AJ("farmacia_extra_pct") / 100.0)))
+            out.append(Opcion(tr("Vender preparados naturales a la farmacia: {euros}").format(euros=euros(extra)),
+                              self.vender_farmacia,
+                              ayuda=tr("La farmacia paga un {pct}% más que la cooperativa.").format(pct=AJ.entero("farmacia_extra_pct"))))
+        return out
 
     # ------------------------------------------------------------------ el ganado
     def curar_ganado(self):
