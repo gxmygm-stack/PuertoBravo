@@ -13411,5 +13411,35 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "certificacion_frio": [
+    {
+      "id": "general",
+      "precio_transporte_frio": 320,
+      "precio_inspeccion": 50,
+      "precio_cert_organica": 260,
+      "precio_do": 220,
+      "merma_sin_frio_pct": 18,
+      "merma_con_frio_pct": 3,
+      "prima_lote_certificado": 95,
+      "frases_frio": [
+        "Activas el transporte refrigerado de la granja: la merma de perecederos cae al {pct}%."
+      ],
+      "frases_inspeccion": [
+        "Superas la inspección sanitaria y recibes el sello de aptitud para venta directa."
+      ],
+      "frases_organica": [
+        "Obtienes la certificación orgánica oficial para tus productos."
+      ],
+      "frases_do": [
+        "Obtienes la denominación de origen comarcal."
+      ],
+      "frases_lote": [
+        "Registras el lote trazable {codigo} ({producto}) y cobras una prima de calidad de {euros}."
+      ],
+      "frases_sin_inspeccion": [
+        "Antes de emitir lotes certificados necesitas superar la inspección sanitaria."
+      ]
+    }
   ]
 }
