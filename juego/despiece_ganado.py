@@ -215,3 +215,16 @@ class DespieceGanado(Subsistema):
 
     def activo(self, p):
         return bool(contenido.disponible(p, "despiece_ganado")) and bool(getattr(p.cfg, "despiece_ganado", True))
+
+    def opciones_lugar(self, l):
+        p = getattr(self, "p", None)
+        if p is None or not self.activo(p) or l is None or not getattr(l, "id", None):
+            return []
+        try:
+            from . import trabajos_mundo as TM
+            if TM.campo_de(l) is None:
+                return []
+        except (ImportError, AttributeError):
+            return []
+        return [Opcion(tr("Despiece, biogás y forrajes"), lambda: menu_despiece(p),
+                       ayuda=tr("Despieza carne, fabrica jabón de sebo, fermenta biogás y prepara forraje propio."))]

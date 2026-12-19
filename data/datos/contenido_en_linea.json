@@ -1183,7 +1183,8 @@
    "contrato": "liquidacion",
    "sistemas": [
     "ganaderia",
-    "campo_vida"
+    "campo_vida",
+    "despiece_ganado"
    ],
    "estado": "online",
    "version_cambio": "",
