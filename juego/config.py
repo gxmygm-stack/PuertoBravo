@@ -413,6 +413,7 @@ POR_DEFECTO = {
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
+    "farmacia_clinica": True,      # botiquín con receta, caducidad, efectos e interacciones (farmacia_clinica.py)
     "banda_viva": True,            # una banda viva: charlas, relaciones, peleas, la sede que se oye, llamadas, opiniones y momentos juntos (1.8.6, issue 139)
     "llamadas_banda": "todas",     # los tuyos te llaman: todas | pocas | no (banda_viva.py)
     "banda_encargos": True,        # mandar a los tuyos a un encargo por su cuenta, que vuelven con el resultado (banda_encargos.py)

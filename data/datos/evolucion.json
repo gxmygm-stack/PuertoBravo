@@ -13411,5 +13411,69 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "farmacia_clinica": [
+    {
+      "id": "general",
+      "caduca_dias": 365,
+      "max_dosis": 20,
+      "receta_dias": 30
+    }
+  ],
+  "medicamentos": [
+    {
+      "id": "antigripal",
+      "nombre": "Antigripal",
+      "enfermedad": "resfriado",
+      "receta": false,
+      "precio": 12,
+      "efecto": "sueño",
+      "ayuda": "Corta el resfriado; da algo de sueño."
+    },
+    {
+      "id": "antihistaminico",
+      "nombre": "Antihistamínico",
+      "enfermedad": "alergia",
+      "receta": false,
+      "precio": 9,
+      "efecto": "sueño",
+      "ayuda": "Alivia la alergia de la primavera."
+    },
+    {
+      "id": "sales",
+      "nombre": "Sales de rehidratación",
+      "enfermedad": "intoxicacion",
+      "receta": false,
+      "precio": 8,
+      "efecto": "",
+      "ayuda": "Recupera líquidos tras una intoxicación."
+    },
+    {
+      "id": "paracetamol",
+      "nombre": "Paracetamol",
+      "enfermedad": "resaca",
+      "receta": false,
+      "precio": 6,
+      "efecto": "estómago",
+      "ayuda": "Alivia el dolor de cabeza de la resaca."
+    },
+    {
+      "id": "crema_solar",
+      "nombre": "Crema para quemaduras",
+      "enfermedad": "quemadura",
+      "receta": false,
+      "precio": 10,
+      "efecto": "",
+      "ayuda": "Calma la piel quemada por el sol."
+    },
+    {
+      "id": "antiviral",
+      "nombre": "Antiviral",
+      "enfermedad": "gripe",
+      "receta": true,
+      "precio": 25,
+      "efecto": "estómago",
+      "ayuda": "Solo con receta: corta la gripe."
+    }
   ]
 }
