@@ -85,9 +85,9 @@ def ajustar_reputacion(p, faccion, delta, propagar=True):
         rel = _RELACIONES[fac]
         da = int(round(d * AJ("propagacion_aliado_pct") / 100.0))
         dr = -int(round(d * AJ("propagacion_rival_pct") / 100.0))
-        for ali in rel.get("aliados", []):
+        for ali in dict.fromkeys(rel.get("aliados", [])):
             rep[ali] = int(rep.get(ali, 0)) + da
-        for riv in rel.get("rivales", []):
+        for riv in dict.fromkeys(rel.get("rivales", [])):
             rep[riv] = int(rep.get(riv, 0)) + dr
     p.j.mundo_eventos_facciones.reputacion = rep
     return rep[fac]
@@ -99,3 +99,8 @@ class MundoEventosFacciones(Subsistema):
 
     def activo(self, p):
         return bool(contenido.disponible(p, "mundo_eventos_facciones")) and bool(getattr(p.cfg, "mundo_eventos_facciones", True))
+
+
+def eventos_activos_abiertos(p):
+    """Devuelve solo los eventos globales que siguen sin cerrarse."""
+    return {k: v for k, v in (p.j.mundo_eventos_facciones.eventos_activos or {}).items() if not v.get("cerrado")}

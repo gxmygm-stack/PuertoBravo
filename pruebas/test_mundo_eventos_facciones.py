@@ -23,3 +23,14 @@ def test_evento_multifase_y_propagacion_facciones():
     assert mef.ajustar_reputacion(p, "faccion_a", 20) == 20
     assert j.mundo_eventos_facciones.reputacion["faccion_b"] == 10
     assert j.mundo_eventos_facciones.reputacion["faccion_c"] == -10
+
+
+def test_deduplicacion_y_eventos_abiertos():
+    j = SimpleNamespace(mundo_eventos_facciones=EstadoMundoEventosFacciones())
+    p = SimpleNamespace(j=j, cfg=SimpleNamespace(mundo_eventos_facciones=True))
+    mef.configurar_relaciones_facciones({"fa": {"aliados": ["fb", "fb"], "rivales": ["fc", "fc"]}})
+    mef.ajustar_reputacion(p, "fa", 10)
+    assert j.mundo_eventos_facciones.reputacion["fb"] == 5
+    assert j.mundo_eventos_facciones.reputacion["fc"] == -5
+    mef.iniciar_evento(p, "ev_vivo")
+    assert "ev_vivo" in mef.eventos_activos_abiertos(p)
