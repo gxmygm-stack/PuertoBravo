@@ -10,7 +10,8 @@
    "capacidad": "vida",
    "contrato": "estado",
    "sistemas": [
-    "salud"
+    "salud",
+    "menu_diario"
    ],
    "estado": "online",
    "version_cambio": "",
