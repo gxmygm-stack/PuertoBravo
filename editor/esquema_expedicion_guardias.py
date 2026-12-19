@@ -1,7 +1,7 @@
 """Esquema del editor para guardianes y jefes de expedición (expedicion_guardias.py)."""
 from juego.i18n import tr
 from juego import expedicion_guardias
-from .esquema_ganaderia import _campos
+from .esquema_ganaderia import _campos, c
 
 _NUM = {
     "vida_base_jefe": (tr("Vida base de un guardián o jefe"), tr("Puntos"), 10, 1000),
@@ -14,9 +14,20 @@ ESQUEMAS = {
     "ajuste_expedicion_guardias": {
         "titulo": tr("Guardianes y jefes subterráneos"),
         "campos": _campos(expedicion_guardias.AJ, _NUM),
-    }
+    },
+    "guardia_expedicion": {
+        "titulo": tr("Perfil de guardián o jefe subterráneo"),
+        "campos": [
+            c("id", tr("Identificador"), "texto", tr("Identificador único del perfil.")),
+            c("nombre", tr("Nombre"), "texto", tr("Nombre visible del guardián.")),
+            c("debilidad", tr("Debilidad"), "texto", tr("Recurso que inflige daño extra (luz, fuego, sonido...).")),
+        ],
+    },
 }
-SECCIONES = [("expedicion_guardias", tr("Guardianes subterráneos"), "ajuste_expedicion_guardias")]
+SECCIONES = [
+    ("expedicion_guardias", tr("Guardianes subterráneos"), "ajuste_expedicion_guardias"),
+    ("guardias_expedicion", tr("Perfiles de guardián"), "guardia_expedicion"),
+]
 
 
 def aplicar(esquemas, secciones):
