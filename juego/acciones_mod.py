@@ -50,7 +50,10 @@ def ejecutar_accion(p, accion_id):
         p.j.dinero = dinero - coste
     for attr, delta in (a.get("efectos") or {}).items():
         if hasattr(p.j, attr) and isinstance(delta, (int, float)):
-            setattr(p.j, attr, getattr(p.j, attr) + delta)
+            nuevo = getattr(p.j, attr) + delta
+            if attr == "salud":
+                nuevo = max(0, min(100, nuevo))
+            setattr(p.j, attr, nuevo)
     salida = a.get("marca_salida")
     if salida:
         marcas = dict(p.j.acciones_mod.marcas)
