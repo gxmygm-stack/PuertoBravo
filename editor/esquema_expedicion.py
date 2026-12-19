@@ -1,7 +1,7 @@
 """Esquema del editor para el motor de exploración subterránea (expedicion.py)."""
 from juego.i18n import tr
 from juego import expedicion
-from .esquema_ganaderia import _campos, _HORAS
+from .esquema_ganaderia import _campos, c, _HORAS
 
 _NUM = {
     "turnos_base": (tr("Turnos disponibles por exploración"), tr("Turnos"), 1, 100),
@@ -14,9 +14,22 @@ ESQUEMAS = {
     "ajuste_expedicion": {
         "titulo": tr("Exploración subterránea por salas y pisos"),
         "campos": _campos(expedicion.AJ, _NUM),
-    }
+    },
+    "sitio_expedicion": {
+        "titulo": tr("Sitio subterráneo de expedición"),
+        "campos": [
+            c("id", tr("Identificador"), "texto", tr("Identificador único del sitio.")),
+            c("nombre", tr("Nombre"), "texto", tr("Nombre visible del sitio.")),
+            c("profundidad", tr("Profundidad (pisos)"), "entero", tr("Niveles de profundidad."), min=1, max=20),
+            c("entrada", tr("Sala de entrada"), "texto", tr("Identificador de la sala inicial.")),
+            c("salas", tr("Salas, pisos y conexiones"), "texto", tr("Diccionario de salas con nombre, piso, conexiones y botín.")),
+        ],
+    },
 }
-SECCIONES = [("expedicion", tr("Exploración subterránea"), "ajuste_expedicion")]
+SECCIONES = [
+    ("expedicion", tr("Exploración subterránea"), "ajuste_expedicion"),
+    ("sitios_expedicion", tr("Sitios de expedición"), "sitio_expedicion"),
+]
 
 
 def aplicar(esquemas, secciones):
