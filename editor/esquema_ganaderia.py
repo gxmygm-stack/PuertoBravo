@@ -45,6 +45,7 @@ _NUM_GANADERIA = {
     "precio_var": (tr("Lo que sube o baja cada día el precio de lo que da el ganado y de la carne"), _PCT, 0, 100),
     "despojos_pct": (tr("Despojos al sacrificar"), tr("Por ciento de los kilos de carne."), 0, 100),
     "despojos_precio_pct": (tr("Lo que pagan por el kilo de despojos"), tr("Por ciento del precio de la carne."), 0, 100),
+    "retirada_dias": (tr("Días de periodo de retirada tras el remedio veterinario"), tr("Mientras dura no se vende lo que dan los animales tratados ni se sacrifican."), 1, 90),
     "calidad_buena": (tr("Lo que se paga de más por la calidad buena"), _PCT, 0, 200),
     "calidad_excelente": (tr("Lo que se paga de más por la calidad excelente"), _PCT, 0, 200),
     "pasto_horas": (tr("Horas de sacar el ganado a pastar"), _HORAS, 0.25, 24),

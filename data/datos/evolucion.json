@@ -12971,6 +12971,7 @@
       "precio_var": 10,
       "despojos_pct": 12,
       "despojos_precio_pct": 35,
+      "retirada_dias": 3,
       "calidad_buena": 10,
       "calidad_excelente": 25,
       "pasto_horas": 3,
@@ -13005,6 +13006,12 @@
       ],
       "frases_curado": [
         "El veterinario revisa el ganado, cura lo que hay que curar y cobra {euros}."
+      ],
+      "frases_curado_remedio": [
+        "El remedio de la herboristería surte efecto: los animales enfermos se recuperan."
+      ],
+      "frases_retirada": [
+        "Los animales tratados están en periodo de retirada: no puedes vender lo que dan ni sacrificarlos hasta dentro de {dias} días."
       ],
       "frases_sacrificio": [
         "Sacrificas {animal} y guardas {carne} en el almacén."
@@ -13411,5 +13418,175 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "herbolaria": [
+    {
+      "id": "general",
+      "secar_horas": 1.0,
+      "precio_var": 8,
+      "parcelas_max": 6,
+      "secar_ratio": 2.0
+    }
+  ],
+  "plantas_medicinales": [
+    {
+      "id": "manzanilla",
+      "nombre": "manzanilla",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 5,
+      "kg": 6,
+      "precio_kg": 3.5,
+      "semilla": 6
+    },
+    {
+      "id": "tomillo",
+      "nombre": "tomillo",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 6,
+      "kg": 8,
+      "precio_kg": 2.8,
+      "semilla": 6
+    },
+    {
+      "id": "romero",
+      "nombre": "romero",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 8,
+      "kg": 10,
+      "precio_kg": 2.5,
+      "semilla": 7
+    },
+    {
+      "id": "lavanda",
+      "nombre": "lavanda",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 7,
+      "kg": 8,
+      "precio_kg": 4.5,
+      "semilla": 8
+    },
+    {
+      "id": "calendula",
+      "nombre": "caléndula",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 5,
+      "kg": 7,
+      "precio_kg": 3.8,
+      "semilla": 6
+    },
+    {
+      "id": "menta",
+      "nombre": "menta",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 4,
+      "kg": 6,
+      "precio_kg": 2.2,
+      "semilla": 4
+    }
+  ],
+  "recetas_herbolaria": [
+    {
+      "id": "infusion",
+      "nombre": "Infusión de manzanilla",
+      "planta": "manzanilla",
+      "kg": 2,
+      "sale": 6,
+      "una": "una caja de infusiones",
+      "unidades": "cajas de infusiones",
+      "horas": 1,
+      "coste": 1,
+      "precio": 4
+    },
+    {
+      "id": "jarabe_tos",
+      "nombre": "Jarabe de tomillo para la tos",
+      "planta": "tomillo",
+      "kg": 3,
+      "sale": 3,
+      "una": "un frasco de jarabe para la tos",
+      "unidades": "frascos de jarabe para la tos",
+      "horas": 2,
+      "coste": 2,
+      "precio": 8
+    },
+    {
+      "id": "pomada_calendula",
+      "nombre": "Pomada de caléndula",
+      "planta": "calendula",
+      "kg": 2,
+      "sale": 4,
+      "una": "un bote de pomada de caléndula",
+      "unidades": "botes de pomada de caléndula",
+      "horas": 2,
+      "coste": 2,
+      "precio": 6
+    },
+    {
+      "id": "tintura_romero",
+      "nombre": "Tintura de romero",
+      "planta": "romero",
+      "kg": 2,
+      "sale": 3,
+      "una": "un frasco de tintura de romero",
+      "unidades": "frascos de tintura de romero",
+      "horas": 3,
+      "coste": 2,
+      "precio": 9
+    },
+    {
+      "id": "remedio_vet",
+      "nombre": "Remedio veterinario",
+      "planta": "lavanda",
+      "kg": 3,
+      "sale": 2,
+      "una": "una dosis de remedio veterinario",
+      "unidades": "dosis de remedio veterinario",
+      "horas": 2,
+      "coste": 1,
+      "precio": 5
+    }
   ]
+
 }

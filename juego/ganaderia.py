@@ -42,7 +42,7 @@ AJ = Ajustes("ganaderia", {
     "brote_min": 4, "brotes_pct": 1.5, "brote_contagio": 25, "brote_muerte": 6,
     # la venta
     "estiercol_lote": 1000, "estiercol_precio": 25, "venta_vivo_pct": 70, "precio_var": 10,
-    "despojos_pct": 12, "despojos_precio_pct": 35, "calidad_buena": 10, "calidad_excelente": 25,
+    "despojos_pct": 12, "despojos_precio_pct": 35, "retirada_dias": 3, "calidad_buena": 10, "calidad_excelente": 25,
     # el pastoreo y los lobos
     "pasto_horas": 3, "pasto_salud": 3, "pasto_primavera": 60, "pasto_verano": 35, "pasto_otono": 45, "pasto_invierno": 10,
     "lobos_pct": 5, "lobos_invierno_pct": 200, "lobos_noche_pct": 1.5, "lobos_bajas_max": 2, "lobos_fuerza": 6,
@@ -56,6 +56,8 @@ AJ = Ajustes("ganaderia", {
     "frases_compra_pienso": [tr("Compras pienso: {kilos} kilos por {euros}. Ya está en el almacén de la granja.")],
     "frases_enfermo": [tr("Hay un animal con fiebre entre tus {animales}. Llama al veterinario desde la granja.")],
     "frases_curado": [tr("El veterinario revisa el ganado, cura lo que hay que curar y cobra {euros}.")],
+    "frases_curado_remedio": [tr("El remedio de la herboristería surte efecto: los animales enfermos se recuperan.")],
+    "frases_retirada": [tr("Los animales tratados están en periodo de retirada: no puedes vender lo que dan ni sacrificarlos hasta dentro de {dias} días.")],
     "frases_sacrificio": [tr("Sacrificas {animal} y guardas {carne} en el almacén.")],
     "frases_venta_productos": [tr("La cooperativa te compra {lista} por {euros}.")],
     "frases_venta_carne": [tr("Vendes {kilos} de carne por {euros}.")],
@@ -737,12 +739,23 @@ class Ganaderia(Subsistema):
         self.p.son("saco_cargar", cat="interfaz")
         return AJ.frase("frases_compra_pienso", rng=AZAR, kilos=kg, euros=euros(coste))
 
+    def _en_retirada(self, ident):
+        hasta = int((self.st().retirada or {}).get(ident, 0) or 0)
+        return hasta > self.p.dia
+
+    def retirada_txt(self, ident):
+        return max(0, int((self.st().retirada or {}).get(ident, 0) or 0) - self.p.dia)
+
     def vender_productos(self):
         st = self.st()
         piezas = [producto_txt(sp, float(st.productos.get(sp["id"], 0) or 0)) for sp in ESPECIES
                   if float(st.productos.get(sp["id"], 0) or 0) > 0 and sp.get("producto")]
         if not piezas:
             return tr("No hay nada de tu ganado para vender.")
+        dias = max([self.retirada_txt(sp["id"]) for sp in ESPECIES
+                    if float(st.productos.get(sp["id"], 0) or 0) > 0 and sp.get("producto")] or [0])
+        if dias > 0:
+            return AJ.frase("frases_retirada", rng=AZAR, dias=dias)
         total = int(round(self.valor_productos()))
         st.productos, st.calidad = {}, {}
         n = self._cobrar(total)
@@ -753,6 +766,8 @@ class Ganaderia(Subsistema):
         sp = especie(ident)
         if sp is None or self.adultos(ident) < 1:
             return tr("No tienes animales de esos para sacrificar.")
+        if self._en_retirada(ident):
+            return AJ.frase("frases_retirada", rng=AZAR, dias=self.retirada_txt(ident))
         r = self._entrada(ident)
         r["adultos"] -= 1
         salud = max(0.0, min(100.0, float(r.get("salud", 100))))
@@ -846,6 +861,22 @@ class Ganaderia(Subsistema):
         st.brotes = {}
         self.p.son("curar", vol=0.5)
         return AJ.frase("frases_curado", rng=AZAR, euros=euros(coste))
+
+    def curar_con_remedio(self):
+        """Cura el ganado con una dosis del remedio de la herboristería (herbolaria.py), sin pagar al veterinario.
+        Deja a los animales tratados en periodo de retirada: unos días no se vende lo que dan ni se sacrifican."""
+        st = self.st()
+        if not self.total_animales() or (not self.hay_enfermos() and not st.brotes):
+            return ""
+        for r in st.rebano.values():
+            if isinstance(r, dict):
+                r["enfermo"] = 0
+                r["salud"] = round(min(100.0, float(r.get("salud", 100)) + AJ("vet_salud")), 2)
+        st.brotes = {}
+        dias = max(1, AJ.entero("retirada_dias"))
+        st.retirada = dict(st.retirada or {}, **{i: self.p.dia + dias for i in st.rebano})
+        self.p.son("curar", vol=0.5)
+        return AJ.frase("frases_curado_remedio", rng=AZAR)
 
     # ------------------------------------------------------------------ el estiércol en la parcela
     def kilos_para_parcela(self):
