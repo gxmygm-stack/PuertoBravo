@@ -1146,7 +1146,8 @@
    "capacidad": "delitos",
    "contrato": "estado",
    "sistemas": [
-    "criptas"
+    "criptas",
+    "expedicion_equipo"
    ],
    "estado": "online",
    "version_cambio": "",

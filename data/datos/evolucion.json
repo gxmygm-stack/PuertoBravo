@@ -13411,5 +13411,30 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "expedicion_equipo": [
+    {
+      "id": "general",
+      "salario_base": 60,
+      "carga_base_miembro": 15,
+      "carga_extra_porteador": 20,
+      "moral_baja_umbral": 30,
+      "precio_racion": 12,
+      "frases_reclutar": [
+        "Reclutas a {nombre} con el rol de {rol} (salario {euros})."
+      ],
+      "frases_orden": [
+        "El equipo pasa a la orden: {orden}."
+      ],
+      "frases_raciones": [
+        "Consumes 1 ración de campamento. Raciones restantes: {r}."
+      ],
+      "frases_sin_raciones": [
+        "No quedan raciones: baja la moral del equipo."
+      ],
+      "frases_sobrecarga": [
+        "Sobrecarga detectada ({c}/{max} kg). Asigna un porteador o descarga piezas."
+      ]
+    }
   ]
 }
