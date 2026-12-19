@@ -13524,6 +13524,105 @@
       "kg": 6,
       "precio_kg": 2.2,
       "semilla": 4
+    },
+    {
+      "id": "salvia",
+      "nombre": "salvia",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 6,
+      "kg": 8,
+      "precio_kg": 2.7,
+      "semilla": 6
+    },
+    {
+      "id": "valeriana",
+      "nombre": "valeriana",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 8,
+      "kg": 7,
+      "precio_kg": 4.0,
+      "semilla": 8
+    },
+    {
+      "id": "aloe",
+      "nombre": "aloe vera",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 9,
+      "kg": 9,
+      "precio_kg": 5.0,
+      "semilla": 10
+    },
+    {
+      "id": "cardo_mariano",
+      "nombre": "cardo mariano",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 7,
+      "kg": 6,
+      "precio_kg": 4.2,
+      "semilla": 7
+    },
+    {
+      "id": "ortiga",
+      "nombre": "ortiga",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 5,
+      "kg": 8,
+      "precio_kg": 1.8,
+      "semilla": 4
+    },
+    {
+      "id": "hinojo",
+      "nombre": "hinojo",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 9,
+      "precio_kg": 2.6,
+      "semilla": 6
     }
   ],
   "recetas_herbolaria": [
@@ -13583,6 +13682,78 @@
       "sale": 2,
       "una": "una dosis de remedio veterinario",
       "unidades": "dosis de remedio veterinario",
+      "horas": 2,
+      "coste": 1,
+      "precio": 5
+    },
+    {
+      "id": "infusion_valeriana",
+      "nombre": "Infusión de valeriana",
+      "planta": "valeriana",
+      "kg": 2,
+      "sale": 6,
+      "una": "una caja de infusiones relajantes",
+      "unidades": "cajas de infusiones relajantes",
+      "horas": 1,
+      "coste": 1,
+      "precio": 5
+    },
+    {
+      "id": "gel_aloe",
+      "nombre": "Gel de aloe vera",
+      "planta": "aloe",
+      "kg": 3,
+      "sale": 4,
+      "una": "un tarro de gel de aloe",
+      "unidades": "tarros de gel de aloe",
+      "horas": 2,
+      "coste": 2,
+      "precio": 9
+    },
+    {
+      "id": "tintura_cardom",
+      "nombre": "Tintura de cardo mariano",
+      "planta": "cardo_mariano",
+      "kg": 2,
+      "sale": 3,
+      "una": "un frasco de tintura de cardo mariano",
+      "unidades": "frascos de tintura de cardo mariano",
+      "horas": 3,
+      "coste": 2,
+      "precio": 10
+    },
+    {
+      "id": "infusion_salvia",
+      "nombre": "Infusión de salvia",
+      "planta": "salvia",
+      "kg": 2,
+      "sale": 6,
+      "una": "una caja de infusiones de salvia",
+      "unidades": "cajas de infusiones de salvia",
+      "horas": 1,
+      "coste": 1,
+      "precio": 4.5
+    },
+    {
+      "id": "jarabe_hinojo",
+      "nombre": "Jarabe de hinojo",
+      "planta": "hinojo",
+      "kg": 2,
+      "sale": 3,
+      "una": "un frasco de jarabe de hinojo",
+      "unidades": "frascos de jarabe de hinojo",
+      "horas": 2,
+      "coste": 2,
+      "precio": 7
+    },
+    {
+      "id": "cataplasma_ortiga",
+      "nombre": "Cataplasma de ortiga",
+      "planta": "ortiga",
+      "kg": 2,
+      "sale": 4,
+      "una": "una bolsa de cataplasma de ortiga",
+      "unidades": "bolsas de cataplasma de ortiga",
       "horas": 2,
       "coste": 1,
       "precio": 5

@@ -121,3 +121,27 @@ def test_apagada_por_opciones_o_sin_granja_no_hay_herboristeria(robot):
     assert p.sis.herbolaria.sembrar(H.planta("menta")) is False
     assert H.opciones(lambda k, n, a: {"k": k, "n": n, "a": a})[0]["k"] == "herbolaria"
     assert p.sis.herbolaria.opciones_granja(lambda *a, **k: None) == []
+
+def test_la_herboristeria_amplia_plantas_y_preparados(robot):
+    """Salvia, valeriana, aloe vera, cardo mariano, ortiga e hinojo con sus preparados y cadena completa."""
+    for ident in ("salvia", "valeriana", "aloe", "cardo_mariano", "ortiga", "hinojo"):
+        x = H.planta(ident)
+        assert x and x["dias"] >= 5 and x["kg"] > 0 and x["semilla"] > 0 and x["siembra"] and x["crece"]
+    for ident in ("infusion_valeriana", "gel_aloe", "tintura_cardom", "infusion_salvia", "jarabe_hinojo", "cataplasma_ortiga"):
+        r = H.receta(ident)
+        assert r and H.planta(r["planta"]) is not None and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0
+    p = _granja(robot, dinero=1000)
+    h, st = p.sis.herbolaria, p.j.herbolaria
+    x = H.planta("valeriana")
+    assert h.sembrar(x)
+    for _ in range(x["dias"]):
+        h._al_dia()
+    assert h.cosechar() == x["kg"]
+    h.secar("valeriana")
+    assert st.secas["valeriana"] == x["kg"] // 2
+    r = H.receta("infusion_valeriana")
+    assert h.elaborar(r) == r["sale"]
+    assert st.productos["infusion_valeriana"] == r["sale"]
+    antes = p.j.dinero
+    assert h.vender() > 0 and p.j.dinero > antes
+
