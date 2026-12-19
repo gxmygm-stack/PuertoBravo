@@ -20,14 +20,24 @@ _RELACIONES = {}  # faccion -> {"aliados": [...], "rivales": [...]}
 
 
 def configurar_relaciones_facciones(mapa):
-    """Permite a datos o mods registrar relaciones de alianza/rivalidad entre facciones."""
+    """Permite a datos o mods registrar relaciones (dict o lista de entradas con id)."""
+    if isinstance(mapa, list):
+        for rel in mapa:
+            if isinstance(rel, dict) and rel.get("id"):
+                fac = str(rel["id"])
+                _RELACIONES[fac] = {
+                    "aliados": [str(x) for x in (rel.get("aliados") or []) if str(x) != fac],
+                    "rivales": [str(x) for x in (rel.get("rivales") or []) if str(x) != fac],
+                }
+        return
     if not isinstance(mapa, dict):
         return
     for fac, rel in mapa.items():
+        sfac = str(fac)
         if isinstance(rel, dict):
-            _RELACIONES[str(fac)] = {
-                "aliados": [str(x) for x in rel.get("aliados", [])],
-                "rivales": [str(x) for x in rel.get("rivales", [])],
+            _RELACIONES[sfac] = {
+                "aliados": [str(x) for x in (rel.get("aliados") or []) if str(x) != sfac],
+                "rivales": [str(x) for x in (rel.get("rivales") or []) if str(x) != sfac],
             }
 
 
