@@ -42,3 +42,9 @@ def test_trampas_mecanismos_luz_y_exposicion():
     assert expedicion_trampas.recargar_equipo(p) is True
     assert p.j.expedicion_trampas.mascara_filtro == 3
     assert contenido.SISTEMAS.get("expedicion_trampas") == "delitos"
+
+
+def test_mecanismo_y_exposicion_personalizados_por_mod():
+    p, _ = _partida_falsa()
+    assert expedicion_trampas.resolver_mecanismo(p, "m_mod", "contrapeso_mod", True) is True
+    assert expedicion_trampas.aplicar_exposicion(p, "esporas_mod") is True

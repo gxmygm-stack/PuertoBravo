@@ -26,6 +26,8 @@ AJ = Ajustes("expedicion_trampas", {
     "frases_exposicion": ["Exposición detectada: {estado}. Conviene equipar máscara o evacuar."],
     "frases_protegido": ["La máscara de gas filtra {estado}. Filtros restantes: {f}."],
     "frases_equipo_ok": ["Recargas y revisas tu equipo de exploración."],
+    "tipos_mecanismo": list(("palanca", "dial", "secuencia", "llave")),
+    "estados_exposicion": list(("gas_toxico", "hipoxia", "hipotermia", "infeccion", "alucinacion")),
 })
 
 ESTADOS_EXPOSICION = ("gas_toxico", "hipoxia", "hipotermia", "infeccion", "alucinacion")
@@ -64,9 +66,19 @@ def desarmar_trampa(p, trampa_id, habilidad_ok=True):
     return False
 
 
+def tipos_mecanismo_validos():
+    """Tipos de mecanismo permitidos (de serie o ampliados por mods vía AJ)."""
+    return set(AJ.lista("tipos_mecanismo")) if AJ.l.get("tipos_mecanismo") else set(TIPOS_MECANISMO)
+
+
+def estados_exposicion_validos():
+    """Estados de exposición permitidos (de serie o ampliados por mods vía AJ)."""
+    return set(AJ.lista("estados_exposicion")) if AJ.l.get("estados_exposicion") else set(ESTADOS_EXPOSICION)
+
+
 def resolver_mecanismo(p, mec_id, tipo="secuencia", acierto=True):
-    """Resuelve un mecanismo de palanca, dial, secuencia o llave."""
-    if tipo not in TIPOS_MECANISMO:
+    """Resuelve cualquier mecanismo de serie o definido por el mod."""
+    if not str(tipo or "").strip():
         return False
     est = _est(p)
     if acierto:
@@ -83,7 +95,7 @@ def resolver_mecanismo(p, mec_id, tipo="secuencia", acierto=True):
 
 def aplicar_exposicion(p, estado="gas_toxico"):
     """Aplica riesgo ambiental; la máscara protege frente a gas tóxico e hipoxia."""
-    if estado not in ESTADOS_EXPOSICION:
+    if not str(estado or "").strip():
         return False
     est = _est(p)
     if estado in ("gas_toxico", "hipoxia") and int(est.mascara_filtro) > 0:
