@@ -13449,7 +13449,71 @@
       ],
       "frases_reset": [
         "Reinicias la instancia de {sitio}: las salas vuelven a su estado inicial."
+      ],
+      "tipos_lugar": [
+        "cementerio",
+        "ruinas",
+        "museo",
+        "descampado"
       ]
+    }
+  ],
+  "sitios_expedicion": [
+    {
+      "id": "camara_norte",
+      "nombre": "Cámara subterránea norte",
+      "profundidad": 2,
+      "entrada": "vestibulo",
+      "salas": {
+        "vestibulo": {
+          "nombre": "Vestíbulo de piedra",
+          "piso": 0,
+          "conexiones": [
+            "galeria",
+            "pozo"
+          ],
+          "salida": true,
+          "botin": [
+            "fragmento_ceramica"
+          ]
+        },
+        "galeria": {
+          "nombre": "Galería abovedada",
+          "piso": 1,
+          "conexiones": [
+            "vestibulo",
+            "camara_central"
+          ],
+          "salida": false,
+          "botin": [
+            "moneda_antigua"
+          ]
+        },
+        "pozo": {
+          "nombre": "Pozo de ventilación",
+          "piso": 1,
+          "conexiones": [
+            "vestibulo",
+            "camara_central"
+          ],
+          "salida": false,
+          "atajo": true,
+          "botin": []
+        },
+        "camara_central": {
+          "nombre": "Cámara central",
+          "piso": 2,
+          "conexiones": [
+            "galeria",
+            "pozo"
+          ],
+          "salida": false,
+          "botin": [
+            "vasija_tallada",
+            "placa_bronce"
+          ]
+        }
+      }
     }
   ]
 }

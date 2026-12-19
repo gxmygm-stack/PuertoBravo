@@ -51,3 +51,16 @@ def test_derrumbe_y_registro_capacidad_y_choques():
     assert expedicion.mover_a_sala(p, "galeria") is False
     assert contenido.SISTEMAS.get("expedicion") == "delitos"
     assert {"sitios_expedicion", "reliquias", "trampas", "tablas_botin", "equipos_expedicion"}.issubset(choques_mods.CONTENIDO)
+
+
+def test_sitio_personalizado_por_mod():
+    expedicion.registrar_sitios([{
+        "id": "galeria_mod",
+        "nombre": "Galería de prueba",
+        "profundidad": 1,
+        "entrada": "inicio",
+        "salas": {"inicio": {"nombre": "Inicio", "piso": 0, "conexiones": [], "salida": True, "botin": ["muestra_mod"]}},
+    }])
+    p, _, _ = _partida_falsa()
+    assert expedicion.entrar_sitio(p, "galeria_mod") is True
+    assert expedicion.registrar_sala(p) == ["muestra_mod"]

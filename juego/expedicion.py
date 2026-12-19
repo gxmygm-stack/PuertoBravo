@@ -31,6 +31,7 @@ AJ = Ajustes("expedicion", {
     "frases_extraer": ["Sales a la superficie con {n} piezas y las liquidas por {euros}."],
     "frases_tiempo": ["Se agota el tiempo de exploración: debes evacuar hacia la salida."],
     "frases_reset": ["Reinicias la instancia de {sitio}: las salas vuelven a su estado inicial."],
+    "tipos_lugar": list(("cementerio", "ruinas", "museo", "descampado")),
 })
 
 SITIOS_SERIE = {
@@ -54,8 +55,26 @@ def _est(p):
     return p.j.expedicion
 
 
+_SITIOS_MOD = {}
+_TIPOS_LUGAR_DEF = ("cementerio", "ruinas", "museo", "descampado")
+
+
+def registrar_sitios(lista):
+    """Permite cargar o ampliar sitios desde evolucion.json o un mod externo."""
+    for s in (lista or []):
+        if isinstance(s, dict) and s.get("id") and isinstance(s.get("salas"), dict):
+            _SITIOS_MOD[str(s["id"])] = s
+
+
+def sitios_disponibles():
+    """Combina los sitios de serie con los definidos por datos o mods."""
+    merged = dict(SITIOS_SERIE)
+    merged.update(_SITIOS_MOD)
+    return merged
+
+
 def _sitio_cfg(sitio_id):
-    return SITIOS_SERIE.get(sitio_id)
+    return sitios_disponibles().get(sitio_id)
 
 
 def _progreso(est, sitio_id):
@@ -247,7 +266,8 @@ class Expedicion(Subsistema):
         if p is None or not self.activo(p) or l is None or not getattr(l, "id", None):
             return []
         tipo = str(getattr(l, "tipo", "") or "").lower()
-        if tipo not in ("cementerio", "ruinas", "museo", "descampado"):
+        tipos = set(AJ.lista("tipos_lugar")) if AJ.l.get("tipos_lugar") else set(_TIPOS_LUGAR_DEF)
+        if tipo not in tipos:
             return []
         return [Opcion(tr("Exploración subterránea"), lambda: menu_expedicion(p),
                        ayuda=tr("Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín."))]
