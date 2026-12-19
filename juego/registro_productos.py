@@ -61,7 +61,7 @@ def nombre_de(p, ident):
             x = f(k) if callable(f) else None
             if isinstance(x, dict) and x.get("nombre"):
                 return str(x["nombre"])
-        except Exception:
+        except (AttributeError, KeyError, TypeError):
             pass
     return k.replace("_", " ")
 
@@ -124,7 +124,7 @@ class RegistroProductos(Subsistema):
             if p.sis.huerto.si():
                 for k, v in (j.huerto.cosecha or {}).items():
                     add("huerto", k, v)
-        except Exception:
+        except (AttributeError, KeyError, TypeError):
             pass
         try:
             if p.sis.ganaderia.activa():
@@ -136,7 +136,7 @@ class RegistroProductos(Subsistema):
                 for k, v in (g.despojos or {}).items():
                     add("despojos", k, v)
                 add("estiercol", "estiercol", g.estiercol)
-        except Exception:
+        except (AttributeError, KeyError, TypeError):
             pass
         try:
             if p.sis.bosque.si():
@@ -145,7 +145,7 @@ class RegistroProductos(Subsistema):
                     add("bosque", "troncos_" + str(k), v)
                 for k, v in (b.tablones or {}).items():
                     add("bosque", "tablones_" + str(k), v)
-        except Exception:
+        except (AttributeError, KeyError, TypeError):
             pass
         max_l = max(1, AJ.entero("max_lotes"))
         return out[:max_l]
@@ -262,7 +262,7 @@ class RegistroProductos(Subsistema):
             from . import trabajos_mundo as TM
             if not getattr(l, "id", None) or TM.campo_de(l) is None:
                 return []
-        except Exception:
+        except (ImportError, AttributeError):
             return []
         return [Opcion(tr("Registro unificado de productos"), self.menu,
                        ayuda=tr("Existencias, calidad y trazabilidad de lo que produce tu granja y tu bosque."))]
