@@ -52,3 +52,7 @@ def test_comprobar_acciones_mod():
     errs = lint_mods.auditar_mod({"acciones_mod": [{"id": "a1", "texto": "", "coste_dinero": -5}]})
     assert any("falta id o texto" in e for e in errs)
     assert any("coste_dinero negativo" in e for e in errs)
+
+def test_coste_no_numerico_en_acciones_mod():
+    errs = lint_mods.auditar_mod({"acciones_mod": [{"id": "a2", "texto": "Ok", "coste_dinero": "abc"}]})
+    assert any("no numérico" in e for e in errs)

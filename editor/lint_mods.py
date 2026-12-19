@@ -110,6 +110,11 @@ def comprobar_acciones_mod(acciones):
             continue
         if not it.get("id") or not it.get("texto"):
             errores.append(f"acciones_mod: falta id o texto en {it.get('id', '?')}")
-        if int(it.get("coste_dinero", 0) or 0) < 0:
-            errores.append(f"acciones_mod: coste_dinero negativo en «{it.get('id')}»")
+        raw_coste = it.get("coste_dinero", 0)
+        if raw_coste is not None and raw_coste != "":
+            try:
+                if int(raw_coste) < 0:
+                    errores.append(f"acciones_mod: coste_dinero negativo en «{it.get('id')}»")
+            except (TypeError, ValueError):
+                errores.append(f"acciones_mod: coste_dinero no numérico en «{it.get('id')}»")
     return errores
