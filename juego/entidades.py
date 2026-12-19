@@ -20,6 +20,7 @@ from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_ganaderia import EstadoGanaderia
+from .estado_elaborados_ganado import EstadoElaboradosGanado
 from .estado_campo_vida import EstadoCampoVida
 from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
@@ -85,6 +86,7 @@ class Jugador:
         self.huerto = EstadoHuerto()                  # el huerto y los frutales de la granja (huerto.py)
         self.agroindustria = EstadoAgroindustria()    # el obrador de la granja (agroindustria.py)
         self.ganaderia = EstadoGanaderia()            # el ganado de la granja: pienso, crías, lo que da, el seguro y la ayuda (ganaderia.py)
+        self.elaborados_ganado = EstadoElaboradosGanado()  # los elaborados del ganado: yogur, curados, lana, compost y pienso (elaborados_ganado.py)
         self.campo_vida = EstadoCampoVida()           # la casa rural y el prestigio en la cooperativa (campo_vida.py)
         self.campo_conflictos = EstadoCampoConflictos()      # los cuatreros, los jabalíes y el ganado que robas (campo_conflictos.py)
         self.campo_crimen = EstadoCampoCrimen()       # los delitos del campo y la inspección pendiente (campo_crimen.py)

@@ -13411,5 +13411,187 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "elaborados_ganado": [
+    {
+      "id": "general",
+      "elaborar_horas": 2,
+      "precio_var": 8,
+      "frases_elaborar": [
+        "Elaboras {lote}: gastas {cantidad} de {entrada} y te quedan {salida}."
+      ],
+      "frases_sin_sitio": [
+        "No tienes bastante {entrada}: hacen falta {cantidad} y te quedan {hay}."
+      ],
+      "frases_pienso": [
+        "Mueles y mezclas {cantidad} de {entrada}: añades {salida} de pienso al almacén del ganado."
+      ],
+      "frases_venta": [
+        "La cooperativa se lleva tus elaborados del ganado: {lista}. Te paga {euros}."
+      ],
+      "frases_nada": [
+        "No tienes elaborados del ganado para vender."
+      ],
+      "frases_receta": [
+        "{nombre}: {entrada} → {salida}"
+      ]
+    }
+  ],
+  "recetas_elaborados_ganado": [
+    {
+      "id": "yogur",
+      "nombre": "Yogur natural",
+      "origen": "ganaderia",
+      "entrada": "leche",
+      "entrada_nombre": "litros de leche",
+      "cantidad": 3,
+      "salida": 4,
+      "salida_nombre": "tarro de yogur",
+      "salida_varias": "tarros de yogur",
+      "horas": 2,
+      "precio": 2,
+      "sonido": "cocina_hervir"
+    },
+    {
+      "id": "nata",
+      "nombre": "Nata",
+      "origen": "ganaderia",
+      "entrada": "leche",
+      "entrada_nombre": "litros de leche",
+      "cantidad": 5,
+      "salida": 2,
+      "salida_nombre": "tarro de nata",
+      "salida_varias": "tarros de nata",
+      "horas": 2,
+      "precio": 3,
+      "sonido": "cocina_hervir"
+    },
+    {
+      "id": "requeson",
+      "nombre": "Requesón",
+      "origen": "ganaderia",
+      "entrada": "leche",
+      "entrada_nombre": "litros de leche",
+      "cantidad": 4,
+      "salida": 2,
+      "salida_nombre": "pieza de requesón",
+      "salida_varias": "piezas de requesón",
+      "horas": 2,
+      "precio": 3,
+      "sonido": "cocina_hervir"
+    },
+    {
+      "id": "jamon_curado",
+      "nombre": "Jamón curado",
+      "origen": "ganaderia",
+      "entrada": "carne",
+      "entrada_nombre": "kilos de carne",
+      "cantidad": 9,
+      "salida": 2,
+      "salida_nombre": "jamón curado",
+      "salida_varias": "jamones curados",
+      "horas": 3,
+      "precio": 24,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "chorizo",
+      "nombre": "Chorizo",
+      "origen": "ganaderia",
+      "entrada": "carne",
+      "entrada_nombre": "kilos de carne",
+      "cantidad": 6,
+      "salida": 8,
+      "salida_nombre": "ristra de chorizo",
+      "salida_varias": "ristras de chorizo",
+      "horas": 3,
+      "precio": 4,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "salchichon",
+      "nombre": "Salchichón",
+      "origen": "ganaderia",
+      "entrada": "carne",
+      "entrada_nombre": "kilos de carne",
+      "cantidad": 5,
+      "salida": 6,
+      "salida_nombre": "pieza de salchichón",
+      "salida_varias": "piezas de salchichón",
+      "horas": 3,
+      "precio": 5,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "lana_hilada",
+      "nombre": "Madejas de lana",
+      "origen": "ganaderia",
+      "entrada": "lana",
+      "entrada_nombre": "kilos de lana",
+      "cantidad": 4,
+      "salida": 4,
+      "salida_nombre": "madeja de lana",
+      "salida_varias": "madejas de lana",
+      "horas": 2,
+      "precio": 4,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "manta_lana",
+      "nombre": "Manta de lana",
+      "origen": "ganaderia",
+      "entrada": "lana",
+      "entrada_nombre": "kilos de lana",
+      "cantidad": 6,
+      "salida": 2,
+      "salida_nombre": "manta de lana",
+      "salida_varias": "mantas de lana",
+      "horas": 4,
+      "precio": 16,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "harina_huesos",
+      "nombre": "Harina de huesos",
+      "origen": "ganaderia",
+      "entrada": "despojos",
+      "entrada_nombre": "kilos de despojos",
+      "cantidad": 8,
+      "salida": 5,
+      "salida_nombre": "saco de harina de huesos",
+      "salida_varias": "sacos de harina de huesos",
+      "horas": 3,
+      "precio": 3,
+      "sonido": "obrador_prensa"
+    },
+    {
+      "id": "compost",
+      "nombre": "Compost",
+      "origen": "ganaderia",
+      "entrada": "estiercol",
+      "entrada_nombre": "kilos de estiércol",
+      "cantidad": 40,
+      "salida": 10,
+      "salida_nombre": "saco de compost",
+      "salida_varias": "sacos de compost",
+      "horas": 4,
+      "precio": 3,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "pienso_compuesto",
+      "nombre": "Pienso compuesto",
+      "origen": "silo",
+      "entrada": "trigo",
+      "entrada_nombre": "kilos de trigo",
+      "cantidad": 30,
+      "salida": 60,
+      "salida_nombre": "kilos de pienso",
+      "salida_varias": "kilos de pienso",
+      "horas": 2,
+      "a_pienso": true,
+      "precio": 0,
+      "sonido": "obrador_prensa"
+    }
   ]
 }

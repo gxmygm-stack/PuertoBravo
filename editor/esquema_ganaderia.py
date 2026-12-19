@@ -2,7 +2,7 @@
 campo_crimen.py, con sus datos en data/datos/evolucion.json): los números y las frases de cada ajuste, las especies de
 ganado, sus enfermedades y los encargos de sabotaje."""
 from juego.i18n import tr
-from juego import campo_conflictos, campo_crimen, campo_vida, ganaderia
+from juego import campo_conflictos, campo_crimen, campo_vida, elaborados_ganado, ganaderia
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -258,8 +258,35 @@ _ESPECIE = [
     c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
 ]
 
+_NUM_ELABORADOS = {
+    "elaborar_horas": (tr("Horas que lleva elaborar si la receta no dice las suyas"), _HORAS, 0, 24),
+    "precio_var": (tr("Lo que sube o baja cada día el precio de los elaborados"), _PCT, 0, 100),
+}
+_FRASES_HUECOS.update({
+    "frases_elaborar": "{lote}, {cantidad}, {entrada}, {salida}", "frases_sin_sitio": "{entrada}, {cantidad}, {hay}",
+    "frases_pienso": "{cantidad}, {entrada}, {salida}", "frases_venta": "{lista}, {euros}", "frases_receta": "{nombre}, {entrada}, {salida}",
+})
+_RECETA_ELABORADO = [
+    c("id", tr("Identificador"), req=True, ayuda=tr("Una palabra en minúscula: yogur, chorizo, compost...")),
+    c("nombre", tr("Nombre"), req=True, ayuda=tr("Como sale en el menú: Yogur natural, Jamón curado.")),
+    c("origen", tr("De dónde sale la materia prima"), "opcion", tr("El subsistema que guarda lo que se gasta."),
+      ops=[("ganaderia", tr("Ganadería")), ("silo", tr("Silo de grano")), ("huerto", tr("Huerto y frutales"))], defecto="ganaderia"),
+    c("entrada", tr("Materia prima"), req=True, ayuda=tr("leche, leche_cabra, huevos, lana, carne, despojos, estiercol, trigo...")),
+    c("entrada_nombre", tr("Cómo se llama la materia prima en las frases"), req=True, ayuda=tr("Con la unidad: litros de leche, kilos de carne.")),
+    c("cantidad", tr("Cantidad que gasta"), "decimal", req=True, minimo=0.01, maximo=10000, defecto=1),
+    c("salida", tr("Unidades que salen"), "entero", req=True, minimo=1, maximo=1000, defecto=1),
+    c("salida_nombre", tr("Nombre de una unidad"), req=True, ayuda=tr("Una sola: tarro de yogur.")),
+    c("salida_varias", tr("Nombre de varias unidades"), ayuda=tr("Varias: tarros de yogur.")),
+    c("horas", tr("Horas que lleva"), "decimal", minimo=0, maximo=24, defecto=2),
+    c("coste", tr("Coste en euros, si lo tiene"), "entero", minimo=0, maximo=10000, defecto=0),
+    c("precio", tr("Precio de venta de cada unidad"), "entero", minimo=0, maximo=100000, defecto=1),
+    c("a_pienso", tr("El resultado va al almacén de pienso del ganado"), "si_no", tr("Para el pienso compuesto: no se guarda como elaborado, se suma a ganaderia.st.pienso.")),
+    c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
+]
 ESQUEMAS = {
     "ajuste_ganaderia": {"titulo": tr("Ganadería: números y frases"), "campos": _campos(ganaderia.AJ, _NUM_GANADERIA)},
+    "ajuste_elaborados_ganado": {"titulo": tr("Elaborados del ganado: números y frases"), "campos": _campos(elaborados_ganado.AJ, _NUM_ELABORADOS)},
+    "receta_elaborado_ganado": {"titulo": tr("Receta de elaborado del ganado"), "resumen": lambda d: tr("{n} ({i})").format(n=d.get("nombre", "?"), i=d.get("id", "?")), "campos": _RECETA_ELABORADO},
     "ajuste_campo_vida": {"titulo": tr("Vida rural y casas rurales: números y frases"), "campos": _campos(campo_vida.AJ, _NUM_VIDA)},
     "ajuste_campo_conflictos": {"titulo": tr("Cuatreros, jabalíes y robo de ganado: números y frases"), "campos": _campos(campo_conflictos.AJ, _NUM_CONFLICTOS)},
     "ajuste_campo_crimen": {"titulo": tr("Delitos del campo: números y frases"), "campos": _campos(campo_crimen.AJ, _NUM_CRIMEN)},
@@ -289,6 +316,8 @@ ESQUEMAS = {
 SECCIONES = [("ganaderia", tr("Ganadería: números y frases"), "ajuste_ganaderia"),
              ("especies_ganaderia", tr("Ganadería: especies"), "especie_ganaderia"),
              ("enfermedades_ganado", tr("Ganadería: enfermedades"), "enfermedad_ganado"),
+             ("elaborados_ganado", tr("Elaborados del ganado: números y frases"), "ajuste_elaborados_ganado"),
+             ("recetas_elaborados_ganado", tr("Recetas de elaborados del ganado"), "receta_elaborado_ganado"),
              ("campo_vida", tr("Vida rural y casas rurales: números y frases"), "ajuste_campo_vida"),
              ("campo_conflictos", tr("Cuatreros, jabalíes y robo de ganado: números y frases"), "ajuste_campo_conflictos"),
              ("campo_crimen", tr("Delitos del campo: números y frases"), "ajuste_campo_crimen"),

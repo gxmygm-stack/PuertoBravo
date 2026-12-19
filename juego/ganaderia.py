@@ -274,14 +274,48 @@ class Ganaderia(Subsistema):
         return sum(num(especie(i), "precio") * (int(r.get("adultos", 0) or 0) + 0.5 * len(r.get("crias") or []))
                    for i, r in self.st().rebano.items() if especie(i) and isinstance(r, dict))
 
+    def _existencias_mapa(self, mapa, producto):
+        if producto in ("carne", "despojos"):
+            return sum(float((mapa or {}).get(sp["id"], 0) or 0) for sp in ESPECIES)
+        prefijo, _, ident = producto.partition("_")
+        if prefijo in ("carne", "despojos") and ident:
+            return float((mapa or {}).get(ident, 0) or 0)
+        return 0.0
+
+    def _quitar_mapa(self, mapa, producto, cantidad):
+        """Saca kilos de carne o despojos (de todas las especies o de una) y devuelve lo sacado."""
+        mapa = dict(mapa or {})
+        sale = 0.0
+        ids = [producto.split("_", 1)[1]] if (producto not in ("carne", "despojos") and "_" in producto) else [sp["id"] for sp in ESPECIES]
+        for ident in ids:
+            hay = float(mapa.get(ident, 0) or 0)
+            toma = min(hay, cantidad - sale)
+            if toma <= 0:
+                continue
+            resto = round(hay - toma, 2)
+            if resto > 0:
+                mapa[ident] = resto
+            else:
+                mapa.pop(ident, None)
+            sale += toma
+            if sale >= cantidad:
+                break
+        return mapa, round(sale, 2)
+
     def existencias(self, producto):
         """Cuánto tienes en el almacén de un producto («leche», «leche_cabra», «huevos», «lana»...) o de «estiercol» (kilos).
-        «leche» es toda la leche (la de vaca y la de cabra, «leche_cabra»): el obrador hace queso y mantequilla con las dos."""
+        «leche» es toda la leche (la de vaca y la de cabra, «leche_cabra»): el obrador hace queso y mantequilla con las dos.
+        «carne» y «despojos» son todos los kilos de la cámara, y «carne_cerdo» o «despojos_vaca», los de una especie."""
+        st = self.st()
         if producto == "estiercol":
-            return float(self.st().estiercol or 0) if self.activa() else 0.0
+            return float(st.estiercol or 0) if self.activa() else 0.0
+        if producto == "carne" or producto.startswith("carne_"):
+            return float(self._existencias_mapa(st.carne, producto)) if self.activa() else 0.0
+        if producto == "despojos" or producto.startswith("despojos_"):
+            return float(self._existencias_mapa(st.despojos, producto)) if self.activa() else 0.0
         if not self.activa():
             return 0.0
-        return sum(float(self.st().productos.get(sp["id"], 0) or 0) for sp in ESPECIES if es_de(sp, producto))
+        return sum(float(st.productos.get(sp["id"], 0) or 0) for sp in ESPECIES if es_de(sp, producto))
 
     def quitar(self, producto, cantidad):
         """Saca del almacén hasta esa cantidad de un producto, lo mejor primero, y devuelve cuánto ha sacado de verdad."""
@@ -290,6 +324,12 @@ class Ganaderia(Subsistema):
         if producto == "estiercol":
             sale = min(cantidad, float(st.estiercol or 0))
             st.estiercol = round(float(st.estiercol or 0) - sale, 2)
+            return sale
+        if producto == "carne" or producto.startswith("carne_"):
+            st.carne, sale = self._quitar_mapa(st.carne, producto, cantidad)
+            return sale
+        if producto == "despojos" or producto.startswith("despojos_"):
+            st.despojos, sale = self._quitar_mapa(st.despojos, producto, cantidad)
             return sale
         sale = 0.0
         productos, calidades = dict(st.productos or {}), dict(st.calidad or {})
