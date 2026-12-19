@@ -1341,7 +1341,7 @@ def _bar(p, l):
         app.decir(tr("Encarna: ") + p.objetivo_txt(sugerir=True), True)
     from . import loteria
     ops = [Opcion(tr('Tomar una caña con tapa: {precio} euros').format(precio=(p.precio('cana_tapa', 4))), beber, ayuda=tr("Recuperas diez de salud y, con la vida realista, se te quita casi toda la sed."))] + opcion_pedir_carta(p, l) + [
-           Opcion(tr("Hablar con Encarna"), hablar, ayuda=tr("Encarna te dice qué tienes que hacer ahora o por dónde deberías pasarte.")), loteria.opcion_en_local(p, l)]
+           Opcion(tr("Hablar con Encarna"), hablar, ayuda=tr("Encarna te dice qué tienes que hacer ahora o por dónde deberías pasarte.")), loteria.opcion_en_local(p, l)] + p.sis.menu_diario.opciones_lugar(l)
     if p.modo_adulto():
         ops.insert(1, Opcion(tr('Tomar una copa: {precio} euros').format(precio=(p.precio('copa_bar', 6))), lambda: p.consumir("alcohol", de_inventario=False) if p.pagar(p.precio("copa_bar", 6)) else None, ayuda=tr("Alcohol: sube el ánimo, pero caminas torcido y apuntas peor.")))
     _menu_lugar(p, l, ops)
