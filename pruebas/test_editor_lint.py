@@ -46,3 +46,9 @@ def test_mod_valido_sin_errores_y_roundtrip_json():
     }
     assert lint_mods.auditar_mod(datos) == []
     assert lint_mods.comprobar_ida_y_vuelta_json(datos) is True
+
+
+def test_comprobar_acciones_mod():
+    errs = lint_mods.auditar_mod({"acciones_mod": [{"id": "a1", "texto": "", "coste_dinero": -5}]})
+    assert any("falta id o texto" in e for e in errs)
+    assert any("coste_dinero negativo" in e for e in errs)

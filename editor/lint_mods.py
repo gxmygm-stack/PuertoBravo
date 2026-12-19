@@ -92,6 +92,24 @@ def auditar_mod(datos):
     for sitio in (datos or {}).get("sitios_expedicion", []) if isinstance(datos, dict) else []:
         if isinstance(sitio, dict) and "salas" in sitio:
             errores.extend(comprobar_grafo_salas(sitio["salas"]))
+    if isinstance(datos, dict) and "acciones_mod" in datos:
+        errores.extend(comprobar_acciones_mod(datos["acciones_mod"]))
     if not comprobar_ida_y_vuelta_json(datos):
         errores.append("fallo en la serialización de ida y vuelta JSON")
+    return errores
+
+
+def comprobar_acciones_mod(acciones):
+    """Comprueba integridad básica de acciones declarativas de mods."""
+    errores = []
+    if not isinstance(acciones, list):
+        return ["acciones_mod debe ser una lista"]
+    for it in acciones:
+        if not isinstance(it, dict):
+            errores.append("acciones_mod: entrada no es un diccionario")
+            continue
+        if not it.get("id") or not it.get("texto"):
+            errores.append(f"acciones_mod: falta id o texto en {it.get('id', '?')}")
+        if int(it.get("coste_dinero", 0) or 0) < 0:
+            errores.append(f"acciones_mod: coste_dinero negativo en «{it.get('id')}»")
     return errores
