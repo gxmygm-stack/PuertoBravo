@@ -44,3 +44,12 @@ def test_traspaso_lider_cierre_y_anti_doble_recompensa():
     assert g.aceptar_encargo(eid, "luis") is True
     assert g.completar_encargo(eid, "luis") == 80
     assert g.completar_encargo(eid, "luis") == 0
+
+
+def test_lider_vacio_y_listar_encargos():
+    g = GestorSalasCoop()
+    assert g.crear_sala("") == ""
+    eid = g.publicar_encargo("ana", "Mapa", 50)
+    assert [e["id"] for e in g.listar_encargos_abiertos()] == [eid]
+    g.aceptar_encargo(eid, "luis")
+    assert g.listar_encargos_abiertos() == []

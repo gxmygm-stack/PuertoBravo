@@ -17,6 +17,8 @@ class GestorSalasCoop:
 
     def crear_sala(self, lider, actividad="general", max_jugadores=None):
         """Crea una sala cooperativa privada y devuelve su identificador."""
+        if not str(lider or "").strip():
+            return ""
         self._seq_sala += 1
         sid = f"coop-{self._seq_sala:04d}"
         cap = max(2, min(self.max_por_sala, int(max_jugadores or self.max_por_sala)))
@@ -121,3 +123,7 @@ class GestorSalasCoop:
             return 0
         e["completado"] = True
         return e["recompensa"]
+
+    def listar_encargos_abiertos(self):
+        """Devuelve la lista de encargos disponibles para aceptar."""
+        return [dict(e) for e in self.encargos.values() if not e["completado"] and not e["aceptado_por"]]
