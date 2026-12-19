@@ -12875,6 +12875,186 @@
       ],
       "gestacion_dias": 21,
       "madurez_meses": 5
+    },
+    {
+      "id": "pato",
+      "nombre": "patos",
+      "uno": "un pato",
+      "varios": "{n} patos",
+      "cria_uno": "un patito",
+      "crias_varias": "{n} patitos",
+      "prenada": "Una de tus hembras está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido una cría en tu granja.",
+      "parto_varios": "Han nacido {n} crías en tu granja.",
+      "precio": 12,
+      "ugm": 0.035,
+      "pienso": 0.18,
+      "pasta": false,
+      "producto": "huevos",
+      "producto_uno": "1 huevo",
+      "producto_varios": "{n} huevos",
+      "producto_cada": 1,
+      "producto_cantidad": 0.8,
+      "producto_precio": 0.18,
+      "producto_temporada": [],
+      "carne": "carne de pato",
+      "carne_kg": 2.4,
+      "carne_precio": 4.2,
+      "estiercol": 0.3,
+      "sonido": "gallina",
+      "cria_pct": 8,
+      "crias_parto": 8,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 28,
+      "madurez_meses": 6
+    },
+    {
+      "id": "ganso",
+      "nombre": "gansos",
+      "uno": "un ganso",
+      "varios": "{n} gansos",
+      "cria_uno": "un ansarino",
+      "crias_varias": "{n} ansarinos",
+      "prenada": "Una de tus hembras está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido una cría en tu granja.",
+      "parto_varios": "Han nacido {n} crías en tu granja.",
+      "precio": 28,
+      "ugm": 0.06,
+      "pienso": 0.3,
+      "pasta": false,
+      "producto": "huevos",
+      "producto_uno": "1 huevo",
+      "producto_varios": "{n} huevos",
+      "producto_cada": 1,
+      "producto_cantidad": 0.6,
+      "producto_precio": 0.25,
+      "producto_temporada": [],
+      "carne": "carne de ganso",
+      "carne_kg": 5.5,
+      "carne_precio": 6.5,
+      "estiercol": 0.5,
+      "sonido": "gallina",
+      "cria_pct": 6,
+      "crias_parto": 6,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 30,
+      "madurez_meses": 8
+    },
+    {
+      "id": "pavo",
+      "nombre": "pavos",
+      "uno": "un pavo",
+      "varios": "{n} pavos",
+      "cria_uno": "un pavipollo",
+      "crias_varias": "{n} pavipollos",
+      "prenada": "Una de tus hembras está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido una cría en tu granja.",
+      "parto_varios": "Han nacido {n} crías en tu granja.",
+      "precio": 35,
+      "ugm": 0.08,
+      "pienso": 0.35,
+      "pasta": false,
+      "producto": "huevos",
+      "producto_uno": "1 huevo",
+      "producto_varios": "{n} huevos",
+      "producto_cada": 1,
+      "producto_cantidad": 0.5,
+      "producto_precio": 0.3,
+      "producto_temporada": [],
+      "carne": "carne de pavo",
+      "carne_kg": 9.0,
+      "carne_precio": 6.2,
+      "estiercol": 0.5,
+      "sonido": "gallina",
+      "cria_pct": 5,
+      "crias_parto": 10,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 28,
+      "madurez_meses": 7
+    },
+    {
+      "id": "codorniz",
+      "nombre": "codornices",
+      "uno": "una codorniz",
+      "varios": "{n} codornices",
+      "cria_uno": "un pollito",
+      "crias_varias": "{n} pollitos",
+      "prenada": "Una de tus hembras está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido una cría en tu granja.",
+      "parto_varios": "Han nacido {n} crías en tu granja.",
+      "precio": 3,
+      "ugm": 0.01,
+      "pienso": 0.03,
+      "pasta": false,
+      "producto": "huevos",
+      "producto_uno": "1 huevo",
+      "producto_varios": "{n} huevos",
+      "producto_cada": 1,
+      "producto_cantidad": 0.6,
+      "producto_precio": 0.08,
+      "producto_temporada": [],
+      "carne": "carne de codorniz",
+      "carne_kg": 0.35,
+      "carne_precio": 6.5,
+      "estiercol": 0.05,
+      "sonido": "gallina",
+      "cria_pct": 8,
+      "crias_parto": 10,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 17,
+      "madurez_meses": 3
+    },
+    {
+      "id": "conejo",
+      "nombre": "conejos",
+      "uno": "un conejo",
+      "varios": "{n} conejos",
+      "cria_uno": "un gazapo",
+      "crias_varias": "{n} gazapos",
+      "prenada": "Una de tus hembras está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido una cría en tu granja.",
+      "parto_varios": "Han nacido {n} crías en tu granja.",
+      "precio": 15,
+      "ugm": 0.045,
+      "pienso": 0.15,
+      "pasta": false,
+      "producto": "",
+      "producto_uno": "",
+      "producto_varios": "",
+      "producto_cada": 1,
+      "producto_cantidad": 0,
+      "producto_precio": 0,
+      "producto_temporada": [],
+      "carne": "carne de conejo",
+      "carne_kg": 2.2,
+      "carne_precio": 7.0,
+      "estiercol": 0.2,
+      "sonido": "cabra",
+      "cria_pct": 12,
+      "crias_parto": 6,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 31,
+      "madurez_meses": 5
     }
   ],
   "enfermedades_ganado": [
@@ -13410,6 +13590,43 @@
       "sonido": "fuego",
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
+    }
+  ],
+  "taller_ganadero": [
+    {
+      "id": "general",
+      "despojos_por_cuero": 8,
+      "precio_cuero": 9,
+      "precio_pluma": 0.35,
+      "lana_por_tejido": 4,
+      "precio_tejido": 14,
+      "horas_curtir": 2,
+      "horas_tejer": 1,
+      "plumas_ave": 0.05,
+      "frases_sin_despojos": [
+        "No tienes despojos suficientes para curtir un cuero."
+      ],
+      "frases_curtir": [
+        "Curtes un cuero con {n} kilos de despojos y lo guardas en el taller."
+      ],
+      "frases_sin_plumas": [
+        "Hoy ya has recogido las plumas del corral."
+      ],
+      "frases_plumas": [
+        "Recoges {n} plumas de tus aves."
+      ],
+      "frases_sin_lana": [
+        "No tienes lana suficiente para tejer."
+      ],
+      "frases_tejer": [
+        "Tejes una madeja con {n} kilos de lana."
+      ],
+      "frases_sin_genero": [
+        "No tienes nada del taller que vender."
+      ],
+      "frases_vender": [
+        "Vendes {lista} en la cooperativa por {euros}."
+      ]
     }
   ]
 }
