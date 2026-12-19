@@ -13411,5 +13411,39 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "expedicion_trampas": [
+    {
+      "id": "general",
+      "gasto_luz_turno": 10,
+      "dano_trampa": 14,
+      "dano_exposicion": 10,
+      "ruido_desarme_fallo": 25,
+      "ruido_palanca": 20,
+      "frases_luz_baja": [
+        "La batería de la linterna baja al {pct}%."
+      ],
+      "frases_trampa_ok": [
+        "Detectas y desarmas la trampa «{id}» sin hacer ruido."
+      ],
+      "frases_trampa_mal": [
+        "La trampa «{id}» se activa: sufres daño y aumenta el ruido en la galería."
+      ],
+      "frases_mecanismo_ok": [
+        "Resuelves el mecanismo «{id}» ({tipo}) y se abre el paso."
+      ],
+      "frases_mecanismo_mal": [
+        "La combinación del mecanismo «{id}» no encaja."
+      ],
+      "frases_exposicion": [
+        "Exposición detectada: {estado}. Conviene equipar máscara o evacuar."
+      ],
+      "frases_protegido": [
+        "La máscara de gas filtra {estado}. Filtros restantes: {f}."
+      ],
+      "frases_equipo_ok": [
+        "Recargas y revisas tu equipo de exploración."
+      ]
+    }
   ]
 }
