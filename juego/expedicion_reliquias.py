@@ -51,7 +51,7 @@ def registrar_reliquia(p, rid, categoria="ceramica", epoca="antigua", rareza="co
         "id": str(rid),
         "categoria": str(categoria),
         "epoca": str(epoca),
-        "rareza": "rara" if rareza == "rara" else "comun",
+        "rareza": str(rareza or "comun"),
         "integridad": max(0, min(100, int(integridad))),
         "fragilidad": max(0, min(100, int(fragilidad))),
         "autentica": bool(autentica),
@@ -146,6 +146,8 @@ def vender_reliquia(p, rid, canal="mercado_negro"):
     if item is None:
         return 0
     if canal == "subasta" and not item.get("legal"):
+        return 0
+    if not str(canal or "").strip():
         return 0
     val = valor_estimado(item)
     est.reliquias = [x for x in est.reliquias if x.get("id") != rid]

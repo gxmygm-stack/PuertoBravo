@@ -38,3 +38,10 @@ def test_ciclo_completo_de_reliquias():
     assert ingresos[0][1] == "bajos_fondos"
     assert ingresos[1][1] == "oficios"
     assert contenido.SISTEMAS.get("expedicion_reliquias") == "delitos"
+
+
+def test_rareza_y_canal_personalizados_por_mod():
+    p, _, _ = _partida_falsa()
+    it = expedicion_reliquias.registrar_reliquia(p, "rmod", rareza="unica_mod", legal=True)
+    assert it["rareza"] == "unica_mod"
+    assert expedicion_reliquias.vender_reliquia(p, "rmod", "coleccionista_mod") > 0
