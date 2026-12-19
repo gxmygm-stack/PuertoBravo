@@ -28,3 +28,19 @@ def test_tablon_encargos_entre_jugadores():
     assert g.aceptar_encargo(eid, "luis") is True
     assert g.completar_encargo(eid, "otro") == 0
     assert g.completar_encargo(eid, "luis") == 150
+
+
+def test_traspaso_lider_cierre_y_anti_doble_recompensa():
+    g = GestorSalasCoop()
+    sid = g.crear_sala("ana", "coop")
+    g.unirse(sid, "luis")
+    assert g.salir(sid, "ana") is True
+    assert g.salas[sid]["lider"] == "luis"
+    assert g.salir(sid, "luis") is True
+    assert g.salas[sid]["activa"] is False
+    assert g.repartir_botin(sid, 100) == {}
+
+    eid = g.publicar_encargo("ana", "Ruta", 80)
+    assert g.aceptar_encargo(eid, "luis") is True
+    assert g.completar_encargo(eid, "luis") == 80
+    assert g.completar_encargo(eid, "luis") == 0
