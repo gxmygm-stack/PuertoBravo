@@ -1931,6 +1931,8 @@ from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: e
 esquema_conservera.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_bosque  # noqa: E402  (el bosque y la madera: la parcela forestal y las especies de árbol)
 esquema_bosque.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_apicultura  # noqa: E402  (la apicultura: colmenas, miel, cera y sus recetas)
+esquema_apicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_criptas, esquema_ring_calle  # noqa: E402  (las criptas del cementerio y las peleas clandestinas)
 esquema_criptas.aplicar(ESQUEMAS, SECCIONES)
 esquema_ring_calle.aplicar(ESQUEMAS, SECCIONES)

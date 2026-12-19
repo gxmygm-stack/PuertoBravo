@@ -13411,5 +13411,103 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "apicultura": [
+    {
+      "id": "general",
+      "precio_colmena": 120,
+      "colmenas_max": 12,
+      "miel_dia": 0.8,
+      "cera_dia": 0.2,
+      "precio_kg_miel": 8.0,
+      "precio_kg_cera": 5.0,
+      "dias_cosecha": 4,
+      "dias_max": 12,
+      "precio_var": 8,
+      "vender_horas": 1.0,
+      "tratamiento_precio": 60,
+      "tratar_horas": 1.0,
+      "varroa_pct": 2,
+      "robo_pct": 1,
+      "bono_por_colmena": 2,
+      "bono_max": 20,
+      "frases_sin_colmenas": [
+        "No tienes colmenas: monta la primera en el menú de tu granja."
+      ],
+      "frases_fuera_temporada": [
+        "Las abejas no dan miel que cosechar ahora: la cosecha es en primavera y en verano."
+      ],
+      "frases_espera": [
+        "Las colmenas todavía no están listas: faltan {dias} días para cosechar."
+      ],
+      "frases_cosecha": [
+        "Recoges {miel} kilos de miel y {cera} kilos de cera de tus {n} colmenas."
+      ],
+      "frases_comprada": [
+        "Montas una colmena en la granja: ya tienes {n}. Te ha costado {euros}."
+      ],
+      "frases_max": [
+        "En la granja no caben más colmenas."
+      ],
+      "frases_varroa": [
+        "Ves abejas con las alas torcidas en las piqueras: tus colmenas tienen varroa y darán menos miel hasta que las trates."
+      ],
+      "frases_robo": [
+        "Por la noche alguien ha cargado una colmena en un vehículo. Ahora tienes {n}."
+      ],
+      "frases_sana": [
+        "Tus colmenas están sanas: no hay varroa que tratar."
+      ],
+      "frases_tratada": [
+        "Tratas las colmenas contra la varroa: {euros} y unas horas de trabajo. Vuelven a producir a pleno rendimiento."
+      ],
+      "frases_sin_entrada": [
+        "Te falta {entrada}: hacen falta {cantidad} y tienes {hay}."
+      ],
+      "frases_elaborar": [
+        "Elaboras {salida}: gastas {cantidad} de {entrada}."
+      ],
+      "frases_venta": [
+        "La cooperativa te compra lo de las colmenas: {lista}. Te paga {euros}."
+      ],
+      "frases_nada_vender": [
+        "No tienes nada de las colmenas para vender."
+      ]
+    }
+  ],
+  "recetas_apicultura": [
+    {
+      "id": "velas_cera",
+      "nombre": "velas de cera",
+      "entrada": "cera",
+      "kg": 2.0,
+      "sale": 8,
+      "unidades": "velas de cera",
+      "horas": 2.0,
+      "coste": 2,
+      "precio": 4.0
+    },
+    {
+      "id": "jabon_miel",
+      "nombre": "jabón de miel",
+      "entrada": "miel",
+      "kg": 3.0,
+      "sale": 6,
+      "unidades": "pastillas de jabón de miel",
+      "horas": 3.0,
+      "coste": 1,
+      "precio": 3.5
+    },
+    {
+      "id": "dulces_miel",
+      "nombre": "dulces de miel",
+      "entrada": "miel",
+      "kg": 2.0,
+      "sale": 6,
+      "unidades": "dulces de miel",
+      "horas": 2.0,
+      "coste": 2,
+      "precio": 3.0
+    }
   ]
 }

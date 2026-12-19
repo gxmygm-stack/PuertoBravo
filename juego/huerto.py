@@ -173,6 +173,14 @@ class Huerto(Subsistema):
         p.son("riego", cat="interfaz")
         p.decir(AJ.frase("frases_cuidar"), True)
 
+    def _bono_polinizacion(self):
+        """Lo que suben las cosechas con las colmenas sanas de la apicultura (apicultura.py), por ciento."""
+        ap = getattr(self.p.sis, "apicultura", None)
+        try:
+            return float(ap.bono_polinizacion()) if ap is not None else 0.0
+        except (AttributeError, TypeError, ValueError):
+            return 0.0
+
     def coger(self, i):
         p = self.p
         b = self.bancales()[i]
@@ -180,6 +188,9 @@ class Huerto(Subsistema):
         if h is None or not cultivo.lista(b, h, p.dia):
             return p.decir(tr("Ese bancal todavía no tiene nada que coger."), True)
         kg = cultivo.kilos(h, b.get("salud", 100), tope=100.0)
+        bono = self._bono_polinizacion()
+        if bono > 0:
+            kg = max(1, round(kg * (1 + bono / 100.0), 2))
         self._guardar(h["id"], kg)
         inv = b.get("invernadero")
         b.clear()
@@ -274,6 +285,9 @@ class Huerto(Subsistema):
         kg = int(n * cultivo.num(f, "kg", 10) * poda * random.Random(int(p.dia) * 31 + n).uniform(0.9, 1.1))
         if int(x.get("comido_anio", -1)) == self.anio():        # lo que se han comido los jabalíes este año
             kg = int(kg * max(0.0, 100.0 - float(x.get("comido", 0) or 0)) / 100.0)
+        bono = self._bono_polinizacion()
+        if bono > 0 and kg > 0:
+            kg = max(1, int(round(kg * (1 + bono / 100.0))))
         x["cosechado"] = self.anio()
         self._guardar(f["fruto"], kg)
         self._stat("kilos_frutales", kg)

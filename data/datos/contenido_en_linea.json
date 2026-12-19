@@ -1183,6 +1183,7 @@
    "contrato": "liquidacion",
    "sistemas": [
     "ganaderia",
+    "apicultura",
     "campo_vida"
    ],
    "estado": "online",
