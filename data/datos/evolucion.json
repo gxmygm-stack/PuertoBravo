@@ -13411,5 +13411,32 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "expedicion_intel": [
+    {
+      "id": "general",
+      "fragmentos_para_sitio": 3,
+      "precio_permiso": 200,
+      "avance_rival_turno": 15,
+      "calor_sin_permiso": 8,
+      "frases_rumor": [
+        "Recoges un rumor sobre un sitio subterráneo: «{pista}»."
+      ],
+      "frases_fragmento": [
+        "Encuentras un fragmento de mapa ({n}/{req})."
+      ],
+      "frases_descubierto": [
+        "Completas el mapa y localizas un nuevo sitio: «{sitio}»."
+      ],
+      "frases_permiso": [
+        "Obtienes un permiso legal de prospección por {euros}."
+      ],
+      "frases_rival": [
+        "Un equipo rival avanza en la zona (progreso rival: {pct}%)."
+      ],
+      "frases_final": [
+        "Gancho de serie activado: capítulo {cap}, facción dominante «{fac}»."
+      ]
+    }
   ]
 }
