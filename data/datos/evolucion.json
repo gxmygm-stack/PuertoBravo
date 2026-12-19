@@ -13411,5 +13411,51 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "despiece_ganado": [
+    {
+      "id": "general",
+      "horas_despiece": 2,
+      "horas_sebo": 1.5,
+      "horas_biogas": 2,
+      "horas_forraje": 2,
+      "estiercol_por_biogas": 10,
+      "precio_solomillo": 18,
+      "precio_jamon_fresco": 11,
+      "precio_costillas": 9,
+      "precio_visceras": 5,
+      "precio_sebo": 4,
+      "precio_jabon_sebo": 7,
+      "precio_biogas": 12,
+      "ahorro_pienso_heno": 2,
+      "ahorro_pienso_ensilaje": 3,
+      "frases_despiece": [
+        "Despiezas {kg} kg de carne y obtienes cortes finos y {sebo} kg de sebo."
+      ],
+      "frases_sin_carne": [
+        "No hay bastante carne en la granja para despiezar."
+      ],
+      "frases_sebo_jabon": [
+        "Fundes {n} kg de sebo y elaboras {m} pastillas de jabón artesanal."
+      ],
+      "frases_sin_sebo": [
+        "No tienes suficiente sebo acumulado."
+      ],
+      "frases_biogas": [
+        "Fermentas estiércol y paja y generas {n} bombonas de biogás."
+      ],
+      "frases_sin_estiercol": [
+        "Hace falta más estiércol en la granja para cargar el digestor."
+      ],
+      "frases_forraje": [
+        "Preparas {n} fardos de {tipo} propio para alimentar al ganado."
+      ],
+      "frases_venta": [
+        "Vendes {detalle} en la cooperativa por {euros}."
+      ],
+      "frases_sin_stock": [
+        "No tienes existencias de despiece, jabón ni biogás para vender."
+      ]
+    }
   ]
 }
