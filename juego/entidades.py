@@ -46,6 +46,7 @@ from .estado_servicios_rurales import EstadoServiciosRurales
 from .estado_emergencias_campo import EstadoEmergenciasCampo
 from .estado_farmacia_clinica import EstadoFarmaciaClinica
 from .estado_criptas import EstadoCriptas
+from .estado_expedicion_reliquias import EstadoExpedicionReliquias
 from .estado_ring_calle import EstadoRingCalle
 from .subsistemas import Estado
 
@@ -116,6 +117,7 @@ class Jugador:
         self.emergencias_campo = EstadoEmergenciasCampo()  # el aviso de emergencia del campo y las veces que has acudido (emergencias_campo.py)
         self.farmacia_clinica = EstadoFarmaciaClinica()  # el botiquín de casa y lo que has tomado hoy (farmacia_clinica.py)
         self.criptas = EstadoCriptas()                # las bajadas a las criptas del cementerio (criptas.py)
+        self.expedicion_reliquias = EstadoExpedicionReliquias()
         self.ring_calle = EstadoRingCalle()           # los rings clandestinos que conoces y los que has denunciado (ring_calle.py)
         self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)
         self.heridas = EstadoHeridas()                 # dónde te dan, hemorragias, pólvora en la ropa (heridas.py, issue 143)

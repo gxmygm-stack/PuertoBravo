@@ -15205,5 +15205,38 @@
         "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
       ]
     }
+  ],
+  "expedicion_reliquias": [
+    {
+      "id": "general",
+      "precio_tasacion": 30,
+      "precio_restaurar": 45,
+      "valor_base_comun": 90,
+      "valor_base_rara": 210,
+      "bonus_autentica_pct": 40,
+      "prestigio_donacion": 5,
+      "calor_mercado_negro": 6,
+      "frases_anadir": [
+        "Añades la reliquia «{id}» ({cat}, integridad {intg}%) al inventario de hallazgos."
+      ],
+      "frases_tasar": [
+        "Tasación completada para «{id}»: {estado}, valor estimado {euros}."
+      ],
+      "frases_restaurar": [
+        "Restauras «{id}»: integridad subida al {intg}%."
+      ],
+      "frases_donar": [
+        "Donas «{id}» al museo local y ganas {pts} puntos de prestigio."
+      ],
+      "frases_coleccion": [
+        "Guardas «{id}» en tu colección privada."
+      ],
+      "frases_vender": [
+        "Colocas «{id}» en {canal} por {euros}."
+      ],
+      "frases_no_existe": [
+        "No se encontró la reliquia indicada."
+      ]
+    }
   ]
 }
