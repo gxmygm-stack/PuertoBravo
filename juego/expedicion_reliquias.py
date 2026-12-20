@@ -191,14 +191,12 @@ def _prestigio(p, pts):
     pts = int(pts or 0)
     if not pts:
         return
-    try:
-        from . import prestigio_vivo
-        prestigio_vivo.cambiar(p, pts)
-        return
-    except Exception:
-        pass
+    from . import prestigio_vivo
     j = getattr(p, "j", None)
     if j is None:
+        return
+    if hasattr(j, "prestigio"):
+        prestigio_vivo.cambiar(p, pts)
         return
     if hasattr(j, "ciudadania"):
         try:
@@ -323,17 +321,14 @@ def al_extraer(p, piezas, sitio_id=""):
     convertidas = []
     if not piezas:
         return convertidas
-    try:
-        permiso = bool(getattr(getattr(p.j, "expedicion_intel", None), "permiso_arqueo", False))
-    except Exception:
-        permiso = False
+    permiso = bool(getattr(getattr(getattr(p, "j", None), "expedicion_intel", None), "permiso_arqueo", False))
     botines = {}
     try:
         from . import expedicion as _exp
-        if hasattr(_exp, "botines_disponibles"):
-            botines = _exp.botines_disponibles()
-    except Exception:
-        botines = {}
+    except ImportError:
+        _exp = None
+    if _exp is not None and hasattr(_exp, "botines_disponibles"):
+        botines = _exp.botines_disponibles()
     for pieza in list(piezas):
         pid = str(pieza.get("id") if isinstance(pieza, dict) else pieza)
         rel_id = None
@@ -651,11 +646,8 @@ class ExpedicionReliquias(Subsistema):
         lid = str(l.id).lower()
         es_recinto = tipo in tipos or lid in ("museo", "cementerio", "cripta")
         if not es_recinto:
-            try:
-                from . import museos
-                es_recinto = museos.museo(l) is not None or museos.cementerio(l) is not None
-            except Exception:
-                es_recinto = False
+            from . import museos
+            es_recinto = museos.museo(l) is not None or museos.cementerio(l) is not None
         if not es_recinto:
             return []
         return [Opcion(tr("Reliquias: tasación, restauración y venta"), lambda: menu_reliquias(p),
