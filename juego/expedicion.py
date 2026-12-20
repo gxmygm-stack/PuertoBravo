@@ -7,7 +7,7 @@
 - Los sitios, el catálogo de piezas y los ajustes viven en evolucion.json y se editan con
   editor/esquema_expedicion.py. Un mod puede añadir sitios y piezas con las mismas secciones.
 """
-from . import contenido, museos
+from . import contenido, museos, registro
 from .ajustes import Ajustes
 from .formato import euros
 from .i18n import tr
@@ -362,6 +362,7 @@ def extraer_y_liquidar(p, forzar=False):
         try:
             convertidas = list(reliquias.al_extraer(p, piezas, sitio_id=sitio_salida) or [])
         except Exception:
+            registro.excepcion("expedicion", "al convertir las piezas en reliquias")
             convertidas = []
     restantes = list(piezas)
     for x in convertidas:
@@ -505,14 +506,14 @@ def menu_expedicion(p, lugar=None):
             try:
                 res.extend(trampas.opciones_sala(est2.sala_actual))
             except Exception:
-                pass
+                registro.excepcion("expedicion", "al pedir las opciones de trampas de la sala")
         for nombre_sub in ("expedicion_reliquias", "expedicion_guardias"):
             sub = _sub(p, nombre_sub)
             if sub is not None and hasattr(sub, "opciones_expedicion"):
                 try:
                     res.extend(sub.opciones_expedicion(p))
                 except Exception:
-                    pass
+                    registro.excepcion("expedicion", "al pedir las opciones de " + nombre_sub)
         res.append(Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Cierra el menú de exploración.")))
         return res
 
@@ -542,11 +543,7 @@ class Expedicion(Subsistema):
             tipos = {str(x).lower() for x in AJ("tipos_lugar")}
         except (KeyError, TypeError):
             tipos = {"cementerio", "ruinas", "museo", "descampado", "cripta"}
-        es_recinto = False
-        try:
-            es_recinto = museos.cementerio(l) is not None or museos.museo(l) is not None
-        except Exception:
-            es_recinto = False
+        es_recinto = museos.cementerio(l) is not None or museos.museo(l) is not None
         if tipo not in tipos and not es_recinto and str(l.id).lower() not in ("cementerio", "museo"):
             return []
         if not sitios_para_lugar(l):
