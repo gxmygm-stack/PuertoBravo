@@ -15214,21 +15214,170 @@
       "dano_ataque": 20,
       "bonus_debilidad": 15,
       "dano_retirada": 8,
+      "mitigacion_debilidad_pct": 50,
+      "umbral_salud_retirada": 30,
+      "bonus_fase_pct": 25,
+      "umbral_alerta": 60,
       "frases_encuentro": [
         "Encuentro en profundidad {prof}: aparece «{tipo}» (vida {vida})."
       ],
       "frases_golpe": [
         "Atacas a «{tipo}» e infliges {dano} de daño. Vida restante: {vida}."
       ],
+      "frases_contraataque": [
+        "«{tipo}» contraataca y te causa {dano} de daño."
+      ],
       "frases_fase": [
         "El jefe cambia a la fase {fase}: sus ataques se vuelven más rápidos."
       ],
       "frases_victoria": [
-        "Derrotas a «{tipo}» y aseguras el botín de la cámara."
+        "Derrotas a «{tipo}» y aseguras el botín de la cámara: {botin}."
       ],
       "frases_retirada": [
         "Te retiras del encuentro sufriendo {dano} de daño leve."
+      ],
+      "frases_sin_encuentro": [
+        "No hay ningún encuentro activo."
+      ],
+      "frases_recomendar_retirada": [
+        "El encuentro pinta mal: tus heridas no aguantarán otro intercambio de golpes."
+      ],
+      "frases_alerta": [
+        "El ruido de las trampas alerta a los guardianes: «{tipo}» va a tu encuentro."
+      ],
+      "frases_bloquea": [
+        "No puedes registrar la sala mientras haya un guardián en pie."
+      ],
+      "frases_guardia_sala": [
+        "Al entrar en la sala, «{tipo}» te corta el paso."
+      ],
+      "tipos_guardia": [
+        "patrulla",
+        "emboscada",
+        "enjambre",
+        "guardian",
+        "jefe"
+      ],
+      "debilidades_validas": [
+        "luz",
+        "fuego",
+        "sonido",
+        "agua",
+        "humo"
+      ],
+      "tipos_lugar": [
+        "museo",
+        "cementerio",
+        "ruinas",
+        "cripta",
+        "monumento",
+        "descampado"
       ]
+    }
+  ],
+  "guardias_expedicion": [
+    {
+      "id": "patrulla",
+      "nombre": "Patrulla de guardia",
+      "tipo": "patrulla",
+      "naturaleza": "humano",
+      "debilidades": [
+        "sonido"
+      ],
+      "vida_base": 45,
+      "escala_vida": 10,
+      "dano": 8,
+      "escala_dano": 2,
+      "fases": 1,
+      "botin": [
+        "llave_antigua"
+      ],
+      "sala": "",
+      "ayuda": "Ronda hostil que responde al ruido."
+    },
+    {
+      "id": "enjambre",
+      "nombre": "Enjambre subterráneo",
+      "tipo": "enjambre",
+      "naturaleza": "enjambre",
+      "debilidades": [
+        "fuego"
+      ],
+      "vida_base": 35,
+      "escala_vida": 8,
+      "dano": 6,
+      "escala_dano": 1,
+      "fases": 1,
+      "botin": [
+        "resina_oscura"
+      ],
+      "sala": "",
+      "ayuda": "Masa de insectos que teme al fuego."
+    },
+    {
+      "id": "guardian",
+      "nombre": "Guardián de piedra",
+      "tipo": "guardian",
+      "naturaleza": "constructo",
+      "debilidades": [
+        "luz"
+      ],
+      "vida_base": 70,
+      "escala_vida": 20,
+      "dano": 10,
+      "escala_dano": 2,
+      "fases": 2,
+      "botin": [
+        "emblema_bronce"
+      ],
+      "sala": "camara_central",
+      "ayuda": "Centinela inmóvil que despierta al pisar la cámara."
+    },
+    {
+      "id": "jefe",
+      "nombre": "Jefe de la cámara",
+      "tipo": "jefe",
+      "naturaleza": "no_muerto",
+      "debilidades": [
+        "luz",
+        "fuego"
+      ],
+      "vida_base": 80,
+      "escala_vida": 20,
+      "dano": 14,
+      "escala_dano": 3,
+      "fases": 3,
+      "botin": [
+        "reliquia_mayor"
+      ],
+      "sala": "",
+      "ayuda": "Señor del recinto, con varias fases."
+    }
+  ],
+  "botines_guardia": [
+    {
+      "id": "llave_antigua",
+      "nombre": "Llave antigua",
+      "prob": 100,
+      "valor": 40
+    },
+    {
+      "id": "resina_oscura",
+      "nombre": "Resina oscura",
+      "prob": 100,
+      "valor": 25
+    },
+    {
+      "id": "emblema_bronce",
+      "nombre": "Emblema de bronce",
+      "prob": 80,
+      "valor": 120
+    },
+    {
+      "id": "reliquia_mayor",
+      "nombre": "Reliquia mayor",
+      "prob": 100,
+      "valor": 320
     }
   ]
 }

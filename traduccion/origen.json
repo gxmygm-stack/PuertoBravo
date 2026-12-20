@@ -5593,6 +5593,10 @@
 "Abajo, el mar es una sábana azul con barcos diminutos. Las nubes parecen de algodón.": [
 "data/datos/suenos_noche.json"
 ],
+"Abandona el combate con una retirada controlada y daño leve.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Abandonado, humilde, normal o próspero, según su lealtad y tus negocios en él. En un barrio próspero, tus negocios dan más.": [
 "juego/negocios_vida.py"
 ],
@@ -9470,6 +9474,10 @@
 ],
 "Al entrar en la sala": [
 "editor/esquema_vida_civica.py"
+],
+"Al entrar en la sala, «{tipo}» te corta el paso.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Al entrar en un almacén de materiales": [
 "editor/esquema_constructor.py"
@@ -15425,11 +15433,23 @@
 "Atacar a {n} y a su abogado": [
 "juego/menus_contrato.py"
 ],
+"Atacar aprovechando su debilidad ({d})": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
+"Atacar sin aprovechar debilidades": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Atacar, fijar al enemigo, recargar, cambiar de arma, guardarla, curarte, gritar y atracar.": [
 "juego/teclado.py"
 ],
 "Atacar, fijar, recargar, cambiar de arma, curarte, desarmar, atracar, gritar y rendirte.": [
 "juego/mando.py"
+],
+"Atacas a «{tipo}» e infliges {dano} de daño. Vida restante: {vida}.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Atacas con las manos arriba: se acabó la rendición.": [
 "juego/combate.py",
@@ -25238,6 +25258,10 @@
 "data/datos/misiones.json",
 "data/datos/misiones.json"
 ],
+"Centinela inmóvil que despierta al pisar la cámara.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Central a guardacostas: el sospechoso huye por mar en {vehiculo}, {donde}.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
@@ -26467,6 +26491,10 @@
 ],
 "Cierra el juego.": [
 "juego/menus_juego.py"
+],
+"Cierra el menú de guardianes.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Cierra el panel. Si el servidor está en marcha, lo para antes.": [
 "panel_servidor/ventana.py"
@@ -43456,6 +43484,10 @@
 "Debes {n} euros de negocios a plazos.": [
 "juego/menus_trucos.py"
 ],
+"Debilidad: {d}. {a}": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Decenas de cartas que caen rápidas una sobre otra y el golpe del mazo al cuadrarlo: se baraja para empezar una partida de cartas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -45480,6 +45512,10 @@
 "Derrota del Atlético Bravo, {goles} ante el {rival}. En el bar de Encarna ya se pide la cabeza del entrenador.": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
+],
+"Derrotas a «{tipo}» y aseguras el botín de la cámara: {botin}.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Derrotas con las que una banda queda desmantelada": [
 "editor/esquema.py"
@@ -55515,6 +55551,10 @@
 "El encargo: déjalo junto a {nombre}, en {nombre2}, sin el radar encima. Pagan {paga} euros. La tecla O te lo recuerda.": [
 "juego/vuelo.py"
 ],
+"El encuentro pinta mal: tus heridas no aguantarán otro intercambio de golpes.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "El enemigo fijado": [
 "editor/esquema_agenda_ayudas.py"
 ],
@@ -56911,6 +56951,10 @@
 "editor/esquema_constructor.py"
 ],
 "El jefe aprecia la lealtad y te sube el porcentaje de la entrada. Tus contactos siguen siendo tuyos.": [
+"data/datos/evolucion.json"
+],
+"El jefe cambia a la fase {fase}: sus ataques se vuelven más rápidos.": [
+"juego/expedicion_guardias.py",
 "data/datos/evolucion.json"
 ],
 "El jefe de estación levanta la paleta y toca el silbato: sal cuando quieras.": [
@@ -59756,6 +59800,10 @@
 "El ron es de Remedios, no mío. Pero puedo llevarlo, si el precio es justo y nadie me dispara por el camino.": [
 "data/mods/new_calder.json"
 ],
+"El ruido de las trampas alerta a los guardianes: «{tipo}» va a tu encuentro.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "El ruido de los neumáticos de tu vehículo. Suena más fuerte cuanto más corres.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62204,6 +62252,10 @@
 ],
 "Embestidas y daño con la opción en suaves": [
 "editor/esquema_caza.py"
+],
+"Emblema de bronce": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Emboscada de {banda}": [
 "juego/policia_bandas.py"
@@ -68153,6 +68205,14 @@
 "Encuentro con la persona que no se deja conquistar": [
 "editor/esquema_esquiva.py"
 ],
+"Encuentro en profundidad {prof}: aparece «{tipo}» (vida {vida}).": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
+"Encuentro: {n} — vida {v}/{m}, fase {f}": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Encuesta": [
 "editor/esquema_alcaldia.py"
 ],
@@ -68274,6 +68334,14 @@
 "Enfoque de una crónica": [
 "editor/esquema_vida_civica.py"
 ],
+"Enfrentarse a {n}": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
+"Enfrentarse a {n} (profundidad 1)": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Enganchado. No hay ningún taller en esta localidad.": [
 "juego/taller_red.py"
 ],
@@ -68314,6 +68382,10 @@
 ],
 "Enhorabuena. Y que dure.": [
 "juego/respuestas_datos2.py"
+],
+"Enjambre subterráneo": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Enlazas con un tema conocido del mismo ritmo y vas subiendo poco a poco": [
 "data/datos/evolucion.json"
@@ -72948,6 +73020,10 @@
 ],
 "Estado": [
 "panel_servidor/ventana.py"
+],
+"Estado actual del guardián que tienes delante.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Estado del aparato, por ciento, por debajo del cual se puede declarar emergencia por daños": [
 "editor/esquema_vuelo.py"
@@ -80072,6 +80148,10 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Golpe básico: hace menos daño y recibes el contraataque completo.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Golpe de calor": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -80187,6 +80267,10 @@
 ],
 "Golpe: salta la alarma": [
 "editor/esquema_museos.py"
+],
+"Golpea con su punto débil: más daño y contraataque reducido.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Golpean el cristal un rato y se van al oír la sirena. Sin un rasguño.": [
 "data/datos/evolucion.json"
@@ -81415,6 +81499,14 @@
 "Guardia: un ruido": [
 "editor/esquema_museos.py"
 ],
+"Guardianes y encuentros subterráneos": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
+"Guardianes: sin encuentro activo. Derrotados: {n}.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Guardias de una joyería de seguridad 1": [
 "editor/esquema_joyeria.py"
 ],
@@ -81423,6 +81515,10 @@
 ],
 "Guardias fijos que admite un barrio": [
 "editor/esquema.py"
+],
+"Guardián de piedra": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Guardáis el barquito con la fecha escrita en la vela.": [
 "data/datos/escenas_privadas.json"
@@ -89247,6 +89343,10 @@
 "Ingresos diarios": [
 "editor/esquema.py"
 ],
+"Inicia el encuentro con el guardián que vigila esta sala.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Inicio": [
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -91087,6 +91187,10 @@
 ],
 "Jefe de escoltas de Íñigo": [
 "data/mods/rocaviva.json"
+],
+"Jefe de la cámara": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Jefe de seguridad": [
 "data/datos/misiones.json",
@@ -106361,6 +106465,10 @@
 "Llamas, esperas y le das la mano. La ambulancia llega en diez minutos.": [
 "data/datos/vida.json"
 ],
+"Llave antigua": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Llave de cisterna": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json",
@@ -119810,6 +119918,10 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Masa de insectos que teme al fuego.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Masa fina en sartén, para rellenar con lo que tengas a mano.": [
 "juego/compra.py",
 "data/datos/vida.json",
@@ -130025,6 +130137,10 @@
 "No hay ningún encargo en la lonja": [
 "juego/menus_social.py"
 ],
+"No hay ningún encuentro activo.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "No hay ningún furgón con pruebas tuyas camino del juzgado.": [
 "juego/tratos_hampa.py"
 ],
@@ -131072,6 +131188,10 @@
 "No puedes presentarte a ningún concurso hasta el día {dia}.": [
 "juego/licitaciones.py",
 "data/datos/vida_honrada.json"
+],
+"No puedes registrar la sala mientras haya un guardián en pie.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "No puedes tener más de {entero} aeronaves guardadas entre todos tus hangares.": [
 "juego/vuelo.py"
@@ -140442,6 +140562,10 @@
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json"
 ],
+"Patrulla de guardia": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Patrulla y respuesta": [
 "data/datos/estilos.json",
 "data/datos/estilos.json",
@@ -140484,6 +140608,10 @@
 ],
 "Patrullas que hacen la ronda cerca del jugador, de día": [
 "editor/esquema.py"
+],
+"Patrullas, enjambres, debilidades (luz/fuego/sonido), jefes por fases y retirada.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Patrullera de la policía": [
 "juego/persecucion.py",
@@ -156856,6 +156984,10 @@
 "Relevo": [
 "editor/esquema_poder.py"
 ],
+"Reliquia mayor": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Rellenar el aceite hidráulico": [
 "data/datos/talleres.json"
 ],
@@ -157603,6 +157735,10 @@
 "Reseñas: {e}. Limpieza: {n} de 100": [
 "juego/negocios_vivos.py"
 ],
+"Resina oscura": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Resistencia": [
 "juego/extras2.py",
 "juego/menus_trucos.py",
@@ -157857,6 +157993,10 @@
 "Resultado de un minijuego que se resuelve solo, por ciento": [
 "editor/esquema_accesibilidad.py"
 ],
+"Resumen de tu historial frente a guardianes subterráneos.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "Resumen para el móvil": [
 "editor/esquema.py"
 ],
@@ -157933,6 +158073,10 @@
 ],
 "Retirarlo a tiempo: {euros} para que se vaya sin hablar": [
 "juego/tratos_hampa.py"
+],
+"Retirarse del encuentro": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Retirarte": [
 "juego/menus.py",
@@ -158857,6 +159001,10 @@
 ],
 "Ronda del Este": [
 "data/datos/mapas/san_lucero.json"
+],
+"Ronda hostil que responde al ruido.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Ronda {n}. Atent[o|a]...": [
 "juego/rituales.py"
@@ -167333,6 +167481,10 @@
 ],
 "Señor Kinnane, qué alegría. Y viene acompañado. Siéntense. El café de este hotel es malo, pero el coñac de la segunda taza es excelente.": [
 "data/mods/new_calder.json"
+],
+"Señor del recinto, con varias fases.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Señores del consejo: esto es lo que hizo mi abuelo, y esto es lo que quería hacer mi hermano. Votemos.": [
 "data/mods/rocaviva.json"
@@ -179408,6 +179560,10 @@
 "Te retiras de {barrio}.": [
 "juego/guerra.py",
 "data/datos/vida.json"
+],
+"Te retiras del encuentro sufriendo {dano} de daño leve.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "Te revuelca la espuma: tragas agua.": [
 "juego/deportes.py"
@@ -208406,6 +208562,10 @@
 "agrícola": [
 "juego/constructor.py"
 ],
+"agua": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "agua mineral": [
 "data/datos/ferrocarril.json"
 ],
@@ -210138,6 +210298,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"camara_central": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "camarer[o|a] de sala": [
 "data/datos/vida.json",
 "data/datos/vida.json",
@@ -210531,6 +210695,10 @@
 "cebollas": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
+],
+"cementerio": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "cemento": [
 "juego/tactica.py",
@@ -211662,6 +211830,10 @@
 "constante": [
 "juego/ocio.py"
 ],
+"constructo": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "construir cambia el mapa de todos; en un servidor no se puede.": [
 "data/datos/contenido_en_linea.json"
 ],
@@ -211855,6 +212027,10 @@
 ],
 "creíble, la gente duda poco": [
 "juego/suplantacion.py"
+],
+"cripta": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "crisis desde {a}": [
 "editor/esquema_mente_vida.py"
@@ -212703,6 +212879,10 @@
 ],
 "descalificada por quien administra": [
 "juego/clasificaciones.py"
+],
+"descampado": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "descansar un momento: baja el cansancio. En la mina y en el campo": [
 "juego/ayuda.py"
@@ -215826,6 +216006,14 @@
 "embargo de {int} euros": [
 "juego/menus_honrado.py"
 ],
+"emblema_bronce": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
+"emboscada": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "emergencias y salvamento": [
 "juego/pareja_banda.py",
 "data/datos/relaciones.json",
@@ -216367,6 +216555,10 @@
 ],
 "enfermo": [
 "juego/perros_guardia.py"
+],
+"enjambre": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "enorme": [
 "juego/opciones_pantalla.py"
@@ -217369,6 +217561,10 @@
 "data/datos/poder.json",
 "data/datos/poder.json"
 ],
+"fuego": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "fuera": [
 "juego/menus_estadio.py"
 ],
@@ -217528,6 +217724,10 @@
 "gemelos": [
 "data/datos/joyeria.json",
 "data/datos/joyeria.json"
+],
+"general": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "generosa, más hallazgos y la mano sube el doble": [
 "juego/joyeria.py"
@@ -217756,6 +217956,10 @@
 ],
 "guardas {n} unidades de mercancía": [
 "juego/locales.py"
+],
+"guardian": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "guardias de noche": [
 "juego/menus_honrado.py"
@@ -218262,6 +218466,10 @@
 "data/datos/vida_cotidiana.json",
 "data/datos/vida_cotidiana.json"
 ],
+"humano": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "humedades en las paredes": [
 "data/datos/constructor.json",
 "data/datos/constructor.json",
@@ -218269,6 +218477,10 @@
 ],
 "humilde": [
 "juego/negocios_vida.py"
+],
+"humo": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "hundes en el sofá": [
 "juego/sistemas.py"
@@ -222005,6 +222217,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"llave_antigua": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "llega al momento": [
 "juego/clientela.py"
 ],
@@ -222854,6 +223070,10 @@
 "juego/mercado_semana.py",
 "juego/partida.py"
 ],
+"luz": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "luz y agua de {len} {v}": [
 "juego/honrado.py"
 ],
@@ -223423,6 +223643,10 @@
 "data/datos/social_foro.json",
 "data/datos/social_foro.json"
 ],
+"monumento": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "moto: vehiculo": [
 "juego/novatos.py"
 ],
@@ -223532,6 +223756,10 @@
 ],
 "muneca_izquierda=en la muñeca izquierda": [
 "juego/joyas_puestas.py",
+"data/datos/evolucion.json"
+],
+"museo": [
+"juego/expedicion_guardias.py",
 "data/datos/evolucion.json"
 ],
 "musgo de fuente": [
@@ -224556,6 +224784,10 @@
 "no, todos iguales": [
 "juego/menus_opciones.py"
 ],
+"no_muerto": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "noche": [
 "juego/banda_negocios.py",
 "juego/negocios_vida.py"
@@ -225364,6 +225596,10 @@
 ],
 "patr[ón|ona] del ferry": [
 "juego/trabajos_mundo.py"
+],
+"patrulla": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "patrullar en pareja: órdenes y señales por la emisora": [
 "juego/academia_policia.py",
@@ -226883,6 +227119,10 @@
 "relajado": [
 "juego/menus_opciones.py"
 ],
+"reliquia_mayor": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
+],
 "rellenit[o|a]": [
 "juego/vida_protagonista.py"
 ],
@@ -226997,6 +227237,10 @@
 "data/datos/inquilinos.json"
 ],
 "resina": [
+"data/datos/evolucion.json"
+],
+"resina_oscura": [
+"juego/expedicion_guardias.py",
 "data/datos/evolucion.json"
 ],
 "resistencia": [
@@ -227283,6 +227527,10 @@
 ],
 "rueda de la fortuna": [
 "editor/esquema_evolucion.py"
+],
+"ruinas": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "rumano": [
 "juego/i18n.py"
@@ -228428,6 +228676,10 @@
 ],
 "sonar que hace picar un {n} por ciento antes": [
 "juego/astillero.py"
+],
+"sonido": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "sortija": [
 "juego/joyeria.py",
@@ -251768,6 +252020,10 @@
 ],
 "«{texto}». {dicho}": [
 "juego/juicios_orales.py"
+],
+"«{tipo}» contraataca y te causa {dano} de daño.": [
+"juego/expedicion_guardias.py",
+"data/datos/evolucion.json"
 ],
 "«{titulo}» es un éxito: sale en el periódico y el museo gana fama. Tu prima: {euros} euros.": [
 "juego/museos.py",
