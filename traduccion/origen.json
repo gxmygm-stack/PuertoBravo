@@ -15974,6 +15974,10 @@
 "editor/accesibilidad/revision_teclado.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
+"Avanza a una sala conectada y gasta un turno.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Avanza la historia: llevas {a} de {b} {pista}.": [
 "juego/tragaperras_historia.py"
 ],
@@ -15992,6 +15996,10 @@
 "Avanzas despacio, tanteando cada viga antes de pasar.": [
 "juego/criptas.py",
 "data/datos/museos.json"
+],
+"Avanzas hacia {sala} (nivel {piso}). Turnos restantes: {turnos}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Avenida Ashford": [
 "data/mods/new_calder.json"
@@ -16845,6 +16853,10 @@
 ],
 "Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.": [
 "juego/menus_opciones.py"
+],
+"Añade un sitio en la sección Sitios de expedición del editor o de un mod.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Añade uno con la dirección que te dé quien lo lleva.": [
 "juego/menus_enlinea.py",
@@ -20993,6 +21005,10 @@
 ],
 "Cada paso es un esfuerzo enorme.": [
 "data/datos/suenos_noche.json"
+],
+"Cada paso o registro consume turnos antes de tener que salir.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Cada pastilla, como dos cafés. Despeja un rato; no sustituye a dormir, y tomar muchas pone nervioso.": [
 "juego/compra.py",
@@ -26467,6 +26483,10 @@
 ],
 "Cierra el juego.": [
 "juego/menus_juego.py"
+],
+"Cierra el menú de exploración.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Cierra el panel. Si el servidor está en marcha, lo para antes.": [
 "panel_servidor/ventana.py"
@@ -39533,6 +39553,10 @@
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
 ],
+"Cámara central": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Cámara corporal: apagada. Intro la enciende": [
 "juego/policia_equipo.py"
 ],
@@ -39546,6 +39570,10 @@
 ],
 "Cámara de seguridad": [
 "juego/catalogo_sonidos.py"
+],
+"Cámara subterránea norte": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Cámaras de vigilancia en el puerto": [
 "editor/esquema_poder.py"
@@ -45531,6 +45559,10 @@
 "data/datos/noches.json",
 "data/datos/noches.json"
 ],
+"Desbloqueas un atajo de salida directa desde {sala}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Desbrozada hace {d} días": [
 "juego/bosque.py"
 ],
@@ -45730,6 +45762,10 @@
 "Descripción cuando el barrio cambia de manos": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Descripción de la sala actual.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Descripción del contrato": [
 "editor/esquema_inquilinos.py"
@@ -58528,6 +58564,10 @@
 "El paso del tiempo en la familia": [
 "juego/menus_familia.py"
 ],
+"El paso hacia {sala} está derrumbado.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "El paso se cumple cuando el jugador hace eso de verdad, no al llegar a un sitio. Sirve para los tutoriales.": [
 "editor/esquema.py"
 ],
@@ -60560,6 +60600,10 @@
 ],
 "El techo está a punto de caer.": [
 "juego/emergencias.py"
+],
+"El techo se hunde sobre una cámara sellada.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "El techo suena firme. Ya se puede cargar el mineral.": [
 "juego/trabajos_mundo.py",
@@ -62699,6 +62743,10 @@
 ],
 "Empieza una estación": [
 "juego/vigia.py"
+],
+"Empieza una expedición privada en este sitio con turnos limitados.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Empieza una fiesta del calendario donde estás": [
 "juego/vigia.py"
@@ -68526,6 +68574,10 @@
 "Entra en cuanto acabes el que tienes.": [
 "juego/taller_red.py"
 ],
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Entra en el Ayuntamiento de Rocaviva con el cuaderno.": [
 "data/mods/rocaviva.json"
 ],
@@ -68735,6 +68787,10 @@
 "Entrar en {nombre} sin empezar ninguna": [
 "juego/partida.py"
 ],
+"Entrar en {n} (nivel {p})": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Entrar juntos": [
 "juego/espectaculos.py"
 ],
@@ -68870,6 +68926,10 @@
 "Entras en {sala}. El público va ocupando las butacas entre murmullos, toses y algún móvil que alguien se apresura a silenciar.": [
 "juego/espectaculos.py",
 "data/datos/foro_183.json"
+],
+"Entras en {sitio} y llegas a {sala} (nivel {piso}). Turnos de exploración: {turnos}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Entras en {tramo}: {carriles}, límite {limite}.": [
 "data/datos/carreteras.json"
@@ -75229,6 +75289,10 @@
 "data/datos/clasificaciones.json",
 "data/datos/clasificaciones.json"
 ],
+"Exploración subterránea": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Exploración: ": [
 "juego/menus_movil.py",
 "juego/menus_movil.py"
@@ -75370,6 +75434,10 @@
 ],
 "Extra si lo remolcas a tu taller": [
 "editor/esquema_talleres.py"
+],
+"Extraer y salir ({n} piezas)": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Exámenes y beca": [
 "editor/esquema_estadio_universidad.py"
@@ -77529,6 +77597,10 @@
 "Fotos de una boda en la pared, y una de ellas boca abajo.": [
 "juego/historia_mas.py"
 ],
+"Fragmento de cerámica": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Fragmentos de la ayuda:\n{c}\n\nPregunta: {q}": [
 "juego/novatos.py"
 ],
@@ -79063,6 +79135,10 @@
 ],
 "Gafas, cadenas, anillos, relojes, gorras, bolsos, cinturones, pulseras, bufandas, corbatas, perfumes... Uno de cada clase.": [
 "juego/vestuario.py"
+],
+"Galería abovedada": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Galería de la mina": [
 "juego/catalogo_sonidos.py"
@@ -90700,6 +90776,10 @@
 ],
 "Ir a {nombre}": [
 "juego/menus_lugares.py"
+],
+"Ir a {s} (nivel {p})": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Ir al almacén de {lugar}": [
 "juego/tactica.py"
@@ -115501,6 +115581,10 @@
 "editor/esquema_silvicultura.py",
 "editor/esquema_silvicultura.py"
 ],
+"Los arcos de ladrillo se pierden en la oscuridad.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Los argumentos que se apoyan en ella lo usan.": [
 "editor/esquema_vida_civica.py"
 ],
@@ -124572,6 +124656,10 @@
 "Momentos de la noche en las escenas privadas, contenido para adultos": [
 "editor/esquema.py"
 ],
+"Moneda antigua": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Monedas en el cepillo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -130184,6 +130272,10 @@
 "No hay sitios abandonados": [
 "juego/sitios_abandonados.py"
 ],
+"No hay sitios de expedición disponibles aquí.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "No hay sucesos callejeros en los datos.": [
 "juego/menus_ajustes.py"
 ],
@@ -131052,6 +131144,14 @@
 "No puedes entrar en este servidor.": [
 "servidor/nucleo.py"
 ],
+"No puedes extraer aquí: vuelve a una sala con salida o desbloquea un atajo.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
+"No puedes ir directamente a {destino} desde {sala}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "No puedes mover.": [
 "juego/ocio_mesa.py"
 ],
@@ -131072,6 +131172,10 @@
 "No puedes presentarte a ningún concurso hasta el día {dia}.": [
 "juego/licitaciones.py",
 "data/datos/vida_honrada.json"
+],
+"No puedes registrar la sala mientras haya un guardián en pie.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "No puedes tener más de {entero} aeronaves guardadas entre todos tus hangares.": [
 "juego/vuelo.py"
@@ -143244,6 +143348,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"Placa de bronce": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Placa de un agente muerto": [
 "juego/suplantacion.py"
 ],
@@ -146026,6 +146134,10 @@
 "Pozo Seco: una docena de casas de adobe alrededor de un pozo, una cantina y un surtidor, al borde del desierto. Viento, polvo y buena gente.": [
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
+],
+"Pozo de ventilación": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Practicar {a}: nivel {n}": [
 "juego/vida_mas.py"
@@ -155366,6 +155478,10 @@
 "Recoge el bidón medio enterrado.": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"Recoge el botín de esta sala y desbloquea atajos.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Recoge el botín de la caja fuerte.": [
 "data/datos/misiones.json"
 ],
@@ -156493,11 +156609,19 @@
 "Registrar la candidatura": [
 "juego/menus_alcaldia.py"
 ],
+"Registrar sala actual": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Registrar {h} con calma": [
 "juego/robo_casas.py"
 ],
 "Registrar {h} deprisa": [
 "juego/robo_casas.py"
+],
+"Registras {sala} y encuentras: {botin}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Registro": [
 "panel_servidor/ventana.py"
@@ -156566,6 +156690,14 @@
 ],
 "Rehenes y remates": [
 "editor/esquema_evolucion.py"
+],
+"Reiniciar {n}": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
+"Reinicias la instancia de {sitio}: las salas vuelven a su estado inicial.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Reintentar desde el principio de la misión": [
 "juego/misiones.py"
@@ -160558,6 +160690,18 @@
 "Sales a la puerta, te subes a {nombre}, que te prestan para el oficio (no es robarlo), y empiezas a trabajar de {oficio}. La J, ya dentro, termina el servicio.": [
 "juego/trabajos.py"
 ],
+"Sales a la superficie con las manos vacías.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
+"Sales a la superficie con {n} piezas y las liquidas por {euros}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
+"Sales a la superficie y vendes lo reunido.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Sales a la superficie. Aire {int} por ciento, fuerzas {int2}.": [
 "juego/partida.py"
 ],
@@ -162442,6 +162586,10 @@
 ],
 "Se agachan en los asientos y no disparan: a los enemigos les cuesta más acertar al vehículo.": [
 "juego/foro_183c.py"
+],
+"Se agota el tiempo de exploración: debes evacuar hacia la salida.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Se aguanta las ganas. Nadie pregunta de dónde sale el dinero. El silencio es el mejor socio.": [
 "data/datos/evolucion.json"
@@ -187182,6 +187330,10 @@
 "Turnos que pide por periodo": [
 "editor/esquema_honrado.py"
 ],
+"Turnos restantes: {n}": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Turnos trabajados con contrato, en total": [
 "editor/esquema_honrado.py"
 ],
@@ -191717,6 +191869,10 @@
 ],
 "Un potro de patas largas trota detrás de su madre por el prado, tropezando y relinchando de alegría.": [
 "data/datos/naturaleza.json"
+],
+"Un pozo estrecho deja caer un hilo de aire fresco.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Un prado entre pinos, con nieve en invierno. Suelo rústico: una casa de monte o una granja.": [
 "data/datos/constructor.json",
@@ -197252,6 +197408,10 @@
 "Una puerta de hierro en un callejón, una escalera que baja y huele a humedad. Abajo, cajas sin etiqueta y una furgoneta esperando en el muelle de atrás.": [
 "juego/bajos_fondos.py"
 ],
+"Una puerta de piedra da paso a un pasillo frío.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Una puerta golpea con el viento. ¿Solo el viento?": [
 "data/datos/vida_protagonista.json"
 ],
@@ -200591,6 +200751,10 @@
 "Vas, te sientas y escuchas. Cuenta como que has ido.": [
 "juego/asociacion_bandas.py"
 ],
+"Vasija tallada": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
+],
 "Vaso de leche fresca": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -202407,6 +202571,10 @@
 ],
 "Vestirte: {aspecto_txt}": [
 "juego/menus_lugar.py"
+],
+"Vestíbulo de piedra": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Vetar a ": [
 "panel_servidor/ventana.py"
@@ -204301,6 +204469,10 @@
 ],
 "Vuelve a decirle el precio.": [
 "juego/dependiente.py"
+],
+"Vuelve a dejar el sitio como recién descubierto.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Vuelve a enseñar todos los precios, sin mínimo ni máximo.": [
 "juego/menus_mercado.py"
@@ -206494,6 +206666,10 @@
 "Ya no queda nada en {nombre}.": [
 "juego/pecios.py",
 "data/datos/vida.json"
+],
+"Ya no queda nada útil en {sala}.": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "Ya no queda nadie de {banda}. {local} es tuyo.": [
 "data/datos/vida.json"
@@ -217013,6 +217189,10 @@
 ],
 "explorador de mapa: recorre la localidad con un cursor, cruce a cruce, sin mover al personaje. Tabulador dice los lugares junto al cursor e Intro marca el destino": [
 "juego/ayuda.py"
+],
+"expolio de ruinas": [
+"juego/expedicion.py",
+"data/datos/evolucion.json"
 ],
 "expolio de tumbas": [
 "juego/criptas.py"

@@ -15212,6 +15212,7 @@
       "turnos_base": 12,
       "horas_sala": 0.5,
       "horas_registro": 0.5,
+      "horas_salida": 0.5,
       "calor_extraccion": 4,
       "valor_pieza_base": 65,
       "frases_entrar": [
@@ -15238,6 +15239,12 @@
       "frases_extraer": [
         "Sales a la superficie con {n} piezas y las liquidas por {euros}."
       ],
+      "frases_extraer_vacio": [
+        "Sales a la superficie con las manos vacías."
+      ],
+      "frases_sin_salida": [
+        "No puedes extraer aquí: vuelve a una sala con salida o desbloquea un atajo."
+      ],
       "frases_tiempo": [
         "Se agota el tiempo de exploración: debes evacuar hacia la salida."
       ],
@@ -15248,7 +15255,8 @@
         "cementerio",
         "ruinas",
         "museo",
-        "descampado"
+        "descampado",
+        "cripta"
       ]
     }
   ],
@@ -15256,10 +15264,13 @@
     {
       "id": "camara_norte",
       "nombre": "Cámara subterránea norte",
+      "lugar": "cementerio",
       "profundidad": 2,
       "entrada": "vestibulo",
-      "salas": {
-        "vestibulo": {
+      "protegido": true,
+      "salas": [
+        {
+          "id": "vestibulo",
           "nombre": "Vestíbulo de piedra",
           "piso": 0,
           "conexiones": [
@@ -15267,11 +15278,14 @@
             "pozo"
           ],
           "salida": true,
+          "atajo": false,
           "botin": [
             "fragmento_ceramica"
-          ]
+          ],
+          "descripcion": "Una puerta de piedra da paso a un pasillo frío."
         },
-        "galeria": {
+        {
+          "id": "galeria",
           "nombre": "Galería abovedada",
           "piso": 1,
           "conexiones": [
@@ -15279,11 +15293,14 @@
             "camara_central"
           ],
           "salida": false,
+          "atajo": false,
           "botin": [
             "moneda_antigua"
-          ]
+          ],
+          "descripcion": "Los arcos de ladrillo se pierden en la oscuridad."
         },
-        "pozo": {
+        {
+          "id": "pozo",
           "nombre": "Pozo de ventilación",
           "piso": 1,
           "conexiones": [
@@ -15292,9 +15309,11 @@
           ],
           "salida": false,
           "atajo": true,
-          "botin": []
+          "botin": [],
+          "descripcion": "Un pozo estrecho deja caer un hilo de aire fresco."
         },
-        "camara_central": {
+        {
+          "id": "camara_central",
           "nombre": "Cámara central",
           "piso": 2,
           "conexiones": [
@@ -15302,12 +15321,36 @@
             "pozo"
           ],
           "salida": false,
+          "atajo": false,
           "botin": [
             "vasija_tallada",
             "placa_bronce"
-          ]
+          ],
+          "descripcion": "El techo se hunde sobre una cámara sellada."
         }
-      }
+      ]
+    }
+  ],
+  "botin_expedicion": [
+    {
+      "id": "fragmento_ceramica",
+      "nombre": "Fragmento de cerámica",
+      "valor": 35
+    },
+    {
+      "id": "moneda_antigua",
+      "nombre": "Moneda antigua",
+      "valor": 90
+    },
+    {
+      "id": "vasija_tallada",
+      "nombre": "Vasija tallada",
+      "valor": 160
+    },
+    {
+      "id": "placa_bronce",
+      "nombre": "Placa de bronce",
+      "valor": 210
     }
   ]
 }
