@@ -132,7 +132,7 @@ def _tirada(azar, a=1, b=100):
     az = azar if azar is not None else random
     try:
         return int(az.randint(a, b))
-    except Exception:
+    except (AttributeError, TypeError, ValueError):
         return b
 
 
@@ -144,10 +144,7 @@ def _danar(p, dano, origen):
     p.j.salud = max(0, salud - dano)
     heridas = getattr(getattr(p, "sis", None), "heridas", None)
     if heridas is not None and hasattr(heridas, "al_herido"):
-        try:
-            heridas.al_herido(dano, origen)
-        except Exception:
-            pass
+        heridas.al_herido(dano, origen)
     return dano
 
 
@@ -224,10 +221,8 @@ def _entregar_botin_expedicion(p, botin):
         return
     exp = getattr(getattr(p, "j", None), "expedicion", None)
     if exp is not None and hasattr(exp, "botin_pendiente"):
-        try:
-            exp.botin_pendiente = list(exp.botin_pendiente) + list(botin)
-        except Exception:
-            pass
+        pendiente = exp.botin_pendiente
+        exp.botin_pendiente = list(pendiente if isinstance(pendiente, list) else []) + list(botin)
 
 
 def atacar_encuentro(p, usando="", azar=None):
@@ -502,11 +497,8 @@ class ExpedicionGuardias(Subsistema):
         lid = str(l.id).lower()
         es_recinto = tipo in tipos or lid in ("museo", "cementerio", "cripta")
         if not es_recinto:
-            try:
-                from . import museos
-                es_recinto = museos.museo(l) is not None or museos.cementerio(l) is not None
-            except Exception:
-                es_recinto = False
+            from . import museos
+            es_recinto = museos.museo(l) is not None or museos.cementerio(l) is not None
         if not es_recinto:
             return []
         return [Opcion(tr("Guardianes y encuentros subterráneos"), lambda: menu_guardias(p),
