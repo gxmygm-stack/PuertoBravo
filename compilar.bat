@@ -156,6 +156,12 @@ if exist "terceros\openal_soft\soft_oal.dll" (
     copy /y "terceros\openal_soft\LICENCIA_OpenAL_Soft.txt" "%D%\LICENCIA_OpenAL_Soft.txt" >nul
 )
 
+echo Copiando Tolk y sus modulos de lectores de pantalla...
+if not exist "%D%\lib\tolk" mkdir "%D%\lib\tolk"
+xcopy /e /i /y /q "terceros\tolk\x64\*" "%D%\lib\tolk\" >nul
+copy /y "terceros\tolk\LICENCIA_Tolk.txt" "%D%\LICENCIA_Tolk.txt" >nul
+copy /y "terceros\tolk\LICENCIA_Tolk_NVDA.txt" "%D%\LICENCIA_Tolk_NVDA.txt" >nul
+
 echo Poniendo la biblioteca para procesadores antiguos...
 ".venv\Scripts\python.exe" herramientas\poner_numpy_antiguo.py "%D%"
 if errorlevel 1 (

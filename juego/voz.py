@@ -188,7 +188,7 @@ class Voz:
                 self.sapi = True
                 self.ajustar_sapi(*self._ajustes)
             else:
-                # Con su propia caché de COM y sin rendirse si JAWS falla: prueba NVDA, SAPI... (juego/lector.py)
+                # Tolk elige el lector activo; si no está, su propia caché de COM prueba NVDA, JAWS, SAPI... (juego/lector.py)
                 from . import lector
                 self.salida = lector.crear_salida(avisar=lambda nombre, mensaje, e: registro.aviso(
                     "voz", "Salida de voz %s: %s" % (nombre, mensaje), error="%s: %s" % (type(e).__name__, e)))

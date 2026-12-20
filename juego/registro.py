@@ -553,7 +553,11 @@ def datos_del_juego(app):
     motor = type(salida).__name__ if salida is not None else "ninguna"
     try:
         primero = salida.get_first_available_output()
-        motor += f" ({type(primero).__name__})"
+        nombre = type(primero).__name__
+        lector = getattr(primero, "nombre_lector", None)
+        if callable(lector):
+            nombre += ": " + str(lector() or "ninguno")
+        motor += f" ({nombre})"
     except Exception:
         pass
     secciones.append((tr("Voz"), {"salida": motor, "voz de Windows forzada": "sí" if app.cfg["voz_sapi"] else "no",

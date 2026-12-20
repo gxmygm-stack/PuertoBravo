@@ -1,4 +1,7 @@
-"""Abre la salida de voz (NVDA, JAWS, SAPI...) sin quedarse mudo por una caché de COM estropeada.
+"""Abre la salida de voz (Tolk, NVDA, JAWS, SAPI...) sin quedarse mudo por una caché de COM estropeada.
+
+Primero se prueba Tolk (juego/lector_tolk.py), que detecta él solo el lector de pantalla activo y, si no hay ninguno,
+usa la voz de Windows. Si Tolk no está o no se puede cargar, se usan las salidas de accessible_output2.
 
 JAWS se maneja por COM, y win32com guarda en una caché (gen_py) el código que genera para cada componente. Esa caché
 es común a todos los programas de Python del equipo y vivía en la carpeta temporal de Windows: si otro programa la deja
@@ -16,6 +19,8 @@ import os
 import shutil
 import sys
 import tempfile
+
+from . import lector_tolk
 
 _ruta = None
 
@@ -114,25 +119,29 @@ def _clases():
 def crear_salida(avisar=None, clases=None):
     """Como accessible_output2 Auto, pero sin quedarse mudo si una salida falla al abrirse.
 
+    Si no se pasan clases (lo normal), prueba primero Tolk y después las salidas de accessible_output2. Las clases que
+    se pasan en las pruebas sustituyen a todas, para no depender de los lectores instalados en el equipo.
     avisar(nombre, mensaje, excepcion) recibe cada fallo para el registro. Devuelve la salida (con .outputs, la lista de
     las que se han abierto, y .fallidas, las que no)."""
     preparar_cache_com()
     from accessible_output2.outputs.auto import Auto
     from accessible_output2.outputs.base import OutputError
 
+    lista = ([lector_tolk.SalidaTolk] if clases is None else []) + list(clases if clases is not None else _clases())
+
     class SalidaSegura(Auto):
         def __init__(self):
             self.outputs = []
             self.fallidas = []
             self._avisadas = set()
-            for clase in (clases if clases is not None else _clases()):
+            for clase in lista:
                 nombre = getattr(clase, "name", clase.__name__)
                 for intento in (1, 2):
                     try:
                         self.outputs.append(clase())
                         break
-                    except OutputError:
-                        break                    # ese lector no está instalado o no está abierto: lo normal
+                    except (OutputError, lector_tolk.NoDisponible):
+                        break                    # ese lector no está instalado, no está abierto o no está Tolk
                     except Exception as e:
                         if intento == 1:
                             if avisar:

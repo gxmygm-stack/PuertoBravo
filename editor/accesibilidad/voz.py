@@ -8,8 +8,8 @@ cambios en segundo plano).
 
 Características:
 
-- ``accessible_output2`` (NVDA, JAWS, Narrador/SAPI...) inicializado de forma
-  perezosa; sin él, los anuncios van al registro en DEBUG.
+- ``Tolk`` elige el lector de pantalla activo (y, si no hay, la voz de Windows); si no está, ``accessible_output2``
+  (NVDA, JAWS, Narrador/SAPI...) se inicializa de forma perezosa; sin ninguno, los anuncios van al registro en DEBUG.
 - Un único hilo trabajador con cola (no un hilo por anuncio).
 - COALESCENCIA: si llegan varios anuncios interrumpibles seguidos (navegación
   rápida), solo se dice el último. Los aditivos nunca se descartan.
@@ -122,9 +122,9 @@ def _obtener_salida():
 
 				_salida = lector.crear_salida(avisar=lambda nombre, mensaje, e: log.warning(
 					"Salida de voz %s: %s (%s: %s)", nombre, mensaje, type(e).__name__, e))
-				log.info("Salida de voz inicializada (accessible_output2).")
+				log.info("Salida de voz inicializada (Tolk o accessible_output2).")
 			except Exception:
-				log.warning("accessible_output2 no está disponible; los anuncios irán al registro.", exc_info=True)
+				log.warning("No hay salida de voz (Tolk ni accessible_output2); los anuncios irán al registro.", exc_info=True)
 				_salida = None
 		return _salida
 

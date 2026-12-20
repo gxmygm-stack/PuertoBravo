@@ -66,7 +66,8 @@ def comprobar(raiz):
                       ("data", "docs", "editor_mods_en.html"), ("data", "docs", "novedades_en.html"), ("data", "docs", "servidor_en.html"),
                       ("data", "idiomas", "en", "textos.json"), ("PuertoBravoServidor.exe",), ("PuertoBravoServidorPanel.exe",),
                       ("lib", "servidor", "mundo.json"), ("lib", "servidor", "opciones.pyc"), ("lib", "panel_servidor"), ("data", "sonidos", "por_defecto"), ("data", "sonidos", "realista"), ("data", "sonidos", "alternativo"), ("data", "sonidos", "retro"),
-                      ("data", "radio"), ("data", "musica"), ("lib", "numpy"), ("lib_antiguo", "numpy"), ("lib", "soft_oal.dll"), ("LICENCIA_OpenAL_Soft.txt",)) + tuple(("data", "mods", m) for m in MODS_DE_SERIE):
+                      ("data", "radio"), ("data", "musica"), ("lib", "numpy"), ("lib_antiguo", "numpy"), ("lib", "soft_oal.dll"), ("LICENCIA_OpenAL_Soft.txt",),
+                      ("lib", "tolk", "Tolk.dll"), ("LICENCIA_Tolk.txt",), ("LICENCIA_Tolk_NVDA.txt",)) + tuple(("data", "mods", m) for m in MODS_DE_SERIE):
         if not hay(*necesario):
             problemas.append("Falta " + os.path.join(*necesario))
     problemas += rutas_de_este_equipo(raiz)
