@@ -15205,5 +15205,20 @@
         "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
       ]
     }
-  ]
+  ],
+  "mundo_eventos_facciones": [
+    {
+      "id": "general",
+      "propagacion_aliado_pct": 50,
+      "propagacion_rival_pct": 50,
+      "fases_defecto": [
+        "indicio",
+        "brote",
+        "respuesta",
+        "reconstruccion",
+        "cierre"
+      ]
+    }
+  ],
+  "relaciones_facciones": []
 }
