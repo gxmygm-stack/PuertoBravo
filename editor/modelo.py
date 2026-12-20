@@ -719,6 +719,9 @@ def comprobar(mod, cat):
     comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)
     comprobar_ambito.pisadas(mod, cat, avisos, mod.ruta)        # lo que sustituye del juego o pone también otro mod (issues 180 y 182)
     comprobar_ambito.tipos(mod, cat, empaquetar, avisos)        # los tipos de lugar del mod (issue 174)
+    from . import lint_mods
+    for inc in lint_mods.auditar_mod(mod.secciones):
+        errores.append(tr("Revisión cruzada: {incidencia}").format(incidencia=inc))
     for k in sorted(mod.extra):
         avisos.append(tr("La sección {seccion} no la conoce el juego: lo que tenga no hará nada.").format(seccion=k))
     return errores, avisos
