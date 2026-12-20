@@ -257,13 +257,18 @@ def mover_a_sala(p, destino):
     if estado_sala(p, est.sitio_actual, destino) == "derrumbada":
         p.decir(tr(AJ.frase("frases_derrumbada", sala=tr(cfg["salas"][destino]["nombre"]))), True)
         return False
+    trampas = _sub(p, "expedicion_trampas")
+    if trampas is not None and hasattr(trampas, "bloquea_paso") and trampas.bloquea_paso(est.sala_actual, destino):
+        return False
     est.sala_actual = destino
     est.turnos_restantes = max(0, int(est.turnos_restantes) - 1)
-    p.pasar_horas(float(AJ("horas_sala")))
+    horas = float(AJ("horas_sala"))
+    p.pasar_horas(horas)
+    if trampas is not None and hasattr(trampas, "al_pasar_horas"):
+        trampas.al_pasar_horas(int(round(horas * 60)))
     sala = cfg["salas"][destino]
     p.decir(tr(AJ.frase("frases_mover", sala=tr(sala["nombre"]), piso=sala["piso"],
                        turnos=est.turnos_restantes)), True)
-    trampas = _sub(p, "expedicion_trampas")
     if trampas is not None and hasattr(trampas, "al_entrar_sala"):
         trampas.al_entrar_sala(destino)
     guardias = _sub(p, "expedicion_guardias")
@@ -301,7 +306,11 @@ def registrar_sala(p):
     est.progreso_sitios = dict(est.progreso_sitios)
     est.botin_pendiente = list(est.botin_pendiente) + hallado
     est.turnos_restantes = max(0, int(est.turnos_restantes) - 1)
-    p.pasar_horas(float(AJ("horas_registro")))
+    horas = float(AJ("horas_registro"))
+    p.pasar_horas(horas)
+    trampas = _sub(p, "expedicion_trampas")
+    if trampas is not None and hasattr(trampas, "al_pasar_horas"):
+        trampas.al_pasar_horas(int(round(horas * 60)))
     est.stats = dict(est.stats)
     est.stats["salas_registradas"] = int(est.stats.get("salas_registradas", 0)) + 1
     if hallado:
@@ -351,7 +360,11 @@ def extraer_y_liquidar(p, forzar=False):
     est.sitio_actual = ""
     est.sala_actual = ""
     est.turnos_restantes = 0
-    p.pasar_horas(float(AJ("horas_salida")))
+    horas = float(AJ("horas_salida"))
+    p.pasar_horas(horas)
+    trampas = _sub(p, "expedicion_trampas")
+    if trampas is not None and hasattr(trampas, "al_pasar_horas"):
+        trampas.al_pasar_horas(int(round(horas * 60)))
     est.stats = dict(est.stats)
     est.stats["extracciones"] = int(est.stats.get("extracciones", 0)) + 1
     est.stats["piezas"] = int(est.stats.get("piezas", 0)) + len(piezas)
@@ -470,6 +483,12 @@ def menu_expedicion(p, lugar=None):
             res.append(Opcion(tr("Extraer y salir ({n} piezas)").format(n=len(est2.botin_pendiente)),
                               accion(lambda: None),
                               ayuda=tr("No puedes extraer aquí: vuelve a una sala con salida o desbloquea un atajo.")))
+        trampas = _sub(p, "expedicion_trampas")
+        if trampas is not None and hasattr(trampas, "opciones_sala"):
+            try:
+                res.extend(trampas.opciones_sala(est2.sala_actual))
+            except Exception:
+                pass
         res.append(Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Cierra el menú de exploración.")))
         return res
 
