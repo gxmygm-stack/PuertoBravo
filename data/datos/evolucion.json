@@ -15211,32 +15211,246 @@
       "id": "general",
       "precio_tasacion": 30,
       "precio_restaurar": 45,
+      "coste_restaurar_extra": 25,
       "valor_base_comun": 90,
       "valor_base_rara": 210,
+      "valor_base_unica": 420,
       "bonus_autentica_pct": 40,
+      "penalizacion_replica_pct": 35,
+      "penalizacion_contaminacion_pct": 6,
+      "contaminacion_tope_pct": 30,
+      "bonus_conjunto_pct": 20,
+      "integridad_restauracion": 30,
+      "max_restauraciones": 2,
       "prestigio_donacion": 5,
-      "calor_mercado_negro": 6,
+      "prestigio_donacion_ilegal": 2,
+      "prestigio_conjunto": 6,
+      "calor_venta_ilegal": 6,
+      "calor_investigacion": 12,
+      "umbral_investigacion": 3,
       "frases_anadir": [
-        "Añades la reliquia «{id}» ({cat}, integridad {intg}%) al inventario de hallazgos."
+        "Añades la reliquia «{nombre}» ({cat}, integridad {intg}%) al inventario de hallazgos."
       ],
       "frases_tasar": [
-        "Tasación completada para «{id}»: {estado}, valor estimado {euros}."
+        "Tasación completada para «{nombre}»: {estado}, valor estimado {euros}."
+      ],
+      "frases_ya_tasada": [
+        "«{nombre}» ya está tasada: {estado}, valor estimado {euros}."
+      ],
+      "frases_sin_dinero": [
+        "No tienes {euros} para pagar el coste."
       ],
       "frases_restaurar": [
-        "Restauras «{id}»: integridad subida al {intg}%."
+        "Restauras «{nombre}»: integridad subida al {intg}% y contaminación eliminada."
+      ],
+      "frases_restaurar_tope": [
+        "«{nombre}» ya no admite más restauraciones sin dañarla."
       ],
       "frases_donar": [
-        "Donas «{id}» al museo local y ganas {pts} puntos de prestigio."
+        "Donas «{nombre}» al museo local y ganas {pts} puntos de prestigio."
+      ],
+      "frases_donar_sin_tasar": [
+        "El museo exige una tasación previa antes de aceptar «{nombre}»."
+      ],
+      "frases_donar_replica": [
+        "El museo rechaza «{nombre}»: la tasación la declara una réplica."
       ],
       "frases_coleccion": [
-        "Guardas «{id}» en tu colección privada."
+        "Guardas «{nombre}» en tu colección privada."
+      ],
+      "frases_conjunto": [
+        "Completas el conjunto «{conjunto}» y ganas {pts} puntos de prestigio."
       ],
       "frases_vender": [
-        "Colocas «{id}» en {canal} por {euros}."
+        "Colocas «{nombre}» en {canal} por {euros} netos."
+      ],
+      "frases_canal_no_legal": [
+        "{canal} no acepta piezas sin procedencia legal."
+      ],
+      "frases_canal_sin_tasar": [
+        "{canal} exige tasar la pieza antes de ofrecerla."
+      ],
+      "frases_canal_replica": [
+        "{canal} rechaza la pieza: la tasación la declara una réplica."
+      ],
+      "frases_investigacion": [
+        "La policía sigue el rastro de tus ventas irregulares y abre una investigación."
       ],
       "frases_no_existe": [
         "No se encontró la reliquia indicada."
+      ],
+      "frases_comprada": [
+        "Adquieres «{nombre}» por {euros}."
+      ],
+      "etiqueta_autentica": [
+        "auténtica"
+      ],
+      "etiqueta_replica": [
+        "réplica"
+      ],
+      "etiqueta_sin_tasar": [
+        "sin tasar"
+      ],
+      "tipos_lugar": [
+        "museo",
+        "cementerio",
+        "ruinas",
+        "cripta",
+        "monumento",
+        "empenos",
+        "descampado"
       ]
+    }
+  ],
+  "reliquias": [
+    {
+      "id": "fragmento_ceramica",
+      "nombre": "Fragmento de cerámica",
+      "categoria": "ceramica",
+      "epoca": "antigua",
+      "rareza": "comun",
+      "integridad": 55,
+      "fragilidad": 35,
+      "autentica": true,
+      "contaminacion": 1,
+      "conjunto": "ajuar_norte",
+      "valor_base": 35,
+      "legal": false,
+      "descripcion": "Borde decorado de un cuenco ritual."
+    },
+    {
+      "id": "moneda_antigua",
+      "nombre": "Moneda antigua",
+      "categoria": "numismatica",
+      "epoca": "antigua",
+      "rareza": "comun",
+      "integridad": 70,
+      "fragilidad": 20,
+      "autentica": true,
+      "contaminacion": 0,
+      "conjunto": "ajuar_norte",
+      "valor_base": 90,
+      "legal": false,
+      "descripcion": "Acuñación gastada con una efigie borrosa."
+    },
+    {
+      "id": "vasija_tallada",
+      "nombre": "Vasija tallada",
+      "categoria": "ceramica",
+      "epoca": "antigua",
+      "rareza": "rara",
+      "integridad": 65,
+      "fragilidad": 45,
+      "autentica": true,
+      "contaminacion": 1,
+      "conjunto": "ajuar_norte",
+      "valor_base": 160,
+      "legal": false,
+      "descripcion": "Vasija con relieves de figuras y serpientes."
+    },
+    {
+      "id": "placa_bronce",
+      "nombre": "Placa de bronce",
+      "categoria": "metal",
+      "epoca": "antigua",
+      "rareza": "rara",
+      "integridad": 75,
+      "fragilidad": 25,
+      "autentica": true,
+      "contaminacion": 2,
+      "conjunto": "ajuar_norte",
+      "valor_base": 210,
+      "legal": false,
+      "descripcion": "Placa con inscripciones rituales en relieve."
+    },
+    {
+      "id": "lampara_aceite",
+      "nombre": "Lámpara de aceite",
+      "categoria": "utensilio",
+      "epoca": "antigua",
+      "rareza": "comun",
+      "integridad": 60,
+      "fragilidad": 30,
+      "autentica": true,
+      "contaminacion": 1,
+      "conjunto": "",
+      "valor_base": 70,
+      "legal": false,
+      "descripcion": "Lámpara de barro con restos de hollín."
+    },
+    {
+      "id": "mascara_funeraria",
+      "nombre": "Máscara funeraria",
+      "categoria": "orfebreria",
+      "epoca": "clasica",
+      "rareza": "unica",
+      "integridad": 45,
+      "fragilidad": 70,
+      "autentica": true,
+      "contaminacion": 3,
+      "conjunto": "",
+      "valor_base": 420,
+      "legal": false,
+      "descripcion": "Máscara ceremonial con incrustaciones de jade."
+    },
+    {
+      "id": "sello_falso",
+      "nombre": "Sello lacrado",
+      "categoria": "documento",
+      "epoca": "colonial",
+      "rareza": "rara",
+      "integridad": 80,
+      "fragilidad": 25,
+      "autentica": false,
+      "contaminacion": 0,
+      "conjunto": "",
+      "valor_base": 190,
+      "legal": false,
+      "descripcion": "Sello con cuño de lacre; parece antiguo, pero hay que verificarlo."
+    }
+  ],
+  "canales_reliquia": [
+    {
+      "id": "subasta",
+      "nombre": "Casa de subastas",
+      "factor_pct": 100,
+      "comision_pct": 15,
+      "exige_legal": true,
+      "requiere_tasada": true,
+      "requiere_autentica": true,
+      "fuente": "oficios",
+      "delito": 0,
+      "investigacion": 0,
+      "prestigio": 1,
+      "ayuda": "Paga el mejor precio, pero exige pieza auténtica, tasada y con procedencia legal; cobra comisión."
+    },
+    {
+      "id": "coleccionista",
+      "nombre": "Coleccionista privado",
+      "factor_pct": 90,
+      "comision_pct": 0,
+      "exige_legal": false,
+      "requiere_tasada": true,
+      "requiere_autentica": true,
+      "fuente": "auto",
+      "delito": 3,
+      "investigacion": 1,
+      "prestigio": 0,
+      "ayuda": "Compra piezas auténticas y tasadas sin preguntar por papeles; si es ilegal, deja rastro."
+    },
+    {
+      "id": "mercado_negro",
+      "nombre": "Mercado negro",
+      "factor_pct": 55,
+      "comision_pct": 0,
+      "exige_legal": false,
+      "requiere_tasada": false,
+      "requiere_autentica": false,
+      "fuente": "bajos_fondos",
+      "delito": 6,
+      "investigacion": 1,
+      "prestigio": 0,
+      "ayuda": "Paga poco y no pregunta nada, pero suma búsqueda policial y puede abrir una investigación."
     }
   ]
 }

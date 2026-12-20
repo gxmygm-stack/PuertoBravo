@@ -2429,6 +2429,10 @@
 "(la has puesto en lugar de {t})": [
 "juego/aprender_teclas.py"
 ],
+"(sin tasar)": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "(sin valor)": [
 "editor/formulario.py"
 ],
@@ -5811,6 +5815,10 @@
 "Abre la explicación del secuestro, por apartados, para leerla con las flechas antes de decidir.": [
 "juego/vuelo_pantalla.py"
 ],
+"Abre la ficha para tasar, restaurar, guardar, donar o vender.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Abre la lista de lugares de esa localidad. Al elegir uno, el GPS te lleva primero hasta la carretera, la estación o el embarcadero que va allí.": [
 "juego/menus_juego.py"
 ],
@@ -7098,6 +7106,10 @@
 "data/datos/vida_civica.json",
 "data/datos/vida_civica.json"
 ],
+"Acuñación gastada con una efigie borrosa.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Acércate al coche y pulsa F para forzar la puerta. Si salta la alarma, date prisa en largarte.": [
 "data/datos/misiones.json"
 ],
@@ -7246,6 +7258,10 @@
 ],
 "Adoptas a {n}: viene a tu lado moviendo la cola.": [
 "juego/trucos.py"
+],
+"Adquieres «{nombre}» por {euros}.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Adrián Lasko": [
 "data/datos/vida_cotidiana.json",
@@ -14351,6 +14367,10 @@
 "Archivo del certificado": [
 "servidor/opciones.py"
 ],
+"Archivo y circulación de reliquias ({n})": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Archivo {s}. {describir} Intro lo devuelve al 100 por ciento y lo hace sonar. Para ajustarlo de otra forma, búscalo en su grupo.": [
 "juego/menus_ajustes.py"
 ],
@@ -16850,6 +16870,10 @@
 "juego/menus_enlinea.py",
 "juego/menus_enlinea.py"
 ],
+"Añades la reliquia «{nombre}» ({cat}, integridad {intg}%) al inventario de hallazgos.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Añades {lower}. Llevas {len}: {total} euros, más {envio} de envío.": [
 "juego/domicilio.py"
 ],
@@ -19181,6 +19205,10 @@
 "Boquerones fritos": [
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Borde decorado de un cuenco ritual.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Borde del andén: la vía, a {metros}.": [
 "juego/orientacion.py",
@@ -24412,6 +24440,10 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json"
 ],
+"Casa de subastas": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Casa del Pueblo del Horno": [
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
@@ -26462,6 +26494,14 @@
 "Cientos de ranas cantan a la vez en la charca. Cuando das un paso, callan todas de golpe.": [
 "data/datos/naturaleza.json"
 ],
+"Cierra el archivo de reliquias.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Cierra el detalle de la reliquia.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Cierra el editor.": [
 "editor/ventana.py"
 ],
@@ -26476,6 +26516,10 @@
 ],
 "Cierra esta ventana.": [
 "editor/accesibilidad/ayuda.py"
+],
+"Cierra este menú y vuelve al archivo.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Cierra la ayuda. Escape hace lo mismo.": [
 "juego/ayuda_teclas.py",
@@ -27383,6 +27427,10 @@
 "Cobra en la Discoteca Erasmus, en la Marisquería La Marina y en el Bingo La Suerte, por ese orden.": [
 "data/datos/misiones_extra2.json"
 ],
+"Cobra la tasa, revela si es auténtica o réplica y calcula su valor.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Cobra lo que dice cada local y pone en camino los viajes.": [
 "juego/menus_almacenes_locales.py"
 ],
@@ -28161,12 +28209,20 @@
 "juego/extras2.py",
 "data/datos/clasificaciones.json"
 ],
+"Coleccionista privado": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Coleccionistas": [
 "editor/esquema_epocas.py"
 ],
 "Colección": [
 "data/datos/clasificaciones.json",
 "data/datos/clasificaciones.json"
+],
+"Colección privada: {n} piezas": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Colegiata de la Virgen de la Roca": [
 "data/mods/rocaviva.json",
@@ -28263,6 +28319,10 @@
 ],
 "Colocas {cosa} en un puesto amigo por {euros}.": [
 "juego/ciudad_mas.py"
+],
+"Colocas «{nombre}» en {canal} por {euros} netos.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Colonia en bote pequeño": [
 "juego/compra.py",
@@ -29229,6 +29289,10 @@
 "Completar un servicio de ese trabajo": [
 "editor/esquema.py"
 ],
+"Completas el conjunto «{conjunto}» y ganas {pts} puntos de prestigio.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Complexiones": [
 "editor/esquema_aspecto_gente.py"
 ],
@@ -29261,6 +29325,10 @@
 ],
 "Compra o alquila una parcela en una inmobiliaria o en la oficina de urbanismo de cada localidad, también en el campo, la costa y la montaña, dibuja el plano de oído casilla a casilla o elige uno hecho, pide el permiso de obra y construye: con una constructora, con obreros a jornal o con tus manos, en jornadas al compás. Los materiales se compran en el almacén, te los lleva su camión o los cargas en una furgoneta, o se roban de noche de otra obra. Sin permiso es más barato, pero el inspector puede multarte, precintarla y mandar derribarla. Al terminar, el edificio es tuyo y está en el mapa: vives en él, alquilas sus pisos, abres tu negocio o lo usas para tu banda; tiene facturas, averías, incendios y seguro; se reforma, se amplía y se vende. Con normal, que es lo de serie, las averías, los robos en la obra, los incendios y los impagos según los datos; con sencillo, la mitad; con exigente, la mitad más; con no, no hay nada de esto y lo que ya construiste sigue siendo tuyo. ": [
 "juego/constructor.py"
+],
+"Compra piezas auténticas y tasadas sin preguntar por papeles; si es ilegal, deja rastro.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Compra todo lo de esta revisión con la caja común. Si algo ha cambiado, no compra nada.": [
 "juego/menus_almacenes_locales.py"
@@ -48421,6 +48489,10 @@
 "Donar 500 euros": [
 "juego/menus_vida.py"
 ],
+"Donar al museo": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Donar comida al comedor escolar": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
@@ -48461,6 +48533,10 @@
 ],
 "Donas {euros} para comida y mantas para los damnificados. En la comarca no lo olvidarán.": [
 "juego/campo_vida.py",
+"data/datos/evolucion.json"
+],
+"Donas «{nombre}» al museo local y ganas {pts} puntos de prestigio.": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "Donativo": [
@@ -57966,11 +58042,19 @@
 "El museo está cerrado": [
 "editor/esquema_museos.py"
 ],
+"El museo exige una tasación previa antes de aceptar «{nombre}».": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "El museo no acepta {objeto}: es robado y lo sabe.": [
 "juego/menus_museo.py"
 ],
 "El museo paga más que una casa de empeños por lo que es de verdad historia.": [
 "juego/menus_museo.py"
+],
+"El museo rechaza «{nombre}»: la tasación la declara una réplica.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "El museo te compra {objeto} por {euros} euros. Irá a {sala}.": [
 "juego/museos.py",
@@ -72976,6 +73060,10 @@
 "Estado que pierde la máquina por cada día de trabajo": [
 "editor/esquema_maquinaria_campo.py"
 ],
+"Estado: {e}, integridad {i}%, rareza {r}, contaminación {c}.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Estadística": [
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_mundo_cuenta.py"
@@ -76607,6 +76695,10 @@
 "data/datos/foro_183.json",
 "data/datos/foro_183.json"
 ],
+"Ficha de la pieza seleccionada.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Ficha de {nombre}": [
 "juego/menus_clasificaciones.py"
 ],
@@ -77528,6 +77620,10 @@
 ],
 "Fotos de una boda en la pared, y una de ellas boca abajo.": [
 "juego/historia_mas.py"
+],
+"Fragmento de cerámica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Fragmentos de la ayuda:\n{c}\n\nPregunta: {q}": [
 "juego/novatos.py"
@@ -79824,6 +79920,10 @@
 "Gente, móvil y menús": [
 "juego/mando.py"
 ],
+"Gestiona tasación, restauración, colección privada, donación al museo y venta.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Gestión de stock de tus negocios": [
 "juego/menus_gestion_locales.py",
 "juego/menus_gestion_locales.py"
@@ -81207,6 +81307,10 @@
 "Guardar el registro en un archivo": [
 "servidor/opciones.py"
 ],
+"Guardar en colección privada": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Guardar en el historial lo que se lee al moverse por los menús": [
 "juego/menus_opciones.py"
 ],
@@ -81364,6 +81468,10 @@
 ],
 "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": [
 "juego/combate.py"
+],
+"Guardas «{nombre}» en tu colección privada.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Guardería: se le lleva desde las": [
 "editor/esquema_evolucion.py"
@@ -90370,6 +90478,10 @@
 "juego/menus_movil.py",
 "juego/menus_movil.py"
 ],
+"Inventario: {i}; colección: {c}; donadas: {d}; vendidas: {v}.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Inventarla": [
 "data/datos/golpes_oficios.json"
 ],
@@ -93212,6 +93324,10 @@
 "data/datos/evolucion.json"
 ],
 "La atiendes en casa con lo que tienes": [
+"data/datos/evolucion.json"
+],
+"La autenticidad solo se conoce después de tasar.": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "La autovía de la costa hacia el oeste. Al final está Bahía del Ocaso.": [
@@ -98325,6 +98441,10 @@
 "juego/joyeria.py",
 "data/datos/joyeria.json"
 ],
+"La policía sigue el rastro de tus ventas irregulares y abre una investigación.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "La policía tardará unos {int} segundos en llegar.": [
 "juego/misiones.py"
 ],
@@ -98973,6 +99093,10 @@
 ],
 "La relación va de menos cien a cien. Aparte, cada baja la empeora como siempre.": [
 "editor/esquema.py"
+],
+"La reliquia ya no está en el inventario.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "La renovación de los votos": [
 "data/datos/relaciones.json",
@@ -101825,6 +101949,10 @@
 "Las piezas encajan: las horas que no cuadran, el olor a otro perfume, los mensajes del móvil. {n} lo ha descubierto.": [
 "juego/pareja_se_entera.py",
 "data/datos/vida_cotidiana.json"
+],
+"Las piezas guardadas completan conjuntos y suman prestigio.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Las piezas que llevas hechas en el taller, cuántas salieron bien y cuántas has vendido.": [
 "juego/carpinteria_ataudes.py"
@@ -118475,6 +118603,14 @@
 "juego/grabaciones.py",
 "data/datos/golpes_oficios.json"
 ],
+"Lámpara de aceite": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Lámpara de barro con restos de hollín.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Lámpara de minero": [
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
@@ -124572,6 +124708,10 @@
 "Momentos de la noche en las escenas privadas, contenido para adultos": [
 "editor/esquema.py"
 ],
+"Moneda antigua": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Monedas en el cepillo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -125518,6 +125658,10 @@
 ],
 "Mueve el elemento un puesto hacia arriba.": [
 "editor/formulario.py"
+],
+"Mueve la pieza a tu colección; completar un conjunto da prestigio.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Mueve los precios con lo vendido hasta ahora y la radio pirata lee el boletín a todos, sin esperar al lunes del juego.": [
 "panel_servidor/ventana.py"
@@ -126651,6 +126795,14 @@
 ],
 "Más, más fácil.": [
 "editor/esquema_ocio.py"
+],
+"Máscara ceremonial con incrustaciones de jade.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Máscara funeraria": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Mátame, si quieres. Ya has matado al Horno.": [
 "data/mods/rocaviva.json"
@@ -131366,6 +131518,10 @@
 "No se encontró el manual. Está en la carpeta data, docs.": [
 "juego/menus_ajustes.py"
 ],
+"No se encontró la reliquia indicada.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "No se escapa.": [
 "data/datos/misiones_extra.json"
 ],
@@ -131710,6 +131866,10 @@
 ],
 "No se puede subir más.": [
 "juego/menus_taller.py"
+],
+"No se puede vender en {canal}": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "No se puede volar más bajo: {int} metros.": [
 "juego/vuelo_pantalla.py"
@@ -132772,6 +132932,10 @@
 ],
 "No tienes vehículos guardados en ningún garaje": [
 "juego/menus_extra.py"
+],
+"No tienes {euros} para pagar el coste.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "No tienes {euros}. Puedes pedirle tiempo o decirle que no.": [
 "juego/banda_viva.py"
@@ -136556,6 +136720,10 @@
 "Paga de una travesía de patrón": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Paga el mejor precio, pero exige pieza auténtica, tasada y con procedencia legal; cobra comisión.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Paga extra a la plantilla: {e} euros por cabeza": [
 "juego/negocios_vida.py"
 ],
@@ -136579,6 +136747,10 @@
 ],
 "Paga máxima reconocida por un encargo repetible": [
 "servidor/opciones.py"
+],
+"Paga poco y no pregunta nada, pero suma búsqueda policial y puede abrir una investigación.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Paga por arreglar un coche en la carretera": [
 "editor/esquema_talleres.py"
@@ -143242,6 +143414,14 @@
 ],
 "Piñones": [
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"Placa con inscripciones rituales en relieve.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Placa de bronce": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "Placa de un agente muerto": [
@@ -150578,6 +150758,10 @@
 "Prueba a pescar. Engancha, y nunca mejor dicho.": [
 "juego/respuestas_datos2.py"
 ],
+"Prueba a vender la pieza en este canal.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Prueba cancelada.": [
 "juego/ia.py",
 "juego/menus_charla.py"
@@ -156856,6 +157040,14 @@
 "Relevo": [
 "editor/esquema_poder.py"
 ],
+"Reliquia: {n}": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Reliquias: tasación, restauración y venta": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Rellenar el aceite hidráulico": [
 "data/datos/talleres.json"
 ],
@@ -157514,6 +157706,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"Requiere pieza auténtica y tasada; da prestigio legal.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Requisar {v}: «Policía, necesito su vehículo»": [
 "juego/suplantacion.py"
 ],
@@ -157816,6 +158012,10 @@
 "Restaurar la carrocería": [
 "data/datos/talleres.json"
 ],
+"Restaurar pieza ({euros})": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Restaurar también la configuración": [
 "panel_servidor/ventana.py"
 ],
@@ -157823,6 +158023,10 @@
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py"
+],
+"Restauras «{nombre}»: integridad subida al {intg}% y contaminación eliminada.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Restos ardiendo": [
 "juego/catalogo_sonidos.py"
@@ -157856,6 +158060,10 @@
 ],
 "Resultado de un minijuego que se resuelve solo, por ciento": [
 "editor/esquema_accesibilidad.py"
+],
+"Resumen del archivo de reliquias del protagonista.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Resumen para el móvil": [
 "editor/esquema.py"
@@ -158103,6 +158311,10 @@
 ],
 "Revisar la grabación de un caso abierto: {t}": [
 "juego/grabaciones.py"
+],
+"Revisar reliquias halladas ({n})": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Revisarla y repararla: {hangar_precio_revision} euros": [
 "juego/vuelo_pantalla.py"
@@ -166850,8 +167062,16 @@
 "Selector de ruta. Escriba la ruta o use el botón Seleccionar.": [
 "editor/accesibilidad/ayuda.py"
 ],
+"Sello con cuño de lacre; parece antiguo, pero hay que verificarlo.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Sello de la biblioteca": [
 "juego/catalogo_sonidos.py"
+],
+"Sello lacrado": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Semanas para devolverlo": [
 "editor/esquema_evolucion.py"
@@ -172715,6 +172935,10 @@
 "data/datos/ocio.json",
 "data/datos/ocio.json"
 ],
+"Sube integridad, elimina contaminación y admite un número limitado de restauraciones.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Sube la afinidad": [
 "juego/catalogo_sonidos.py"
 ],
@@ -175337,6 +175561,14 @@
 "Tasa fija del permiso de obra": [
 "editor/esquema_constructor.py"
 ],
+"Tasa, restaura o vende las piezas recuperadas en la expedición.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Tasación completada para «{nombre}»: {estado}, valor estimado {euros}.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Tasación en {museo}": [
 "juego/menus_museo.py"
 ],
@@ -175371,6 +175603,10 @@
 ],
 "Tasar lo que traen a vender": [
 "juego/menus_museo.py"
+],
+"Tasar pieza ({euros})": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Tatuaje": [
 "editor/esquema_social_foro.py",
@@ -200591,6 +200827,14 @@
 "Vas, te sientas y escuchas. Cuenta como que has ido.": [
 "juego/asociacion_bandas.py"
 ],
+"Vasija con relieves de figuras y serpientes.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"Vasija tallada": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "Vaso de leche fresca": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -201748,6 +201992,10 @@
 ],
 "Vender en tu puesto del mercado": [
 "editor/esquema_cultivos.py"
+],
+"Vender en {canal} ({euros})": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Vender género del almacén": [
 "juego/menus_almacenes_locales.py",
@@ -204523,6 +204771,10 @@
 "Vuelve al Mercado de Abastos.": [
 "data/datos/misiones_extra.json",
 "data/datos/misiones_extra.json"
+],
+"Vuelve al archivo de reliquias.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "Vuelve al armero.": [
 "juego/arsenal_banda.py"
@@ -208436,6 +208688,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"ajuar_norte": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "ajustado": [
 "juego/menus_ajustes.py"
 ],
@@ -208866,6 +209122,10 @@
 "antes de medianoche": [
 "juego/nochevieja.py"
 ],
+"antigua": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "anual": [
 "juego/asociacion_bandas.py",
 "juego/asociacion_bandas.py"
@@ -209171,6 +209431,10 @@
 "atrás, {n} de {t}, unos {v} nudos": [
 "juego/faenas.py"
 ],
+"auto": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "auto: vehiculo": [
 "juego/novatos.py"
 ],
@@ -209197,6 +209461,10 @@
 ],
 "automático, según el mando": [
 "juego/mando.py"
+],
+"auténtica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "auxiliar de emergencias": [
 "data/datos/vida.json",
@@ -209423,6 +209691,10 @@
 ],
 "bajos": [
 "juego/menus_taller.py"
+],
+"bajos_fondos": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "bajón": [
 "juego/adultos.py"
@@ -210532,6 +210804,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"cementerio": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "cemento": [
 "juego/tactica.py",
 "data/datos/tactica.json",
@@ -210563,6 +210839,10 @@
 "juego/registro_productos.py",
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
+],
+"ceramica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "cerca": [
 "juego/emergencias.py",
@@ -210728,6 +211008,10 @@
 ],
 "clases de {get} a {get2}, aprobado con {get3}": [
 "editor/esquema_estadio_universidad.py"
+],
+"clasica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "clasico=clásico": [
 "juego/vida_protagonista.py"
@@ -210944,6 +211228,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"coleccionista": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "coliflores": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
@@ -210960,6 +211248,10 @@
 ],
 "colocas los pedidos que llegan": [
 "juego/dependiente.py"
+],
+"colonial": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "color": [
 "juego/ocio_poquer.py"
@@ -211122,6 +211414,10 @@
 ],
 "compras {n} balas de {arma}": [
 "juego/arsenal_banda.py"
+],
+"comun": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "común": [
 "servidor/opciones.py",
@@ -211855,6 +212151,10 @@
 ],
 "creíble, la gente duda poco": [
 "juego/suplantacion.py"
+],
+"cripta": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "crisis desde {a}": [
 "editor/esquema_mente_vida.py"
@@ -212704,6 +213004,10 @@
 "descalificada por quien administra": [
 "juego/clasificaciones.py"
 ],
+"descampado": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "descansar un momento: baja el cansancio. En la mina y en el campo": [
 "juego/ayuda.py"
 ],
@@ -212987,6 +213291,10 @@
 ],
 "doble pareja": [
 "juego/ocio_poquer.py"
+],
+"documento": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "domingo": [
 "juego/mercado_semana.py",
@@ -215841,6 +216149,10 @@
 "juego/estadio.py",
 "juego/menus_estadio.py"
 ],
+"empenos": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "empenos=El prestamista": [
 "juego/atracos.py",
 "data/datos/vida.json"
@@ -217266,6 +217578,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"fragmento_ceramica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "francés": [
 "juego/i18n.py"
 ],
@@ -217528,6 +217844,10 @@
 "gemelos": [
 "data/datos/joyeria.json",
 "data/datos/joyeria.json"
+],
+"general": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "generosa, más hallazgos y la mano sube el doble": [
 "juego/joyeria.py"
@@ -221217,6 +221537,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"lampara_aceite": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "lana": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json",
@@ -223033,6 +223357,10 @@
 "juego/mercado_semana.py",
 "juego/partida.py"
 ],
+"mascara_funeraria": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "mascota_gato, go_abuela, carga_cajas...": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -223280,6 +223608,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"mercado_negro": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "mercancía": [
 "juego/imperio.py"
 ],
@@ -223293,6 +223625,10 @@
 "juego/perros.py",
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
+],
+"metal": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "meterme: subir": [
 "juego/novatos.py"
@@ -223413,6 +223749,10 @@
 "moneda": [
 "juego/mesa.py"
 ],
+"moneda_antigua": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "monedas": [
 "juego/mesa.py"
 ],
@@ -223422,6 +223762,10 @@
 "montar su propio taller": [
 "data/datos/social_foro.json",
 "data/datos/social_foro.json"
+],
+"monumento": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "moto: vehiculo": [
 "juego/novatos.py"
@@ -223532,6 +223876,10 @@
 ],
 "muneca_izquierda=en la muñeca izquierda": [
 "juego/joyas_puestas.py",
+"data/datos/evolucion.json"
+],
+"museo": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "musgo de fuente": [
@@ -224806,6 +225154,10 @@
 "nueces": [
 "data/datos/evolucion.json"
 ],
+"numismatica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "nunca": [
 "juego/alcaldia.py",
 "juego/amistades.py",
@@ -224938,6 +225290,10 @@
 "oficina de urbanismo": [
 "juego/menus_constructor.py"
 ],
+"oficios": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "ojo del faro": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
@@ -224968,6 +225324,10 @@
 ],
 "orejas=en las orejas": [
 "juego/joyas_puestas.py",
+"data/datos/evolucion.json"
+],
+"orfebreria": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "orgulloso": [
@@ -225751,6 +226111,10 @@
 "data/datos/vida.json"
 ],
 "piñas": [
+"data/datos/evolucion.json"
+],
+"placa_bronce": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "placas solares": [
@@ -226677,6 +227041,10 @@
 "radar: siguiente": [
 "juego/mando.py"
 ],
+"rara": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "rara vez": [
 "juego/pareja_altibajos.py"
 ],
@@ -226812,6 +227180,10 @@
 "recuperas la apuesta": [
 "juego/tragaperras.py",
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"red de expolio investigada": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "redactor[|a]": [
@@ -227284,6 +227656,10 @@
 "rueda de la fortuna": [
 "editor/esquema_evolucion.py"
 ],
+"ruinas": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "rumano": [
 "juego/i18n.py"
 ],
@@ -227314,6 +227690,10 @@
 ],
 "régimen de {regimen}": [
 "juego/contrato_boda.py"
+],
+"réplica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "rúcula": [
 "data/datos/trabajos_mundo.json",
@@ -227735,6 +228115,10 @@
 ],
 "sello ecológico hasta el día {d}": [
 "juego/certificacion_campo.py"
+],
+"sello_falso": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "semifinalista": [
 "juego/torneos.py",
@@ -228162,6 +228546,10 @@
 "sin tarea": [
 "juego/tareas_grupo.py"
 ],
+"sin tasar": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "sin terminar": [
 "juego/vozgen.py"
 ],
@@ -228578,6 +228966,10 @@
 ],
 "suaves, se nota poco": [
 "juego/menus_opciones.py"
+],
+"subasta": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "sube": [
 "juego/menus_extra.py",
@@ -229816,6 +230208,10 @@
 ],
 "tráfico de pastillas en las discotecas": [
 "data/datos/vida.json"
+],
+"tráfico de reliquias": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "tráfico, con {n} unidades de mercancía": [
 "juego/justicia.py",
@@ -233339,6 +233735,10 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
+"unica": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "unidad": [
 "juego/tactica.py"
 ],
@@ -233503,6 +233903,10 @@
 "uso indebido de la fuerza": [
 "juego/agente.py"
 ],
+"utensilio": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "uva": [
 "juego/huerto.py",
 "juego/tragaperras.py",
@@ -233633,6 +234037,10 @@
 ],
 "vas muy estresado; descansa, o acabarás con la tensión alta.": [
 "juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
+"vasija_tallada": [
+"juego/expedicion_reliquias.py",
 "data/datos/evolucion.json"
 ],
 "ve allí en persona, la defensa empieza al entrar en el barrio; el móvil, en Territorios, te marca el camino.": [
@@ -235306,6 +235714,18 @@
 ],
 "{campo}, {km}, {alt} y {rumbo}": [
 "editor/esquema_vuelo.py"
+],
+"{canal} exige tasar la pieza antes de ofrecerla.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"{canal} no acepta piezas sin procedencia legal.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"{canal} rechaza la pieza: la tasación la declara una réplica.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "{capitalize} en {empresa}. Jef[e|a]: {jefe}. Este periodo llevas {turnos} de {int} turnos y quedan {quedan} {v}. Nómina: {int2} euros por periodo. Avisos: {avisos} de {entero}": [
 "juego/honrado.py"
@@ -244442,6 +244862,10 @@
 "juego/litoral.py",
 "juego/silvicultura.py"
 ],
+"{n} — {cat}, {epoca}": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
 "{n}, a quien buscas": [
 "juego/perros_guardia.py"
 ],
@@ -245580,6 +246004,10 @@
 ],
 "{n}{c}: {f} fichas, {e}": [
 "juego/ocio_poquer.py"
+],
+"{n}{t} — {cat}, integridad {i}%": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "{oficio}: solo entre las {a} y las {b}.": [
 "juego/oficios_jugados.py"
@@ -251735,6 +252163,14 @@
 ],
 "«{nombre} no se repite tan pronto: el cuerpo tiene que descansar de ella. Vuelve dentro de {dias} días.»": [
 "data/datos/marli.json"
+],
+"«{nombre}» ya está tasada: {estado}, valor estimado {euros}.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
+],
+"«{nombre}» ya no admite más restauraciones sin dañarla.": [
+"juego/expedicion_reliquias.py",
+"data/datos/evolucion.json"
 ],
 "«{nombre}», con {n} sonidos": [
 "herramientas/generar_datos.py"

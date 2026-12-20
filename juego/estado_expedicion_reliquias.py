@@ -7,4 +7,5 @@ class EstadoExpedicionReliquias(Estado):
               ("coleccion", "er_coleccion", []),
               ("donadas", "er_donadas", 0),
               ("vendidas", "er_vendidas", 0),
+              ("investigacion", "er_investigacion", 0),
               ("stats", "er_stats", {}))
