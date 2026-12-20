@@ -5879,6 +5879,10 @@
 "Abre un cuadro para elegir un archivo o una carpeta.": [
 "editor/accesibilidad/ayuda.py"
 ],
+"Abre un mecanismo de puzle con opciones y pista.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Abre un mod de la carpeta de mods.": [
 "editor/ventana.py"
 ],
@@ -16633,6 +16637,10 @@
 "editor/esquema_ganaderia.py",
 "editor/esquema_ganaderia.py"
 ],
+"Ayuda a desarmar trampas y fuerza mecanismos.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Ayuda de F1": [
 "editor/esquema_familia.py"
 ],
@@ -19132,6 +19140,10 @@
 "Bolsa: tus acciones valen {valor} euros, {cambio} que ayer. Desde que las compraste, {balance}.": [
 "juego/bolsa.py",
 "data/datos/vida.json"
+],
+"Bolsas de gas en el pozo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Bolsas de un kilo de algas secas: va detrás de un número.": [
 "editor/esquema_litoral.py"
@@ -26468,6 +26480,10 @@
 "Cierra el juego.": [
 "juego/menus_juego.py"
 ],
+"Cierra el mecanismo.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Cierra el panel. Si el servidor está en marcha, lo para antes.": [
 "panel_servidor/ventana.py"
 ],
@@ -29843,6 +29859,10 @@
 ],
 "Comprárselo por {oferta} euros": [
 "juego/menus_lugar.py"
+],
+"Compuerta del pozo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Comunicación: grupos y canales de mensajería": [
 "data/datos/comunidad.json",
@@ -38212,6 +38232,10 @@
 "Cuentas: cien, doscientos, mil. La escalera no se acaba.": [
 "data/datos/suenos_noche.json"
 ],
+"Cuerda de escalada": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Cuerdas graves que crecen y un golpe de timbal: empieza una película o una serie en la tele.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -41297,6 +41321,10 @@
 ],
 "Dardo": [
 "juego/catalogo_sonidos.py"
+],
+"Dardo envenenado": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Dardo {d} de la ronda {r}.": [
 "juego/ocio_juegos.py"
@@ -45523,6 +45551,10 @@
 "Desarmar a quien te ataca: números y frases": [
 "editor/esquema_ventanillas.py"
 ],
+"Desarmar trampa: {n}": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Desatas a {n}, que te abraza sin decir nada. Salís de allí juntos.": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
@@ -46823,6 +46855,14 @@
 ],
 "Desvío hecho. Sigue hacia {lugar}.": [
 "juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Detectas la trampa «{nombre}»: {pista}": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"Detectas y desarmas la trampa «{nombre}» sin hacer ruido.": [
+"juego/expedicion_trampas.py",
 "data/datos/evolucion.json"
 ],
 "Detective privado": [
@@ -55384,6 +55424,10 @@
 "El efecto": [
 "editor/esquema_vida_cotidiana.py"
 ],
+"El efecto de {estado} empeora: pierdes {dano} de salud.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "El elemento de menú «{texto}» no tiene letra de acceso (&).": [
 "editor/accesibilidad/revision_teclado.py"
 ],
@@ -58528,6 +58572,10 @@
 "El paso del tiempo en la familia": [
 "juego/menus_familia.py"
 ],
+"El paso está cerrado por el mecanismo «{nombre}».": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "El paso se cumple cuando el jugador hace eso de verdad, no al llegar a un sitio. Sirve para los tutoriales.": [
 "editor/esquema.py"
 ],
@@ -60315,6 +60363,10 @@
 ],
 "El suelo se acerca muy deprisa.": [
 "data/datos/suenos_noche.json"
+],
+"El suelo suena hueco junto al arco.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "El suelo y las plagas de la parcela: números y frases": [
 "editor/esquema_cultivos.py",
@@ -69459,6 +69511,10 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Equipo y mecanismos de exploración": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Equipos de la liga": [
 "editor/esquema_evolucion.py"
 ],
@@ -72949,6 +73005,10 @@
 "Estado": [
 "panel_servidor/ventana.py"
 ],
+"Estado de exposición activo; la máscara filtra gases mientras queden filtros.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Estado del aparato, por ciento, por debajo del cual se puede declarar emergencia por daños": [
 "editor/esquema_vuelo.py"
 ],
@@ -75074,6 +75134,10 @@
 "juego/academia_policia.py",
 "data/datos/vida.json"
 ],
+"Examinar mecanismo: {n}": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Excepción al liberar un objeto: {getattr}: {exc_value}": [
 "juego/registro.py"
 ],
@@ -75288,8 +75352,16 @@
 "Exposiciones temporales": [
 "editor/esquema_museos.py"
 ],
+"Exposición actual: {estado}.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Exposición de {a} coches; margen normal del {b} por ciento": [
 "editor/esquema_locales.py"
+],
+"Exposición detectada: {estado}. Conviene equipar máscara o evacuar.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Exposición temporal": [
 "editor/esquema_museos.py"
@@ -76720,6 +76792,10 @@
 ],
 "Filas que se enseñan de cada tabla": [
 "editor/esquema_clasificaciones.py"
+],
+"Filtra gases y humo mientras queden filtros.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Filtro": [
 "editor/esquema_categorias_lugar.py"
@@ -79924,6 +80000,10 @@
 ],
 "Gira sobre la puerta y deja un punto muerto cuando mira a la calle.": [
 "juego/reconocimiento.py"
+],
+"Girar a la izquierda": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Girar en la cresta": [
 "juego/deportes.py"
@@ -87932,6 +88012,10 @@
 "Huele a gasolina y a papel. Lo tienes, ¿verdad? Pell ha escapado a pie, pero sin el libro no es más que un hombre gordo con un sombrero caro.": [
 "data/mods/new_calder.json"
 ],
+"Huele a humedad y a azufre.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Huele a incienso y a cera.": [
 "data/datos/mundo_cuenta.json"
 ],
@@ -88920,6 +89004,10 @@
 ],
 "Iker Salmerón": [
 "data/datos/estadio_universidad.json"
+],
+"Ilumina la galería y gasta batería en cada sala.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Iluminar despacio para ver qué es": [
 "data/datos/evolucion.json"
@@ -93435,6 +93523,10 @@
 "La batería": [
 "editor/esquema_portatil.py"
 ],
+"La batería de la linterna baja al {pct}%.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "La batería de un coche hace chispas contra la chapa.": [
 "data/datos/vida_civica.json"
 ],
@@ -94546,6 +94638,10 @@
 ],
 "La combinación de colores del texto y del fondo. Se aplica al momento. Cámbialo con las flechas izquierda y derecha.": [
 "juego/opciones_pantalla.py"
+],
+"La combinación del mecanismo «{nombre}» no encaja.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "La comisaría de Bahía del Ocaso. En la puerta hay siempre un coche patrulla.": [
 "data/mods/bahia_del_ocaso.json",
@@ -97317,6 +97413,10 @@
 "data/datos/constructor.json",
 "data/datos/constructor.json"
 ],
+"La máscara de gas filtra {estado}. Filtros restantes: {f}.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "La música amansa a las fieras. A mi jefe, no.": [
 "juego/respuestas_datos1.py"
 ],
@@ -97669,6 +97769,10 @@
 ],
 "La palabra contra el dinero": [
 "data/datos/misiones_marli.json"
+],
+"La palanca marcada con una gota abre el fondo.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "La paleta y el ladrillo": [
 "juego/catalogo_sonidos.py"
@@ -99731,6 +99835,10 @@
 ],
 "La trampa en la mesa": [
 "editor/esquema_vida_185.py"
+],
+"La trampa «{nombre}» se activa: sufres daño y aumenta el ruido en la galería.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "La trasladasteis hace poco: los tuyos no quieren otra mudanza hasta el {dia}.": [
 "juego/sedes_banda.py"
@@ -105777,6 +105885,18 @@
 "data/datos/vida.json",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Linterna de explorador": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"Linterna {l}%, cuerda {c}, palanca {p}, máscara {m} filtros; ruido {r}.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"Linterna, cuerda, palanca, máscara, trampas físicas y mecanismos de puzle.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Liquidaciones %d, duplicadas %d, rechazadas %d, euros recortados %d, anomalías %d, marcas %d, retenido %d euros, instancias activas %d, cortes en plena liquidación %d, azar comprobado %d y rechazado %d. Cada vuelta del servidor tarda %.3f milisegundos de media y %.3f como mucho.": [
 "servidor/contenido.py"
@@ -116849,6 +116969,10 @@
 "Los números de la cuenta atrás": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Los números del dintel suman nueve.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Los números premiados de la semana. Intro para leerlo.": [
 "juego/sistemas.py"
 ],
@@ -117960,6 +118084,10 @@
 ],
 "Los últimos; los más viejos se borran.": [
 "editor/esquema_cultivos.py"
+],
+"Losa de pinchos": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Losa para el tejado": [
 "data/mods/penas_altas.json"
@@ -126652,6 +126780,10 @@
 "Más, más fácil.": [
 "editor/esquema_ocio.py"
 ],
+"Máscara de gas": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Mátame, si quieres. Ya has matado al Horno.": [
 "data/mods/rocaviva.json"
 ],
@@ -129045,6 +129177,10 @@
 ],
 "No descansas como en una cama, y según el sitio, el barrio, la hora y el tiempo te pueden robar, despertar la policía o calar la lluvia. Alguien amable, a veces, te deja una manta.": [
 "juego/social_foro.py"
+],
+"No detectas nada raro en «{nombre}».": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "No dice cuánto da al día, así que no daría nada.": [
 "juego/venta_lugares.py"
@@ -132128,6 +132264,10 @@
 "No te puedes unir a esa alianza.": [
 "servidor/comunidad.py"
 ],
+"No te queda cuerda utilizable.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "No te queda material. Lo vende cualquier proveedor.": [
 "juego/laboratorio.py"
 ],
@@ -132143,6 +132283,10 @@
 ],
 "No te queda ningún botiquín.": [
 "juego/online.py"
+],
+"No te queda palanca útil para desarmar «{nombre}».": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "No te queda pienso. Lo venden en la protectora de animales y en las tiendas.": [
 "juego/extras3.py",
@@ -132772,6 +132916,10 @@
 ],
 "No tienes vehículos guardados en ningún garaje": [
 "juego/menus_extra.py"
+],
+"No tienes {euros} para recargar el equipo.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "No tienes {euros}. Puedes pedirle tiempo o decirle que no.": [
 "juego/banda_viva.py"
@@ -137140,6 +137288,10 @@
 ],
 "Paladas para llenar una vagoneta": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Palanca corta": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Palanca derecha a los lados: cambiar de carril para adelantar. Pilotando un helicóptero o una avioneta, a la derecha sube y a la izquierda baja": [
 "juego/mando.py"
@@ -141647,6 +141799,10 @@
 "Permiso para despegar a {get} metros de un campo; tráfico el {get2} por ciento de las veces": [
 "editor/esquema_vuelo.py"
 ],
+"Permite cruzar pozos y salientes.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Permitir dos sesiones con la misma identidad": [
 "servidor/opciones.py"
 ],
@@ -143071,6 +143227,10 @@
 ],
 "Pista del cerro": [
 "data/datos/mapas/parque_rampas.json"
+],
+"Pista del mecanismo.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Pista del tesoro del Tuerto": [
 "editor/esquema_museos.py"
@@ -150105,6 +150265,10 @@
 "juego/agenda.py",
 "data/datos/agenda_ayudas.json"
 ],
+"Probar: {op}": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Probarlas os acerca mucho. Si no se marcan en ninguna de las tres listas, se sortea para cada partida.": [
 "editor/esquema_noches.py"
 ],
@@ -150619,6 +150783,10 @@
 "Prueba en otro campo, o vuelve otro día.": [
 "juego/vuelo_pantalla.py"
 ],
+"Prueba esta posición del mecanismo; si falla hará ruido.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Prueba física": [
 "juego/academia_policia.py"
 ],
@@ -151032,6 +151200,10 @@
 "Puerta a puerta": [
 "juego/menus_alcaldia.py",
 "editor/esquema_alcaldia.py"
+],
+"Puerta de contrapeso de la galería": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Puerta de la iglesia": [
 "juego/catalogo_sonidos.py"
@@ -155094,11 +155266,23 @@
 "Recarga": [
 "juego/catalogo_sonidos.py"
 ],
+"Recarga batería, cuerda, palanca y filtros de máscara; cobra el coste indicado.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Recargar el nitro: {c} de {t} cargas. Cada una, {precio} euros": [
 "juego/tuneo.py"
 ],
+"Recargar y revisar equipo ({euros})": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Recargas el arma.": [
 "juego/catalogo_sonidos.py"
+],
+"Recargas y revisas tu equipo de exploración por {euros}.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.": [
 "juego/catalogo_sonidos.py"
@@ -156150,6 +156334,10 @@
 ],
 "Recurrirla por escrito": [
 "data/datos/golpes_oficios.json"
+],
+"Red de contrapeso": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Red y cifrado": [
 "servidor/opciones.py"
@@ -157830,6 +158018,10 @@
 "Resuelve diez sucesos callejeros.": [
 "juego/extras2.py"
 ],
+"Resuelves el mecanismo «{nombre}» ({tipo}) y se abre el paso.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Resulta que conoce a media ciudad.": [
 "juego/charla.py"
 ],
@@ -157856,6 +158048,10 @@
 ],
 "Resultado de un minijuego que se resuelve solo, por ciento": [
 "editor/esquema_accesibilidad.py"
+],
+"Resumen del equipo y del ruido que llevas acumulado.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Resumen para el móvil": [
 "editor/esquema.py"
@@ -169570,6 +169766,10 @@
 ],
 "Sin estilo: todo como siempre.": [
 "juego/estilos_menus.py"
+],
+"Sin exposición activa.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Sin fama, no te nombran: «un individuo sin identificar».": [
 "editor/esquema_vida_protagonista.py"
@@ -182174,6 +182374,10 @@
 "Tirar correo es lo peor que puede hacer un cartero. Alguien la estaba esperando.": [
 "data/datos/evolucion.json"
 ],
+"Tirar de la palanca": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Tirar del freno de mano": [
 "data/datos/suenos_noche.json"
 ],
@@ -184176,6 +184380,10 @@
 ],
 "Tramos, en orden": [
 "editor/esquema_ocio.py"
+],
+"Trampa detectada o por detectar en esta sala; desarmarla consume una palanca y puede hacer ruido.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Trampa en el recuento que nadie ve": [
 "editor/esquema_poder.py"
@@ -191261,6 +191469,10 @@
 "Un organillo de vals y la gente entre las casetas: la feria. Suena desde su sitio.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un orificio diminuto apunta a la puerta.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "Un pabellón cerrado con el ring en el centro y las gradas alrededor. Aquí solo estáis tu rival y tú.": [
 "data/datos/mapas/arena.json",
 "data/datos/mapas/arena.json"
@@ -194083,6 +194295,10 @@
 ],
 "Una cuerda que se corta, una puerta que se abre y un respiro: has liberado a tu familiar. Ahora sal de allí.": [
 "juego/catalogo_sonidos.py"
+],
+"Una cuerda tensa cruza el suelo.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Una cuna vacía, todavía con el precio puesto.": [
 "juego/historia_mas.py"
@@ -199350,6 +199566,10 @@
 ],
 "Usas un botiquín. Salud {int}. Te quedan {botiquin}.": [
 "juego/partida.py"
+],
+"Usas un tramo de cuerda. Quedan {n} usos.": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "Usas {kg} kilos de tus tablones de {madera}: esta vez la madera no la pagas.": [
 "juego/carpinteria_ataudes.py"
@@ -208762,6 +208982,10 @@
 "altos": [
 "juego/menus_taller.py"
 ],
+"alucinacion": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "amable": [
 "editor/esquema_vida_protagonista.py",
 "data/datos/gente.json",
@@ -210138,6 +210362,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"camara_central": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "camarer[o|a] de sala": [
 "data/datos/vida.json",
 "data/datos/vida.json",
@@ -211123,6 +211351,10 @@
 "compras {n} balas de {arma}": [
 "juego/arsenal_banda.py"
 ],
+"compuerta_pozo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "común": [
 "servidor/opciones.py",
 "servidor/opciones.py",
@@ -211958,6 +212190,10 @@
 "juego/joyas_puestas.py",
 "data/datos/evolucion.json"
 ],
+"cuerda": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "cueros curtidos": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
@@ -212126,6 +212362,10 @@
 ],
 "dar o quitar dinero del banco": [
 "juego/reglas.py"
+],
+"dardo_camara": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "darán su primera cosecha en {d} días": [
 "juego/huerto.py"
@@ -212824,6 +213064,10 @@
 ],
 "devuelve parte de lo que quitaste: deja {euros} euros en el cepillo, para los que lo pasan mal.": [
 "data/datos/iglesias.json"
+],
+"dial": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "diamante": [
 "juego/joyeria.py",
@@ -217449,6 +217693,10 @@
 "fáciles, con más tiempo": [
 "juego/emergencias.py"
 ],
+"galeria": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "galgo": [
 "juego/perros.py",
 "data/datos/vida_protagonista.json",
@@ -217497,6 +217745,18 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"gas": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"gas_pozo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"gas_toxico": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "gasolinera": [
 "data/datos/constructor.json",
 "data/datos/constructor.json",
@@ -217528,6 +217788,10 @@
 "gemelos": [
 "data/datos/joyeria.json",
 "data/datos/joyeria.json"
+],
+"general": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "generosa, más hallazgos y la mano sube el doble": [
 "juego/joyeria.py"
@@ -218133,6 +218397,14 @@
 "hipoteca de {nombre}": [
 "juego/honrado.py"
 ],
+"hipotermia": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"hipoxia": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "hogazas de pan de centeno": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
@@ -218353,6 +218625,10 @@
 ],
 "industria": [
 "juego/constructor.py"
+],
+"infeccion": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "información táctica: el semáforo más cercano hacia donde vas, de qué color está para ti y cuántos segundos le faltan para cambiar; y si te busca la policía, a cuántos metros y hacia dónde está la patrulla más cercana, si viene hacia ti, y cuánto te falta para perderla": [
 "juego/ayuda.py"
@@ -221977,6 +222253,10 @@
 "juego/tragaperras.py",
 "data/datos/evolucion.json"
 ],
+"linterna": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "liquidación del dinero": [
 "editor/esquema_contenido.py"
 ],
@@ -222000,6 +222280,10 @@
 ],
 "llama al puesto de mando: para pedir paso ante una señal averiada, avisar de un viajero que se encuentra mal o repetir el último aviso": [
 "juego/ayuda.py"
+],
+"llave": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "llave oxidada": [
 "data/datos/evolucion.json",
@@ -222827,6 +223111,10 @@
 "los {robados} objetos robados de la mochila": [
 "juego/combate.py"
 ],
+"losa_pinchos": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "loteria=La lotera": [
 "juego/atracos.py",
 "data/datos/vida.json"
@@ -222853,6 +223141,10 @@
 "lunes": [
 "juego/mercado_semana.py",
 "juego/partida.py"
+],
+"luz": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "luz y agua de {len} {v}": [
 "juego/honrado.py"
@@ -223032,6 +223324,14 @@
 "martes": [
 "juego/mercado_semana.py",
 "juego/partida.py"
+],
+"mascara": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"mascara_gas": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "mascota_gato, go_abuela, carga_cajas...": [
 "editor/esquema_golpes_oficios.py"
@@ -225124,6 +225424,10 @@
 "pagas por basura contra {n}": [
 "juego/alcaldia.py"
 ],
+"palanca": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "palizas por encargo": [
 "data/datos/vida.json"
 ],
@@ -225683,6 +225987,10 @@
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
 ],
+"pinchos": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "pino": [
 "data/datos/evolucion.json"
 ],
@@ -226114,6 +226422,10 @@
 "juego/i18n.py",
 "data/datos/comunidad.json"
 ],
+"pozo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "pozo ilegal": [
 "data/datos/evolucion.json"
 ],
@@ -226327,6 +226639,10 @@
 "puerros": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
+],
+"puerta_galeria": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "puerto": [
 "juego/menus_movil.py"
@@ -226812,6 +227128,14 @@
 "recuperas la apuesta": [
 "juego/tragaperras.py",
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"red": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
+"red_vestibulo": [
+"juego/expedicion_trampas.py",
 "data/datos/evolucion.json"
 ],
 "redactor[|a]": [
@@ -227686,6 +228010,10 @@
 ],
 "seco": [
 "editor/esquema_vida_protagonista.py"
+],
+"secuencia": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "secuestrador": [
 "data/datos/evolucion.json",
@@ -233709,6 +234037,10 @@
 "juego/capo.py",
 "data/datos/vida.json"
 ],
+"veneno": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
+],
 "venta bajo mano desde las furgonetas": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
@@ -233775,6 +234107,10 @@
 ],
 "ves lo que hay y coges lo que pide el cliente": [
 "juego/dependiente.py"
+],
+"vestibulo": [
+"juego/expedicion_trampas.py",
+"data/datos/evolucion.json"
 ],
 "veta": [
 "data/datos/evolucion.json"

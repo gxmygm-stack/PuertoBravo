@@ -15214,20 +15214,41 @@
       "dano_exposicion": 10,
       "ruido_desarme_fallo": 25,
       "ruido_palanca": 20,
+      "coste_recarga": 35,
+      "luz_aviso_pct": 20,
+      "retardo_efecto_min": 15,
       "frases_luz_baja": [
         "La batería de la linterna baja al {pct}%."
       ],
       "frases_trampa_ok": [
-        "Detectas y desarmas la trampa «{id}» sin hacer ruido."
+        "Detectas y desarmas la trampa «{nombre}» sin hacer ruido."
       ],
       "frases_trampa_mal": [
-        "La trampa «{id}» se activa: sufres daño y aumenta el ruido en la galería."
+        "La trampa «{nombre}» se activa: sufres daño y aumenta el ruido en la galería."
+      ],
+      "frases_trampa_detectada": [
+        "Detectas la trampa «{nombre}»: {pista}"
+      ],
+      "frases_trampa_oculta": [
+        "No detectas nada raro en «{nombre}»."
+      ],
+      "frases_sin_palanca": [
+        "No te queda palanca útil para desarmar «{nombre}»."
+      ],
+      "frases_sin_cuerda": [
+        "No te queda cuerda utilizable."
+      ],
+      "frases_cuerda_ok": [
+        "Usas un tramo de cuerda. Quedan {n} usos."
       ],
       "frases_mecanismo_ok": [
-        "Resuelves el mecanismo «{id}» ({tipo}) y se abre el paso."
+        "Resuelves el mecanismo «{nombre}» ({tipo}) y se abre el paso."
       ],
       "frases_mecanismo_mal": [
-        "La combinación del mecanismo «{id}» no encaja."
+        "La combinación del mecanismo «{nombre}» no encaja."
+      ],
+      "frases_mecanismo_bloquea": [
+        "El paso está cerrado por el mecanismo «{nombre}»."
       ],
       "frases_exposicion": [
         "Exposición detectada: {estado}. Conviene equipar máscara o evacuar."
@@ -15235,9 +15256,177 @@
       "frases_protegido": [
         "La máscara de gas filtra {estado}. Filtros restantes: {f}."
       ],
+      "frases_efecto_diferido": [
+        "El efecto de {estado} empeora: pierdes {dano} de salud."
+      ],
       "frases_equipo_ok": [
-        "Recargas y revisas tu equipo de exploración."
+        "Recargas y revisas tu equipo de exploración por {euros}."
+      ],
+      "frases_sin_dinero": [
+        "No tienes {euros} para recargar el equipo."
+      ],
+      "frases_estado_equipo": [
+        "Linterna {l}%, cuerda {c}, palanca {p}, máscara {m} filtros; ruido {r}."
+      ],
+      "frases_exposicion_actual": [
+        "Exposición actual: {estado}."
+      ],
+      "frases_sin_exposicion": [
+        "Sin exposición activa."
+      ],
+      "tipos_mecanismo": [
+        "palanca",
+        "dial",
+        "secuencia",
+        "llave"
+      ],
+      "estados_exposicion": [
+        "gas_toxico",
+        "hipoxia",
+        "hipotermia",
+        "infeccion",
+        "alucinacion",
+        "veneno"
       ]
+    }
+  ],
+  "trampas": [
+    {
+      "id": "losa_pinchos",
+      "nombre": "Losa de pinchos",
+      "tipo": "pinchos",
+      "sala": "galeria",
+      "deteccion": 4,
+      "desarme": 4,
+      "dano": 14,
+      "ruido": 25,
+      "efectos": [],
+      "efecto_diferido_min": 0,
+      "al_entrar": false,
+      "al_registrar": false,
+      "pista": "El suelo suena hueco junto al arco."
+    },
+    {
+      "id": "gas_pozo",
+      "nombre": "Bolsas de gas en el pozo",
+      "tipo": "gas",
+      "sala": "pozo",
+      "deteccion": 5,
+      "desarme": 5,
+      "dano": 8,
+      "ruido": 0,
+      "efectos": [
+        "gas_toxico"
+      ],
+      "efecto_diferido_min": 0,
+      "al_entrar": true,
+      "al_registrar": false,
+      "pista": "Huele a humedad y a azufre."
+    },
+    {
+      "id": "dardo_camara",
+      "nombre": "Dardo envenenado",
+      "tipo": "veneno",
+      "sala": "camara_central",
+      "deteccion": 6,
+      "desarme": 6,
+      "dano": 10,
+      "ruido": 10,
+      "efectos": [
+        "veneno"
+      ],
+      "efecto_diferido_min": 15,
+      "al_entrar": false,
+      "al_registrar": false,
+      "pista": "Un orificio diminuto apunta a la puerta."
+    },
+    {
+      "id": "red_vestibulo",
+      "nombre": "Red de contrapeso",
+      "tipo": "red",
+      "sala": "vestibulo",
+      "deteccion": 4,
+      "desarme": 4,
+      "dano": 5,
+      "ruido": 15,
+      "efectos": [],
+      "efecto_diferido_min": 0,
+      "al_entrar": false,
+      "al_registrar": false,
+      "pista": "Una cuerda tensa cruza el suelo."
+    }
+  ],
+  "mecanismos_expedicion": [
+    {
+      "id": "puerta_galeria",
+      "nombre": "Puerta de contrapeso de la galería",
+      "tipo": "dial",
+      "sala": "galeria",
+      "pista": "Los números del dintel suman nueve.",
+      "opciones": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "solucion": "5",
+      "ruido_fallo": 20,
+      "bloquea_desde": "galeria",
+      "bloquea_hasta": "camara_central",
+      "consumible": ""
+    },
+    {
+      "id": "compuerta_pozo",
+      "nombre": "Compuerta del pozo",
+      "tipo": "palanca",
+      "sala": "pozo",
+      "pista": "La palanca marcada con una gota abre el fondo.",
+      "opciones": [
+        "Girar a la izquierda",
+        "Tirar de la palanca"
+      ],
+      "solucion": "Tirar de la palanca",
+      "ruido_fallo": 20,
+      "bloquea_desde": "",
+      "bloquea_hasta": "",
+      "consumible": "palanca"
+    }
+  ],
+  "equipos_expedicion": [
+    {
+      "id": "linterna",
+      "nombre": "Linterna de explorador",
+      "tipo": "luz",
+      "usos": 100,
+      "protege": [],
+      "ayuda": "Ilumina la galería y gasta batería en cada sala."
+    },
+    {
+      "id": "cuerda",
+      "nombre": "Cuerda de escalada",
+      "tipo": "cuerda",
+      "usos": 3,
+      "protege": [],
+      "ayuda": "Permite cruzar pozos y salientes."
+    },
+    {
+      "id": "palanca",
+      "nombre": "Palanca corta",
+      "tipo": "palanca",
+      "usos": 5,
+      "protege": [],
+      "ayuda": "Ayuda a desarmar trampas y fuerza mecanismos."
+    },
+    {
+      "id": "mascara_gas",
+      "nombre": "Máscara de gas",
+      "tipo": "mascara",
+      "usos": 3,
+      "protege": [
+        "gas_toxico",
+        "hipoxia"
+      ],
+      "ayuda": "Filtra gases y humo mientras queden filtros."
     }
   ]
 }
