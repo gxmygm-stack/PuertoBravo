@@ -105,7 +105,7 @@ def test_explorar_sin_permiso_es_delito_y_audita_bajos_fondos(monkeypatch):
     assert expedicion_intel.explorar_sitio(p, "cripta_sur") is False
     assert expedicion_intel.explorar_sitio(p, "cripta_sur") is True
     assert "cripta_sur" in p.j.expedicion_intel.sitios_asegurados
-    assert "cripta_sur" not in p.j.expedicion_intel.sitios_descubiertos or True
+    assert "cripta_sur" in p.j.expedicion_intel.sitios_descubiertos
     assert p.j.dinero == 180 and ingresos == [180]
     assert p.j.expedicion_intel.reputacion_facciones["arqueologia"] == -5
     assert auditorias and auditorias[0][0] == "bajos_fondos" and auditorias[0][1] == 180
