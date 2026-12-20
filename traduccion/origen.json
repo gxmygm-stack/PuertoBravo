@@ -6657,6 +6657,9 @@
 "Aceptar el trato: tu caja a medias con ellos": [
 "data/datos/misiones_honrada.json"
 ],
+"Aceptar encargo de {autor}: {desc} (+{n} euros)": [
+"juego/menus_coop.py"
+],
 "Aceptar la cena": [
 "data/datos/inquilinos.json"
 ],
@@ -6718,6 +6721,9 @@
 "Aceptas el encargo «{nombre}»: {piezas} en {dias} días. Paga {euros}.": [
 "juego/encargos_caza.py",
 "data/datos/ocio.json"
+],
+"Aceptas el encargo: {desc}": [
+"juego/menus_coop.py"
 ],
 "Aceptas el sobre. Pesa: {euros}. El tema se queda en un cajón, y tú lo sabes.": [
 "juego/periodismo.py",
@@ -12561,6 +12567,9 @@
 "Anotar la dirección de quien se conecta": [
 "servidor/opciones.py"
 ],
+"Anotar un dato compartido": [
+"juego/menus_coop.py"
+],
 "Anotas: {pista}.": [
 "juego/grabaciones.py",
 "data/datos/golpes_oficios.json"
@@ -13725,6 +13734,9 @@
 "Apuestas: ": [
 "juego/menus_estadio.py"
 ],
+"Apunta un nombre corto y su valor para que lo vean los demás de la sala.": [
+"juego/menus_coop.py"
+],
 "Apuntado: a {n} {cosa} le pone de los nervios.": [
 "data/datos/mente_vida.json"
 ],
@@ -13772,6 +13784,9 @@
 "Apuntas mejor.": [
 "juego/mente.py",
 "data/datos/mente_vida.json"
+],
+"Apuntas «{clave}: {valor}» en el estado compartido.": [
+"juego/menus_coop.py"
 ],
 "Apuro de un conocido": [
 "editor/esquema_relaciones.py"
@@ -15694,6 +15709,9 @@
 "Atracas y saltas a tierra en {nombre}, {nombre2}.{extra}": [
 "juego/menus_lugares.py"
 ],
+"Atraco": [
+"juego/menus_coop.py"
+],
 "Atraco a mano armada en la ciudad: la policía busca a {tu}.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -16271,6 +16289,9 @@
 ],
 "Avisas al mando para que le curen en la próxima parada": [
 "data/datos/evolucion.json"
+],
+"Avisas de que el encargo está hecho.": [
+"juego/menus_coop.py"
 ],
 "Avisas enseguida al mando y seguís el plan de retirada por la ruta de escape": [
 "data/datos/evolucion.json"
@@ -20476,6 +20497,9 @@
 "data/datos/ciudad.json",
 "data/datos/ciudad.json"
 ],
+"Cacería": [
+"juego/menus_coop.py"
+],
 "Cacheo, ducha fría, un chándal gris y una bolsa con una toalla, una pastilla de jabón y un rollo de papel.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -21770,6 +21794,9 @@
 "data/datos/misiones.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
+],
+"Calcula cuánto toca a cada miembro. El que menos no pierde: el resto cae en el primero de la lista.": [
+"juego/menus_coop.py"
 ],
 "Calcula lo que cuesta llenar todo el espacio libre, repartido entre las secciones. No cobra hasta confirmar.": [
 "juego/menus_almacenes_locales.py"
@@ -27563,6 +27590,10 @@
 ],
 "Cobras {euros}. Tienes {total}.": [
 "juego/tragaperras.py"
+],
+"Cobras {n} euros de un encargo cooperativo. Llevas {dinero}.": [
+"servidor/coop.py",
+"juego/coop_cliente.py"
 ],
 "Cobras, pero no queda contento": [
 "editor/esquema_mecanico_mas.py"
@@ -36931,6 +36962,9 @@
 "data/datos/mapas/fuentefria.json",
 "data/datos/mapas/fuentefria.json"
 ],
+"Crea la tuya y da su código a tus amigos para que entren.": [
+"juego/menus_coop.py"
+],
 "Crea otro protagonista": [
 "juego/menus_vida.py"
 ],
@@ -36960,6 +36994,9 @@
 ],
 "Crear una &invitación\tCtrl+I": [
 "panel_servidor/ventana.py"
+],
+"Crear una sala cooperativa": [
+"juego/menus_coop.py"
 ],
 "Crece con cada apuesta. Tres coronas se lo llevan entero.": [
 "juego/tragaperras.py"
@@ -37245,6 +37282,9 @@
 ],
 "Cualquier tecla": [
 "juego/reconexion.py"
+],
+"Cualquiera de la sala puede apuntar un dato desde el menú de la sala.": [
+"juego/menus_coop.py"
 ],
 "Cualquiera puede fundar una en En línea, Tu banda.": [
 "juego/menus_enlinea.py"
@@ -37922,6 +37962,9 @@
 ],
 "Cuatro pisos sin ascensor. Al final, todo arriba.": [
 "data/datos/vida_protagonista.json"
+],
+"Cuatro plazas": [
+"juego/menus_coop.py"
 ],
 "Cuatro ruedas gordas para la playa y el campo.": [
 "data/datos/vehiculos.json",
@@ -44696,6 +44739,9 @@
 "Dejas la puerta abierta a algo más": [
 "editor/esquema_relaciones.py"
 ],
+"Dejas la sala. Si eras el líder, el mando pasa a otro miembro; si estabas solo, la sala se cierra.": [
+"juego/menus_coop.py"
+],
 "Dejas las llaves en el mostrador de guardia. Turno terminado.": [
 "juego/agente.py",
 "data/datos/vida.json"
@@ -47004,6 +47050,9 @@
 "data/datos/armas.json",
 "data/datos/armas.json"
 ],
+"Devolución del depósito del encargo cooperativo.": [
+"servidor/coop.py"
+],
 "Devolver": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -48896,6 +48945,9 @@
 "Dos plantas, espectáculo a medianoche y la cola más larga de la ciudad.": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json"
+],
+"Dos plazas": [
+"juego/menus_coop.py"
 ],
 "Dos portazos y un motor que se aleja: uno de tu banda sale con tu vehículo y la mercancía hacia otra localidad.": [
 "juego/catalogo_sonidos.py"
@@ -57401,6 +57453,9 @@
 "El láser": [
 "juego/menus_vida_prot.py"
 ],
+"El líder es {lider}. Cuando todos estén listos, el líder puede repartir el botín o mover a la sala.": [
+"juego/menus_coop.py"
+],
 "El macho que guía la manada de la sierra, de unos cincuenta kilos: listo, rápido y casi invisible. Solo se permite cazarlo en invierno, para mantener la manada a raya.": [
 "data/datos/ocio.json",
 "data/datos/ocio.json"
@@ -58228,6 +58283,9 @@
 ],
 "El número premiado de ese día. Se premian las últimas cifras que coinciden con él.": [
 "juego/loteria.py"
+],
+"El número tiene que estar entre 0 y {tope}.": [
+"juego/menus_coop.py"
 ],
 "El objetivo": [
 "juego/misiones.py"
@@ -60104,6 +60162,9 @@
 "El servidor te paga": [
 "editor/esquema_talleres.py"
 ],
+"El servidor te paga la recompensa depositada y cierra el encargo.": [
+"juego/menus_coop.py"
+],
 "El servidor te paga {euros} por {motivo}.": [
 "juego/taller_red.py",
 "data/datos/talleres.json"
@@ -60378,6 +60439,9 @@
 "El tablón de los torneos": [
 "juego/torneos.py",
 "juego/torneos.py"
+],
+"El tablón está lleno de encargos abiertos. Espera a que se completen algunos.": [
+"servidor/coop.py"
 ],
 "El taco golpea la blanca y la blanca choca con la bola.": [
 "juego/catalogo_sonidos.py"
@@ -67747,6 +67811,9 @@
 "Encargo en la lonja: {n} {articulo} a {precio} euros. Quedan {total} euros en depósito hasta que alguien lo cumpla.": [
 "data/datos/servidor_social.json"
 ],
+"Encargo enviado al tablón: {n} euros en depósito.": [
+"juego/menus_coop.py"
+],
 "Encargo especial cumplido. La comisaría te ingresa {euros} euros: «Buen trabajo».": [
 "juego/reserva_policia.py",
 "data/datos/foro_banda.json"
@@ -67756,6 +67823,9 @@
 ],
 "Encargo especial: {nombre}": [
 "juego/reserva_policia.py"
+],
+"Encargo publicado: %s.": [
+"servidor/coop.py"
 ],
 "Encargo «{nombre}»: llevas {n} de {total}.": [
 "juego/encargos_caza.py",
@@ -69130,6 +69200,9 @@
 "Entregar el encargo": [
 "juego/encargos_caza.py"
 ],
+"Entregar encargo: {desc} (+{n} euros)": [
+"juego/menus_coop.py"
+],
 "Entregar ese vehículo en un lugar": [
 "editor/esquema.py"
 ],
@@ -70145,6 +70218,9 @@
 "Es un remedio para el ganado": [
 "editor/esquema_cultivos.py"
 ],
+"Es un reparto para llevar la cuenta entre la sala: el dinero se lo queda cada uno y aquí se calcula cuánto toca a cada miembro.": [
+"juego/menus_coop.py"
+],
 "Es un salón recreativo": [
 "editor/esquema.py"
 ],
@@ -70335,6 +70411,9 @@
 ],
 "Es... preocupante. Yo ahorro la que puedo.": [
 "juego/respuestas_datos2.py"
+],
+"Esa acción cooperativa no existe en esta versión del servidor.": [
+"servidor/coop.py"
 ],
 "Esa aeronave está en {nombre_lugar}: ve allí a por ella.": [
 "juego/vuelo.py"
@@ -70582,6 +70661,9 @@
 "Esa ropa ya está muy gastada: se le notan los años. Quizás toca otra.": [
 "juego/vida_sigue.py",
 "data/datos/mente_vida.json"
+],
+"Esa sala ya no existe, está cerrada o está llena.": [
+"servidor/coop.py"
 ],
 "Esa sale dentro de mucho. Elige una más cercana.": [
 "juego/menus_trabajos_mundo.py",
@@ -70962,6 +71044,9 @@
 "Escribe parte del nombre de un sonido o de lo que significa, y te salen los que coinciden, cada uno con su grupo. No hace falta poner las tildes.": [
 "juego/menus_ajustes.py"
 ],
+"Escribe qué hay que hacer en el encargo.": [
+"servidor/coop.py"
+],
 "Escribe revertir, el nombre del jugador y los euros.": [
 "servidor/contenido.py"
 ],
@@ -70971,11 +71056,17 @@
 "Escribe un mínimo de cero a la capacidad del almacén.": [
 "juego/menus_almacenes_locales.py"
 ],
+"Escribe un número entero, sin letras ni signos.": [
+"juego/menus_coop.py"
+],
 "Escribe un porcentaje entre 0 y 100. Cero apaga la limpieza automática.": [
 "juego/menus_gestion_locales.py"
 ],
 "Escribe un texto con todas las frases de las misiones y el nombre de archivo de cada grabación.": [
 "editor/ventana.py"
+],
+"Escribe una cantidad mayor que cero.": [
+"juego/menus_coop.py"
 ],
 "Escribe una orden de las de la consola y pulsa Intro: ayuda las dice todas. Por ejemplo jugadores, aviso y un texto, expulsar y un nombre, invitar, guardar o copia. La respuesta sale en el registro.": [
 "panel_servidor/ventana.py"
@@ -71406,14 +71497,23 @@
 "Ese encargo es tuyo.": [
 "servidor/social.py"
 ],
+"Ese encargo no es tuyo o ya está completado.": [
+"servidor/coop.py"
+],
 "Ese encargo no se entiende.": [
 "servidor/social.py"
 ],
 "Ese encargo tuyo ya no está en la lonja.": [
 "servidor/social.py"
 ],
+"Ese encargo ya no está disponible.": [
+"servidor/coop.py"
+],
 "Ese encargo ya no está en la lonja: alguien lo ha cumplido o ha caducado.": [
 "servidor/social.py"
+],
+"Ese encargo ya no está libre o es tuyo.": [
+"servidor/coop.py"
 ],
 "Ese es más viejo que el puerto.": [
 "juego/charla.py"
@@ -72946,6 +73046,9 @@
 "Estado": [
 "panel_servidor/ventana.py"
 ],
+"Estado compartido de la sala": [
+"juego/menus_coop.py"
+],
 "Estado del aparato, por ciento, por debajo del cual se puede declarar emergencia por daños": [
 "editor/esquema_vuelo.py"
 ],
@@ -73047,6 +73150,9 @@
 ],
 "Estar en la cárcel": [
 "editor/esquema_suenos_noche.py"
+],
+"Estar listo": [
+"juego/menus_coop.py"
 ],
 "Estas mecánicas se encienden en Opciones, Golpes, oficios y encargos.": [
 "juego/golpes_oficios.py"
@@ -75125,6 +75231,9 @@
 ],
 "Existencias: pasar al armero de tu banda, coger una para ti y el destino de cada modelo": [
 "juego/taller_modelos.py"
+],
+"Expedición": [
+"juego/menus_coop.py"
 ],
 "Experiencia con ritmo lento, en veces": [
 "editor/esquema_evolucion.py"
@@ -83346,6 +83455,9 @@
 ],
 "Has completado todas las misiones de la historia. La ciudad es tuya.": [
 "juego/misiones.py"
+],
+"Has completado un encargo cooperativo de %s.": [
+"servidor/coop.py"
 ],
 "Has completado una misión.": [
 "juego/catalogo_sonidos.py"
@@ -98866,6 +98978,15 @@
 "La recoges y sigues.": [
 "juego/menus_trucos.py"
 ],
+"La recompensa queda depositada y se le paga a quien complete el encargo. Si no lo completa nadie, el dinero sigue en depósito.": [
+"juego/menus_coop.py"
+],
+"La recompensa tiene que estar entre 1 y %d euros.": [
+"servidor/coop.py"
+],
+"La recompensa tiene que ser de al menos 1 euro.": [
+"juego/menus_coop.py"
+],
 "La reconozco por el papel: está doblado por donde yo lo doblo. Gracias. Esta canción no la iba a firmar nadie más que yo.": [
 "data/mods/new_calder.json"
 ],
@@ -99164,6 +99285,9 @@
 ],
 "La sala murmura: la culpa podría ser compartida.": [
 "data/datos/vida_civica.json"
+],
+"La sala queda etiquetada con esta actividad; los jugadores que se unan la verán en el tablero.": [
+"juego/menus_coop.py"
 ],
 "La sala ya no te escucha: has señalado demasiadas cosas que no eran.": [
 "juego/juicios_orales.py",
@@ -102053,6 +102177,10 @@
 ],
 "Las sacas que lleva, la baliza, abrir la caja y cómo se saca el dinero.": [
 "juego/furgon_blindado.py"
+],
+"Las salas cooperativas son de los servidores en línea: aquí no hay a quién unirse.": [
+"servidor/coop.py",
+"juego/coop_cliente.py"
 ],
 "Las salidas": [
 "editor/esquema_familia_vida.py"
@@ -109146,6 +109274,9 @@
 "Lo mandas al laboratorio. Cuando llega el informe, el vendedor ya se ha ido a otro museo.": [
 "juego/menus_museo.py"
 ],
+"Lo marcas como hecho y el servidor te paga la recompensa. Solo se puede cobrar una vez.": [
+"juego/menus_coop.py"
+],
 "Lo mejor para salir de esto, aunque cueste.": [
 "data/datos/familia_vida.json"
 ],
@@ -111163,6 +111294,9 @@
 ],
 "Lo que guardas en el armario de tus casas sigue allí. En su casa solo llevas lo de la mochila; para guardar armas, mercancía o dinero, ve a una casa tuya.": [
 "juego/mudanza.py"
+],
+"Lo que ha apuntado la sala: por ejemplo, la cámara a la que vais o el código de la puerta.": [
+"juego/menus_coop.py"
 ],
 "Lo que ha cambiado en la ciudad por quien manda y por las ordenanzas en vigor.": [
 "juego/menus_poder.py"
@@ -118485,6 +118619,9 @@
 "Léelo tú, que yo ya me lo sé de memoria.": [
 "data/mods/rocaviva.json"
 ],
+"Líder: {lider}. Entras con tu nombre de este servidor.": [
+"juego/menus_coop.py"
+],
 "Límite a la entrada de una estación": [
 "editor/esquema_tren.py"
 ],
@@ -119228,6 +119365,9 @@
 ],
 "Marca los mods que quieres que cargue el juego. Los desmarcados se conservan, pero el juego no los lee.": [
 "editor/ventana.py"
+],
+"Marca que estás preparado para empezar la actividad. Se puede quitar en cualquier momento.": [
+"juego/menus_coop.py"
 ],
 "Marca qué clase de componentes quieres ver: si no quieres mods, quítalos; si solo quieres idiomas, deja solo los idiomas. Lo que no te interesa no sale aquí ni te avisa al arrancar el juego.": [
 "juego/menus_componentes.py"
@@ -129270,6 +129410,12 @@
 "No estás en ninguna banda: el armero y el taller son de la banda.": [
 "servidor/arsenal_bandas.py"
 ],
+"No estás en ninguna sala cooperativa o el estado no es válido.": [
+"servidor/coop.py"
+],
+"No estás en ninguna sala cooperativa.": [
+"servidor/coop.py"
+],
 "No estás estudiando ninguna asignatura.": [
 "juego/universidad.py"
 ],
@@ -129551,6 +129697,9 @@
 "No has visto ninguna plaga que tratar. Inspecciona antes el cultivo.": [
 "juego/sanidad_cultivos.py"
 ],
+"No hay a quién repartir el botín.": [
+"servidor/coop.py"
+],
 "No hay adónde llevarlo": [
 "editor/esquema_sucesos_entorno.py"
 ],
@@ -129655,6 +129804,9 @@
 ],
 "No hay dónde guardar {_cuantos}: se echa a perder.": [
 "juego/compra.py"
+],
+"No hay encargos libres ahora mismo": [
+"juego/menus_coop.py"
 ],
 "No hay enemigos cerca.": [
 "juego/combate.py"
@@ -130155,6 +130307,9 @@
 ],
 "No hay retos": [
 "juego/menus_lugar.py"
+],
+"No hay salas cooperativas abiertas": [
+"juego/menus_coop.py"
 ],
 "No hay salida.": [
 "juego/parque_rampas.py"
@@ -131610,6 +131765,9 @@
 ],
 "No se pudo copiar. Te la leo: ": [
 "juego/menus_online.py"
+],
+"No se pudo crear la sala.": [
+"servidor/coop.py"
 ],
 "No se pudo dejar al servidor en línea la orden de cerrarse. Ciérralo tú y vuelve a intentarlo.": [
 "juego/actualizador.py"
@@ -135030,6 +135188,9 @@
 ],
 "Ofreces mejores precios y un trato más serio": [
 "data/datos/evolucion.json"
+],
+"Ofreces una recompensa por algo que otro jugador haga. El dinero queda depositado y se cobra al completarlo.": [
+"juego/menus_coop.py"
 ],
 "Oigo un chirrido agudo al arrancar, sobre todo con frío.": [
 "data/datos/talleres.json"
@@ -142281,6 +142442,9 @@
 "Pides con calma posición, número de personas y si llevan chalecos, y lo repites hasta entenderlo": [
 "data/datos/evolucion.json"
 ],
+"Pides crear una sala cooperativa de {n} plazas.": [
+"juego/menus_coop.py"
+],
 "Pides despegar con una avioneta en un helipuerto": [
 "editor/esquema_vuelo.py"
 ],
@@ -142289,6 +142453,9 @@
 ],
 "Pides despegar volando": [
 "editor/esquema_vuelo.py"
+],
+"Pides entrar en la sala {sid}.": [
+"juego/menus_coop.py"
 ],
 "Pides hablar con la otra persona para convencerla también": [
 "data/datos/evolucion.json"
@@ -142342,6 +142509,9 @@
 ],
 "Pides refuerzos por el auricular y esperas": [
 "data/datos/evolucion.json"
+],
+"Pides repartir {n} euros entre los miembros.": [
+"juego/menus_coop.py"
 ],
 "Pides retrasar el cierre media hora": [
 "data/datos/evolucion.json"
@@ -145257,6 +145427,12 @@
 ],
 "Por ejemplo: una misión.": [
 "editor/esquema_clasificaciones.py"
+],
+"Por ejemplo: «camara», «codigo», «turno». Todos los de la sala lo verán en el estado compartido.": [
+"juego/menus_coop.py"
+],
+"Por ejemplo: «traer 3 cajas de munición al muelle» o «cubrirme mientras abro la caja».": [
+"juego/menus_coop.py"
 ],
 "Por el Camino del Rompeolas hacia el este, junto al mar.": [
 "data/datos/vida.json"
@@ -150776,6 +150952,9 @@
 "Psicotécnico y prueba de tiro, que sale mejor cuanto mejor apuntas. Con antecedentes graves no te la dan. Con ella, en una detención leve no te quitan las armas cortas ni las de caza.": [
 "juego/carnes.py"
 ],
+"Publica uno tuyo o mira si alguno de los que aceptaste está listo para cobrarse.": [
+"juego/menus_coop.py"
+],
 "Publicaciones al día, como mucho": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -150800,6 +150979,9 @@
 "Publicar": [
 "juego/catalogo_sonidos.py",
 "juego/menus_vida_prot.py"
+],
+"Publicar un encargo en el tablón": [
+"juego/menus_coop.py"
 ],
 "Publicar: {t}": [
 "juego/comunidad_red.py"
@@ -153434,6 +153616,9 @@
 ],
 "Quitar los límites de precio": [
 "juego/menus_mercado.py"
+],
+"Quitar mi «listo»": [
+"juego/menus_coop.py"
 ],
 "Quitar plantas invasoras de la ribera": [
 "data/datos/evolucion.json",
@@ -157222,6 +157407,9 @@
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
 ],
+"Repartir un botín": [
+"juego/menus_coop.py"
+],
 "Reparto": [
 "editor/esquema_reparto.py"
 ],
@@ -157248,6 +157436,10 @@
 ],
 "Reparto de {quien}: llega en {n} minutos.": [
 "juego/menus_gestion_locales.py"
+],
+"Reparto del botín ({total} euros): {partes}.": [
+"servidor/coop.py",
+"juego/coop_cliente.py"
 ],
 "Reparto en equipo con amigos: paga de más por cada participante": [
 "data/datos/vida.json",
@@ -160017,6 +160209,9 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json"
 ],
+"Sala cooperativa creada: %s.": [
+"servidor/coop.py"
+],
 "Sala de conciertos El Sótano": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json",
@@ -160047,8 +160242,20 @@
 "Sala donde se expone": [
 "editor/esquema_museos.py"
 ],
+"Sala para cuatro jugadores, el máximo.": [
+"juego/menus_coop.py"
+],
+"Sala para dos jugadores.": [
+"juego/menus_coop.py"
+],
+"Sala para tres jugadores.": [
+"juego/menus_coop.py"
+],
 "Sala por sala, con su sonido: en cada una eliges qué pieza escuchar. Escape para salir antes. Sube el ánimo, una vez al día.": [
 "juego/menus_museo.py"
+],
+"Sala {sid}: {actividad}, {n}/{max} jugadores, {listos} listos": [
+"juego/menus_coop.py"
 ],
 "Sala, barra, cocina y trato con la clientela.": [
 "data/datos/vida.json",
@@ -160062,6 +160269,13 @@
 "Salas apunta, sin mucha fe. Dos días después, el coche rojo resulta ser de un panadero que estaba en otra ciudad.": [
 "data/datos/misiones_historias.json"
 ],
+"Salas cooperativas y tablón de encargos": [
+"juego/menus_coop.py",
+"juego/menus_enlinea.py"
+],
+"Salas de 2 a 4 jugadores para una actividad en común y encargos pagados entre jugadores.": [
+"juego/menus_coop.py"
+],
 "Salas de los museos": [
 "editor/esquema_museos.py"
 ],
@@ -160071,6 +160285,10 @@
 ],
 "Salas de teatro y conciertos": [
 "editor/esquema_foro_183.py"
+],
+"Salas privadas de dos a cuatro jugadores con estado de «listo», datos compartidos y reparto del botín; y encargos entre jugadores con la recompensa en depósito.": [
+"juego/menus_coop.py",
+"juego/menus_enlinea.py"
 ],
 "Salcedo": [
 "data/datos/vida_protagonista.json",
@@ -160621,6 +160839,9 @@
 "Sales de la sala": [
 "editor/esquema_foro_183.py"
 ],
+"Sales de la sala cooperativa.": [
+"juego/menus_coop.py"
+],
 "Sales de la tormenta.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -161017,6 +161238,9 @@
 "Salir de copas": [
 "data/datos/adultos.json",
 "data/datos/adultos.json"
+],
+"Salir de la sala": [
+"juego/menus_coop.py"
 ],
 "Salir de los atascos": [
 "juego/menus_opciones.py"
@@ -174343,6 +174567,9 @@
 "Sí, y con menos afinidad que las demás": [
 "editor/esquema.py"
 ],
+"Sí, ya está hecho: cobrar {n} euros": [
+"juego/menus_coop.py"
+],
 "Sí.": [
 "juego/respuestas_datos1.py"
 ],
@@ -175927,6 +176154,9 @@
 "Te compras una grabadora de mano.": [
 "juego/sonido_mas.py"
 ],
+"Te comprometes a hacerlo. Solo lo puedes aceptar uno; cuando lo termines, cobra la recompensa.": [
+"juego/menus_coop.py"
+],
 "Te comprometes a un número de turnos cada {entero} días. Cobras cada turno como siempre y, al acabar el periodo, la nómina según tu evaluación. Faltar o hacerlo mal trae avisos, y con {entero2} avisos te despiden.": [
 "juego/menus_honrado.py"
 ],
@@ -176138,6 +176368,9 @@
 ],
 "Te da todas las armas del juego que aún no tienes, con munición. No incluye las minas, el lanzallamas ni el extintor, que tienen sus propios trucos.": [
 "data/datos/trucos.json"
+],
+"Te da un código de sala para que entren tus amigos. Caben de dos a cuatro jugadores.": [
+"juego/menus_coop.py"
 ],
 "Te da un empujón contra el banco de trabajo y se va con el coche sin arreglar. Te has llevado un golpe.": [
 "juego/menus_taller.py"
@@ -182583,6 +182816,9 @@
 "Todavía no hay bandas en este servidor": [
 "juego/menus_enlinea.py"
 ],
+"Todavía no hay datos compartidos": [
+"juego/menus_coop.py"
+],
 "Todavía no hay datos que copiar: el servidor no ha arrancado nunca con esta carpeta de datos.": [
 "panel_servidor/ventana.py"
 ],
@@ -184799,6 +185035,9 @@
 "data/datos/ciudad.json",
 "data/datos/ciudad.json"
 ],
+"Tres plazas": [
+"juego/menus_coop.py"
+],
 "Tres preguntas. Si lo ganas, tus rivales bajan.": [
 "juego/menus_alcaldia.py"
 ],
@@ -185711,6 +185950,9 @@
 ],
 "Tu encargo estará listo el {f}": [
 "juego/menus_joyeria.py"
+],
+"Tu encargo «{desc}»: {estado} ({n} euros)": [
+"juego/menus_coop.py"
 ],
 "Tu equipo de protección del campo está gastado: cómpralo otra vez en tu granja.": [
 "juego/riesgos_campo.py",
@@ -189628,6 +189870,9 @@
 "data/datos/noches.json",
 "data/datos/noches.json"
 ],
+"Un dato compartido por la sala.": [
+"juego/menus_coop.py"
+],
 "Un dato de tu partida, que se va poniendo al día mientras juegas. Intro lo vuelve a leer.": [
 "juego/menus_movil.py"
 ],
@@ -189885,6 +190130,9 @@
 ],
 "Un encargo para tu banda": [
 "editor/esquema_foro_banda.py"
+],
+"Un encargo que publicaste. La recompensa quedó depositada al publicarlo.": [
+"juego/menus_coop.py"
 ],
 "Un encargo que se ofrece": [
 "editor/esquema_tactica.py"
@@ -190921,6 +191169,9 @@
 ],
 "Un miembro de tu banda que está cerca. Intro para darle armas del armero o quitárselas.": [
 "juego/arsenal_banda.py"
+],
+"Un miembro de tu sala cooperativa.": [
+"juego/menus_coop.py"
 ],
 "Un miembro que espera un ascenso: el rango que merece y los días que lleva esperando. Intro para decidir qué hacer.": [
 "juego/ascensos.py"
@@ -198187,6 +198438,9 @@
 "Unirme a la partida de un amigo": [
 "juego/menus_online.py"
 ],
+"Unirme a {sid}: {actividad} ({n}/{max})": [
+"juego/menus_coop.py"
+],
 "Unirte a la manifestación por {c}": [
 "juego/mundo_vida.py"
 ],
@@ -200407,6 +200661,9 @@
 "Vas demasiado deprisa": [
 "editor/esquema_limpieza.py"
 ],
+"Vas demasiado deprisa con lo cooperativo. Espera un momento.": [
+"servidor/coop.py"
+],
 "Vas demasiado deprisa o no vas por la derecha": [
 "editor/esquema_carretera.py"
 ],
@@ -202150,6 +202407,9 @@
 ],
 "Ver el espectáculo: {precio} euros": [
 "juego/menus_adultos.py"
+],
+"Ver el estado compartido": [
+"juego/menus_coop.py"
 ],
 "Ver el fútbol en un bar": [
 "data/datos/relaciones.json",
@@ -204519,6 +204779,9 @@
 "Vuelve al puesto.": [
 "juego/puesto_mercado.py"
 ],
+"Vuelve al tablero sin tocar el encargo.": [
+"juego/menus_coop.py"
+],
 "Vuelve atrás.": [
 "juego/charla_pasajeros.py",
 "juego/licitaciones.py",
@@ -205908,12 +206171,18 @@
 "Ya estás en el sitio: no hace falta acercarse más. Sin bajarte del vehículo, pulsa Intro para tomar la carretera{a}.": [
 "juego/partida.py"
 ],
+"Ya estás en otra sala cooperativa. Sal de ella antes de unirte a esta.": [
+"servidor/coop.py"
+],
 "Ya estás en una banda. Sal de ella antes de fundar otra.": [
 "servidor/nucleo.py"
 ],
 "Ya estás en una escena privada.": [
 "servidor/golpes_grandes.py",
 "servidor/instancias.py"
+],
+"Ya estás en una sala cooperativa. Sal de ella antes de crear otra.": [
+"servidor/coop.py"
 ],
 "Ya estás en {localidad}: el GPS sigue hasta tu marcador {marca}.": [
 "juego/marcadores.py",
@@ -208068,6 +208337,9 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"abierto, esperando a alguien": [
+"juego/menus_coop.py"
+],
 "abiertos han vuelto": [
 "juego/actualizador.py"
 ],
@@ -209272,6 +209544,9 @@
 "juego/tactica.py",
 "data/datos/tactica.json",
 "data/datos/tactica.json"
+],
+"aún no está listo": [
+"juego/menus_coop.py"
 ],
 "aún no sabes cómo trabaja": [
 "juego/plantilla_oficina.py"
@@ -211052,6 +211327,9 @@
 ],
 "completa, con actuaciones, gente, deseo y brindis": [
 "juego/nochevieja.py"
+],
+"completado": [
+"juego/menus_coop.py"
 ],
 "completamente blanco": [
 "juego/aspecto_gente.py",
@@ -221950,6 +222228,9 @@
 "lista de lugares de la ciudad para marcar un destino. Dentro de un grupo, Tabulador cambia el orden: alfabético, o de más cerca a más lejos. Con los horarios de los locales, F2 dice el horario del lugar y si ahora está abierto; F1 lo dice también, tras la descripción": [
 "juego/ayuda.py"
 ],
+"listo": [
+"juego/menus_coop.py"
+],
 "listo para vender: {lista}": [
 "juego/agroindustria.py"
 ],
@@ -222063,6 +222344,9 @@
 ],
 "lo eliges tú, y se puede trasladar": [
 "juego/sedes_banda.py"
+],
+"lo está haciendo {nombre}": [
+"juego/menus_coop.py"
 ],
 "lo fuerte que estás": [
 "juego/vida_protagonista.py"
@@ -226278,6 +226562,9 @@
 ],
 "próspero": [
 "juego/negocios_vida.py"
+],
+"publicar un encargo cooperativo": [
+"servidor/coop.py"
 ],
 "pueden jugar juntos quienes tengan versiones distintas del juego, cada uno con lo que su versión conoce": [
 "servidor/opciones.py"
@@ -235383,6 +235670,9 @@
 ],
 "{clase}: {t} En {donde}": [
 "juego/periodismo_menus.py"
+],
+"{clave}: {valor}": [
+"juego/menus_coop.py"
 ],
 "{cliente} da una vuelta alrededor del {coche}.": [
 "data/datos/vida.json"
@@ -252268,6 +252558,9 @@
 "¿Cuánto le das a {nombre}? Tienes {dinero} euros": [
 "juego/convivencia.py"
 ],
+"¿Cuánto pagas de recompensa? Sale de tu dinero al publicar": [
+"juego/menus_coop.py"
+],
 "¿Cuánto pienso?": [
 "juego/ganaderia.py"
 ],
@@ -252292,8 +252585,14 @@
 "¿Cuántos euros das en la colecta? Llevas {dinero}.": [
 "juego/menus_iglesia.py"
 ],
+"¿Cuántos euros de botín se reparten entre los de la sala?": [
+"juego/menus_coop.py"
+],
 "¿Cuántos euros dejas en el cepillo? Llevas {dinero}.": [
 "juego/menus_iglesia.py"
+],
+"¿Cuántos jugadores como máximo?": [
+"juego/menus_coop.py"
 ],
 "¿Cuántos jugadores tiene un equipo de fútbol en el campo?": [
 "data/datos/vida_protagonista.json"
@@ -252387,6 +252686,9 @@
 ],
 "¿Dani? Soy Celia Ortega, la interventora del ayuntamiento. Me han dicho que sabes moverte sin que te vean. Me hace falta alguien así.": [
 "data/datos/misiones_urna.json"
+],
+"¿Dar por completado el encargo?": [
+"juego/menus_coop.py"
 ],
 "¿De cuál pides las llaves? Cuanto más caro, con más ganas te busca la policía": [
 "juego/menus_lugares.py"
@@ -252679,6 +252981,9 @@
 "¿Para quién la pensáis?": [
 "juego/menus_museo.py"
 ],
+"¿Para qué es la sala?": [
+"juego/menus_coop.py"
+],
 "¿Para qué medio escribes?": [
 "juego/periodismo_menus.py"
 ],
@@ -252790,6 +253095,9 @@
 "¿Qué conviene hacer antes de lo más importante de un discurso?": [
 "juego/asignaturas.py",
 "data/datos/golpes_oficios.json"
+],
+"¿Qué dato quieres compartir con la sala? (nombre corto)": [
+"juego/menus_coop.py"
 ],
 "¿Qué decides?": [
 "juego/menus_museo.py"
@@ -252941,6 +253249,9 @@
 ],
 "¿Qué hay que comprobar siempre antes de dar un medicamento?": [
 "data/datos/estadio_universidad.json"
+],
+"¿Qué hay que hacer? Cuéntalo en pocas palabras": [
+"juego/menus_coop.py"
 ],
 "¿Qué hora es?": [
 "data/datos/golpes_oficios.json"
@@ -253094,6 +253405,9 @@
 ],
 "¿Qué tubo suena más grave?": [
 "data/datos/museos.json"
+],
+"¿Qué valor tiene «{clave}»?": [
+"juego/menus_coop.py"
 ],
 "¿Qué vehículo le prestas a {n}?": [
 "juego/prestamo_vehiculos.py"
