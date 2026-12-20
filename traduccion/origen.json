@@ -14965,8 +14965,18 @@
 "Artículo": [
 "editor/esquema_locales.py"
 ],
+"Artículo de inventario común": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Artículo de la tienda íntima, contenido para adultos": [
 "editor/esquema_noches.py"
+],
+"Artículos de inventario": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "As del aire": [
 "juego/extras2.py"
@@ -26465,6 +26475,11 @@
 "Cierra el editor.": [
 "editor/ventana.py"
 ],
+"Cierra el inventario común.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Cierra el juego.": [
 "juego/menus_juego.py"
 ],
@@ -35594,6 +35609,16 @@
 "Consulta sin ir a cada sitio el precio de hoy, lo que da al día un negocio o una casa alquilada, la reventa de un arma o un vehículo y cómo va el precio. Buscas por categoría, distrito y precio, comparas, sigues un precio para que te avise el móvil y lo marcas en el GPS. Se compra en el propio sitio.": [
 "juego/mercado_precios.py"
 ],
+"Consulta y usa los artículos guardados en «{cont}».": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
+"Consulta, usa y mueve artículos guardados en contenedores genéricos.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Consultando tu dirección de internet.": [
 "juego/menus_online.py"
 ],
@@ -35609,6 +35634,11 @@
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
+],
+"Consume una unidad y aplica sus efectos: {efectos}.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Contabilidad": [
 "data/datos/estadio_universidad.json",
@@ -35720,6 +35750,11 @@
 ],
 "Contenedor de la cooperativa: tu bolsa de basura está vacía": [
 "juego/limpieza.py"
+],
+"Contenedor: {cont}": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Contenido": [
 "juego/registro.py"
@@ -47268,6 +47303,11 @@
 ],
 "Dibujos de niños pegados en la nevera.": [
 "juego/historia_mas.py"
+],
+"Diccionario atributo -> delta numérico.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Dice acera, calzada, césped o arena cada vez que cambia el suelo que pisas.": [
 "juego/menus_opciones.py"
@@ -81362,6 +81402,11 @@
 "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": [
 "juego/combate.py"
 ],
+"Guardas {n} × {item} en «{cont}».": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Guardería: se le lleva desde las": [
 "editor/esquema_evolucion.py"
 ],
@@ -88683,6 +88728,11 @@
 "Identificador en su origen": [
 "editor/esquema_cultivos.py"
 ],
+"Identificador único del artículo.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Identificadores de armas, uno por línea; las demás de cuerpo a cuerpo cuentan como paliza.": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -90366,6 +90416,21 @@
 "juego/menus_movil.py",
 "juego/menus_movil.py",
 "juego/menus_movil.py"
+],
+"Inventario común": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
+"Inventario común y contenedores": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
+"Inventario común: {n} unidades en {c} contenedores": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Inventarla": [
 "data/datos/golpes_oficios.json"
@@ -92105,6 +92170,11 @@
 "Kike el Estudiante": [
 "data/datos/ocio_mesa.json",
 "data/datos/ocio_mesa.json"
+],
+"Kilos": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Kilos de abono por cada punto de fertilidad": [
 "editor/esquema_cultivos.py"
@@ -125213,6 +125283,11 @@
 "Mover un lote de medicinas veterinarias sin receta: cuesta {euros}": [
 "juego/caza_furtiva.py"
 ],
+"Mover {item} ×{n} a bolsa": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Moverse": [
 "juego/teclado.py"
 ],
@@ -125517,6 +125592,11 @@
 "juego/ocio_mesa.py"
 ],
 "Mueves lo delicado a otra nevera, apuntas la temperatura y avisas para repararla": [
+"data/datos/evolucion.json"
+],
+"Mueves {n} × {item} de «{orig}» a «{dest}».": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
 "data/datos/evolucion.json"
 ],
 "Mujer": [
@@ -133626,6 +133706,11 @@
 "Nombre que pierde el negocio por no cumplir": [
 "editor/esquema_vida_honrada.py"
 ],
+"Nombre visible del artículo.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Nombre y apellido": [
 "editor/esquema_justicia.py",
 "editor/esquema_poder.py",
@@ -139647,6 +139732,11 @@
 "Pasa una sirena por la calle.": [
 "data/datos/suenos_noche.json"
 ],
+"Pasa una unidad de «{cont}» a tu bolsa. Legalidad: {legal}.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Pasa {r}.": [
 "juego/torneos.py"
 ],
@@ -142081,6 +142171,11 @@
 ],
 "Peso máximo de las revisiones": [
 "editor/esquema_vida_civica.py"
+],
+"Peso máximo por defecto de un contenedor": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Peso por debajo del cual se te ve muy delgado": [
 "editor/esquema_vida_protagonista.py"
@@ -199280,6 +199375,11 @@
 "Usar una unidad": [
 "juego/menus_cocina.py"
 ],
+"Usar {item} ×{n}": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "Usarlo como baliza: {v}": [
 "juego/marcadores.py"
 ],
@@ -199312,6 +199412,11 @@
 ],
 "Usas un botiquín. Salud {int}. Te quedan {botiquin}.": [
 "juego/partida.py"
+],
+"Usas {item} y aplicas sus efectos.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Usas {kg} kilos de tus tablones de {madera}: esta vez la madera no la pagas.": [
 "juego/carpinteria_ataudes.py"
@@ -204364,6 +204469,11 @@
 ],
 "Vuelve a la lista de categorías. Escape hace lo mismo.": [
 "juego/ayuda_teclas.py"
+],
+"Vuelve a la lista de contenedores.": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "Vuelve a la lista de servidores. También sirve Escape.": [
 "juego/menus_contenido.py"
@@ -218274,6 +218384,11 @@
 "iguales": [
 "juego/ocio_juegos.py"
 ],
+"ilegal": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
+],
 "impecable": [
 "juego/carpinteria_ataudes.py",
 "juego/coche_funebre.py"
@@ -221784,6 +221899,11 @@
 ],
 "lees los números premiados": [
 "juego/sistemas.py"
+],
+"legal": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "lejos": [
 "juego/emergencias.py",
@@ -235553,6 +235673,11 @@
 "{contramaestre} resopla: «Eso no. ¡Espabila!».": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
+],
+"{cont}: {n} unidades, {peso} kg": [
+"juego/inventario_comun.py",
+"editor/esquema_inventario_comun.py",
+"data/datos/evolucion.json"
 ],
 "{cosas}: caducado. Va a la basura.": [
 "juego/compra.py",
