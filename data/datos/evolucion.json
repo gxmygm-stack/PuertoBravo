@@ -15214,8 +15214,16 @@
       "carga_extra_porteador": 20,
       "moral_baja_umbral": 30,
       "precio_racion": 12,
+      "carga_inicial": 20,
+      "moral_inicial": 80,
+      "moral_max": 100,
+      "parte_pct_defecto": 10,
+      "reparto_tope_pct": 80,
+      "sueldo_diario_pct": 10,
+      "moral_sin_racion": 10,
+      "moral_sin_sueldo": 15,
       "frases_reclutar": [
-        "Reclutas a {nombre} con el rol de {rol} (salario {euros})."
+        "Reclutas a {nombre} con el rol de {rol} (coste {euros})."
       ],
       "frases_orden": [
         "El equipo pasa a la orden: {orden}."
@@ -15228,7 +15236,223 @@
       ],
       "frases_sobrecarga": [
         "Sobrecarga detectada ({c}/{max} kg). Asigna un porteador o descarga piezas."
+      ],
+      "frases_despedir": [
+        "{nombre} deja el equipo de expedición."
+      ],
+      "frases_sin_dinero": [
+        "No tienes dinero suficiente (hacen falta {euros})."
+      ],
+      "frases_compra": [
+        "Compras {n} × {nombre} por {euros}."
+      ],
+      "frases_suministro": [
+        "Usas {nombre}."
+      ],
+      "frases_sin_suministro": [
+        "No te queda {nombre}."
+      ],
+      "frases_dia": [
+        "Pasa un día de expedición: {raciones} raciones, {euros} de nómina."
+      ],
+      "frases_sin_sueldo": [
+        "No puedes pagar la nómina completa ({euros}): cae la moral del equipo."
+      ],
+      "frases_botin": [
+        "Reparto del botín: {bruto} €; al equipo {equipo} €; para ti {neto} €."
+      ],
+      "frases_integrar": [
+        "{nombre} se suma a la expedición como {rol}."
+      ],
+      "frases_cura": [
+        "{nombre} se recupera con el botiquín."
+      ],
+      "frases_nada": [
+        "No hay nada que hacer."
       ]
+    }
+  ],
+  "roles_expedicion": [
+    {
+      "id": "lider",
+      "nombre": "Líder de expedición",
+      "ayuda": "Coordina al grupo y sostiene la moral.",
+      "salario_pct": 150,
+      "parte_pct": 20,
+      "carga_extra": 0,
+      "bono_moral": 10,
+      "bono_exploracion": 5,
+      "bono_combate": 5,
+      "bono_mecanismos": 0,
+      "bono_medico": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "reconocimiento",
+      "nombre": "Explorador",
+      "ayuda": "Abre camino, busca pistas y vigila el terreno.",
+      "salario_pct": 100,
+      "parte_pct": 10,
+      "carga_extra": 0,
+      "bono_moral": 0,
+      "bono_exploracion": 15,
+      "bono_combate": 0,
+      "bono_mecanismos": 5,
+      "bono_medico": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "combate",
+      "nombre": "Guardaespaldas",
+      "ayuda": "Cubre la retaguardia y aguanta el choque.",
+      "salario_pct": 125,
+      "parte_pct": 15,
+      "carga_extra": 0,
+      "bono_moral": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 20,
+      "bono_mecanismos": 0,
+      "bono_medico": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "mecanismos",
+      "nombre": "Experto en mecanismos",
+      "ayuda": "Detecta y desarma trampas y cerraduras.",
+      "salario_pct": 110,
+      "parte_pct": 15,
+      "carga_extra": 0,
+      "bono_moral": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 20,
+      "bono_medico": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "medico",
+      "nombre": "Médico de campaña",
+      "ayuda": "Atiende heridas y reduce las bajas.",
+      "salario_pct": 115,
+      "parte_pct": 15,
+      "carga_extra": 5,
+      "bono_moral": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_medico": 20,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "carga",
+      "nombre": "Porteador",
+      "ayuda": "Lleva el peso del botín y los suministros.",
+      "salario_pct": 80,
+      "parte_pct": 10,
+      "carga_extra": 20,
+      "bono_moral": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_medico": 0,
+      "bono_carga": 10,
+      "bono_retirada": 0
+    }
+  ],
+  "ordenes_expedicion": [
+    {
+      "id": "esperar",
+      "nombre": "Esperar",
+      "ayuda": "El equipo descansa y recupera moral.",
+      "moral_dia": 2,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "explorar",
+      "nombre": "Explorar",
+      "ayuda": "Reconocer el terreno y buscar pistas.",
+      "moral_dia": -1,
+      "bono_exploracion": 10,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "escoltar",
+      "nombre": "Escoltar",
+      "ayuda": "Cerrar filas y proteger al grupo.",
+      "moral_dia": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 10,
+      "bono_mecanismos": 0,
+      "bono_carga": 0,
+      "bono_retirada": 0
+    },
+    {
+      "id": "cargar",
+      "nombre": "Cargar",
+      "ayuda": "Repartir el peso del equipo y del botín.",
+      "moral_dia": -1,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_carga": 15,
+      "bono_retirada": 0
+    },
+    {
+      "id": "retirar",
+      "nombre": "Retirarse",
+      "ayuda": "Asegurar la salida y cubrir la huida.",
+      "moral_dia": 0,
+      "bono_exploracion": 0,
+      "bono_combate": 0,
+      "bono_mecanismos": 0,
+      "bono_carga": 0,
+      "bono_retirada": 15
+    }
+  ],
+  "suministros_expedicion": [
+    {
+      "id": "racion",
+      "nombre": "Ración de campaña",
+      "ayuda": "Mantiene la moral del equipo un día.",
+      "precio": 12,
+      "tipo": "racion",
+      "efecto": 1
+    },
+    {
+      "id": "botiquin",
+      "nombre": "Botiquín de campaña",
+      "ayuda": "Cura a un miembro herido.",
+      "precio": 45,
+      "tipo": "curacion",
+      "efecto": 25
+    },
+    {
+      "id": "vendas",
+      "nombre": "Vendas",
+      "ayuda": "Cura heridas leves de un miembro.",
+      "precio": 15,
+      "tipo": "curacion",
+      "efecto": 10
+    },
+    {
+      "id": "bengala",
+      "nombre": "Bengala de señal",
+      "ayuda": "Señala la salida o pide auxilio.",
+      "precio": 20,
+      "tipo": "senal",
+      "efecto": 1
     }
   ]
 }

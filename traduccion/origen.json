@@ -5729,6 +5729,11 @@
 "Abre Defensa de tus barrios: desde allí marcas el barrio en el GPS para ir en persona, o envías a tu gente. Si no haces nada antes de que se acabe el plazo, defiende sola la guardia fija, si la hay; si no, lo pierdes.": [
 "juego/reconquista.py"
 ],
+"Abre camino, busca pistas y vigila el terreno.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Abre cuando cierran los demás. Churros, chocolate y caldo.": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json"
@@ -15098,6 +15103,11 @@
 "Asegurar el ganado: {euros} a la semana": [
 "juego/ganaderia.py"
 ],
+"Asegurar la salida y cubrir la huida.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Asegurar las cosechas": [
 "editor/esquema_cultivos.py"
 ],
@@ -15571,6 +15581,11 @@
 "Atiende el negocio en su turno, de 8 a 20 o de 20 a 8, y deja lo hecho al acabar. Cobra la paga de la banda y {e} más por turno, y mientras no está para otras tareas.": [
 "juego/banda_negocios.py"
 ],
+"Atiende heridas y reduce las bajas.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Atiendes a la chica porque grita más": [
 "data/datos/evolucion.json"
 ],
@@ -15982,6 +15997,11 @@
 ],
 "Avanzar despacio, sin hacer ruido": [
 "data/datos/justicia.json"
+],
+"Avanzar un día de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Avanzas codo a codo. La chapa cruje, pero aguanta.": [
 "data/datos/justicia.json"
@@ -16659,6 +16679,11 @@
 "juego/menus_opciones.py",
 "editor/esquema_accesibilidad.py"
 ],
+"Ayuda para el jugador": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Ayuda para salir de ello": [
 "editor/esquema_relaciones.py"
 ],
@@ -16677,6 +16702,11 @@
 ],
 "Ayuda, pausa y sonido": [
 "juego/ayuda_teclas.py"
+],
+"Ayudante": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Ayudar a los funcionarios": [
 "juego/bajos_fondos.py"
@@ -18384,6 +18414,11 @@
 "Belmonte ya sabe que le has traicionado. Va a venir a por nosotros, así que vamos a ir nosotros primero.": [
 "data/datos/misiones.json"
 ],
+"Bengala de señal": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Bengala de señales": [
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json",
@@ -19178,6 +19213,41 @@
 "servidor/bots.py",
 "data/datos/gente.json"
 ],
+"Bono de carga": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono de combate": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono de exploración": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono de mecanismos": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono de moral": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono de retirada": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Bono médico": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Boquerones fritos": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -19389,6 +19459,11 @@
 ],
 "Botiquín casero": [
 "editor/esquema_golpes_oficios.py"
+],
+"Botiquín de campaña": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Botones a pie": [
 "juego/menus_extra.py"
@@ -22621,6 +22696,11 @@
 "Cambio de marchas al acelerar: {v}": [
 "juego/menus_opciones.py"
 ],
+"Cambio de moral al día": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Cambio de pastillas de freno": [
 "juego/talleres.py",
 "data/datos/talleres.json",
@@ -23373,8 +23453,28 @@
 "Capacidad": [
 "editor/esquema_contenido.py"
 ],
+"Capacidad base por miembro": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Capacidad de carga del protagonista": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Capacidad de carga extra": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Capacidad del almacén, en unidades. Hasta {n}": [
 "juego/menus_almacenes_locales.py"
+],
+"Capacidad extra de porteador": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Capacidad guardada.": [
 "juego/menus_almacenes_locales.py"
@@ -23560,6 +23660,11 @@
 ],
 "Cargando sonidos...": [
 "juego/app.py"
+],
+"Cargar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Cargar con la batería externa": [
 "juego/portatil.py"
@@ -25687,6 +25792,11 @@
 ],
 "Cerrar el tornillo de purga": [
 "data/datos/talleres.json"
+],
+"Cerrar filas y proteger al grupo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Cerrar hoy": [
 "juego/llamar_encargado.py"
@@ -29265,8 +29375,18 @@
 "Compra todo lo de esta revisión con la caja común. Si algo ha cambiado, no compra nada.": [
 "juego/menus_almacenes_locales.py"
 ],
+"Compra un botiquín para curar a un miembro herido.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Compra un décimo. Por soñar no cobran.": [
 "juego/respuestas_datos2.py"
+],
+"Compra una ración de campaña al precio vigente.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Comprado a {quien}.": [
 "juego/museos.py"
@@ -29362,6 +29482,11 @@
 ],
 "Comprar boletos para el sorteo de las nueve de la noche, comprobarlos y cobrar los premios pequeños.": [
 "juego/loteria.py"
+],
+"Comprar botiquín ({euros})": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Comprar coches para la exposición": [
 "juego/locales.py",
@@ -29459,6 +29584,11 @@
 ],
 "Comprar por {precio} euros": [
 "juego/menus_lugar.py"
+],
+"Comprar ración ({euros})": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Comprar sus deudas: {euros} euros": [
 "juego/locales.py"
@@ -29766,6 +29896,11 @@
 "Compras {n} {unidades} de {mercancia} por {euros} euros. Llevas {total} de {cantidad}.": [
 "juego/tactica.py",
 "data/datos/tactica.json"
+],
+"Compras {n} × {nombre} por {euros}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Compras {n}: {nombre}. Tienes {v}.": [
 "juego/menus_lugar.py"
@@ -35610,6 +35745,26 @@
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
 ],
+"Consume raciones y paga la nómina diaria; aplica la moral de la orden vigente.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Consume una ración para mantener la moral y la resistencia del equipo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Consumes 1 ración de campamento. Raciones restantes: {r}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Consumir ración ({r} disp.)": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Contabilidad": [
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
@@ -35978,6 +36133,11 @@
 "Contraseña puesta: solo entrará quien la sepa.": [
 "juego/menus_online.py"
 ],
+"Contrata ayudantes según su rol, con su coste y parte del botín.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Contratado. Ahora hay {guardia} de guardia fija, a {coste} euros cada uno cada medianoche. Defensa del barrio: {int} de 100.": [
 "juego/reconquista.py"
 ],
@@ -36027,6 +36187,11 @@
 ],
 "Contratar una empresa de fuera": [
 "data/datos/alcaldia.json"
+],
+"Contratar: {rol} ({euros})": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Contratarlas, ir a verlas y reparar las que salieron mal.": [
 "juego/menus_alcaldia.py"
@@ -36331,6 +36496,11 @@
 ],
 "Cooperativas del campo": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Coordina al grupo y sostiene la moral.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Copa de helado con nata": [
 "data/datos/vida.json",
@@ -37961,6 +38131,11 @@
 "Cubre a quien abre la caja hasta que la tenga.": [
 "juego/golpes_red.py"
 ],
+"Cubre la retaguardia y aguanta el choque.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Cubre {n} bancales: dentro se siembra cualquier hortaliza en cualquier estación, la lluvia no riega y la tierra se seca menos.": [
 "juego/huerto.py"
 ],
@@ -38498,6 +38673,21 @@
 ],
 "Cura a tu perro si está enfermo y le pone la vacuna, que le protege unos días.": [
 "juego/mascotas_mas.py"
+],
+"Cura a un miembro herido de la expedición.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Cura a un miembro herido.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Cura heridas leves de un miembro.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Curación": [
 "juego/catalogo_sonidos.py"
@@ -41236,6 +41426,11 @@
 ],
 "Dar masilla y lijarla": [
 "data/datos/talleres.json"
+],
+"Dar orden: {orden}": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Dar otra cantidad": [
 "juego/menus_iglesia.py"
@@ -46388,6 +46583,11 @@
 "Despedir a un obrero": [
 "juego/menus_constructor.py"
 ],
+"Despedir a {nombre}": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Despedir a {n}": [
 "juego/plantilla_oficina.py"
 ],
@@ -46823,6 +47023,11 @@
 ],
 "Desvío hecho. Sigue hacia {lugar}.": [
 "juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Detecta y desarma trampas y cerraduras.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
 "data/datos/evolucion.json"
 ],
 "Detective privado": [
@@ -55539,6 +55744,16 @@
 ],
 "El equipo del rango": [
 "editor/esquema_policia_equipo.py"
+],
+"El equipo descansa y recupera moral.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"El equipo pasa a la orden: {orden}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "El escape deportivo petardea al levantar el pie del acelerador: unos estallidos secos y graves.": [
 "juego/catalogo_sonidos.py"
@@ -69448,6 +69663,11 @@
 "Equipo de buceo con propulsor: {precio} euros": [
 "juego/pecios.py"
 ],
+"Equipo de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Equipo de protección del campo: le quedan {n} faenas": [
 "juego/riesgos_campo.py"
 ],
@@ -69458,6 +69678,16 @@
 "data/datos/vida.json",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Equipo y logística de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Equipo y logística de expedición ({n})": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Equipos de la liga": [
 "editor/esquema_evolucion.py"
@@ -70775,6 +71005,11 @@
 "data/datos/vida.json",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Escoltar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Escoltarte": [
 "juego/banda_tareas.py"
@@ -75153,6 +75388,11 @@
 "Experiencia que hace falta por cada grado de dificultad": [
 "editor/esquema_foro_banda.py"
 ],
+"Experto en mecanismos": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Explanada del Semáforo": [
 "data/mods/isla_de_los_vientos.json",
 "data/mods/isla_de_los_vientos.json",
@@ -75241,6 +75481,11 @@
 ],
 "Explorador de mapa. Las flechas mueven el cursor de cruce en cruce. Tabulador recorre los lugares cercanos. Intro marca el destino en el GPS. D dice la distancia desde donde estás. Escape sale. ": [
 "juego/pantallas.py"
+],
+"Explorar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Explorar el mapa con el cursor": [
 "juego/menus_movil.py",
@@ -89418,6 +89663,11 @@
 "Insultar a la fiscal": [
 "data/datos/golpes_oficios.json"
 ],
+"Integrar gente de la banda": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Inteligencia: lo que aprende en cada sesión": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -92108,6 +92358,11 @@
 "Kike el Estudiante": [
 "data/datos/ocio_mesa.json",
 "data/datos/ocio_mesa.json"
+],
+"Kilos": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Kilos de abono por cada punto de fertilidad": [
 "editor/esquema_cultivos.py"
@@ -107216,6 +107471,11 @@
 "Lleva el paquete en barco al Arrecife de las Sirenas.": [
 "data/datos/misiones_adultos.json"
 ],
+"Lleva el peso del botín y los suministros.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Lleva el primer pedido a la Farmacia Luna.": [
 "data/datos/misiones_extra.json"
 ],
@@ -107441,6 +107701,11 @@
 ],
 "Llevar al armero de la banda: {arma}": [
 "juego/arsenal_banda.py"
+],
+"Llevar al perro": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Llevar el ferry de patrón en la salida {salida}: unos {e}": [
 "juego/menus_trabajos_mundo.py"
@@ -118497,6 +118762,11 @@
 "Léelo tú, que yo ya me lo sé de memoria.": [
 "data/mods/rocaviva.json"
 ],
+"Líder de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Límite a la entrada de una estación": [
 "editor/esquema_tren.py"
 ],
@@ -119092,6 +119362,11 @@
 "data/datos/vida.json",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Mantiene la moral del equipo un día.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Mantienes el reparto acordado y le explicas que todos os habéis arriesgado": [
 "data/datos/evolucion.json"
@@ -124889,6 +125164,26 @@
 "juego/gente.py",
 "data/datos/gente.json"
 ],
+"Moral inicial de cada miembro": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Moral máxima": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Moral perdida al no pagar la nómina": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Moral perdida al quedarse sin raciones": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Moral que gana la banda que te quita un barrio": [
 "editor/esquema.py"
 ],
@@ -126657,6 +126952,11 @@
 ],
 "Máximo de jugadores a la vez": [
 "servidor/opciones.py"
+],
+"Médico de campaña": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Médico y paciente": [
 "data/datos/noches.json",
@@ -129788,6 +130088,11 @@
 "No hay nada que enganchar": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"No hay nada que hacer.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "No hay nada que interese a la cocina": [
 "editor/esquema_cultivos.py"
 ],
@@ -131065,6 +131370,11 @@
 "No puedes pagar a tus guardaespaldas y se marchan.": [
 "juego/partida.py"
 ],
+"No puedes pagar la nómina completa ({euros}): cae la moral del equipo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "No puedes posarte sobre el mar.": [
 "juego/conduccion.py",
 "juego/vuelo.py"
@@ -131200,6 +131510,11 @@
 ],
 "No quedan perfiles por hoy": [
 "juego/menus_vida_prot.py"
+],
+"No quedan raciones: baja la moral del equipo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "No quiere darte el número": [
 "editor/esquema.py"
@@ -132151,6 +132466,11 @@
 "No te queda {lower}.": [
 "juego/adultos.py"
 ],
+"No te queda {nombre}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "No te quedan armas en el taller.": [
 "juego/imperio.py"
 ],
@@ -132429,6 +132749,11 @@
 ],
 "No tienes dinero negro que pasar por la granja.": [
 "juego/campo_crimen.py"
+],
+"No tienes dinero suficiente (hacen falta {euros}).": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "No tienes en el silo {kg} kilos de {cultivo} {calidad}.": [
 "juego/agronomia.py",
@@ -135468,6 +135793,11 @@
 ],
 "Orden a tu pareja o acompañante: recoge el botín del suelo": [
 "editor/esquema_foro_183c.py"
+],
+"Orden de campo del equipo": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Orden de entrada en {lugar}, donde {banda} guarda la mercancía. Entra y que no quede nadie armado.": [
 "juego/policia_bandas.py",
@@ -139489,6 +139819,11 @@
 "Parte de tus ingresos que se queda el embargo, por ciento": [
 "editor/esquema_honrado.py"
 ],
+"Parte del botín": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Parte del botín que se lleva, por ciento": [
 "editor/esquema_golpes.py"
 ],
@@ -139652,6 +139987,11 @@
 ],
 "Pasa un buen rato. Al final cierra el reloj. «Por fin alguien en esta ciudad que sabe estar callado.»": [
 "data/datos/vida_cotidiana.json"
+],
+"Pasa un día de expedición: {raciones} raciones, {euros} de nómina.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Pasa una ambulancia con la sirena puesta. {n}: «¿Adónde va? ¿Alguien se va a morir?»": [
 "data/datos/familia_vida.json"
@@ -144495,6 +144835,11 @@
 "Por categorías. Intro abre una y ves solo sus componentes. F1 dice qué hace cada opción": [
 "juego/menus_componentes.py"
 ],
+"Por ciento": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Por ciento cada día de que descubra la mentira": [
 "editor/esquema_familia.py"
 ],
@@ -145867,6 +146212,16 @@
 "juego/robo_vehiculos.py",
 "data/datos/foro_banda.json"
 ],
+"Porcentaje de botín por defecto": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Porcentaje sobre el salario base": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Porción de pizza": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -145902,6 +146257,11 @@
 ],
 "Portadas del periódico que entran cada año": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Porteador": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Portes del camión del almacén, fijo": [
 "editor/esquema_constructor.py"
@@ -146647,6 +147007,11 @@
 ],
 "Precio por noche": [
 "editor/esquema.py"
+],
+"Precio por ración de campamento": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Precio por tapar lo tuyo": [
 "editor/esquema_mundo_cuenta.py"
@@ -151991,6 +152356,11 @@
 "Puntos: {v}. Se elimina quien pasa de {l}.": [
 "juego/mesa_chinchon.py"
 ],
+"Puntos; puede ser negativo": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Puntual y sin preguntas. Así da gusto. La próxima la pago yo.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -154438,6 +154808,11 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Ración de campaña": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Ración de patatas bravas": [
 "data/datos/vida.json",
 "data/datos/vida.json",
@@ -155321,6 +155696,21 @@
 "Reclutar a alguien: {precio} euros. Tienes {dinero}": [
 "juego/sistemas.py"
 ],
+"Reclutar especialista": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Reclutar para la expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Reclutas a {nombre} con el rol de {rol} (coste {euros}).": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Recoge a Casilda en el comedor social y acompáñala hasta el ayuntamiento.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -155820,6 +156210,11 @@
 ],
 "Reconocen el aparato": [
 "editor/esquema_vuelo.py"
+],
+"Reconocer el terreno y buscar pistas.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Reconocerlo con calma": [
 "data/datos/golpes_oficios.json"
@@ -157226,6 +157621,11 @@
 "Repartido entre las paradas a las que llegas a la hora.": [
 "editor/esquema_tren.py"
 ],
+"Repartir el peso del equipo y del botín.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Repartir en el banco de alimentos": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
@@ -157276,6 +157676,11 @@
 ],
 "Reparto de {quien}: llega en {n} minutos.": [
 "juego/menus_gestion_locales.py"
+],
+"Reparto del botín: {bruto} €; al equipo {equipo} €; para ti {neto} €.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Reparto en equipo con amigos: paga de más por cada participante": [
 "data/datos/vida.json",
@@ -157933,6 +158338,11 @@
 ],
 "Retirarlo a tiempo: {euros} para que se vaya sin hablar": [
 "juego/tratos_hampa.py"
+],
+"Retirarse": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Retirarte": [
 "juego/menus.py",
@@ -158736,6 +159146,11 @@
 "Rol": [
 "juego/menus_enlinea.py"
 ],
+"Rol del equipo de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Rol y convivencia": [
 "servidor/opciones.py"
 ],
@@ -158747,6 +159162,21 @@
 ],
 "Rol: hablar en personaje, acciones y tu ficha": [
 "juego/menus_enlinea.py"
+],
+"Rol: {rol}. Moral: {moral}. Parte del botín: {parte}%.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Roles de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"Roles del equipo, salarios, carga, moral, raciones y órdenes de campo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Romance en tu banda": [
 "juego/banda_romance.py",
@@ -160081,6 +160511,11 @@
 "Sala, barra, cocina y trato con la clientela.": [
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Salario base de reclutamiento": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Salas": [
 "juego/gente.py",
@@ -167298,6 +167733,11 @@
 "Señal de entrada": [
 "juego/ferrocarril.py"
 ],
+"Señala la salida o pide auxilio.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Señalar al culpable": [
 "juego/historia_mas.py"
 ],
@@ -169722,6 +170162,11 @@
 "Sin mejoras": [
 "juego/sistemas.py"
 ],
+"Sin miembros en la expedición.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Sin montar: {n}.": [
 "juego/caza_mayor.py"
 ],
@@ -170494,6 +170939,11 @@
 ],
 "Sobre urgente para el hospital. Si llegas en tres minutos, hay propina.": [
 "data/mods/oficios_y_recados.json"
+],
+"Sobrecarga detectada ({c}/{max} kg). Asigna un porteador o descarga piezas.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Sobredosis": [
 "juego/catalogo_sonidos.py"
@@ -173328,6 +173778,11 @@
 "Sueldo diario de un empleado, por ciento de lo que da el negocio de base": [
 "editor/esquema_honrado.py"
 ],
+"Sueldo diario sobre el coste de contratación": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Sueldo fijo de una jornada de vendedor en un concesionario": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -173784,6 +174239,11 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Suma a un miembro de tu banda a la expedición como guardaespaldas.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Suma al momento esa cantidad a lo que tienes en el banco.": [
 "data/datos/trucos.json"
 ],
@@ -173799,9 +174259,19 @@
 "Suman quince: te llevas esas cartas y la tuya. Si dejas la mesa vacía, es escoba y vale un tanto.": [
 "juego/mesa_escoba.py"
 ],
+"Suministro de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Suministros Hermanos Ruano": [
 "data/datos/vida_honrada.json",
 "data/datos/vida_honrada.json"
+],
+"Suministros de expedición": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Supermercado": [
 "juego/compra.py",
@@ -181859,6 +182329,11 @@
 "Tipo de sitio donde empiezas": [
 "editor/esquema_suenos_noche.py"
 ],
+"Tipo de suministro": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Tipo de tienda de comida": [
 "editor/esquema.py"
 ],
@@ -183560,6 +184035,11 @@
 "Tope de salud de más, en tanto por ciento": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Tope del reparto al equipo": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Tope diario de ingresos en el banco": [
 "juego/menus_capo.py"
@@ -186603,6 +187083,11 @@
 "Tu perro busca por el olfato el objeto más cercano, o rastrea a una persona.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tu perro explora y rastrea; no cobra sueldo ni parte del botín.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Tu perro habla": [
 "data/datos/suenos_noche.json",
 "data/datos/suenos_noche.json"
@@ -188013,6 +188498,11 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Umbral de moral baja": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Un Calavera": [
 "data/datos/misiones_extra2.json",
@@ -198168,6 +198658,11 @@
 "Unidades especiales con el nivel de búsqueda más alto": [
 "juego/menus_opciones.py"
 ],
+"Unidades o puntos según el tipo.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Unidades por casilla": [
 "editor/esquema_constructor.py"
 ],
@@ -199283,6 +199778,11 @@
 "Usa las flechas arriba y abajo para moverte y pulsa Intro para elegir": [
 "juego/menus_juego.py"
 ],
+"Usar botiquín ({n} disp.)": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "Usar cualquier arma desde un vehículo": [
 "data/datos/trucos.json",
 "data/datos/trucos.json"
@@ -199356,6 +199856,11 @@
 ],
 "Usas {lower}. Algo mejor, aunque nada como una ducha.{necesidades_txt}": [
 "juego/compra.py"
+],
+"Usas {nombre}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Uso": [
 "editor/esquema_constructor.py"
@@ -201647,6 +202152,11 @@
 ],
 "Vence {cuando}": [
 "juego/decisiones_pendientes.py"
+],
+"Vendas": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Vende Gull Point. Vende el Jardín de Limones, el casino y el paseo, para que no le toquen su barrio. Le está vendiendo a Pell la mitad de la familia.": [
 "data/mods/new_calder.json"
@@ -209561,6 +210071,11 @@
 "belmonte|octavio|el empresario|la familia belmonte|quien es belmonte": [
 "juego/respuestas_datos1.py"
 ],
+"bengala": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "berenjenas": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
@@ -209791,6 +210306,11 @@
 ],
 "botes de un litro de aguarrás": [
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"botiquin": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
 "data/datos/evolucion.json"
 ],
 "botiquines": [
@@ -210307,6 +210827,11 @@
 ],
 "cargado": [
 "juego/vehiculos_mas.py"
+],
+"cargar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "cargar sacos y vaciar carretillas": [
 "data/datos/constructor.json"
@@ -210973,6 +211498,11 @@
 "coma decimal": [
 "juego/menus_componentes.py",
 "herramientas/generar_datos.py"
+],
+"combate": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "come lo que haya": [
 "juego/menus_cocina.py"
@@ -212004,6 +212534,11 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"curacion": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
 "data/datos/evolucion.json"
 ],
 "curva a la {lado}, límite {lim}": [
@@ -216554,6 +217089,11 @@
 "escena {k} de {n}": [
 "juego/menus_vida_prot.py"
 ],
+"escoltar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "escoltas de gente importante": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json",
@@ -216647,6 +217187,11 @@
 ],
 "esperanto": [
 "juego/i18n.py"
+],
+"esperar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "esperar a que el juego se cerrara": [
 "juego/actualizador.py"
@@ -217013,6 +217558,11 @@
 ],
 "explorador de mapa: recorre la localidad con un cursor, cruce a cruce, sin mover al personaje. Tabulador dice los lugares junto al cursor e Intro marca el destino": [
 "juego/ayuda.py"
+],
+"explorar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "expolio de tumbas": [
 "juego/criptas.py"
@@ -217528,6 +218078,11 @@
 "gemelos": [
 "data/datos/joyeria.json",
 "data/datos/joyeria.json"
+],
+"general": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "generosa, más hallazgos y la mano sube el doble": [
 "juego/joyeria.py"
@@ -221917,6 +222472,11 @@
 "data/datos/tactica.json",
 "data/datos/tactica.json"
 ],
+"lider": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "liebre": [
 "data/mods/tierra_mansa.json"
 ],
@@ -223118,6 +223678,11 @@
 "me voy": [
 "juego/charla.py"
 ],
+"mecanismos": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "mecánic[o|a]": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -223166,6 +223731,11 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
+],
+"medico": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "medio": [
 "juego/familia_peligro.py",
@@ -226655,6 +227225,16 @@
 "qué tal": [
 "juego/charla.py"
 ],
+"racion": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
+"racion, curacion o senal.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "raciones": [
 "juego/compra.py"
 ],
@@ -226794,6 +227374,11 @@
 ],
 "recompensa de {a} a {b} euros": [
 "editor/esquema_vida_protagonista.py"
+],
+"reconocimiento": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "recorrer el tablero casilla a casilla: dice la casilla y lo que hay; suena más aguda cuanto más arriba y desde su lado": [
 "juego/ayuda.py"
@@ -227035,6 +227620,11 @@
 "retirado": [
 "juego/ocio_poquer.py",
 "juego/tratos_hampa.py"
+],
+"retirar": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "retroceder página": [
 "juego/teclado.py"
@@ -227743,6 +228333,11 @@
 ],
 "semipleno": [
 "juego/ocio_juegos.py"
+],
+"senal": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "sencilla": [
 "juego/mecanico_mas.py"
@@ -233684,6 +234279,11 @@
 "vendarse los ojos": [
 "data/datos/noches.json"
 ],
+"vendas": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "vende los amarres del puerto deportivo a quien paga en negro": [
 "juego/poder.py",
 "data/datos/poder.json"
@@ -238020,6 +238620,11 @@
 "juego/foro_183c.py",
 "data/datos/foro_183c.json"
 ],
+"{nombre} deja el equipo de expedición.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "{nombre} del pedido": [
 "juego/imperio.py"
 ],
@@ -238470,6 +239075,11 @@
 "juego/desarme.py",
 "data/datos/vida_cotidiana.json"
 ],
+"{nombre} se recupera con el botiquín.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
+],
 "{nombre} se recupera del gas y se va corriendo.": [
 "juego/defensa.py",
 "data/datos/vida.json"
@@ -238481,6 +239091,11 @@
 "{nombre} se ríe: ya no está para esos trotes.": [
 "juego/reacciones.py",
 "data/datos/vida.json"
+],
+"{nombre} se suma a la expedición como {rol}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "{nombre} se te escurre y huye.": [
 "juego/combate_mas.py"
@@ -241377,6 +241992,11 @@
 "{n} metros": [
 "juego/faenas.py",
 "juego/vehiculos_calle.py"
+],
+"{n} miembros, moral {m}, carga {c}/{max} kg, orden: {o}.": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "{n} minutos": [
 "juego/carpinteria_ataudes.py"
@@ -254110,6 +254730,11 @@
 ],
 "Órdenes de administrador": [
 "juego/menus_enlinea.py"
+],
+"Órdenes de campo": [
+"juego/expedicion_equipo.py",
+"editor/esquema_expedicion_equipo.py",
+"data/datos/evolucion.json"
 ],
 "Órdenes del señor Ortigosa.": [
 "data/mods/rocaviva.json",
