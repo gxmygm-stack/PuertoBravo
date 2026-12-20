@@ -1152,7 +1152,8 @@
    "capacidad": "delitos",
    "contrato": "estado",
    "sistemas": [
-    "criptas"
+    "criptas",
+    "expedicion_trampas"
    ],
    "estado": "online",
    "version_cambio": "",
