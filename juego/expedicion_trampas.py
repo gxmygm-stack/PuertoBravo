@@ -154,7 +154,7 @@ def _nivel(p, hab):
     if callable(fn):
         try:
             return int(fn(hab))
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             pass
     return 0
 
@@ -163,7 +163,7 @@ def _tirada(azar, a=1, b=10):
     az = azar if azar is not None else random
     try:
         return int(az.randint(a, b))
-    except Exception:
+    except (AttributeError, TypeError, ValueError):
         return (a + b) // 2
 
 
@@ -175,10 +175,7 @@ def _danar(p, dano, origen):
     p.j.salud = max(0, salud - dano)
     heridas = getattr(getattr(p, "sis", None), "heridas", None)
     if heridas is not None and hasattr(heridas, "al_herido"):
-        try:
-            heridas.al_herido(dano, origen)
-        except Exception:
-            pass
+        heridas.al_herido(dano, origen)
     return dano
 
 
