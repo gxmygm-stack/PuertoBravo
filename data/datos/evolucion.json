@@ -15205,5 +15205,109 @@
         "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
       ]
     }
+  ],
+  "expedicion": [
+    {
+      "id": "general",
+      "turnos_base": 12,
+      "horas_sala": 0.5,
+      "horas_registro": 0.5,
+      "calor_extraccion": 4,
+      "valor_pieza_base": 65,
+      "frases_entrar": [
+        "Entras en {sitio} y llegas a {sala} (nivel {piso}). Turnos de exploración: {turnos}."
+      ],
+      "frases_mover": [
+        "Avanzas hacia {sala} (nivel {piso}). Turnos restantes: {turnos}."
+      ],
+      "frases_sin_conexion": [
+        "No puedes ir directamente a {destino} desde {sala}."
+      ],
+      "frases_derrumbada": [
+        "El paso hacia {sala} está derrumbado."
+      ],
+      "frases_registrar": [
+        "Registras {sala} y encuentras: {botin}."
+      ],
+      "frases_vacia": [
+        "Ya no queda nada útil en {sala}."
+      ],
+      "frases_atajo": [
+        "Desbloqueas un atajo de salida directa desde {sala}."
+      ],
+      "frases_extraer": [
+        "Sales a la superficie con {n} piezas y las liquidas por {euros}."
+      ],
+      "frases_tiempo": [
+        "Se agota el tiempo de exploración: debes evacuar hacia la salida."
+      ],
+      "frases_reset": [
+        "Reinicias la instancia de {sitio}: las salas vuelven a su estado inicial."
+      ],
+      "tipos_lugar": [
+        "cementerio",
+        "ruinas",
+        "museo",
+        "descampado"
+      ]
+    }
+  ],
+  "sitios_expedicion": [
+    {
+      "id": "camara_norte",
+      "nombre": "Cámara subterránea norte",
+      "profundidad": 2,
+      "entrada": "vestibulo",
+      "salas": {
+        "vestibulo": {
+          "nombre": "Vestíbulo de piedra",
+          "piso": 0,
+          "conexiones": [
+            "galeria",
+            "pozo"
+          ],
+          "salida": true,
+          "botin": [
+            "fragmento_ceramica"
+          ]
+        },
+        "galeria": {
+          "nombre": "Galería abovedada",
+          "piso": 1,
+          "conexiones": [
+            "vestibulo",
+            "camara_central"
+          ],
+          "salida": false,
+          "botin": [
+            "moneda_antigua"
+          ]
+        },
+        "pozo": {
+          "nombre": "Pozo de ventilación",
+          "piso": 1,
+          "conexiones": [
+            "vestibulo",
+            "camara_central"
+          ],
+          "salida": false,
+          "atajo": true,
+          "botin": []
+        },
+        "camara_central": {
+          "nombre": "Cámara central",
+          "piso": 2,
+          "conexiones": [
+            "galeria",
+            "pozo"
+          ],
+          "salida": false,
+          "botin": [
+            "vasija_tallada",
+            "placa_bronce"
+          ]
+        }
+      }
+    }
   ]
 }
