@@ -41,6 +41,7 @@ from .alcaldia import AYUDA_ALCALDIA, AlcaldiaServidor, ORDENES_EN_ALCALDIA
 from .seguridad import Seguridad, ident
 from .mercado import MercadoPrecios
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
+from .coop import Coop
 
 VERSION_RED = 2                   # la versión del protocolo que habla este servidor
 PROTOCOLO_MIN = 2                 # la más antigua con la que todavía se entiende
@@ -72,7 +73,7 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              # cambiar las opciones del servidor desde el juego, para quien administra (issue 163)
              "ajustes",
              # las clasificaciones y el Salón de la Fama (clasificaciones.py) y la alcaldía en línea (alcaldia.py), si quien lleva el servidor las enciende
-             "clasificaciones", "alcaldia")
+             "clasificaciones", "alcaldia", "coop")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -282,7 +283,7 @@ class Jugador:
 
 
 class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor, Clasificaciones,
-               MercadoPrecios, AlcaldiaServidor):
+               MercadoPrecios, AlcaldiaServidor, Coop):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -377,6 +378,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         # un reinicio) y las recompensas por tumbar inocentes (servidor/seguridad.py).
         self.seguridad_iniciar()
         self._admins_al_dia()
+        self.coop_iniciar()
         self.alm.guardar()
 
     # El registro: lo que va diciendo el servidor. Quien lo arranca dice adónde va (la consola, el panel, una lista en las
@@ -1397,6 +1399,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
             self._a_todos({"t": "veh_libre", "v": self._veh_publico(v)}, menos=j)
             j.vid = None
         self._grupo_salir(j, callar=True)
+        self.coop_sale(j)
         self.invitaciones_grupo.pop(j.id, None)                # ni la que le hicieron, ni las que hizo
         for ident in [i for i, lider in self.invitaciones_grupo.items() if lider == j.id]:
             self.invitaciones_grupo.pop(ident, None)

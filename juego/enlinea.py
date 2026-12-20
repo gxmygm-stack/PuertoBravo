@@ -39,7 +39,7 @@ SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         # 1.8.3: la calle entre jugadores: notas y ecos, la lonja de encargos, el boletín económico y los sucesos de temporada
         "social",
         # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155); y la alcaldía del servidor (alcaldia_red.py)
-        "contenido", "alcaldia")
+        "contenido", "alcaldia", "coop")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200
@@ -1156,17 +1156,17 @@ class EnLinea:
 
     def _svm_alcaldia(self, m): self.sis.alcaldia_red.mensaje(m)           # la alcaldía del servidor: alcaldia_red.py
 
+    def _svm_coop(self, m): self.sis.coop_cliente.mensaje(m)               # salas cooperativas y encargos: coop_cliente.py
+
     def _svm_aviso(self, m):
         if m.get("son") and m["son"] in self.mez.sonidos:
             self.son(m["son"], cat="interfaz", vol=0.6)
         self.decir(tr_servidor(str(m.get("texto", ""))))
         self.voz.apuntar_mensaje(tr_servidor(str(m.get("texto", ""))))
 
-    def _svm_pong(self, m):
-        pass
+    def _svm_pong(self, m): pass
 
-    def _svm_guardado(self, m):
-        pass
+    def _svm_guardado(self, m): pass
 
     def _svm_hora(self, m):
         h = m.get("h") or {}

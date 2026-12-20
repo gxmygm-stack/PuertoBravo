@@ -864,8 +864,11 @@ def menu(p):
                               ayuda=tr("Las notas y los ecos que hay cerca y dejar una nota; la lonja de encargos entre jugadores; los precios del mercado negro y el último boletín; "
                                        "y el suceso de temporada en marcha. Depende de lo que tenga este servidor.")))
         out += [Opcion(tr("Actividades en común: carrera y reparto en equipo"), lambda: actividades(p),
-                       ayuda=tr("Proponer a los demás jugadores una carrera con apuesta o un reparto en equipo, o apuntarte a la que hayan propuesto.")),
-                Opcion(tr("Guardar ahora"), guardar, ayuda=tr("El personaje se guarda solo cada minuto y al salir. Esto lo guarda ya.")),
+                       ayuda=tr("Proponer a los demás jugadores una carrera con apuesta o un reparto en equipo, o apuntarte a la que hayan propuesto."))]
+        if p.sv_sabe("coop"):
+            out.append(Opcion(tr("Salas cooperativas y tablón de encargos"), lambda: __import__("juego.menus_coop", fromlist=["x"]).abrir(p),
+                              ayuda=tr("Salas privadas de dos a cuatro jugadores con estado de «listo», datos compartidos y reparto del botín; y encargos entre jugadores con la recompensa en depósito.")))
+        out += [Opcion(tr("Guardar ahora"), guardar, ayuda=tr("El personaje se guarda solo cada minuto y al salir. Esto lo guarda ya.")),
                 Opcion(tr("Clasificaciones de este servidor"), lambda: menus_clasificaciones.en_partida(p),
                        ayuda=tr("Las tablas del servidor, tu sitio en ellas (con tu nombre, como anónimo o sin aparecer) y borrar tu historial.")),
                 Opcion(tr("Datos y reglas de este servidor"), info,
