@@ -21,7 +21,9 @@ JUEGO = ""                       # la fuente de lo que viene con el juego
 # Las cosas del juego que un mod sustituye entera al poner el mismo identificador: de eso se avisa.
 CONTENIDO = frozenset(("misiones", "armas", "objetos", "vehiculos", "carreras", "comidas", "personajes", "capitulos", "lugares",
                        "personas", "actividades", "regalos", "sustancias",
-                       "sitios_expedicion", "botin_expedicion", "reliquias", "trampas", "mecanismos_expedicion", "tablas_botin", "equipos_expedicion"))
+                       "sitios_expedicion", "botin_expedicion", "reliquias", "trampas", "mecanismos_expedicion", "tablas_botin", "equipos_expedicion",
+                       "canales_reliquia", "guardias_expedicion", "botines_guardia", "roles_expedicion", "ordenes_expedicion",
+                       "suministros_expedicion", "facciones_expedicion", "sitios_intel", "capitulos_expedicion"))
 ADULTOS = ("personas", "actividades", "regalos", "sustancias")
 MAX_DICHAS = 8                   # cuántas se nombran en una frase; del resto se dice cuántas más hay
 

@@ -120,3 +120,45 @@ def test_menu_expedicion_lista_sitios_y_entra():
     assert p.j.expedicion.sala_actual == "vestibulo"
     m.refrescar(False)
     assert any("Registrar sala actual" in o.texto for o in m.opciones)
+
+def test_extraccion_convierte_reliquias_y_no_las_liquida_como_chatarra(monkeypatch):
+    p, mensajes, _, _ = _partida_falsa()
+    llamadas = []
+    vistos = []
+    monkeypatch.setattr(contenido, "ingreso", lambda pl, fuente, n, **kw: llamadas.append((fuente, n)) or True)
+
+    def al_extraer(pl, piezas, sitio_id=""):
+        vistos.extend(piezas)
+        return [x for x in piezas if x == "reliquia_x"]
+
+    p.sis.expedicion_reliquias = SimpleNamespace(al_extraer=al_extraer, opciones_expedicion=lambda pl: [])
+    expedicion.entrar_sitio(p, "camara_norte")
+    p.j.expedicion.botin_pendiente = ["reliquia_x", "reliquia_x"]
+    total = expedicion.extraer_y_liquidar(p)
+    assert total == 0
+    assert p.j.dinero == 0 and llamadas == []
+    assert vistos == ["reliquia_x", "reliquia_x"]
+    assert any("inventario de reliquias" in m for m in mensajes)
+
+
+def test_menu_incluye_opciones_de_reliquias_y_guardias():
+    from juego.menus import Opcion
+    p, _, _, _ = _partida_falsa()
+    abiertos = []
+
+    class App:
+        def abrir(self, m):
+            abiertos.append(m)
+
+        def cerrar(self, m):
+            pass
+
+    p.app = App()
+    p.sis.expedicion_reliquias = SimpleNamespace(opciones_expedicion=lambda pl: [Opcion("Revisar reliquias", lambda: None, ayuda="Reliquias")])
+    p.sis.expedicion_guardias = SimpleNamespace(opciones_expedicion=lambda pl: [Opcion("Enfrentarse al guardián", lambda: None, ayuda="Guardias")])
+    m = expedicion.menu_expedicion(p)
+    entrar = next(o for o in m.opciones if "Entrar en" in o.texto)
+    entrar.accion()
+    m.refrescar(False)
+    textos = [o.texto for o in m.opciones]
+    assert "Revisar reliquias" in textos and "Enfrentarse al guardián" in textos

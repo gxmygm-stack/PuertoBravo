@@ -75079,6 +75079,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "收取此房间的战利品并打通捷径。",
 "Extraer y salir ({n} piezas)": "撤离并出售（{n}件）",
 "Sales a la superficie y vendes lo reunido.": "你返回地面并卖掉收集到的物品。",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "逐房间、逐层探索地下墓室，收集文物并带出变卖。"
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "逐房间、逐层探索地下墓室，收集文物并带出变卖。",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "回收的文物已收入文物藏品栏（{n} 件）。"
 }
 }

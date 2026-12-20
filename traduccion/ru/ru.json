@@ -75079,6 +75079,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Забирает добычу из комнаты и открывает короткие пути.",
 "Extraer y salir ({n} piezas)": "Выбраться и уйти ({n} шт.)",
 "Sales a la superficie y vendes lo reunido.": "Вы выбираетесь на поверхность и продаёте собранное.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Исследуйте подземные камеры комнату за комнатой и уровень за уровнем, собирайте предметы и выносите добычу."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Исследуйте подземные камеры комнату за комнатой и уровень за уровнем, собирайте предметы и выносите добычу.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "Найденные предметы переходят в коллекцию реликвий ({n})."
 }
 }

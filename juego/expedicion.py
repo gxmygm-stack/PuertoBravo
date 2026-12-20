@@ -355,6 +355,21 @@ def extraer_y_liquidar(p, forzar=False):
         p.decir(tr(AJ.frase("frases_sin_salida")), True)
         return 0
     piezas = list(est.botin_pendiente)
+    sitio_salida = est.sitio_actual
+    convertidas = []
+    reliquias = _sub(p, "expedicion_reliquias")
+    if piezas and reliquias is not None and hasattr(reliquias, "al_extraer"):
+        try:
+            convertidas = list(reliquias.al_extraer(p, piezas, sitio_id=sitio_salida) or [])
+        except Exception:
+            convertidas = []
+    restantes = list(piezas)
+    for x in convertidas:
+        for i, y in enumerate(restantes):
+            if y is x or y == x:
+                restantes.pop(i)
+                break
+    piezas = restantes
     total = sum(valor_botin(x) for x in piezas)
     est.botin_pendiente = []
     est.sitio_actual = ""
@@ -376,6 +391,8 @@ def extraer_y_liquidar(p, forzar=False):
         if not legal and hasattr(p, "delito"):
             p.delito(AJ.entero("calor_extraccion"), tr("expolio de ruinas"), siempre=True)
         p.decir(tr(AJ.frase("frases_extraer", n=len(piezas), euros=euros(total))), True)
+    elif convertidas:
+        p.decir(tr("Las piezas recuperadas pasan al inventario de reliquias ({n}).").format(n=len(convertidas)), True)
     else:
         p.decir(tr(AJ.frase("frases_extraer_vacio")), True)
     return total
@@ -489,6 +506,13 @@ def menu_expedicion(p, lugar=None):
                 res.extend(trampas.opciones_sala(est2.sala_actual))
             except Exception:
                 pass
+        for nombre_sub in ("expedicion_reliquias", "expedicion_guardias"):
+            sub = _sub(p, nombre_sub)
+            if sub is not None and hasattr(sub, "opciones_expedicion"):
+                try:
+                    res.extend(sub.opciones_expedicion(p))
+                except Exception:
+                    pass
         res.append(Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Cierra el menú de exploración.")))
         return res
 

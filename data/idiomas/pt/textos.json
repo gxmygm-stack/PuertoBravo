@@ -75075,6 +75075,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Recolhe o saque desta sala e desbloqueia atalhos.",
 "Extraer y salir ({n} piezas)": "Extrair e sair ({n} peças)",
 "Sales a la superficie y vendes lo reunido.": "Você sobe à superfície e vende o que reuniu.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Entre em câmaras subterrâneas sala por sala e andar por andar, recolha peças e extraia o saque."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Entre em câmaras subterrâneas sala por sala e andar por andar, recolha peças e extraia o saque.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "As peças recuperadas vão para o inventário de relíquias ({n})."
 }
 }

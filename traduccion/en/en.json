@@ -75079,6 +75079,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Collect the loot in this room and unlock shortcuts.",
 "Extraer y salir ({n} piezas)": "Extract and leave ({n} pieces)",
 "Sales a la superficie y vendes lo reunido.": "You return to the surface and sell what you gathered.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Enter underground chambers room by room and floor by floor, collect pieces and extract the loot."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Enter underground chambers room by room and floor by floor, collect pieces and extract the loot.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "The recovered pieces go into the relic inventory ({n})."
 }
 }

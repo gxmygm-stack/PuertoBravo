@@ -75079,6 +75079,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Zbiera łup z tej komnaty i odblokowuje skróty.",
 "Extraer y salir ({n} piezas)": "Ewakuuj się i wyjdź ({n} sztuk)",
 "Sales a la superficie y vendes lo reunido.": "Wychodzisz na powierzchnię i sprzedajesz zdobyte rzeczy.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Wchodź do podziemnych komnat komnata po komnacie i poziom po poziomie, zbieraj przedmioty i wynoś łup."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Wchodź do podziemnych komnat komnata po komnacie i poziom po poziomie, zbieraj przedmioty i wynoś łup.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "Odzyskane przedmioty trafiają do ekwipunku relikwii ({n})."
 }
 }

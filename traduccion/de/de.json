@@ -75080,6 +75080,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Sammelt die Beute dieser Kammer ein und öffnet Abkürzungen.",
 "Extraer y salir ({n} piezas)": "Aussteigen und verlassen ({n} Stücke)",
 "Sales a la superficie y vendes lo reunido.": "Du kehrst an die Oberfläche zurück und verkaufst deine Funde.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Erkunde unterirdische Kammern Raum für Raum und Ebene für Ebene, sammle Stücke und bringe die Beute heraus."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Erkunde unterirdische Kammern Raum für Raum und Ebene für Ebene, sammle Stücke und bringe die Beute heraus.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "Die geborgenen Stücke wandern ins Reliquieninventar ({n})."
 }
 }

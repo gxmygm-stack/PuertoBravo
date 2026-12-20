@@ -75079,6 +75079,7 @@
 "Recoge el botín de esta sala y desbloquea atajos.": "Thu thập chiến lợi phẩm trong phòng và mở lối tắt.",
 "Extraer y salir ({n} piezas)": "Thoát ra và rời đi ({n} món)",
 "Sales a la superficie y vendes lo reunido.": "Bạn lên mặt đất và bán những gì đã thu thập.",
-"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Đi vào các hầm ngầm theo từng phòng và từng tầng, thu thập đồ vật và mang chiến lợi phẩm ra ngoài."
+"Entra en cámaras subterráneas por salas y pisos, recoge piezas y extrae el botín.": "Đi vào các hầm ngầm theo từng phòng và từng tầng, thu thập đồ vật và mang chiến lợi phẩm ra ngoài.",
+"Las piezas recuperadas pasan al inventario de reliquias ({n}).": "Các món đồ thu hồi được đưa vào kho cổ vật ({n})."
 }
 }
