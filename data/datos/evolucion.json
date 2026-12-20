@@ -15213,6 +15213,13 @@
       "precio_permiso": 200,
       "avance_rival_turno": 15,
       "calor_sin_permiso": 8,
+      "umbral_sitio": 100,
+      "avance_jugador_turno": 25,
+      "reputacion_min": -100,
+      "reputacion_max": 100,
+      "descuento_permiso_max_pct": 30,
+      "reputacion_permiso_puntos": 100,
+      "reputacion_explorar": 5,
       "frases_rumor": [
         "Recoges un rumor sobre un sitio subterráneo: «{pista}»."
       ],
@@ -15225,12 +15232,169 @@
       "frases_permiso": [
         "Obtienes un permiso legal de prospección por {euros}."
       ],
+      "frases_ya_permiso": [
+        "Ya tienes un permiso de prospección en vigor."
+      ],
       "frases_rival": [
-        "Un equipo rival avanza en la zona (progreso rival: {pct}%)."
+        "Un equipo rival avanza en {sitio} (progreso rival: {pct}%)."
+      ],
+      "frases_rival_gana": [
+        "El equipo rival se adelanta y asegura {sitio}."
+      ],
+      "frases_explorar": [
+        "Exploras {sitio}: progreso {pct}% (rival {rpct}%)."
+      ],
+      "frases_sin_permiso": [
+        "Excabas {sitio} sin permiso: la policía toma nota."
+      ],
+      "frases_asegurado": [
+        "Aseguras {sitio} y cobras la recompensa: {euros}."
+      ],
+      "frases_ya_asegurado": [
+        "{sitio} ya está asegurado."
+      ],
+      "frases_sitio_perdido": [
+        "{sitio} ya cayó en manos del equipo rival."
+      ],
+      "frases_sitio_desconocido": [
+        "Todavía no conoces ese sitio."
+      ],
+      "frases_sin_dinero": [
+        "No tienes dinero suficiente (hacen falta {euros})."
       ],
       "frases_final": [
         "Gancho de serie activado: capítulo {cap}, facción dominante «{fac}»."
+      ],
+      "frases_capitulo": [
+        "Capítulo {cap}: {titulo}. {estado}"
+      ],
+      "frases_capitulo_listo": [
+        "Listo para jugarse."
+      ],
+      "frases_capitulo_pendiente": [
+        "Falta descubrir {sitio} o subir la reputación con {fac}."
+      ],
+      "frases_capitulo_cobrado": [
+        "Recompensa de capítulo ingresada: {euros}."
       ]
+    }
+  ],
+  "facciones_expedicion": [
+    {
+      "id": "arqueologia",
+      "nombre": "Arqueología",
+      "ayuda": "Equipo académico y museo; da permisos y financiación.",
+      "tipo": "academica",
+      "legal": true,
+      "rep_inicial": 0
+    },
+    {
+      "id": "autoridades",
+      "nombre": "Autoridades",
+      "ayuda": "Guardia civil y juzgado; vigilan los sitios protegidos.",
+      "tipo": "legal",
+      "legal": true,
+      "rep_inicial": 0
+    },
+    {
+      "id": "coleccionistas",
+      "nombre": "Coleccionistas",
+      "ayuda": "Compradores privados de piezas y antigüedades.",
+      "tipo": "mercado",
+      "legal": true,
+      "rep_inicial": 0
+    },
+    {
+      "id": "submundo",
+      "nombre": "Submundo",
+      "ayuda": "Redes de expolio, receptadores y guías clandestinos.",
+      "tipo": "criminal",
+      "legal": false,
+      "rep_inicial": 0
+    }
+  ],
+  "sitios_intel": [
+    {
+      "id": "cripta_sur",
+      "nombre": "Cripta del sur",
+      "ayuda": "Bóvedas subterráneas del cementerio viejo.",
+      "tipo": "cripta",
+      "protegido": true,
+      "faccion": "arqueologia",
+      "dificultad": 2,
+      "recompensa": 180
+    },
+    {
+      "id": "galeria_norte",
+      "nombre": "Galería del norte",
+      "ayuda": "Pasillos mineros sellados bajo la colina.",
+      "tipo": "galeria",
+      "protegido": true,
+      "faccion": "arqueologia",
+      "dificultad": 3,
+      "recompensa": 260
+    },
+    {
+      "id": "tuneles_puerto",
+      "nombre": "Túneles del puerto",
+      "ayuda": "Contrabando y sótanos olvidados junto al muelle.",
+      "tipo": "tuneles",
+      "protegido": false,
+      "faccion": "submundo",
+      "dificultad": 1,
+      "recompensa": 140
+    },
+    {
+      "id": "ruinas_camino",
+      "nombre": "Ruinas del camino",
+      "ayuda": "Restos de una calzada antigua a las afueras.",
+      "tipo": "ruinas",
+      "protegido": true,
+      "faccion": "autoridades",
+      "dificultad": 2,
+      "recompensa": 200
+    }
+  ],
+  "capitulos_expedicion": [
+    {
+      "id": "cap_1",
+      "numero": 1,
+      "titulo": "El rumor del subsuelo",
+      "ayuda": "Primer contacto con el expolio.",
+      "sitio": "cripta_sur",
+      "faccion": "arqueologia",
+      "rep_minima": 0,
+      "recompensa": 100
+    },
+    {
+      "id": "cap_2",
+      "numero": 2,
+      "titulo": "La galería sellada",
+      "ayuda": "Una excavación bajo la colina.",
+      "sitio": "galeria_norte",
+      "faccion": "arqueologia",
+      "rep_minima": 15,
+      "recompensa": 180
+    },
+    {
+      "id": "cap_3",
+      "numero": 3,
+      "titulo": "Los túneles del puerto",
+      "ayuda": "Contactos clandestinos y sótanos húmedos.",
+      "sitio": "tuneles_puerto",
+      "faccion": "submundo",
+      "rep_minima": 10,
+      "recompensa": 160
+    },
+    {
+      "id": "cap_4",
+      "numero": 4,
+      "titulo": "El legado del camino",
+      "ayuda": "Cerrar el caso ante las autoridades.",
+      "sitio": "ruinas_camino",
+      "faccion": "autoridades",
+      "rep_minima": 20,
+      "recompensa": 240
     }
   ]
 }

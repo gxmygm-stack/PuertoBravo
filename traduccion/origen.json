@@ -7076,6 +7076,11 @@
 "Actualizar desde: {v}": [
 "juego/menus_actualizar.py"
 ],
+"Actúa dentro de la ley": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Acude al reclamo": [
 "editor/esquema_ocio.py"
 ],
@@ -13725,6 +13730,11 @@
 "Apuestas: ": [
 "juego/menus_estadio.py"
 ],
+"Apunta un rumor útil para descubrir nuevos sitios de expedición.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Apuntado: a {n} {cosa} le pone de los nervios.": [
 "data/datos/mente_vida.json"
 ],
@@ -14611,6 +14621,11 @@
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json"
 ],
+"Arqueología": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Arquetipo": [
 "editor/esquema_sustancias.py"
 ],
@@ -15111,6 +15126,11 @@
 "Aseguras tus cosechas contra la helada y el granizo: pagas {euros} cada semana, del banco, y te cubre el {pct} por ciento de lo que se lleve el tiempo.": [
 "juego/agua_campo.py",
 "data/datos/trabajos_mundo.json"
+],
+"Aseguras {sitio} y cobras la recompensa: {euros}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Asentía por nervios. Ha firmado una declaración que no entendía.": [
 "data/datos/evolucion.json"
@@ -15955,6 +15975,11 @@
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py"
 ],
+"Autoridades": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Autorizar solo este pedido: {seccion}": [
 "juego/menus_gestion_locales.py"
 ],
@@ -15974,14 +15999,34 @@
 "editor/accesibilidad/revision_teclado.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
+"Avance de equipo rival por evento (%)": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Avance del jugador por exploración": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Avanza la historia: llevas {a} de {b} {pista}.": [
 "juego/tragaperras_historia.py"
+],
+"Avanzar al siguiente capítulo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Avanzar despacio": [
 "editor/esquema_criptas.py"
 ],
 "Avanzar despacio, sin hacer ruido": [
 "data/datos/justicia.json"
+],
+"Avanzar equipo rival ({p}%)": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Avanzas codo a codo. La chapa cruje, pero aguanta.": [
 "data/datos/justicia.json"
@@ -16658,6 +16703,11 @@
 "Ayuda en las persecuciones": [
 "juego/menus_opciones.py",
 "editor/esquema_accesibilidad.py"
+],
+"Ayuda para el jugador": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Ayuda para salir de ello": [
 "editor/esquema_relaciones.py"
@@ -20203,6 +20253,11 @@
 "juego/contenido.py",
 "juego/contenido.py"
 ],
+"Bóvedas subterráneas del cementerio viejo.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Búfer de sonido más grande": [
 "juego/asistente.py"
 ],
@@ -22227,6 +22282,11 @@
 "Calor de los frenos con el que se avisa": [
 "editor/esquema_carretera.py"
 ],
+"Calor policial por excavar sin permiso": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Calvo": [
 "data/datos/vida_protagonista.json"
 ],
@@ -23415,6 +23475,11 @@
 "Capítulo cuatro: Ley del asfalto": [
 "data/datos/misiones.json"
 ],
+"Capítulo de la serie": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Capítulo de una tragaperras con historia": [
 "editor/esquema_evolucion.py"
 ],
@@ -23433,11 +23498,26 @@
 "Capítulo uno: De vuelta al barrio": [
 "data/datos/misiones.json"
 ],
+"Capítulo {cap}: {titulo}. {estado}": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Capítulo {n}": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Capítulo {n}: {titulo}.": [
 "juego/tragaperras_historia.py"
 ],
 "Capítulos": [
 "editor/esquema.py"
+],
+"Capítulos de la serie": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Capítulos o lecciones": [
 "editor/esquema_estadio_universidad.py"
@@ -25672,6 +25752,11 @@
 ],
 "Cerrar el almacén": [
 "juego/menus_almacenes_locales.py"
+],
+"Cerrar el caso ante las autoridades.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Cerrar el diario y volver a Puerto Bravo, al presente": [
 "data/mods/new_calder.json"
@@ -29229,6 +29314,11 @@
 "Completar un servicio de ese trabajo": [
 "editor/esquema.py"
 ],
+"Completas el mapa y localizas un nuevo sitio: «{sitio}».": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Complexiones": [
 "editor/esquema_aspecto_gente.py"
 ],
@@ -29276,6 +29366,11 @@
 ],
 "Compradores de tu concesionario": [
 "editor/esquema_locales.py"
+],
+"Compradores privados de piezas y antigüedades.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Compradores que atiende el encargado cada noche, por empleado": [
 "editor/esquema_locales.py"
@@ -31392,6 +31487,11 @@
 ],
 "Con la empresa barata: {e} euros": [
 "juego/menus_alcaldia.py"
+],
+"Con la facción requerida.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Con la fama del taller y el elevador, más o menos.": [
 "editor/esquema_talleres.py"
@@ -35591,11 +35691,21 @@
 "Consuelo": [
 "data/datos/vida_protagonista.json"
 ],
+"Consulta el progreso de cada sitio frente al equipo rival.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Consulta sin ir a cada sitio el precio de hoy, lo que da al día un negocio o una casa alquilada, la reventa de un arma o un vehículo y cómo va el precio. Buscas por categoría, distrito y precio, comparas, sigues un precio para que te avise el móvil y lo marcas en el GPS. Se compra en el propio sitio.": [
 "juego/mercado_precios.py"
 ],
 "Consultando tu dirección de internet.": [
 "juego/menus_online.py"
+],
+"Consultar capítulo {c}": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Consultar las teclas y los botones": [
 "juego/menus_ajustes.py"
@@ -35627,6 +35737,11 @@
 ],
 "Contacto que hace encargos de suministro": [
 "editor/esquema_tactica.py"
+],
+"Contactos clandestinos y sótanos húmedos.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Contactos de los encargos de suministro": [
 "editor/esquema_tactica.py"
@@ -35910,6 +36025,11 @@
 "data/datos/estilos.json",
 "data/datos/estilos.json",
 "data/datos/estilos.json"
+],
+"Contrabando y sótanos olvidados junto al muelle.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Contrabando: al pagar la red": [
 "editor/esquema_estilos.py"
@@ -37020,6 +37140,11 @@
 ],
 "Cripta": [
 "editor/esquema_criptas.py"
+],
+"Cripta del sur": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Cris": [
 "data/datos/personajes.json",
@@ -43427,6 +43552,11 @@
 "Debe dinero: un préstamo que pidió y que no llega a pagar. Le quita el sueño.": [
 "data/datos/familia_vida.json"
 ],
+"Debe estar descubierto para jugar el capítulo.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Deben de ser {hora}, más o menos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -45778,6 +45908,11 @@
 ],
 "Descuento máximo de los guardaespaldas por tu fama, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Descuento máximo del permiso por reputación": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Descuento por una queja de los viajeros.": [
 "juego/ferrocarril.py"
@@ -55540,6 +55675,11 @@
 "El equipo del rango": [
 "editor/esquema_policia_equipo.py"
 ],
+"El equipo rival se adelanta y asegura {sitio}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "El escape deportivo petardea al levantar el pie del acelerador: unos estallidos secos y graves.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -57249,6 +57389,11 @@
 ],
 "El lector de pantalla lo lee parte a parte. Intro pasa a la siguiente, N repite, Escape lo deja. Pasa media hora y sube el ánimo.": [
 "juego/biblioteca.py"
+],
+"El legado del camino": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "El letrado de Salgado y Asociados presenta tres cartas de vecinos que hablan bien de ti. La fiscal frunce el ceño.": [
 "data/datos/justicia.json"
@@ -59770,6 +59915,11 @@
 ],
 "El rumor del principio": [
 "editor/esquema_esquiva.py"
+],
+"El rumor del subsuelo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "El rumor va de cero a cien.": [
 "editor/esquema_honrado.py"
@@ -64696,6 +64846,11 @@
 "En euros; lo pagas tú.": [
 "editor/esquema_relaciones.py"
 ],
+"En euros; se paga una sola vez.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "En euros; sube con tu fama.": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -68143,6 +68298,11 @@
 "juego/campo_vida.py",
 "data/datos/evolucion.json"
 ],
+"Encuentras un fragmento de mapa ({n}/{req}).": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Encuentras un pesquero faenando dentro de la reserva marina con redes de malla muy pequeña. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
@@ -69438,6 +69598,11 @@
 ],
 "Equipo": [
 "juego/registro.py"
+],
+"Equipo académico y museo; da permisos y financiación.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Equipo de buceo con propulsor comprado: botellas, aletas y un propulsor con sonar. En el agua, la X te sumerge.": [
 "juego/pecios.py"
@@ -75074,6 +75239,16 @@
 "juego/academia_policia.py",
 "data/datos/vida.json"
 ],
+"Excabas {sitio} sin permiso: la policía toma nota.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Excavar sin permiso aquí genera delito.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Excepción al liberar un objeto: {getattr}: {exc_value}": [
 "juego/registro.py"
 ],
@@ -75246,8 +75421,18 @@
 "juego/menus_movil.py",
 "juego/menus_movil.py"
 ],
+"Explorar {sitio} ({estado})": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Exploras a pie junto a la carretera. El vehículo se ha quedado en el arcén con las luces de emergencia: su tic tac y el motor al ralentí te dicen dónde está. Las flechas andan, y mantenidas siguen andando: arriba, hacia donde ibas; abajo, hacia atrás; derecha, hacia el campo; izquierda, hacia la carretera, que no se cruza. Lo que hay por ahí suena desde donde está. Intro dice lo que tienes cerca y, junto a una cosa, la usas: beber, descansar, mirar, hacer una foto. La V dice a qué distancia y hacia dónde queda el vehículo. Escape o la F te suben y sigues el viaje donde lo dejaste. El tiempo corre y el tráfico sigue pasando; si te alejas mucho y tardas, te pueden multar por dejar el vehículo mal parado.": [
 "juego/carretera_a_pie.py"
+],
+"Exploras {sitio}: progreso {pct}% (rival {rpct}%).": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Explosivo": [
 "editor/esquema_trucos.py"
@@ -75481,6 +75666,26 @@
 "Fabricar {lower}": [
 "juego/laboratorio.py"
 ],
+"Facciones de prospección": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Facción de la red de prospección": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Facción requerida": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Facción vinculada": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Fachada": [
 "editor/esquema.py"
 ],
@@ -75630,6 +75835,11 @@
 "Falta con qué elaborar": [
 "editor/esquema_litoral.py",
 "editor/esquema_silvicultura.py"
+],
+"Falta descubrir {sitio} o subir la reputación con {fac}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Falta dinero en la caja": [
 "editor/esquema_locales.py"
@@ -77529,8 +77739,18 @@
 "Fotos de una boda en la pared, y una de ellas boca abajo.": [
 "juego/historia_mas.py"
 ],
+"Fragmentos": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Fragmentos de la ayuda:\n{c}\n\nPregunta: {q}": [
 "juego/novatos.py"
+],
+"Fragmentos de mapa para localizar un sitio": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Franquicia del seguro": [
 "editor/esquema_constructor.py"
@@ -79079,6 +79299,11 @@
 "data/datos/mapas/galeria_tiro.json",
 "data/datos/mapas/galeria_tiro.json"
 ],
+"Galería del norte": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Galindo": [
 "data/datos/vida_protagonista.json"
 ],
@@ -79276,6 +79501,11 @@
 ],
 "Ganas: los guardaespaldas te cobran un {int} por ciento menos y los sobornos salen mejor": [
 "juego/honrado.py"
+],
+"Gancho de serie activado: capítulo {cap}, facción dominante «{fac}».": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Gane quien gane, la ciudad cambia. Por eso tu grabación vale tanto.": [
 "data/datos/misiones_urna.json"
@@ -81370,6 +81600,11 @@
 ],
 "Guardería: se le recoge desde las": [
 "editor/esquema_evolucion.py"
+],
+"Guardia civil y juzgado; vigilan los sitios protegidos.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Guardia corrupto": [
 "data/datos/misiones_extra2.json"
@@ -88640,6 +88875,11 @@
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
+"Identificador de facción o vacío.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Identificador de la tarifa (vida.json): autobus, tranvia, cura_punto, multa_estrella...": [
 "editor/esquema_alcaldia.py"
 ],
@@ -88657,6 +88897,11 @@
 ],
 "Identificador de un sonido en bucle. Vacío, ninguno (la lluvia tiene el suyo).": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Identificador de una facción del catálogo.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Identificador de una iglesia de iglesias.json: la fiesta va en los días de su patrón.": [
 "editor/esquema_mundo_cuenta.py"
@@ -89417,6 +89662,11 @@
 ],
 "Insultar a la fiscal": [
 "data/datos/golpes_oficios.json"
+],
+"Inteligencia y facciones": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Inteligencia: lo que aprende en cada sesión": [
 "editor/esquema_vida_protagonista.py"
@@ -95908,6 +96158,11 @@
 ],
 "La galería de la cárcel": [
 "juego/catalogo_sonidos.py"
+],
+"La galería sellada": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "La galería tapiada": [
 "data/datos/evolucion.json"
@@ -105872,6 +106127,11 @@
 ],
 "Listo": [
 "juego/portatil.py"
+],
+"Listo para jugarse.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Listo. Pagas {e}. Este peinado aguanta una noche sin revolverse.": [
 "juego/peinado.py"
@@ -117746,6 +118006,11 @@
 ],
 "Los títulos que ya tienes son tuyos para siempre. Los que estás sacando se terminan sesión a sesión, una al día.": [
 "juego/menus_honrado.py"
+],
+"Los túneles del puerto": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Los uniformes (repartidor, basurero, enfermera o enfermero, vigilante, operario) se compran en las tiendas de ropa o se cogen del vestuario de algunos sitios, con riesgo. Puestos (en el móvil, Encargos y oficios), cerca de un sitio donde pegan, suena su puerta de servicio: con Intro te cuelas en el almacén y te llevas algo, y en un golpe abren el plan de entrar disfrazado. Quien puede calarte (un vigilante, una enfermera de verdad) mira de vez en cuando: suena una sospecha que sube de tono; si no te alejas, te descubre, te buscan y no puedes volver en unos días. Con normal, que es lo de serie, como se ha dicho; con suave, la sospecha sube más despacio; con atentos, más deprisa; con no, no hay uniformes. ": [
 "juego/golpes_oficios.py"
@@ -132430,6 +132695,11 @@
 "No tienes dinero negro que pasar por la granja.": [
 "juego/campo_crimen.py"
 ],
+"No tienes dinero suficiente (hacen falta {euros}).": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "No tienes en el silo {kg} kilos de {cultivo} {calidad}.": [
 "juego/agronomia.py",
 "data/datos/trabajos_mundo.json"
@@ -134760,6 +135030,11 @@
 "Obreros, jornadas y material": [
 "editor/esquema_constructor.py"
 ],
+"Observa y avanza el progreso del equipo rival por la zona.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Observar animales": [
 "juego/naturaleza.py"
 ],
@@ -134767,6 +135042,11 @@
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
+],
+"Obtienes un permiso legal de prospección por {euros}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Ocasiones de gol en un partido, como poco": [
 "editor/esquema_estadio_universidad.py"
@@ -139599,6 +139879,11 @@
 "Pasa al paso siguiente. Lo que has cambiado aquí ya está guardado.": [
 "juego/asistente.py"
 ],
+"Pasa al siguiente capítulo de la serie y cobra su recompensa si está disponible.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Pasa al volumen.": [
 "juego/asistente.py"
 ],
@@ -140199,6 +140484,11 @@
 ],
 "Pasillos de las tiendas": [
 "editor/esquema.py"
+],
+"Pasillos mineros sellados bajo la colina.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Pasillos que tiene": [
 "editor/esquema.py"
@@ -143084,6 +143374,11 @@
 "Pista que se apunta": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Pista registrada en la comarca": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Pistas de la Playa Dorada": [
 "data/datos/ciudad.json",
 "data/datos/ciudad.json",
@@ -144495,6 +144790,11 @@
 "Por categorías. Intro abre una y ves solo sus componentes. F1 dice qué hace cada opción": [
 "juego/menus_componentes.py"
 ],
+"Por ciento": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Por ciento cada día de que descubra la mentira": [
 "editor/esquema_familia.py"
 ],
@@ -145867,6 +146167,11 @@
 "juego/robo_vehiculos.py",
 "data/datos/foro_banda.json"
 ],
+"Porcentaje": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Porción de pizza": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -146532,6 +146837,11 @@
 ],
 "Precio del periódico entero": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Precio del permiso legal de prospección": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Precio del planetario": [
 "editor/esquema_museos.py"
@@ -147993,6 +148303,11 @@
 ],
 "Primer aviso de una parada": [
 "editor/esquema_carretera.py"
+],
+"Primer contacto con el expolio.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Primer ejercicio: fija el muñeco con la Q, acércate y golpéalo con Espacio.": [
 "data/datos/misiones.json"
@@ -150247,6 +150562,11 @@
 "Programas noches para adultos en {local}. Vendrá otra clientela.": [
 "juego/adultos_ciudad.py"
 ],
+"Progreso necesario para asegurar un sitio": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Promesa del programa": [
 "editor/esquema_alcaldia.py"
 ],
@@ -150446,6 +150766,16 @@
 ],
 "Propulsor de buceo": [
 "juego/catalogo_sonidos.py"
+],
+"Prospección, facciones y ganchos de serie": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Prospección, permisos y facciones": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Prospera la moción de censura en {loc}, con {votos} votos. Nuev{o} {cargo}: {n}.": [
 "juego/alcaldia.py",
@@ -151984,6 +152314,11 @@
 ],
 "Puntos que suma cada viaje": [
 "editor/esquema_imperio.py"
+],
+"Puntos.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Puntos: lo que cuenta es lo que tiene cada uno frente a los demás.": [
 "editor/esquema_poder.py"
@@ -155736,6 +156071,11 @@
 "Recoges un objeto del suelo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Recoges un rumor sobre un sitio subterráneo: «{pista}».": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Recoges una pieza de basura del agua: el chapoteo y el agua que escurre.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -155791,8 +156131,23 @@
 "editor/esquema.py",
 "editor/esquema_caza.py"
 ],
+"Recompensa al asegurarlo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Recompensa de capítulo ingresada: {euros}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Recompensa de la policía, como poco": [
 "editor/esquema_limpieza.py"
+],
+"Recompensa del capítulo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Recompensa más alta": [
 "editor/esquema_vida_protagonista.py"
@@ -156240,6 +156595,11 @@
 "Redadas sorpresa de la policía en agencias clandestinas": [
 "juego/contratos.py"
 ],
+"Redes de expolio, receptadores y guías clandestinos.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Reduce la velocidad para atracar.": [
 "juego/menus_lugares.py"
 ],
@@ -156492,6 +156852,11 @@
 ],
 "Registrar la candidatura": [
 "juego/menus_alcaldia.py"
+],
+"Registrar rumor de exploración": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Registrar {h} con calma": [
 "juego/robo_casas.py"
@@ -157504,6 +157869,41 @@
 "Reputación con una banda que pierdes al tumbar en defensa propia a uno de los suyos": [
 "editor/esquema_honrado.py"
 ],
+"Reputación con {fac}: {rep}": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación ganada o perdida al explorar un sitio": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación inicial": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación máxima con una facción": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación mínima": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación mínima con una facción": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Reputación para el descuento máximo del permiso": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Reputación que sube al sorprenderlos": [
 "editor/esquema_caza.py"
 ],
@@ -157827,6 +158227,11 @@
 "Restos ardiendo": [
 "juego/catalogo_sonidos.py"
 ],
+"Restos de una calzada antigua a las afueras.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Resuelve diez sucesos callejeros.": [
 "juego/extras2.py"
 ],
@@ -158073,6 +158478,11 @@
 ],
 "Revienta una rueda y se escapa el aire: el vehículo tira hacia un lado.": [
 "juego/catalogo_sonidos.py"
+],
+"Revisa el capítulo actual, sus requisitos y su recompensa.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Revisa el formulario": [
 "editor/formulario.py"
@@ -159203,6 +159613,11 @@
 "Ruidos que te despiertan": [
 "juego/suenos_noche.py"
 ],
+"Ruinas del camino": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Ruleta": [
 "juego/catalogo_sonidos.py",
 "juego/menus_lugar.py",
@@ -159266,6 +159681,11 @@
 ],
 "Rumores sobre Marli": [
 "juego/marli.py"
+],
+"Rumores, fragmentos de mapa, permisos legales, equipos rivales y facciones.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Ruperto, el pastor": [
 "juego/sucesos_entorno.py",
@@ -170275,6 +170695,11 @@
 "Sitio de más en la nevera con la cocina equipada": [
 "editor/esquema.py"
 ],
+"Sitio de prospección": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Sitio de una zona de agua": [
 "editor/esquema_limpieza.py"
 ],
@@ -170292,6 +170717,16 @@
 ],
 "Sitio para {int} vehículos. Huele a gasolina.": [
 "juego/sistemas.py"
+],
+"Sitio protegido": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"Sitio requerido": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Sitios": [
 "editor/esquema_esquiva.py",
@@ -170314,11 +170749,21 @@
 "Sitios concretos que son de este entorno": [
 "editor/esquema_sucesos_entorno.py"
 ],
+"Sitios conocidos ({n})": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Sitios de la parcela": [
 "editor/esquema_bosque.py"
 ],
 "Sitios de la parcela que ocupa": [
 "editor/esquema_bosque.py"
+],
+"Sitios de prospección": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Sitios donde se buscan pruebas": [
 "editor/esquema_vida_civica.py"
@@ -170612,6 +171057,11 @@
 ],
 "Soler": [
 "data/datos/vida_protagonista.json"
+],
+"Solicitar permiso arqueológico ({euros})": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Solo": [
 "editor/esquema_agenda_ayudas.py"
@@ -173065,6 +173515,11 @@
 ],
 "Subirte": [
 "juego/menus_trucos.py"
+],
+"Submundo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Subtítulos de los sonidos del entorno": [
 "juego/sonido_mas.py"
@@ -181823,6 +182278,11 @@
 "Tipo de enemigo que llega en un vehículo": [
 "editor/esquema.py"
 ],
+"Tipo de facción": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Tipo de local": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -181855,6 +182315,11 @@
 ],
 "Tipo de paso": [
 "editor/esquema.py"
+],
+"Tipo de sitio": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Tipo de sitio donde empiezas": [
 "editor/esquema_suenos_noche.py"
@@ -182581,6 +183046,11 @@
 "Todavía no aparece nadie en esta tabla.": [
 "juego/menus_clasificaciones.py",
 "juego/menus_clasificaciones.py"
+],
+"Todavía no conoces ese sitio.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Todavía no está lista": [
 "editor/esquema_conservera.py"
@@ -184161,6 +184631,11 @@
 "Trajes a medida para ejecutivos y para quien quiera parecerlo.": [
 "data/datos/ciudad.json",
 "data/datos/ciudad.json"
+],
+"Tramita un permiso legal para excavar o prospectar zonas protegidas.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Tramo": [
 "editor/esquema_carretera.py"
@@ -187972,6 +188447,11 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"Túneles del puerto": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "UD Alcantarilla": [
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
@@ -189948,6 +190428,11 @@
 "Un equipo de rodaje": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Un equipo rival avanza en {sitio} (progreso rival: {pct}%).": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Un escalofrío te recorre la nuca. Algo viene hacia ti.": [
 "juego/marli.py",
@@ -194314,6 +194799,11 @@
 ],
 "Una estrella son 1 punto; dos, 4.": [
 "editor/esquema_suplantacion.py"
+],
+"Una excavación bajo la colina.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "Una exhalación larga y un acorde que se abre: el estrés baja.": [
 "juego/catalogo_sonidos.py"
@@ -202229,6 +202719,11 @@
 "Ver quién te manda la oficina para {l}": [
 "juego/plantilla_oficina.py"
 ],
+"Ver sitios conocidos ({n})": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Ver sus fotos": [
 "juego/menus_vida_prot.py"
 ],
@@ -206901,6 +207396,11 @@
 "Ya tienes un pedido en camino. ": [
 "juego/domicilio.py"
 ],
+"Ya tienes un permiso de prospección en vigor.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "Ya tienes un puesto en {lugar}.": [
 "juego/puesto_mercado.py",
 "data/datos/vida_honrada.json"
@@ -208238,6 +208738,16 @@
 "academia, {n} días": [
 "juego/academia_policia.py"
 ],
+"academica": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"academica, legal, mercado o criminal.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "acción": [
 "juego/enlinea.py"
 ],
@@ -209026,6 +209536,11 @@
 "juego/atracos.py",
 "data/datos/vida.json"
 ],
+"arqueologia": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "arquitecta": [
 "data/datos/vida_protagonista.json"
 ],
@@ -209084,6 +209599,11 @@
 ],
 "asaltos a furgones blindados": [
 "data/datos/vida.json"
+],
+"asegurado": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "ases": [
 "juego/mesa_reglas.py",
@@ -209197,6 +209717,11 @@
 ],
 "automático, según el mando": [
 "juego/mando.py"
+],
+"autoridades": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "auxiliar de emergencias": [
 "data/datos/vida.json",
@@ -210263,6 +210788,26 @@
 "cantar lo que se juega ahora: línea, cuando tienes una fila entera, o bingo, cuando tienes el cartón entero": [
 "juego/ayuda.py"
 ],
+"cap_1": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cap_2": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cap_3": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cap_4": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "capataz": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -210942,6 +211487,11 @@
 ],
 "colaborar con el contrabando": [
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"coleccionistas": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
 "data/datos/evolucion.json"
 ],
 "coliflores": [
@@ -211855,6 +212405,26 @@
 ],
 "creíble, la gente duda poco": [
 "juego/suplantacion.py"
+],
+"criminal": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cripta": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cripta, galeria, tuneles, ruinas...": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"cripta_sur": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "crisis desde {a}": [
 "editor/esquema_mente_vida.py"
@@ -216966,6 +217536,11 @@
 "juego/menus_museo.py",
 "juego/menus_museo.py"
 ],
+"excavación sin permiso en {sitio}": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "excelente": [
 "juego/joyeria.py",
 "juego/periodismo.py"
@@ -217449,6 +218024,16 @@
 "fáciles, con más tiempo": [
 "juego/emergencias.py"
 ],
+"galeria": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"galeria_norte": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "galgo": [
 "juego/perros.py",
 "data/datos/vida_protagonista.json",
@@ -217528,6 +218113,11 @@
 "gemelos": [
 "data/datos/joyeria.json",
 "data/datos/joyeria.json"
+],
+"general": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "generosa, más hallazgos y la mano sube el doble": [
 "juego/joyeria.py"
@@ -218623,6 +219213,11 @@
 "jugador dentro": [
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py"
+],
+"jugador {j}% / rival {r}%": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "jugadores": [
 "servidor/nucleo.py"
@@ -221170,6 +221765,11 @@
 "juego/familia_vida.py",
 "juego/menus_iglesia.py"
 ],
+"la zona": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "la zona de espera": [
 "juego/sistemas.py"
 ],
@@ -221823,6 +222423,11 @@
 ],
 "lees los números premiados": [
 "juego/sistemas.py"
+],
+"legal": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "lejos": [
 "juego/emergencias.py",
@@ -223278,6 +223883,11 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
+"data/datos/evolucion.json"
+],
+"mercado": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
 "data/datos/evolucion.json"
 ],
 "mercancía": [
@@ -225490,6 +226100,11 @@
 "perdices": [
 "data/datos/ocio.json"
 ],
+"perdido ante el rival": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "perdiz": [
 "data/datos/ocio.json",
 "data/datos/ocio.json"
@@ -227284,6 +227899,16 @@
 "rueda de la fortuna": [
 "editor/esquema_evolucion.py"
 ],
+"ruinas": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"ruinas_camino": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "rumano": [
 "juego/i18n.py"
 ],
@@ -228628,6 +229253,11 @@
 ],
 "subir o bajar las ventanillas. Subidas, la calle se oye amortiguada y, con las lunas tintadas, no se te ve la cara; bajadas, la J habla con quien está junto al coche": [
 "juego/ayuda.py"
+],
+"submundo": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "subsónica": [
 "juego/heridas.py"
@@ -230243,6 +230873,16 @@
 ],
 "tu ánimo sigue igual": [
 "juego/metas.py"
+],
+"tuneles": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"tuneles_puerto": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
 ],
 "turco": [
 "juego/i18n.py"
@@ -243010,6 +243650,11 @@
 "juego/epocas.py",
 "data/datos/foro_183.json"
 ],
+"{n} sitio(s) descubierto(s), {a} asegurado(s), permiso: {p}.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
 "{n} sobre par": [
 "juego/ocio_juegos.py",
 "juego/ocio_juegos.py"
@@ -247424,6 +248069,16 @@
 ],
 "{sintoma} Algo no va bien: pásate por el hospital a que te miren, con un chequeo o con el médico de cabecera.": [
 "juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
+"{sitio} ya cayó en manos del equipo rival.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
+"data/datos/evolucion.json"
+],
+"{sitio} ya está asegurado.": [
+"juego/expedicion_intel.py",
+"editor/esquema_expedicion_intel.py",
 "data/datos/evolucion.json"
 ],
 "{sitio}, para la {que}: ahora {v}": [
