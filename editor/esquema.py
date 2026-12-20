@@ -1940,7 +1940,9 @@ from . import esquema_emergencias_campo  # noqa: E402  (las emergencias del camp
 esquema_emergencias_campo.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_farmacia_clinica  # noqa: E402  (el botiquín y las medicinas)
 esquema_farmacia_clinica.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_expedicion_equipo
 from . import esquema_criptas, esquema_ring_calle  # noqa: E402  (las criptas del cementerio y las peleas clandestinas)
+esquema_expedicion_equipo.aplicar(ESQUEMAS, SECCIONES)
 esquema_criptas.aplicar(ESQUEMAS, SECCIONES)
 esquema_ring_calle.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_cultivos  # noqa: E402  (el silo de grano, el suelo y las plagas, el huerto, los frutales y el obrador)
