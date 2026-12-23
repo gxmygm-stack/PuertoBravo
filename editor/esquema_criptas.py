@@ -30,6 +30,15 @@ _NUM = {
     "perro_hallazgo": (tr("Lo que suma tu perro a la probabilidad de encontrar algo, por ciento"), "", 0, 100),
     "banda_vigilante": (tr("Lo que queda de la probabilidad de que te pille el vigilante si vas con uno de tu banda"), tr("0,5 la deja en la mitad."), 0, 1),
     "banda_dano": (tr("Lo que queda del daño de un derrumbe si vas con uno de tu banda"), tr("0,5 lo deja en la mitad. Además, no pierdes lo hallado."), 0, 1),
+    "luz_salas": (tr("Salas que alumbra la linterna antes de apagarse"), tr("Con el equipo de bajada en normal."), 1, 20),
+    "luces_pilas": (tr("Salas que dan unas pilas nuevas"), tr("Se cambian solas cuando la linterna se apaga."), 1, 20),
+    "luz_suave": (tr("Salas de luz de más con el equipo en suave"), tr("Se suman a las de la linterna."), 0, 20),
+    "hallazgo_sin_luz": (tr("Lo que baja la probabilidad de encontrar algo sin linterna, por ciento"), tr("Se resta de la probabilidad de la sala."), 0, 100),
+    "dano_sin_luz": (tr("Por cuánto se multiplica el daño de una trampa sin linterna"), tr("1,25 lo sube una cuarta parte."), 1, 3),
+    "aire_pct": (tr("Probabilidad de aire viciado en cada sala, por ciento"), tr("Con cero, no hay aire viciado."), 0, 100),
+    "dano_aire_min": (tr("Daño mínimo del aire viciado"), tr("Puntos de salud. Nunca te deja abajo."), 1, 200),
+    "dano_aire_max": (tr("Daño máximo del aire viciado"), tr("Puntos de salud."), 1, 200),
+    "cuerda_dano": (tr("Lo que queda del daño de un derrumbe si te salva la cuerda"), tr("0,5 lo deja en la mitad. Además, no pierdes lo hallado."), 0.1, 1),
 }
 _FRASES = {
     "frases_hoy": (tr("Ya has bajado hoy"), ""),
@@ -63,10 +72,17 @@ _FRASES = {
     "frases_fin_permiso": (tr("Lo último que se dice, con permiso y con piezas"), "{pieza}"),
     "frases_fin": (tr("Lo último que se dice, con una pieza"), "{pieza}"),
     "frases_fin_nada": (tr("Lo último que se dice, sin nada"), ""),
+    "frases_aire_aviso": (tr("El aviso de aire viciado antes de dañar"), ""),
+    "frases_aire": (tr("El aire viciado te daña"), "{dano}"),
+    "frases_aire_mascarilla": (tr("La mascarilla te protege del aire viciado"), ""),
+    "frases_pilas": (tr("Cambias las pilas de la linterna"), ""),
+    "frases_sin_luz": (tr("La linterna se apaga sin pilas"), ""),
+    "frases_cuerda": (tr("La cuerda te saca de un derrumbe"), "{dano}"),
 }
 _SONIDOS = {
     "bucles": (tr("Sonidos de fondo abajo"), tr("Uno por línea: el nombre del sonido, que suena en bucle mientras dura la bajada.")),
     "sonidos": (tr("Sonidos de la oscuridad"), tr("Uno por línea: se elige uno al azar al llegar abajo.")),
+    "sonidos_aire": (tr("Sonido del aire viciado antes de dañar"), tr("Uno por línea, por orden: suena el primero que exista en el juego o en tu mod.")),
 }
 
 

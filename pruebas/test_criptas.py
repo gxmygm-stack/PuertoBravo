@@ -51,9 +51,11 @@ def _salas(monkeypatch, p, **cambios):
     monkeypatch.setitem(p.datos, "salas_cripta", salas)
 
 
-def _bajar(robot, p, l, como="Despacio", decide=None, cripta="La cripta de la capilla vieja"):
+def _bajar(robot, p, l, como="Despacio", decide=None, cripta="La cripta de la capilla vieja", equipo="no"):
     """Baja a una cripta desde el menú del cementerio y juega la escena con Intro. En cada menú, decide(menú) dice qué se
-    elige; si no dice nada, cómo avanzar, o la última opción, que es subir."""
+    elige; si no dice nada, cómo avanzar, o la última opción, que es subir. Las pruebas de siempre juegan sin el equipo
+    de bajada; las del equipo pasan equipo="normal" o "suave"."""
+    p.cfg["criptas_equipo"] = equipo
     menus_lugar.lugar(p, l)
     elegir(robot, "Bajar a las criptas")
     elegir(robot, cripta)
@@ -526,3 +528,142 @@ def test_con_suave_la_mitad_de_riesgo_y_con_no_desaparece(robot):
     assert p.sis.criptas.riesgo() == 0.5
     p.cfg["criptas"] = "no"
     assert not p.sis.criptas.opciones_lugar(p.lugares["cementerio"]) and not p.sis.criptas.opciones_lugar(p.lugares["museo"])
+
+
+# ------------------------------------------------------------------ el equipo de bajada (1.8.9)
+def _seguir_y_subir(m, textos):
+    return next((x for x in textos if x.startswith("Seguir adentro")), None) or next(
+        (x for x in textos if x.startswith("Subir")), None)
+
+
+def _subir(m, textos):
+    return next((x for x in textos if x.startswith("Subir")), None)
+
+
+def test_la_ferreteria_vende_el_equipo_y_el_menu_del_cementerio_dice_cuanto_llevas(robot, monkeypatch):
+    p = partida(robot, dinero=200)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 0.0)
+    f = p.lugares["ferreteria"]
+    menus_lugar.lugar(p, f)
+    elegir(robot, "Pilas de linterna: 6 euros")
+    elegir(robot, "Mascarilla de filtro: 18 euros")
+    elegir(robot, "Cuerda de seguridad: 24 euros")
+    assert p.j.dinero == 152 and p.j.objetos["pilas"] == 1 and p.j.objetos["mascarilla"] == 1 and p.j.objetos["cuerda"] == 1
+    al_juego(robot)
+    l = _ir(robot, p, "cementerio", 10)
+    menus_lugar.lugar(p, l)
+    elegir(robot, "Bajar a las criptas")
+    m = robot.app.pila[-1]
+    assert any(texto(o).startswith("Equipo de bajada: pilas 1, mascarillas 1, cuerdas 1") for o in m.opciones)
+    op = next(o for o in m.opciones if texto(o).startswith("Equipo de bajada"))
+    assert "ferretería" in op.ayuda and "mascarilla" in op.ayuda and "cuerda" in op.ayuda
+
+
+def test_la_linterna_se_apaga_y_sin_pilas_se_sigue_a_tientas(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 0.0)
+    monkeypatch.setitem(CR.AJ.n, "luz_salas", 1.0)
+    p.j.objetos.pop("pilas", None)
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_seguir_y_subir)
+    assert e.vistas >= 2 and e.sin_luz and p.j.criptas.stats["sin_luz"] == 1
+    assert "La linterna se apaga y no llevas pilas" in robot.dicho()
+    assert "La linterna está apagada." in robot.dicho()
+
+
+def test_cambiar_las_pilas_evita_la_oscuridad_y_gasta_un_juego(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 0.0)
+    monkeypatch.setitem(CR.AJ.n, "luz_salas", 1.0)
+    monkeypatch.setitem(CR.AJ.n, "luces_pilas", 2.0)
+    p.j.objetos["pilas"] = 2
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_seguir_y_subir)
+    assert e.vistas >= 2 and not e.sin_luz and p.j.objetos["pilas"] == 1
+    assert p.j.criptas.stats["pilas"] == 1 and "cambias las pilas y vuelve la luz" in robot.dicho()
+
+
+def test_el_aire_viciado_avisa_y_la_mascarilla_lo_evita_una_vez(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 100.0)
+    p.j.salud = 100.0
+    p.j.objetos["mascarilla"] = 1
+    _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_subir, como="Deprisa")
+    assert p.j.salud == 100.0 and p.j.objetos["mascarilla"] == 0
+    assert p.j.criptas.stats["aire_evitado"] == 1 and "Te ajustas la mascarilla a tiempo" in robot.dicho()
+    al_juego(robot)
+    p.j.salud = 100.0
+    p.dia += 1
+    _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_subir, como="Deprisa")
+    assert p.j.salud < 100.0 and p.j.criptas.stats["aire"] == 1 and "El aire viciado te dobla" in robot.dicho()
+
+
+def test_el_aire_viciado_con_suave_hace_la_mitad_de_dano(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 200.0)
+    monkeypatch.setitem(CR.AJ.n, "dano_aire_min", 10.0)
+    monkeypatch.setitem(CR.AJ.n, "dano_aire_max", 10.0)
+    p.j.salud = 100.0
+    _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="suave", decide=_subir, como="Deprisa")
+    assert p.j.salud == 95.0
+    al_juego(robot)
+    p.j.salud = 100.0
+    p.dia += 1
+    _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_subir, como="Deprisa")
+    assert p.j.salud == 90.0
+
+
+def test_con_el_equipo_en_no_no_hay_aire_ni_oscuridad_ni_se_gasta_nada(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 100.0)
+    monkeypatch.setitem(CR.AJ.n, "luz_salas", 1.0)
+    p.j.salud = 100.0
+    p.j.objetos.update({"pilas": 2, "mascarilla": 1, "cuerda": 1})
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="no", decide=_seguir_y_subir)
+    assert e.vistas >= 2 and not e.sin_luz and e.luces is None and p.j.salud == 100.0
+    assert p.j.objetos["pilas"] == 2 and p.j.objetos["mascarilla"] == 1 and p.j.objetos["cuerda"] == 1
+    assert not p.j.criptas.stats.get("aire") and not p.j.criptas.stats.get("sin_luz")
+
+
+def test_la_cuerda_te_saca_del_derrumbe_con_lo_que_llevabas_y_se_gasta(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=100, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 0.0)
+    p.datos["salas_cripta"][1]["derrumbe_pct"] = 100
+    p.j.objetos["cuerda"] = 1
+    p.j.salud = 100.0
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_seguir_y_subir, como="Deprisa")
+    assert e.derrumbe and len(p.sis.criptas.piezas()) == 1 and p.j.objetos["cuerda"] == 0
+    assert p.j.criptas.stats["cuerdas"] == 1 and "La cuerda aguanta el tirón" in robot.dicho()
+    assert p.j.salud < 100.0
+
+
+def test_la_banda_no_gasta_tu_cuerda_y_con_el_equipo_en_no_la_cuerda_no_se_usa(robot, monkeypatch):
+    p = partida(robot, dinero=500)
+    _sitios(monkeypatch, p, vigilante_pct=0)
+    _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=100, trampa_pct=0)
+    monkeypatch.setitem(CR.AJ.n, "aire_pct", 0.0)
+    p.datos["salas_cripta"][1]["derrumbe_pct"] = 100
+    p.j.objetos["cuerda"] = 1
+    p.j.banda = 1
+    p.j.banda_gente = [{"id": 7, "n": "Rita", "g": "m", "punteria": 50, "conduccion": 50, "nervios": 50, "lealtad": 80, "exp": 0, "baja": 0}]
+    p.j.criptas.compania = "banda:7"
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="normal", decide=_seguir_y_subir, como="Deprisa")
+    assert e.derrumbe and p.j.objetos["cuerda"] == 1 and "Rita tira de la cuerda" in robot.dicho()
+    al_juego(robot)
+    p.j.criptas.compania = ""
+    p.j.objetos["cuerda"] = 1
+    p.dia += 1
+    e = _bajar(robot, p, _ir(robot, p, "cementerio", 10), equipo="no", decide=_seguir_y_subir, como="Deprisa")
+    assert e.derrumbe and p.j.objetos["cuerda"] == 1 and not e.halladas

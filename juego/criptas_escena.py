@@ -1,12 +1,13 @@
 """La bajada a las criptas, como una escena de oído (criptas.py): sala por sala, con sus trampas, sus nichos y su atajo.
 
-Se empieza en la primera sala de la cripta, o en la de un atajo que ya conozcas. En cada una puede haber una trampa, que
+Se empieza en la primera sala de la cripta, o en la de un atajo que ya conozcas. En cada una puede haber aire viciado, que avisa con la tos antes de dañar y se evita con una mascarilla; una trampa, que
 se oye antes de saltar (por qué lado cruje la viga, qué losa suena firme) y se evita de oído; luego el nicho, donde puede
 ceder el techo o salir una pieza; y después se elige: seguir más adentro, salir por el atajo si la sala lo tiene, o subir.
 Subir se puede siempre: con la última opción de cada menú, o con Escape. Cuanto más adentro, más hay y más se arriesga: si
-cede el techo, se pierde lo hallado hoy.
+cede el techo, se pierde lo hallado hoy salvo que una cuerda o uno de tu banda te saque. La linterna alumbra unas salas y
+luego se apaga: sin luz se encuentra menos y las trampas hacen más daño, pero se puede seguir a tientas.
 
-`c` es el subsistema (p.sis.criptas): de ahí salen los números (c.aj), las salas, las trampas, el riesgo y la compañía.
+`c` es el subsistema (p.sis.criptas): de ahí salen los números (c.aj), las salas, las trampas, el riesgo, el equipo y la compañía.
 """
 from .ciudad_viva import Escena
 from .i18n import tr
@@ -37,6 +38,9 @@ class Bajada(Escena):
         self.c, self.aj, self.sitio, self.abierto, self.azar = c, c.aj, sitio, abierto, azar
         self.seg = self.aj("seg_paso")
         self.legal = c.permiso()
+        self.equipo = c.equipo_activo()
+        self.luces = c.luces()
+        self.sin_luz = False
         self.compania, self.nombre_compania = c.quien_baja()
         self.salas = c.salas(sitio)
         self.sala = next((s for s in self.salas if s["id"] == por_atajo), self.salas[0])
@@ -99,15 +103,62 @@ class Bajada(Escena):
     def _parte(self):
         return self.sala["nombre"] or tr("el nicho")
 
+    def _alumbrar(self):
+        """Gasta una sala de linterna; si se acaba, cambia las pilas o sigue a tientas. Devuelve si dijo algo."""
+        if self.luces is None:
+            return False
+        if self.luces > 0:
+            self.luces -= 1
+            return False
+        if self.c.tiene("pilas"):
+            self.c.gastar("pilas")
+            self.c.contar("pilas")
+            self.luces = max(1, self.c.luces_pilas()) - 1
+            self.cuenta("frases_pilas")
+            return True
+        if not self.sin_luz:
+            self.sin_luz = True
+            self.c.contar("sin_luz")
+            self.cuenta("frases_sin_luz")
+            return True
+        return False
+
     def _entrar(self):
-        s = self.sala
         self.vistas += 1
+        if self._alumbrar():
+            return self.luego(self._parte(), self._tras_luz)
+        return self._tras_luz()
+
+    def _tras_luz(self):
+        s = self.sala
         if s["texto"]:
             self.c.suena(self, s["sonidos"] or ["pasos_nave"], azar=self.azar, vol=0.6)
             self.decir(tr("{sala}. {texto}").format(sala=mayuscula(s["nombre"]), texto=s["texto"]))
         if s["atajo"] and s["id"] not in self.c.st().atajos:
             self.c.st().atajos.append(s["id"])
             self.cuenta("frases_atajo", atajo=s["atajo"])
+        if self.c.toca_aire(self.azar):
+            self.c.suena(self, self.aj.lista("sonidos_aire"), azar=self.azar, vol=0.7)
+            self.cuenta("frases_aire_aviso")
+            return self.luego(tr("el aire"), self._resolver_aire)
+        return self._a_trampa()
+
+    def _resolver_aire(self):
+        if self.equipo and self.c.tiene("mascarilla"):
+            self.c.gastar("mascarilla")
+            self.c.contar("mascarillas")
+            self.c.contar("aire_evitado")
+            self.cuenta("frases_aire_mascarilla")
+        else:
+            dano = self._herir(self.aj("dano_aire_min"), self.aj("dano_aire_max"), self.c.aire_factor(), sonido=False)
+            self.c.contar("aire")
+            self.cuenta("frases_aire", dano=dano)
+        if self._sin_fuerzas():
+            return None
+        return self.luego(tr("el nicho"), self._a_trampa)
+
+    def _a_trampa(self):
+        s = self.sala
         t = self.c.trampa_en(s, self.azar)
         if t is None:
             return self._nicho() if not s["texto"] else self.luego(tr("el nicho"), self._nicho)
@@ -157,20 +208,22 @@ class Bajada(Escena):
             self.c.contar("trampas_evitadas")
             return self.luego(tr("el nicho"), self._nicho)
         self.c.suena(self, t["sonidos_salta"], vol=0.8, pan=0.6 * lado)
-        dano = self._herir(t["dano_min"], t["dano_max"], self.c.riesgo())
+        factor = self.c.riesgo() * (self.aj("dano_sin_luz") if self.sin_luz else 1.0)
+        dano = self._herir(t["dano_min"], t["dano_max"], factor)
         self.decir(t["mal"].replace("{dano}", str(dano)))
         self.c.contar("trampas")
         if self._sin_fuerzas():
             return None
         return self.luego(tr("el nicho"), self._nicho)
 
-    def _herir(self, minimo, maximo, factor=1.0):
+    def _herir(self, minimo, maximo, factor=1.0, sonido=True):
         """Daño de verdad, pero nunca te deja abajo: como poco queda uno de salud. Devuelve lo que se dice."""
         a, b = sorted((minimo, maximo))
         dano = max(1, int(round(self.azar.uniform(a, b) * factor)))
         j = self.p.j
         j.salud = max(1.0, float(j.salud) - dano)
-        self.son("dolor_mujer" if j.genero == "m" else "dolor", vol=0.6)
+        if sonido:
+            self.son("dolor_mujer" if j.genero == "m" else "dolor", vol=0.6)
         return dano
 
     def _sin_fuerzas(self):
@@ -188,7 +241,8 @@ class Bajada(Escena):
             return self._cede_el_techo()
         self.son("pico_roca", vol=0.5)
         extra = self.aj("perro_hallazgo") if self.compania == "perro" else 0.0
-        if s["piezas"] and azar.random() * 100 < s["hallazgo_pct"] + extra:
+        hallazgo = max(0.0, s["hallazgo_pct"] - (self.aj("hallazgo_sin_luz") if self.sin_luz else 0.0))
+        if s["piezas"] and azar.random() * 100 < hallazgo + extra:
             self._hallazgo(azar.choice(s["piezas"]))
         else:
             self.cuenta("frases_vacio")
@@ -205,6 +259,11 @@ class Bajada(Escena):
         if self.compania == "banda":
             dano = self._herir(self.aj("dano_min"), self.aj("dano_max"), self.aj("banda_dano"))
             self.cuenta("frases_derrumbe_banda", dano=dano, nombre=self.nombre_compania)
+        elif self.equipo and self.c.tiene("cuerda"):
+            self.c.gastar("cuerda")
+            self.c.contar("cuerdas")
+            dano = self._herir(self.aj("dano_min"), self.aj("dano_max"), self.aj("cuerda_dano"))
+            self.cuenta("frases_cuerda", dano=dano)
         else:
             dano = self._herir(self.aj("dano_min"), self.aj("dano_max"))
             self.c.perder(self.halladas)
@@ -246,6 +305,8 @@ class Bajada(Escena):
                         tr("Sales lejos de la verja: sin permiso, el vigilante te pilla la mitad de veces."), por_atajo))
         ops.append((tr("Subir por donde has venido"), tr("Se acaba la bajada de hoy. También con Escape."), self._salir_andando))
         llevas = tr("Llevas {piezas}.").format(piezas=con_y(self.nombres())) if self.halladas else tr("Hoy no llevas nada.")
+        if self.sin_luz:
+            llevas += " " + tr("La linterna está apagada.")
         self.elegir(llevas + " " + self.aj.frase("frases_decidir", rng=self.azar), ops)
 
     def _salir_andando(self):

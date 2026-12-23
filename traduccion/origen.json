@@ -3934,6 +3934,7 @@
 "editor/esquema_criptas.py"
 ],
 "0,5 lo deja en la mitad. Además, no pierdes lo hallado.": [
+"editor/esquema_criptas.py",
 "editor/esquema_criptas.py"
 ],
 "0,8 es un ochenta por ciento.": [
@@ -4168,6 +4169,9 @@
 ],
 "1, todos los días; 7, una vez por semana.": [
 "editor/esquema_ganaderia.py"
+],
+"1,25 lo sube una cuarta parte.": [
+"editor/esquema_criptas.py"
 ],
 "100 es el precio de siempre; 80, un veinte por ciento menos. Se queda entre los límites de los datos del juego.": [
 "panel_servidor/ventana.py"
@@ -23188,6 +23192,9 @@
 "Cambias las etiquetas de toda la partida en una nave del almacenista: ahora pasa por ecológica. Te paga {euros}.": [
 "data/datos/evolucion.json"
 ],
+"Cambias las pilas de la linterna": [
+"editor/esquema_criptas.py"
+],
 "Cambias tus fichas por euros y te vas.": [
 "juego/ocio_poquer.py"
 ],
@@ -31082,6 +31089,9 @@
 "Con cero, no gasta ni hay que esperar entre uno y otro.": [
 "editor/esquema_relaciones.py"
 ],
+"Con cero, no hay aire viciado.": [
+"editor/esquema_criptas.py"
+],
 "Con cero, no hay baches.": [
 "editor/esquema_carretera.py"
 ],
@@ -31438,6 +31448,9 @@
 ],
 "Con el equipo completo": [
 "editor/esquema_vida_honrada.py"
+],
+"Con el equipo de bajada en normal.": [
+"editor/esquema_criptas.py"
 ],
 "Con el escudo del ancla en la visera. Para el sol de la grada.": [
 "data/datos/vida.json",
@@ -39227,6 +39240,11 @@
 "Cuentas: cien, doscientos, mil. La escalera no se acaba.": [
 "data/datos/suenos_noche.json"
 ],
+"Cuerda de seguridad": [
+"data/datos/armas.json",
+"data/datos/armas.json",
+"data/datos/armas.json"
+],
 "Cuerdas graves que crecen y un golpe de timbal: empieza una película o una serie en la tele.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -43059,6 +43077,9 @@
 "Daño máximo de un derrumbe": [
 "editor/esquema_criptas.py"
 ],
+"Daño máximo del aire viciado": [
+"editor/esquema_criptas.py"
+],
 "Daño mínimo": [
 "editor/esquema_criptas.py"
 ],
@@ -43066,6 +43087,9 @@
 "editor/esquema_vehiculos_calle.py"
 ],
 "Daño mínimo de un derrumbe": [
+"editor/esquema_criptas.py"
+],
+"Daño mínimo del aire viciado": [
 "editor/esquema_criptas.py"
 ],
 "Daño mínimo del arma que puede hacerle algo": [
@@ -54145,8 +54169,19 @@
 "El aire se mueve y huele a hierba: arriba, muy lejos, hay cielo.": [
 "data/datos/museos.json"
 ],
+"El aire se vuelve espeso y te raspa la garganta. Contienes la respiración antes de seguir.": [
+"juego/criptas.py",
+"data/datos/museos.json"
+],
 "El aire sucio": [
 "editor/esquema_prestigio_cronicas.py"
+],
+"El aire viciado te daña": [
+"editor/esquema_criptas.py"
+],
+"El aire viciado te dobla: pierdes {dano} de salud, pero sigues adelante.": [
+"juego/criptas.py",
+"data/datos/museos.json"
 ],
 "El ajedrez se juega en un tablero de ocho por ocho: las columnas van de la a a la h, de izquierda a derecha desde las blancas, y las filas del uno al ocho. Las blancas mueven primero. El rey va una casilla en cualquier dirección; la dama, en línea recta o en diagonal lo que quiera; la torre, en línea recta; el alfil, en diagonal; el caballo salta en forma de L, dos casillas en una dirección y una de lado; el peón avanza una casilla, o dos desde su sitio, y come en diagonal hacia delante. Se come ocupando la casilla de la pieza contraria. No se puede dejar al propio rey en jaque. El enroque mueve el rey dos casillas hacia una torre, y la torre salta al otro lado del rey: corto hacia la torre más cercana, largo hacia la otra; solo si ni el rey ni esa torre se han movido, no hay piezas en medio y el rey no está en jaque ni pasa por casillas atacadas. Captura al paso: si un peón contrario avanza dos casillas y queda al lado de un peón tuyo, puedes comerlo como si hubiera avanzado una, pero solo en la jugada siguiente. Un peón que llega a la última fila corona: se cambia por una dama, una torre, un alfil o un caballo. Gana quien da jaque mate: el rey contrario está en jaque y no tiene forma de salir. Son tablas el rey ahogado (no puede mover y no está en jaque), no tener material para dar mate, cincuenta jugadas sin mover un peón ni comer y la misma posición tres veces. También te puedes rendir.": [
 "data/datos/ocio_mesa.json"
@@ -54642,6 +54677,9 @@
 ],
 "El aviso cuando llega y no estás": [
 "editor/esquema.py"
+],
+"El aviso de aire viciado antes de dañar": [
+"editor/esquema_criptas.py"
 ],
 "El aviso de cada medianoche": [
 "editor/esquema.py"
@@ -67581,6 +67619,9 @@
 "En las centrales de cargas": [
 "data/datos/contenido_en_linea.json"
 ],
+"En las criptas la linterna alumbra unas cuantas salas y luego se apaga: si llevas pilas, las cambias a tientas; si no, sigues sin luz, encuentras menos y las trampas hacen más daño, pero nunca te quedas atrapado. El aire viciado avisa con un sonido antes de dañar: una mascarilla te protege una vez. Una cuerda de seguridad te saca de un derrumbe con lo que llevas y se gasta. Con normal, todo eso; con suave, la linterna dura más, hay menos aire viciado y hace la mitad de daño; con no, la linterna no se apaga, no hay aire viciado y no se gastan pilas, mascarillas ni cuerdas. Se compran en la ferretería.": [
+"juego/criptas.py"
+],
 "En las curvas, se frena antes de entrar, en recto, y se acelera suave al salir. Frenar en mitad de la curva desequilibra el coche, y en mojado puede hacerlo girar.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -71501,6 +71542,9 @@
 ],
 "Equipo": [
 "juego/registro.py"
+],
+"Equipo de bajada: pilas {pilas}, mascarillas {mascarillas}, cuerdas {cuerdas}": [
+"juego/criptas.py"
 ],
 "Equipo de buceo con propulsor comprado: botellas, aletas y un propulsor con sonar. En el agua, la X te sumerge.": [
 "juego/pecios.py"
@@ -97586,6 +97630,13 @@
 "La cuenta un narrador.": [
 "juego/voces.py"
 ],
+"La cuerda aguanta el tirón y te saca de entre las piedras: pierdes {dano} de salud, pero no lo que llevabas.": [
+"juego/criptas.py",
+"data/datos/museos.json"
+],
+"La cuerda te saca de un derrumbe": [
+"editor/esquema_criptas.py"
+],
 "La cuota son {euros}, y entre la caja, el bolsillo y el banco no llega.": [
 "juego/asociacion_bandas.py"
 ],
@@ -99351,8 +99402,22 @@
 "La limusina está en la puerta de la sala El Sótano. Recógela y llévala al casino sin un rasguño, que es alquilada.": [
 "data/mods/noches_de_neon.json"
 ],
+"La linterna está apagada.": [
+"juego/criptas_escena.py"
+],
 "La linterna se apaga en el peor momento. Un compañero te presta la suya.": [
 "data/datos/evolucion.json"
+],
+"La linterna se apaga sin pilas": [
+"editor/esquema_criptas.py"
+],
+"La linterna se apaga y no llevas pilas. Sigues a tientas: encontrarás menos y las trampas harán más daño.": [
+"juego/criptas.py",
+"data/datos/museos.json"
+],
+"La linterna se apaga. A tientas cambias las pilas y vuelve la luz.": [
+"juego/criptas.py",
+"data/datos/museos.json"
 ],
 "La lista de los saltos con rampa: los hechos y, de los que faltan, una pista.": [
 "juego/menus_lugar.py"
@@ -99688,6 +99753,9 @@
 ],
 "La marea sube: es buen momento.": [
 "juego/pesca_mas.py"
+],
+"La mascarilla te protege del aire viciado": [
+"editor/esquema_criptas.py"
 ],
 "La mascota se escapa": [
 "juego/catalogo_sonidos.py"
@@ -103898,6 +103966,9 @@
 "Las criptas: cuántas salas": [
 "juego/criptas.py"
 ],
+"Las criptas: el equipo de bajada": [
+"juego/criptas.py"
+],
 "Las criptas: el permiso de excavación": [
 "juego/criptas.py"
 ],
@@ -104743,6 +104814,9 @@
 ],
 "Las piezas ya están en la barcaza. Ahora viene lo difícil: en el muelle de carga hay una caseta donde Los Ribereños cobran por pasar.": [
 "data/mods/rocaviva.json"
+],
+"Las pilas recargan la linterna cuando se agota; la mascarilla te protege del aire viciado una vez; la cuerda te saca de un derrumbe sin perder lo que llevas. Se compran en la ferretería.": [
+"juego/criptas.py"
 ],
 "Las pinzas de arranque": [
 "juego/catalogo_sonidos.py"
@@ -112925,6 +112999,9 @@
 "Lo que baja la nota de un coche un mal diagnóstico": [
 "editor/esquema_talleres.py"
 ],
+"Lo que baja la probabilidad de encontrar algo sin linterna, por ciento": [
+"editor/esquema_criptas.py"
+],
 "Lo que baja la relación por cada cosa que no le gusta al devolverle el coche: golpes, sin gasolina, tarde o con la policía detrás, y si lo pierdes. Con normal, que es lo de serie, lo de los datos; con poco, la mitad; con mucho, casi el doble.": [
 "juego/menus_opciones.py"
 ],
@@ -115787,6 +115864,9 @@
 "editor/esquema_criptas.py"
 ],
 "Lo que queda de la probabilidad de que te pille el vigilante si vas con uno de tu banda": [
+"editor/esquema_criptas.py"
+],
+"Lo que queda del daño de un derrumbe si te salva la cuerda": [
 "editor/esquema_criptas.py"
 ],
 "Lo que queda del daño de un derrumbe si vas con uno de tu banda": [
@@ -123329,6 +123409,11 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Mascarilla de filtro": [
+"data/datos/armas.json",
+"data/datos/armas.json",
+"data/datos/armas.json"
 ],
 "Mascota que se puede perder": [
 "editor/esquema_vida_protagonista.py"
@@ -147027,6 +147112,11 @@
 "Pilar levanta la tapa del baúl. Huele a madera vieja, a sal y a tabaco. Encima de todo hay un diario de tapas negras, atado con un cordel.": [
 "data/mods/new_calder.json"
 ],
+"Pilas de linterna": [
+"data/datos/armas.json",
+"data/datos/armas.json",
+"data/datos/armas.json"
+],
 "Pili la de la Lonja": [
 "data/datos/ocio_mesa.json",
 "data/datos/ocio_mesa.json"
@@ -149376,6 +149466,9 @@
 ],
 "Por cuánto se multiplica durmiendo": [
 "editor/esquema_vida_185.py"
+],
+"Por cuánto se multiplica el daño de una trampa sin linterna": [
+"editor/esquema_criptas.py"
 ],
 "Por cuánto se multiplica el precio si la restauran por encargo": [
 "editor/esquema_criptas.py"
@@ -152726,6 +152819,9 @@
 ],
 "Probabilidad de acierto más alta, por ciento": [
 "editor/esquema_policia_equipo.py"
+],
+"Probabilidad de aire viciado en cada sala, por ciento": [
+"editor/esquema_criptas.py"
 ],
 "Probabilidad de alarma": [
 "editor/esquema_evolucion.py"
@@ -156366,6 +156462,10 @@
 "Puntos de salud.": [
 "editor/esquema_criptas.py",
 "editor/esquema_criptas.py",
+"editor/esquema_criptas.py",
+"editor/esquema_criptas.py"
+],
+"Puntos de salud. Nunca te deja abajo.": [
 "editor/esquema_criptas.py"
 ],
 "Puntos de salud. Una trampa nunca te mata.": [
@@ -164844,12 +164944,21 @@
 "Salas de los museos": [
 "editor/esquema_museos.py"
 ],
+"Salas de luz de más con el equipo en suave": [
+"editor/esquema_criptas.py"
+],
 "Salas de máquinas y vestuarios. Socios que pagan cada mes.": [
 "data/datos/constructor.json",
 "data/datos/constructor.json"
 ],
 "Salas de teatro y conciertos": [
 "editor/esquema_foro_183.py"
+],
+"Salas que alumbra la linterna antes de apagarse": [
+"editor/esquema_criptas.py"
+],
+"Salas que dan unas pilas nuevas": [
+"editor/esquema_criptas.py"
 ],
 "Salcedo": [
 "data/datos/vida_protagonista.json",
@@ -167511,6 +167620,9 @@
 "Se cambia en Opciones, en Vida, reputación y consecuencias. Apagado deja el juego como en versiones anteriores; suave es lo de serie.": [
 "juego/menus_honrado.py"
 ],
+"Se cambian solas cuando la linterna se apaga.": [
+"editor/esquema_criptas.py"
+],
 "Se cancela lo decidido. La solicitud de adopción, si la había, no se devuelve.": [
 "juego/menus_familia.py"
 ],
@@ -169356,6 +169468,9 @@
 "Se repite: {r}": [
 "juego/agenda.py"
 ],
+"Se resta de la probabilidad de la sala.": [
+"editor/esquema_criptas.py"
+],
 "Se resuelve solo con los minijuegos de reflejos resueltos": [
 "editor/esquema_ocio_mesa.py"
 ],
@@ -169499,6 +169614,9 @@
 ],
 "Se suma al valor del vehículo, según cómo esté. De uno robado, además, solo la parte de lo robado. Con 0, las mejoras no cuentan.": [
 "editor/esquema.py"
+],
+"Se suman a las de la linterna.": [
+"editor/esquema_criptas.py"
 ],
 "Se suman al alquiler o la hipoteca de su vivienda.": [
 "editor/esquema_mudanza.py"
@@ -177055,6 +177173,9 @@
 "Sonido de una suela": [
 "editor/esquema_acustica.py"
 ],
+"Sonido del aire viciado antes de dañar": [
+"editor/esquema_criptas.py"
+],
 "Sonido del aviso": [
 "editor/esquema_vida_civica.py"
 ],
@@ -180958,6 +181079,10 @@
 ],
 "Te ahorro el viaje de vuelta: el pagaré lo tengo yo. Octavio Salcedo, encantado. El prestamista solo me lo guarda.": [
 "data/mods/rocaviva.json"
+],
+"Te ajustas la mascarilla a tiempo. El filtro se queda gris, pero no te hace daño.": [
+"juego/criptas.py",
+"data/datos/museos.json"
 ],
 "Te alcanza en el brazo.": [
 "juego/duelos.py",
@@ -196435,6 +196560,10 @@
 "Un juego de frío o caliente con el oído. El pitido se acelera y se agudiza al acercarte al tesoro. Tres búsquedas al día en cada sitio.": [
 "juego/menus_extra.py"
 ],
+"Un juego de pilas para la linterna. En las criptas, cuando la luz se agota, cambias las pilas a tientas y sigues viendo. Se gasta un juego cada vez. Se venden en la ferretería.": [
+"data/datos/armas.json",
+"data/datos/armas.json"
+],
 "Un juego de preguntas: cada respuesta sincera, un beso. Se os acaban antes las preguntas que las ganas.": [
 "data/datos/noches.json",
 "data/datos/noches.json"
@@ -199958,6 +200087,10 @@
 "Una cuarta parte cada día.": [
 "editor/esquema_familia.py"
 ],
+"Una cuerda fuerte para asegurar la bajada. Si cede el techo, te ayuda a salir con lo que llevas y se gasta. Se vende en la ferretería.": [
+"data/datos/armas.json",
+"data/datos/armas.json"
+],
 "Una cuerda punteada, aguda y con un leve vibrato: con varias balizas, suena desde el marcador que elegiste como baliza.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -201154,6 +201287,10 @@
 "Una marquesina y un banco. El autobús pasa cuando pasa.": [
 "data/datos/mapas/villaseca.json",
 "data/datos/mapas/villaseca.json"
+],
+"Una mascarilla de papel y carbón para el polvo y el aire viciado de las criptas. Se gasta al protegerte una vez. Se vende en la ferretería.": [
+"data/datos/armas.json",
+"data/datos/armas.json"
 ],
 "Una mañana de almacén: la bolsa de comida que te llevas te la ganas.": [
 "data/mods/oficios_y_recados.json"
@@ -204626,6 +204763,7 @@
 "editor/esquema_ficha_mod.py"
 ],
 "Uno por línea, por orden: suena el primero que exista en el juego o en tu mod.": [
+"editor/esquema_criptas.py",
 "editor/esquema_criptas.py"
 ],
 "Uno por línea, si no tienes hijos.": [
@@ -220160,6 +220298,9 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"el aire": [
+"juego/criptas_escena.py"
+],
 "el aire de la ciudad está muy sucio y te carga los pulmones.": [
 "juego/enfermedades_cronicas.py",
 "data/datos/evolucion.json"
@@ -221462,6 +221603,7 @@
 "juego/respuestas_datos2.py"
 ],
 "el nicho": [
+"juego/criptas_escena.py",
 "juego/criptas_escena.py",
 "juego/criptas_escena.py",
 "juego/criptas_escena.py",
@@ -231173,6 +231315,7 @@
 "juego/criptas.py",
 "juego/criptas.py",
 "juego/criptas.py",
+"juego/criptas.py",
 "juego/desgaste.py",
 "juego/despensa_campo.py",
 "juego/emergencias.py",
@@ -231735,6 +231878,7 @@
 "juego/conservera.py",
 "juego/constructor.py",
 "juego/constructor.py",
+"juego/criptas.py",
 "juego/criptas.py",
 "juego/dependiente.py",
 "juego/desarme.py",
@@ -235902,6 +236046,7 @@
 "juego/campo_crimen.py",
 "juego/caos.py",
 "juego/casa_limpia.py",
+"juego/criptas.py",
 "juego/criptas.py",
 "juego/desgaste.py",
 "juego/instituto.py",

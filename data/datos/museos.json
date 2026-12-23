@@ -890,6 +890,15 @@
       "perro_hallazgo": 10,
       "banda_vigilante": 0.5,
       "banda_dano": 0.5,
+      "luz_salas": 2,
+      "luces_pilas": 3,
+      "luz_suave": 2,
+      "hallazgo_sin_luz": 20,
+      "dano_sin_luz": 1.25,
+      "aire_pct": 12,
+      "dano_aire_min": 5,
+      "dano_aire_max": 12,
+      "cuerda_dano": 0.5,
       "frases_hoy": [
         "Hoy ya has bajado a las criptas. Vuelve mañana."
       ],
@@ -983,12 +992,33 @@
       "frases_fin_nada": [
         "Vuelves a la luz con las manos vacías."
       ],
+      "frases_aire_aviso": [
+        "El aire se vuelve espeso y te raspa la garganta. Contienes la respiración antes de seguir."
+      ],
+      "frases_aire": [
+        "El aire viciado te dobla: pierdes {dano} de salud, pero sigues adelante."
+      ],
+      "frases_aire_mascarilla": [
+        "Te ajustas la mascarilla a tiempo. El filtro se queda gris, pero no te hace daño."
+      ],
+      "frases_pilas": [
+        "La linterna se apaga. A tientas cambias las pilas y vuelve la luz."
+      ],
+      "frases_sin_luz": [
+        "La linterna se apaga y no llevas pilas. Sigues a tientas: encontrarás menos y las trampas harán más daño."
+      ],
+      "frases_cuerda": [
+        "La cuerda aguanta el tirón y te saca de entre las piedras: pierdes {dano} de salud, pero no lo que llevabas."
+      ],
       "bucles": [
         "galeria_mina"
       ],
       "sonidos": [
         "crujido_entibado",
         "pecio_cruje"
+      ],
+      "sonidos_aire": [
+        "tos"
       ]
     }
   ],

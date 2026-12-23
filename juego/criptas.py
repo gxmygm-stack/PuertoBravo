@@ -14,8 +14,11 @@ vigilante, y lo que pasa después.
 - Con un permiso del museo, que caduca, no hay vigilante ni expolio, y lo hallado va al taller del museo. El permiso, el
   taller, la entrega y las colecciones, en criptas_museo.py.
 - Si te detienen, la policía se queda con lo robado, también con esto (mochila.py).
-- Opciones: «Las criptas del cementerio» (normal, suave o no), las salas, las trampas, restaurar, el permiso y la compañía.
-  En un servidor, con los delitos por tu cuenta (contenido.py).
+- El equipo de bajada: la linterna dura unas salas y se apaga si no llevas pilas; sin luz encuentras menos y las trampas hacen
+  más daño, pero nunca te quedas atrapado. El aire viciado avisa con un sonido antes de dañar: una mascarilla te protege una
+  vez, y una cuerda te saca de un derrumbe con lo que llevas. Pilas, mascarillas y cuerdas se compran en la ferretería.
+- Opciones: «Las criptas del cementerio» (normal, suave o no), las salas, las trampas, el equipo, restaurar, el permiso y la
+  compañía. En un servidor, con los delitos por tu cuenta (contenido.py).
 
 Los números, las frases, las criptas, sus salas y sus trampas, en museos.json (criptas, sitios_cripta, salas_cripta y
 trampas_cripta); las piezas son objetos de la mochila (vida.json, objetos_valor). Todo en el editor de mods. Subsistema
@@ -34,11 +37,14 @@ from .subsistemas import Subsistema, registrar
 
 AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
 MODOS = ("normal", "suave", "no")
+MODOS_EQUIPO = ("normal", "suave", "no")
 
 AJ = Ajustes("criptas", {
     "dano_min": 12, "dano_max": 30, "despacio_horas": 1.5, "despacio_derrumbe": 0.5, "noche_vigilante": 0.4,
     "delito_puntos": 3, "prestigio_pillado": 4, "venta_pillado_pct": 15, "donar_prestigio": 2, "donar_fama": 1, "seg_paso": 4,
     "piezas_max": 2, "sala_horas": 0.5, "salud_minima": 15, "atajo_vigilante": 0.5, "perro_hallazgo": 10, "banda_vigilante": 0.5, "banda_dano": 0.5,
+    "luz_salas": 2, "luces_pilas": 3, "luz_suave": 2, "hallazgo_sin_luz": 20, "dano_sin_luz": 1.25,
+    "aire_pct": 12, "dano_aire_min": 5, "dano_aire_max": 12, "cuerda_dano": 0.5,
 }, {
     "frases_hoy": [tr("Hoy ya has bajado a las criptas. Vuelve mañana.")],
     "frases_bajada": [tr("Empujas la reja oxidada y bajas los escalones de piedra con la linterna. Huele a humedad y a cera vieja.")],
@@ -71,9 +77,16 @@ AJ = Ajustes("criptas", {
     "frases_fin_permiso": [tr("En la verja enseñas el permiso y te dan las buenas tardes. Para el taller del museo: {pieza}.")],
     "frases_fin": [tr("Vuelves a la luz con {pieza}.")],
     "frases_fin_nada": [tr("Vuelves a la luz con las manos vacías.")],
-    "bucles": ["galeria_mina"], "sonidos": ["crujido_entibado", "pecio_cruje"],
+    "frases_aire_aviso": [tr("El aire se vuelve espeso y te raspa la garganta. Contienes la respiración antes de seguir.")],
+    "frases_aire": [tr("El aire viciado te dobla: pierdes {dano} de salud, pero sigues adelante.")],
+    "frases_aire_mascarilla": [tr("Te ajustas la mascarilla a tiempo. El filtro se queda gris, pero no te hace daño.")],
+    "frases_pilas": [tr("La linterna se apaga. A tientas cambias las pilas y vuelve la luz.")],
+    "frases_sin_luz": [tr("La linterna se apaga y no llevas pilas. Sigues a tientas: encontrarás menos y las trampas harán más daño.")],
+    "frases_cuerda": [tr("La cuerda aguanta el tirón y te saca de entre las piedras: pierdes {dano} de salud, pero no lo que llevabas.")],
+    "bucles": ["galeria_mina"], "sonidos": ["crujido_entibado", "pecio_cruje"], "sonidos_aire": ["tos"],
 }, cero=("noche_vigilante", "venta_pillado_pct", "prestigio_pillado", "donar_fama", "despacio_derrumbe",
-         "sala_horas", "salud_minima", "atajo_vigilante", "perro_hallazgo", "banda_vigilante", "banda_dano"))
+         "sala_horas", "salud_minima", "atajo_vigilante", "perro_hallazgo", "banda_vigilante", "banda_dano",
+         "luz_suave", "hallazgo_sin_luz", "aire_pct"))
 
 
 def _num(d, k, serie, minimo=0.0):
@@ -159,6 +172,39 @@ class Criptas(Subsistema):
     def riesgo(self):
         """Lo que se multiplican los derrumbes, las trampas y que te pillen: la mitad con la opción en suave."""
         return 0.5 if modo(self.p) == "suave" else 1.0
+
+    # ------------------------------------------------------------------ el equipo de bajada
+    def equipo_modo(self):
+        v = self.p.cfg.v.get("criptas_equipo", "normal")
+        return v if v in MODOS_EQUIPO else "normal"
+
+    def equipo_activo(self):
+        return self.equipo_modo() != "no"
+
+    def luces(self):
+        """Las salas que alumbra la linterna antes de apagarse, o None si el equipo está apagado en opciones."""
+        if not self.equipo_activo():
+            return None
+        return self.aj.entero("luz_salas") + (self.aj.entero("luz_suave") if self.equipo_modo() == "suave" else 0)
+
+    def luces_pilas(self):
+        return self.aj.entero("luces_pilas")
+
+    def aire_factor(self):
+        """Lo que se multiplican la probabilidad y el daño del aire viciado: la mitad con las opciones en suave."""
+        return self.riesgo() * (0.5 if self.equipo_modo() == "suave" else 1.0)
+
+    def toca_aire(self, azar):
+        return self.equipo_activo() and azar.random() * 100 < self.aj("aire_pct") * self.aire_factor()
+
+    def tiene(self, ident):
+        return int(self.p.j.objetos.get(ident, 0) or 0)
+
+    def gastar(self, ident):
+        if self.tiene(ident) <= 0:
+            return False
+        self.p.j.objetos[ident] = self.tiene(ident) - 1
+        return True
 
     def permiso(self):
         """¿Bajas legalmente? (criptas_museo.py)."""
@@ -314,6 +360,10 @@ class Criptas(Subsistema):
         _, nombre = self.quien_baja()
         return tr("Con quién bajas: con {nombre}").format(nombre=nombre) if nombre else tr("Con quién bajas: por tu cuenta")
 
+    def _equipo_txt(self):
+        return tr("Equipo de bajada: pilas {pilas}, mascarillas {mascarillas}, cuerdas {cuerdas}").format(
+            pilas=self.tiene("pilas"), mascarillas=self.tiene("mascarilla"), cuerdas=self.tiene("cuerda"))
+
     def menu(self, l):
         """A qué cripta, por dónde y con quién."""
         app = self.p.app
@@ -339,6 +389,9 @@ class Criptas(Subsistema):
                 lista.append(Opcion(self._compania_txt, otra, ajuste=self._otra_compania,
                                     ayuda=tr("Cámbialo con las flechas izquierda y derecha, o con Intro. Tu perro huele por dónde se pasa cada trampa y encuentra algo más. "
                                              "Uno de tu banda vigila la verja, así que el vigilante te pilla la mitad de veces, y si cede el techo te saca con lo que llevas.")))
+            if self.equipo_activo():
+                lista.append(Opcion(self._equipo_txt(), None,
+                                    ayuda=tr("Las pilas recargan la linterna cuando se agota; la mascarilla te protege del aire viciado una vez; la cuerda te saca de un derrumbe sin perder lo que llevas. Se compran en la ferretería.")))
             for s in self.sitios():
                 lista.append(Opcion(tr("{nombre}: los útiles cuestan {euros}, lleva unas {h} horas").format(nombre=mayuscula(s["nombre"]), euros=euros(s["coste"]), h=int(round(s["horas"]))),
                                     bajar(s), callado=True, ayuda=tr("Cuanto más honda, más vale lo que hay y más fácil es que ceda el techo.")))
@@ -371,6 +424,13 @@ def opciones(si_no, lista_p, D):
                        "firme y aguda. De oído, que es lo de serie, tienes que distinguirlo tú, y avanzando despacio puedes escucharlo otra vez. Diciendo por dónde se pasa, además se dice con palabras; "
                        "también se dice si bajas con tu perro o si tienes el sonido en mono. Con no, no hay trampas."),
                     depende=D("vida_museos", "criptas", "criptas_salas", cuando=lambda c: bool(c["vida_museos"]) and c["criptas"] != "no" and c["criptas_salas"] == "todas")),
+            lista_p("criptas_equipo", tr("Las criptas: el equipo de bajada"),
+                    {"normal": tr("normal"), "suave": tr("suave"), "no": tr("no")},
+                    tr("En las criptas la linterna alumbra unas cuantas salas y luego se apaga: si llevas pilas, las cambias a tientas; si no, sigues sin luz, encuentras menos "
+                       "y las trampas hacen más daño, pero nunca te quedas atrapado. El aire viciado avisa con un sonido antes de dañar: una mascarilla te protege una vez. "
+                       "Una cuerda de seguridad te saca de un derrumbe con lo que llevas y se gasta. Con normal, todo eso; con suave, la linterna dura más, hay menos aire "
+                       "viciado y hace la mitad de daño; con no, la linterna no se apaga, no hay aire viciado y no se gastan pilas, mascarillas ni cuerdas. Se compran en la ferretería."),
+                    depende=con),
             lista_p("criptas_restaurar", tr("Las criptas: restaurar las piezas"),
                     {"oido": tr("a mano, de oído"), "dicho": tr("a mano, diciendo si está limpia"), "encargo": tr("por encargo"), "no": tr("no")},
                     tr("En el taller de las criptas de un museo se restauran las piezas antes de entregarlas: valen más y son las que completan las colecciones. A mano, de oído, que es lo de serie, "

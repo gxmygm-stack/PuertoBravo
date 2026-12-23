@@ -371,6 +371,7 @@ POR_DEFECTO = {
     "criptas_salas": "todas",      # las criptas, con todas sus salas y atajos: todas | corta (un solo nicho) (criptas.py)
     "criptas_trampas": "oido",     # las trampas de las criptas: oido | dicho (se dice por dónde se pasa) | no (criptas_escena.py)
     "criptas_restaurar": "oido",   # restaurar las piezas de las criptas: oido | dicho (se dice si está limpia) | encargo | no (criptas_museo.py)
+    "criptas_equipo": "normal",    # el equipo de las criptas (linterna, aire viciado, pilas, mascarilla y cuerda): normal | suave | no (criptas.py)
     "criptas_permiso": True,       # pedir en un museo un permiso para bajar legalmente (criptas_museo.py)
     "criptas_compania": True,      # bajar a las criptas con tu perro o con uno de tu banda (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
@@ -1074,6 +1075,7 @@ OPCIONES = {
     "criptas_salas": ["todas", "corta"],
     "criptas_trampas": ["oido", "dicho", "no"],
     "criptas_restaurar": ["oido", "dicho", "encargo", "no"],
+    "criptas_equipo": ["normal", "suave", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "encargos_riesgo": ["normal", "bajo", "alto"],
